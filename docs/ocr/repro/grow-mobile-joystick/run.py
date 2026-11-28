@@ -40,8 +40,15 @@ def load_sources(args):
     if args.command == "run":
         freeze = json.loads(args.candidate.with_name("freeze.json").read_text())
         name = re.fullmatch(r"grow([1-9][0-9]*)", freeze.get("candidate", ""))
+        frozen_game_blobs = freeze.get("gameBlobs")
+        if frozen_game_blobs is None:
+            original_games = freeze.get("originalGames", {})
+            frozen_game_blobs = {
+                edition: original_games.get(edition, {}).get("gitBlob")
+                for edition in GAME_BLOBS
+            }
         if (not name or int(name[1]) <= 50 or pin == SEALED_GROW50 or freeze.get("candidateSha256") != pin
-                or freeze.get("gameBlobs") != GAME_BLOBS):
+                or frozen_game_blobs != GAME_BLOBS):
             raise ValueError("Natural starts require the post-Grow50 candidate's matching freeze.json")
     games = {}
     for edition, filename in GAME_FILES.items():
