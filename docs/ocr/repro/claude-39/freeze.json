@@ -1,0 +1,43 @@
+{
+  "candidate": "claude-39",
+  "strategyValue": "claude-39",
+  "sourceCommit": "04d0083",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "6e2df0ae16b63687145a1a7e477a7a5a5d12ed9dee6ebf09b749fb2fc351eee9",
+  "sourceGitBlob": "83cbc5db50d0f5a368a5ed467e0837851c8a581e",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "groups": {
+    "desktop-qhd": {
+      "window": [
+        2560,
+        1440
+      ],
+      "canvas": [
+        2250,
+        1308
+      ],
+      "dpr": 1,
+      "input": "keyboard",
+      "runner": "OCR_GEOMETRY=qhd scripts/ocr-claude-batch.mjs"
+    },
+    "mobile-joystick": {
+      "window": [
+        402,
+        753
+      ],
+      "canvas": [
+        384,
+        467
+      ],
+      "dpr": 1,
+      "input": "touch joystick + second-contact boost",
+      "runner": "OCR_GEOMETRY=mobile scripts/ocr-claude-batch.mjs"
+    }
+  },
+  "frozenAt": "2026-11-27 (Asia/Taipei)",
+  "tickMs": 100
+}
