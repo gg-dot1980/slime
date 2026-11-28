@@ -1,7 +1,7 @@
 {
   "candidate": "grow55",
   "candidateSha256": "089f8b8e1dad3b1a7696c5b941d3783154c1b680c2f53eeaf3c114024b4327a4",
-  "capturedTaipei": "2026-11-28T08:25:36+08:00",
+  "capturedTaipei": "2026-11-29T01:31:26+08:00",
   "desktopQhd": {
     "geometry": {"viewport": [2560, 1440], "canvas": [2250, 1308], "dpr": 1},
     "exploration": {
@@ -24,5 +24,19 @@
     },
     "formalTotals": {"planned": 32, "validResults": 32, "wins": 21, "deaths": 4, "deadlines": 7, "aborts": 0, "unknown": 0, "unresolved": 0, "stopUnverified": 0},
     "meetsGoal": true
+  },
+  "mobileJoystick": {
+    "geometry": {"viewport": [402, 753], "canvas": [384, 467], "dpr": 1, "touchPoints": 2},
+    "strategyValue": "grow-23",
+    "browser": "Chrome Headless Shell 151.0.7922.34",
+    "playwright": "1.62.0",
+    "sourceBlobs": {"v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427", "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"},
+    "v2.13": {"planned": 4, "started": 4, "validResults": 4, "wins": 0, "deaths": 0, "deadlines": 4, "aborts": 0, "unknown": 0, "sizesAtDeadline": [116, 88, 93, 99]},
+    "v2.22": {"planned": 4, "started": 4, "validResults": 4, "wins": 0, "deaths": 0, "deadlines": 4, "aborts": 0, "unknown": 0, "sizesAtDeadline": [86, 106, 92, 99]},
+    "allSlotsSettled": true,
+    "controlVerified": true,
+    "touchMisses": 0,
+    "unexpectedInputEvents": 0,
+    "privateLedgerSha256": "49486875e363d6528ae87f734ab3894a6874e9145715cc7ab7ee57eb389eb46d"
   }
 }
