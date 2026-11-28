@@ -1,6 +1,6 @@
 # 歷代策略原始碼
 
-本頁的 110 筆對照涵蓋 Grow1–49、Claude1–38 及 23 個已核實的測試版快照。一個版本可能沿用同一份控制器，以策略選項區別；同一 test-022 的兩種時限分開保存。六個系列目前可用的策略與封存狀態，請查[完整索引](../docs/ocr/STRATEGIES.md)。
+本頁的 111 筆對照涵蓋 Grow1–49、Claude1–39 及 23 個已核實的測試版快照。一個版本可能沿用同一份控制器，以策略選項區別；同一 test-022 的兩種時限分開保存。六個系列目前可用的策略與封存狀態，請查[完整索引](../docs/ocr/STRATEGIES.md)。
 
 - Grow1–6 與 Claude 歷代檔案保留固定提交時的原始 HTML。Grow7–12 保留來源清單及元件，Grow13–19 保留當時的建置或實驗來源，Grow20–49 保留候選 HTML。早期模板需要各自提交中的建置步驟，點原始提交即可查當版環境。
 - 測試版連同兩種 test-022 時限共核對 23 個 HTML 快照，逐檔位元組數、SHA-256 與查無可核實控制器的版本見[測試版檔案清單](test/snapshots.json)。[原始 patch](../patches/)可用來比較 test-008–020 的策略變更。
@@ -46,6 +46,7 @@
 | claude-36 | [檔案](../strategies/claude/claude-36.html) | [07b0817e5](https://github.com/gg-dot1980/slime/blob/07b0817e57f8dea4927b5333ad91dde2733e953a/src/ocr-claude.html) | `f284eb69ca4fb21e75ece4853f7bfbccade5d926` |
 | claude-37 | [檔案](../strategies/claude/claude-37.html) | [b2e107a62](https://github.com/gg-dot1980/slime/blob/b2e107a62f316352f10890df579382faa7ebbf05/src/ocr-claude.html) | `cdb2fd78ed487fa5436ef627f3572d2a3a8ba27f` |
 | claude-38 | [檔案](../strategies/claude/claude-38.html) | [7ba95b0f9](https://github.com/gg-dot1980/slime/blob/7ba95b0f99441d9e3cc34ba4ab5676aceccd8b10/src/ocr-claude.html) | `fc24bcd2175301cc5034cb7ecc4eb7ecbbaa1c9e` |
+| claude-39 | [檔案](../strategies/claude/claude-39.html) | [04d00831e](https://github.com/gg-dot1980/slime/blob/04d00831e0d5a09d0289c729dd755a8a033f5a10/src/ocr-claude.html) | `83cbc5db50d0f5a368a5ed467e0837851c8a581e` |
 | grow-1 | [檔案](../strategies/grow/grow-1.html) | [a117959d0](https://github.com/gg-dot1980/slime/blob/a117959d09317aa61268c7df6bd185e027d2c76a/src/ocr-grow.html) | `37512b79c46dbd08378373d87228ef17567967a3` |
 | grow-2 | [檔案](../strategies/grow/grow-2.html) | [3cca7d0c1](https://github.com/gg-dot1980/slime/blob/3cca7d0c1925edaf3edce758274c911b48097075/src/ocr-grow.html) | `5c33fc13d70db40b5b6613761e40d01aabb73163` |
 | grow-3 | [檔案](../strategies/grow/grow-3.html) | [b6afc96a0](https://github.com/gg-dot1980/slime/blob/b6afc96a0be8734af3d803bde7a63799eec9ead0/src/ocr-grow.html) | `6c4c19185e6fa9789000f3e281311d33490417f3` |
