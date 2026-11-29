@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "candidate": "grow59",
+  "candidateSha256": "cd7c75bd04d94c4fc433b6d0632bdbb3e39337f76e30025f53ef343b79710826",
+  "freezeCommit": "f7f89c0b6b714a68f3c98b7c0f9097d9181bf557",
+  "lane": "mobile-joystick-research",
+  "geometry": {"viewport": [402, 753], "canvas": [384, 467], "dpr": 1, "touchPoints": 2},
+  "criteria": {"gameSeconds": 150, "targetSize": 200, "successfulSettlementRequired": true},
+  "totals": {"starts": 8, "validCompleted": 8, "wins": 0, "abort": 0, "unknown": 0, "unverified": 0},
+  "editions": {
+    "v2.13": {
+      "wins": 0,
+      "denominator": 4,
+      "winRate": 0,
+      "deadline": 3,
+      "death": 1,
+      "endSizes": [108, 87, 100, 97],
+      "medianEndSize": 98.5,
+      "sideBoundAppliedDecisions": 0,
+      "wallScoutAppliedDecisions": 13
+    },
+    "v2.22": {
+      "wins": 0,
+      "denominator": 4,
+      "winRate": 0,
+      "deadline": 2,
+      "death": 2,
+      "endSizes": [95, 94, 98, 86],
+      "medianEndSize": 94.5,
+      "sideBoundAppliedDecisions": 1,
+      "sideBoundAppliedGames": 1,
+      "wallScoutAppliedDecisions": 15
+    }
+  },
+  "controls": {"nativeStarts": 8, "touchVerified": 8, "releaseVerified": 8},
+  "gate": {"passed": false, "confirmationOpened": false},
+  "interpretation": "The conservative side-clipped-body upper bound was used only once in eight complete games. It is too rare to explain the main mobile growth loss; both editions still plateaued around size 86-108.",
+  "nextHypothesis": "Before changing strategy, run one bounded private diagnostic on frozen Grow59 at HUD size 80-110. Measure sequences with at least two confirmed edible NPCs before first contact, testing pre-contact alignment and second-target retention against large, red, identity-loss and overlap counterexamples. Do not reuse formal exploration slots."
+}

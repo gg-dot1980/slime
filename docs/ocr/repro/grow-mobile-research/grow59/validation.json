@@ -20,5 +20,36 @@
     "mobilePreflightStarts": 0,
     "mobilePreflight": "pass"
   },
-  "naturalExploration": {"status": "not-started", "v2.13": {"planned": 4}, "v2.22": {"planned": 4}}
+  "naturalExploration": {
+    "status": "sealed-failed-gate",
+    "freezeCommit": "f7f89c0b6b714a68f3c98b7c0f9097d9181bf557",
+    "starts": 8,
+    "validCompleted": 8,
+    "wins": 0,
+    "abort": 0,
+    "unknown": 0,
+    "unverified": 0,
+    "v2.13": {
+      "wins": 0,
+      "denominator": 4,
+      "deadline": 3,
+      "death": 1,
+      "endSizes": [108, 87, 100, 97],
+      "medianEndSize": 98.5,
+      "sideBoundAppliedDecisions": 0,
+      "wallScoutAppliedDecisions": 13
+    },
+    "v2.22": {
+      "wins": 0,
+      "denominator": 4,
+      "deadline": 2,
+      "death": 2,
+      "endSizes": [95, 94, 98, 86],
+      "medianEndSize": 94.5,
+      "sideBoundAppliedDecisions": 1,
+      "sideBoundAppliedGames": 1,
+      "wallScoutAppliedDecisions": 15
+    },
+    "confirmation": "not-opened"
+  }
 }
