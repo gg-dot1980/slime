@@ -41,8 +41,8 @@ function embedGames(template) {
 // came from gg-dot1980/slime’s ocr-claude branch (80b1f79). Update this pin/digest together with
 // src/ocr-claude.html and re-run the build and route checks.
 const claude = await readText('src/ocr-claude.html');
-// claude-45 on the ocr branch (based on ocr-claude 80b1f79), Git blob 56f93428b3ebfc5ea3edda372c26bc90bc7ec557.
-if (sha256(claude) !== '4493bbb386f841724bce23ad7a68cca044465989bee1562a58d17ca9bd128392') {
+// claude-46 on the ocr branch (based on ocr-claude 80b1f79), Git blob 1ffe607b5f3c629909da930567088e4b44f95ea9.
+if (sha256(claude) !== '2f69392d372c1f5338934d08f89eae9097e55e0810ac937ff8225e6384e80d13') {
   throw Error('Claude source differs from the reviewed pin');
 }
 const shell = await readText('src/ocr.html');
