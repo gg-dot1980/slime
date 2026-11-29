@@ -1,0 +1,45 @@
+{
+  "candidate": "claude-41",
+  "strategyValue": "claude-41",
+  "sourceCommit": "c652c8a",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "0e2d1d786514af10ae9bedfa75840240a7700d07be511039b45dbe57357ab568",
+  "sourceGitBlob": "8a96ec6030ac288dfc2a4f911b5f4cc1bdaa1000",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "groups": {
+    "desktop-qhd": {
+      "window": [
+        2560,
+        1440
+      ],
+      "canvas": [
+        2250,
+        1308
+      ],
+      "dpr": 1,
+      "input": "keyboard",
+      "runner": "OCR_GEOMETRY=qhd scripts/ocr-claude-batch.mjs"
+    },
+    "mobile-joystick": {
+      "window": [
+        402,
+        753
+      ],
+      "canvas": [
+        384,
+        467
+      ],
+      "dpr": 1,
+      "input": "touch joystick + second-contact boost",
+      "runner": "OCR_GEOMETRY=mobile scripts/ocr-claude-batch.mjs"
+    }
+  },
+  "frozenAt": "2026-11-27 (Asia/Taipei)",
+  "tickMs": 100,
+  "workflow": "v2 (v2.22-only change)",
+  "v2.13": "code path identical to claude-34..39; inherits claude-34 confirmation 8/12"
+}
