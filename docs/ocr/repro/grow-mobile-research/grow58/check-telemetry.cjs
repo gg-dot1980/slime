@@ -1,0 +1,32 @@
+// Exercise the exact source block after the freshness guard without opening a game.
+const {readFileSync} = require('node:fs');
+const {resolve} = require('node:path');
+const {runInNewContext} = require('node:vm');
+const assert = require('node:assert/strict');
+const html = readFileSync(process.argv[2] || resolve(__dirname,'ocr-grow58.html'),'utf8');
+const a = html.indexOf('  if (d.mapStatus === \'lost\') release();');
+const b = html.indexOf('  if (d.tracking46',a);
+const guard = html.lastIndexOf('if(decisionAgeMs>200)',a);
+assert.ok(a>0 && b>a && guard>html.lastIndexOf('function tick(',a) && html.slice(guard,a).includes("return;"));
+const start = html.slice(html.indexOf('function startAttempt(){'),html.indexOf("$('go').onclick=()=>"));
+assert.ok(start.includes('if(!loadedVersion') && start.includes('wallScout58={applied:0,lastWall:null,last:null};'));
+const declared=html.match(/let wallScout58 = (\{.*?\});/)[0];
+const snapshot=html.slice(html.indexOf('window.ocrLabStatus='),html.indexOf('loadVersions();',html.indexOf('window.ocrLabStatus=')));
+const ctx={window:{},held:new Set(),active:true,runGameVersion:'v2.22',runStrategy:'grow-23'};
+const apply=runInNewContext(declared+'\n'+snapshot+'\n(d,move,release)=>{'+html.slice(a,b)+'}',ctx);
+const view=()=>ctx.window.ocrLabStatus().wallScout58;
+const observed={wall:'top',startDistanceMinimapPx:6,originalInwardWorld:-10,selectedInwardWorld:20};
+let moves=0,releases=0;
+function drive(d) {apply(d,()=>{moves++;},()=>{releases++;});}
+assert.equal(view().applied,0);assert.equal(view().last,null);
+drive({mapStatus:'lost',nearWall58:observed});drive({mapStatus:'visible'});
+assert.equal(view().applied,0);assert.equal(moves,1);assert.equal(releases,1);
+drive({mapStatus:'visible',nearWall58:observed});
+assert.equal(view().applied,1);assert.equal(view().lastWall,'top');assert.equal(view().last.selectedInwardWorld,20);
+view().last.wall='modified';
+assert.equal(view().last.wall,'top');
+assert.throws(()=>apply({mapStatus:'visible',nearWall58:observed},()=>{throw Error('move failure')},()=>{}));
+assert.equal(view().applied,1);
+runInNewContext(start.match(/wallScout58=\{applied:0,lastWall:null,last:null\};/)[0],ctx);
+assert.equal(view().applied,0);assert.equal(view().lastWall,null);assert.equal(view().last,null);
+console.log('OK: zero before start, no lost/ordinary/failed moves counted, accepted move counted, defensive snapshot, per-attempt reset.');
