@@ -1,0 +1,182 @@
+{
+  "candidate": "grow58",
+  "sha256": "a68d48c7cad47152a6808502ab8fa55169db9df85254de0b85a922551253a49a",
+  "sourceCommit": "274f463da0f9a2e1d57e50148666cdf7da797666",
+  "runnerCommit": "832bb4a1f64f123715cf6bbba0ac7b745b3fbb05",
+  "conditions": "freeze.json",
+  "phase": "explore",
+  "ledgerSha256": "4251db05a5655cd74268c21e1e34c784573550fa82517d165e3edb68f9eee9ce",
+  "allSlotsSettled": true,
+  "gatePassed": false,
+  "editions": {
+    "v2.13": {
+      "planned": 4,
+      "occupied": 4,
+      "nativeStarted": 4,
+      "unverifiedStarts": 0,
+      "validCompleted": 4,
+      "wins": 0,
+      "winsPerOccupiedSlotPercent": 0.0,
+      "outcomes": {
+        "abort": 0,
+        "deadline": 3,
+        "death": 1,
+        "game-timeout": 0,
+        "late-win": 0,
+        "unknown": 0,
+        "win": 0
+      },
+      "touchAndReleaseVerified": 4,
+      "zeroRemainingContacts": 4,
+      "inwardScoutApplications": {
+        "validGamesWithVerifiedTerminalCount": 4,
+        "validGamesWithoutTerminalCount": 0,
+        "gamesWithApplication": 3,
+        "gamesWithZero": 1,
+        "totalAppliedDirections": 10,
+        "perGame": {
+          "n": 4,
+          "median": 1.5,
+          "min": 0,
+          "max": 7
+        }
+      },
+      "endSize": {
+        "n": 4,
+        "median": 85.0,
+        "min": 63,
+        "max": 90
+      },
+      "sizeNearGameSeconds": {
+        "60": {
+          "n": 4,
+          "median": 54.5,
+          "min": 49,
+          "max": 61
+        },
+        "90": {
+          "n": 4,
+          "median": 69.0,
+          "min": 63,
+          "max": 72
+        },
+        "120": {
+          "n": 3,
+          "median": 80,
+          "min": 75,
+          "max": 83
+        },
+        "150": {
+          "n": 3,
+          "median": 89,
+          "min": 81,
+          "max": 90
+        }
+      },
+      "sizeGain90To150": {
+        "n": 3,
+        "median": 17,
+        "min": 14,
+        "max": 19
+      }
+    },
+    "v2.22": {
+      "planned": 4,
+      "occupied": 4,
+      "nativeStarted": 4,
+      "unverifiedStarts": 0,
+      "validCompleted": 4,
+      "wins": 0,
+      "winsPerOccupiedSlotPercent": 0.0,
+      "outcomes": {
+        "abort": 0,
+        "deadline": 3,
+        "death": 1,
+        "game-timeout": 0,
+        "late-win": 0,
+        "unknown": 0,
+        "win": 0
+      },
+      "touchAndReleaseVerified": 4,
+      "zeroRemainingContacts": 4,
+      "inwardScoutApplications": {
+        "validGamesWithVerifiedTerminalCount": 4,
+        "validGamesWithoutTerminalCount": 0,
+        "gamesWithApplication": 3,
+        "gamesWithZero": 1,
+        "totalAppliedDirections": 6,
+        "perGame": {
+          "n": 4,
+          "median": 1.0,
+          "min": 0,
+          "max": 4
+        }
+      },
+      "endSize": {
+        "n": 4,
+        "median": 89.5,
+        "min": 84,
+        "max": 97
+      },
+      "sizeNearGameSeconds": {
+        "60": {
+          "n": 4,
+          "median": 52.5,
+          "min": 50,
+          "max": 54
+        },
+        "90": {
+          "n": 4,
+          "median": 65.5,
+          "min": 64,
+          "max": 82
+        },
+        "120": {
+          "n": 4,
+          "median": 79.5,
+          "min": 70,
+          "max": 84
+        },
+        "150": {
+          "n": 4,
+          "median": 89.5,
+          "min": 84,
+          "max": 97
+        }
+      },
+      "sizeGain90To150": {
+        "n": 4,
+        "median": 20.0,
+        "min": 13,
+        "max": 30
+      }
+    }
+  },
+  "confirmation": {
+    "eligible": false,
+    "nativeStartsByEdition": {
+      "v2.13": 0,
+      "v2.22": 0
+    },
+    "winRate": null
+  },
+  "earlySizeCoverage": {
+    "at60GameSeconds": {
+      "available": 8,
+      "sizeBelow70": 8
+    },
+    "around90GameSeconds": {
+      "available": 8,
+      "sizeBelow70": 5
+    },
+    "everObservedAtLeast70": {
+      "available": 8,
+      "games": 7
+    },
+    "firstObservedAtLeast70GameSecondsRange": [
+      76,
+      121
+    ],
+    "instrumentation": "HUD sampled about every five game seconds. The first qualifying sample can follow the actual crossing."
+  }
+}
