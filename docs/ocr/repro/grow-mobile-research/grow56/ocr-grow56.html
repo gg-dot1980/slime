@@ -850,7 +850,7 @@ function planGrow23(objects, r, map, speed, v, old, gameVersion) {
     const dots = Array.isArray(map.growMarkers) ? map.growMarkers.filter(m => m.red === false) : map.opportunities || [];
     const hw = (map.viewWidth || 1200) * .5, hh = (map.viewHeight || 700) * .5;
     const scouts = [];
-    const extra = !goals.length && !old.escaping && !old.escapeHold54?.active ? map.mobileScoutDots56 : null;
+    const extra = !goals.length && !foods.length && !old.escaping && !old.escapeHold54?.active ? map.mobileScoutDots56 : null;
     let hasStrongScout = false;
     for (const m of extra?.length ? [...dots, ...extra] : dots) {
       if (m.mobileScout56 && hasStrongScout) continue;
@@ -1240,7 +1240,7 @@ function planHunt47(objects, r, map, speed, v, old, gameVersion, now, npcToast) 
     const dots = Array.isArray(map.growMarkers) ? map.growMarkers.filter(m => m.red === false) : map.opportunities || [];
     const hw = (map.viewWidth || 1200) * .5, hh = (map.viewHeight || 700) * .5;
     const scouts = [];
-    const extra = !goals.length && !old.escaping && !old.escapeHold54?.active ? map.mobileScoutDots56 : null;
+    const extra = !goals.length && !foods.length && !old.escaping && !old.escapeHold54?.active ? map.mobileScoutDots56 : null;
     let hasStrongScout = false;
     for (const m of extra?.length ? [...dots, ...extra] : dots) {
       if (m.mobileScout56 && hasStrongScout) continue;
@@ -1478,8 +1478,21 @@ function planHunt47(objects, r, map, speed, v, old, gameVersion, now, npcToast) 
 
 
 function planGrow47(objects, r, map, speed, velocity, heading, gameVersion, now, npcToast) {
-  if (gameVersion === 'v2.22') return planHunt47(objects,r,map,speed,velocity,heading,gameVersion,now,npcToast);
-  return planGrow23(objects,r,map,speed,velocity,heading,gameVersion);
+  const planner = gameVersion === 'v2.22' ? planHunt47 : planGrow23;
+  const choose = observedMap => planner(objects,r,observedMap,speed,velocity,heading,gameVersion,now,npcToast);
+  if (!map?.mobileScoutDots56?.length) return choose(map);
+  const baseline = choose({...map, mobileScoutDots56: null});
+  if (baseline.target || baseline.escaping || baseline.recovering || baseline.mapStatus !== 'visible' ||
+      baseline.eligibleNpc || baseline.scoutTargets || heading?.escaping || heading?.escapeHold54?.active ||
+      objects.some(o => o && !o.npc && !o.clipped && !o.blocked && o.r > 0 && o.r <= 22))
+    return baseline;
+  const scout = choose(map);
+  if (!scout.target?.mobileScout56 || scout.escaping || scout.gain < baseline.gain ||
+      scout.risk > baseline.risk || scout.clearance < baseline.clearance ||
+      scout.immediateGap < baseline.immediateGap || scout.endGap < baseline.endGap ||
+      scout.wallCost > baseline.wallCost || !scout.wallOK)
+    return baseline;
+  return scout;
 }
 
 let totals46=null;
