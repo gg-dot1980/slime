@@ -86,6 +86,8 @@ Claude39 在 v2.22 把畫面內大型 NPC 的大小上限設為 200：QHD 桌機
 
 Claude40 在 v2.22 把接近或更大的 NPC 大小多估 15%：v2.22 篩選 5/12（Claude 系列最好，死亡 3 局），未達 6/12；手機 0/4、0/4。[Claude40 紀錄](repro/claude-40/README.md)
 
+Claude41 在 Claude40 加上 v2.22 的追擊預測：v2.22 篩選 7/12（Claude 系列第一次通過），確認 v2.13 6/12（通過）、v2.22 3/12（未通過）；手機 0/4、0/4。Claude 系列在 v2.22 約四成。[Claude41 紀錄](repro/claude-41/README.md)
+
 ## 同一起始條件下如何比較
 
 公開對照使用相同原遊戲、初始種子與 2250×1308 畫布，各策略每版兩局。Grow38 在 v2.13、v2.22 分別為 **2/2、1/2**，明選的 Claude22 則為 **0/2、0/2**。兩者仍使用各自的取樣解析度，遊戲由虛擬時鐘驅動。這組測試適合重現同一開局下的路線差異。Grow46、Grow49 和 Claude22／26 的自然批次使用不同畫面設定與開局，仍缺這四個策略在相同原生條件下的直接比較。[同種子比較與重現方法](https://github.com/gg-dot1980/slime/blob/47d1495979dcf304e2d45c12f356f569040c9e94/docs/ocr/repro/grow-claude-comparison-20261126/README.md)

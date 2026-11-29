@@ -1,8 +1,8 @@
 # OCR 策略與實驗索引
 
-本索引整理 184 筆版本、實驗與研究紀錄。從「控制台狀態」可查出哪些策略能在該家族的原生選單切換，哪些會隨家族載入。「歷史資料」可查閱原始碼、修訂或驗證紀錄。證據中的局數、截止時間及畫面尺寸屬於各自的實驗批次。
+本索引整理 185 筆版本、實驗與研究紀錄。從「控制台狀態」可查出哪些策略能在該家族的原生選單切換，哪些會隨家族載入。「歷史資料」可查閱原始碼、修訂或驗證紀錄。證據中的局數、截止時間及畫面尺寸屬於各自的實驗批次。
 
-[OCR1、OCR2、OCR3](#ocr1ocr2ocr3)（5） · [Grow](#grow)（49） · [Claude](#claude)（40） · [測試版修訂](#測試版修訂)（43） · [研究輪次](#研究輪次)（44） · [診斷工具與回放](#診斷工具與回放)（3）
+[OCR1、OCR2、OCR3](#ocr1ocr2ocr3)（5） · [Grow](#grow)（49） · [Claude](#claude)（41） · [測試版修訂](#測試版修訂)（43） · [研究輪次](#研究輪次)（44） · [診斷工具與回放](#診斷工具與回放)（3）
 
 ## OCR1、OCR2、OCR3
 
@@ -74,10 +74,11 @@ Grow 從小地圖紅白點追避，逐步加入接觸後退路、鏡頭定位及
 
 ## Claude
 
-Claude 的迭代從食物與小地圖目標選擇，延伸到貼邊物件大小、危險記憶、碎片合併與避牆。此家族可逐版切換 Claude1 至 Claude40，控制台預設 Claude26。原生選單另有 grow-6 和 test-026 兩個比較基準。Claude22 和 Claude26、Claude27 的成對比較在兩個遊戲版本皆無過關，依協議保留 Claude22；Claude27 兩版都顯著較差。
+Claude 的迭代從食物與小地圖目標選擇，延伸到貼邊物件大小、危險記憶、碎片合併與避牆。此家族可逐版切換 Claude1 至 Claude41，控制台預設 Claude26。原生選單另有 grow-6 和 test-026 兩個比較基準。Claude22 和 Claude26、Claude27 的成對比較在兩個遊戲版本皆無過關，依協議保留 Claude22；Claude27 兩版都顯著較差。
 
 | 版本或實驗 | 策略變更或研究問題 | 控制台狀態 | 來源與證據 |
 | --- | --- | --- | --- |
+| Claude41 | 在 Claude40 加上 v2.22 的大型 NPC 追擊預測。v2.22 篩選 7/12，確認 6/12、3/12，手機 0/4、0/4 | 可選 `claude-41` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/c652c8a2ab130562d3b3dc6e6a9c664402a5c0fb/src/ocr-claude.html) · [探索紀錄](repro/claude-41/README.md) |
 | Claude40 | 在 Claude39 的 v2.22 中，把接近或更大的 NPC 大小多估 15%。v2.22 篩選 5/12，手機 0/4、0/4 | 可選 `claude-40` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/9d7431b6ab174cd53ab127b6d417d4abdc9c5f93/src/ocr-claude.html) · [探索紀錄](repro/claude-40/README.md) |
 | Claude39 | 在 Claude37 的 v2.22 中，把畫面內大型 NPC 的大小上限設為 200。QHD 1/4、1/4，手機 0/4、0/4 | 可選 `claude-39` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/04d00831e0d5a09d0289c729dd755a8a033f5a10/src/ocr-claude.html) · [探索紀錄](repro/claude-39/README.md) |
 | Claude38 | 在 Claude 頁面的 Grow46 規劃器副本中，模擬 v2.22 大型 NPC 追擊。QHD 1/4、1/4，手機 0/4、0/4 | 可選 `claude-38` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/7ba95b0f99441d9e3cc34ba4ab5676aceccd8b10/src/ocr-claude.html) · [探索紀錄](repro/claude-38/README.md) |
