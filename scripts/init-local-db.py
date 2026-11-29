@@ -14,7 +14,7 @@ db = sqlite3.connect(dest)
 try:
     db.executescript('BEGIN;\n' + '\n'.join(p.read_text() for p in paths) + '\nCOMMIT;')
     names = [r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name")]
-    expected = ['daily_scores', 'daily_version_scores', 'devices', 'runs']
+    expected = ['daily_scores', 'daily_version_scores', 'devices', 'recording_chunks', 'recordings', 'runs']
     if names != expected:
         raise RuntimeError('Unexpected tables: ' + repr(names))
     assert 'version' in [r[1] for r in db.execute('PRAGMA table_info(runs)')]

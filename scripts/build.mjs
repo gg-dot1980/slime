@@ -69,12 +69,18 @@ const content = {
   __OCR_HTML__: shell,
   __OCR_TEST_HTML__: await readText('src/ocr-test.html'),
   __OCR3_HTML__: await readText('src/ocr3.html'),
-  __OCR2_HTML__: await readText('src/ocr2.html')
+  __OCR2_HTML__: await readText('src/ocr2.html'),
+  __RECORD_HTML__: await readText('src/record.html')
 };
 
 // Insert only into the original Worker template. Native source can contain
 // dollar replacement patterns and strings that resemble other placeholders.
-const template = await readText('src/worker.js');
+// The player recorder API is plain Worker code; inline it before placeholder substitution.
+const recorderApi = await readText('src/recorder-api.js');
+if (/__[A-Z][A-Z0-9_]*__/.test(recorderApi)) throw Error('Recorder API must not contain Worker placeholders');
+const workerSource = await readText('src/worker.js');
+if (workerSource.split('// @recorder-api').length !== 2) throw Error('Expected one recorder API marker');
+const template = workerSource.replace('// @recorder-api', () => recorderApi + '\n// @recorder-api');
 const used = new Set();
 const worker = template.replace(/__[A-Z][A-Z0-9_]*__/g, token => {
   if (!Object.hasOwn(content, token)) throw Error('Unknown Worker placeholder: ' + token);

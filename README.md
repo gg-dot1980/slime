@@ -9,6 +9,7 @@
 | 查某個策略或測試輪次 | [185 筆策略與實驗紀錄](docs/ocr/STRATEGIES.md) · [封存原始碼及來源](strategies/README.md) |
 | 查 Grow 與 Claude 各版的過關局數、分母、條件 | [策略比較與測試結果](docs/ocr/GROW-CLAUDE.md) · [分組彙總檔](docs/ocr/results/) |
 | 接續 Claude 測試（凍結、QHD 桌機 4+4 探索、12+12 確認、手機搖桿組） | [Claude 續測流程](docs/ocr/CLAUDE-WORKFLOW.md) |
+| 記錄真人玩家操作、取出資料分析 | [操作記錄頁 /record 與分析頁說明](docs/RECORDER.md) · [分析頁](tools/recording-analysis/index.html) |
 | 查 OCR1、OCR2、OCR3、OCR4 候選與測試版 | [舊版策略與驗證紀錄](docs/ocr/LEGACY-TESTS.md) · [test-008 至 test-020 的原始 patch](patches/) |
 
 ## 本機使用

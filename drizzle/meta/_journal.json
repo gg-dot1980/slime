@@ -15,6 +15,13 @@
       "when": 1791041154376,
       "tag": "0001_shallow_brood",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1795949459140,
+      "tag": "0002_recordings",
+      "breakpoints": true
     }
   ]
 }
