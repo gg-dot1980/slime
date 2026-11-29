@@ -1,4 +1,4 @@
-CREATE TABLE `recording_chunks` (
+CREATE TABLE IF NOT EXISTS `recording_chunks` (
 	`recording` text NOT NULL,
 	`seq` integer NOT NULL,
 	`created` integer NOT NULL,
@@ -7,7 +7,7 @@ CREATE TABLE `recording_chunks` (
 	PRIMARY KEY(`recording`, `seq`)
 );
 --> statement-breakpoint
-CREATE TABLE `recordings` (
+CREATE TABLE IF NOT EXISTS `recordings` (
 	`id` text PRIMARY KEY NOT NULL,
 	`token` text NOT NULL,
 	`recorder` text NOT NULL,
@@ -26,5 +26,5 @@ CREATE TABLE `recordings` (
 	`ended` integer
 );
 --> statement-breakpoint
-CREATE INDEX `idx_recordings_version_started` ON `recordings` (`version`,`started`);--> statement-breakpoint
-CREATE INDEX `idx_recordings_recorder_day` ON `recordings` (`recorder`,`day`);
+CREATE INDEX IF NOT EXISTS `idx_recordings_version_started` ON `recordings` (`version`,`started`);--> statement-breakpoint
+CREATE INDEX IF NOT EXISTS `idx_recordings_recorder_day` ON `recordings` (`recorder`,`day`);

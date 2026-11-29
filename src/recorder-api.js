@@ -11,7 +11,7 @@ let recTablesReady = false;
 const recCors = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, OPTIONS',
-  'Access-Control-Allow-Headers': 'X-Recording-Key',
+  'Access-Control-Allow-Headers': 'X-Slime-Key, X-Slime-Time, X-Slime-Nonce, X-Slime-Signature',
   'Access-Control-Max-Age': '86400'
 };
 const recJson = (value, status = 200, cors = false) => Response.json(value, {status, headers: {'Cache-Control': 'no-store', ...(cors ? recCors : {})}});
@@ -30,9 +30,23 @@ async function recEnsureTables(db) {
 async function recBody(request, limit) {
   const declared = Number(request.headers.get('Content-Length') || 0);
   if (declared > limit) throw Error('payload too large');
-  const raw = await request.text();
-  if (raw.length > limit) throw Error('payload too large');
-  return JSON.parse(raw);
+  const reader = request.body?.getReader();
+  if (!reader) throw new SyntaxError('Missing JSON body');
+  const data = new Uint8Array(limit);
+  let offset = 0;
+  for (;;) {
+    const {value, done} = await reader.read();
+    if (done) break;
+    if (offset + value.length > limit) {
+      await reader.cancel();
+      throw Error('payload too large');
+    }
+    data.set(value, offset);
+    offset += value.length;
+  }
+  const body = JSON.parse(new TextDecoder().decode(data.subarray(0, offset)));
+  if (!body || typeof body !== 'object' || Array.isArray(body)) throw new SyntaxError('Expected JSON object');
+  return body;
 }
 
 const recText = (value, max) => String(value ?? '').replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, max);
@@ -51,12 +65,6 @@ function recClient(raw, request) {
   return JSON.stringify(out);
 }
 
-function recAuthorized(request, env, url) {
-  const key = env.RECORDING_READ_KEY;
-  if (!key) return true;
-  return (request.headers.get('X-Recording-Key') || url.searchParams.get('key') || '') === key;
-}
-
 function recMeta(row) {
   let client = {};
   try { client = JSON.parse(row.client || '{}'); } catch {}
@@ -71,13 +79,25 @@ function recMeta(row) {
 async function recordingApi(request, env, url, games) {
   if (request.method === 'OPTIONS') return new Response(null, {status: 204, headers: recCors});
   try {
+    if (request.method === 'GET') {
+      if (!await authorizeRecordingRead(request, env)) return recJson({error: 'recording signature required'}, 401, true);
+    } else if (request.method === 'POST') {
+      if (request.headers.get('Origin') !== url.origin) return recJson({error: '來源不符'}, 403);
+    } else {
+      return recJson({error: 'method not allowed'}, 405);
+    }
+    const parts = url.pathname.replace(/\/$/, '').split('/').slice(3);
+    const id = parts[0] || '';
+    const collection = parts.length === 0;
+    const validId = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(id);
+    if (!collection && !(validId && (request.method === 'GET'
+      ? parts.length === 1 : parts.length === 2 && parts[1] === 'chunks'))) {
+      return recJson({error: 'not found'}, 404, request.method === 'GET');
+    }
     const db = database(env);
     await recEnsureTables(db);
-    const parts = url.pathname.replace(/\/$/, '').split('/').slice(3); // after /api/recordings
-    const id = parts[0] ? decodeURIComponent(parts[0]) : '';
 
     if (request.method === 'GET') {
-      if (!recAuthorized(request, env, url)) return recJson({error: 'recording key required'}, 401, true);
       if (!id) {
         const where = [], args = [];
         const version = url.searchParams.get('version');
@@ -91,25 +111,55 @@ async function recordingApi(request, env, url, games) {
         if (Number.isFinite(from) && from > 0) { where.push('started>=?'); args.push(from); }
         const to = Number(url.searchParams.get('to'));
         if (Number.isFinite(to) && to > 0) { where.push('started<?'); args.push(to); }
-        const before = Number(url.searchParams.get('before'));
-        if (Number.isFinite(before) && before > 0) { where.push('started<?'); args.push(before); }
-        const limit = Math.min(500, Math.max(1, Number(url.searchParams.get('limit')) || 200));
-        const sql = 'SELECT * FROM recordings' + (where.length ? ' WHERE ' + where.join(' AND ') : '') + ' ORDER BY started DESC LIMIT ?';
+        const before = url.searchParams.get('before');
+        if (before) {
+          const cursor = /^(\d{1,15})(?::([a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}))?$/.exec(before);
+          if (!cursor) return recJson({error: 'invalid cursor'}, 400, true);
+          const started = Number(cursor[1]);
+          if (cursor[2]) {
+            where.push('(started, id) < (?, ?)');
+            args.push(started, cursor[2]);
+          } else {
+            where.push('started<?');
+            args.push(started);
+          }
+        }
+        const limit = Math.min(500, Math.max(1, Math.trunc(Number(url.searchParams.get('limit'))) || 200));
+        const sql = 'SELECT * FROM recordings' + (where.length ? ' WHERE ' + where.join(' AND ') : '') + ' ORDER BY started DESC, id DESC LIMIT ?';
         const rows = (await db.prepare(sql).bind(...args, limit).all()).results || [];
         const items = rows.map(recMeta);
-        return recJson({items, next: items.length === limit ? items[items.length - 1].started : null}, 200, true);
+        const last = items[items.length - 1];
+        return recJson({items, next: items.length === limit ? last.started + ':' + last.id : null}, 200, true);
       }
       const row = await db.prepare('SELECT * FROM recordings WHERE id=?').bind(id).first();
       if (!row) return recJson({error: 'not found'}, 404, true);
-      const chunks = (await db.prepare('SELECT seq,data FROM recording_chunks WHERE recording=? ORDER BY seq').bind(id).all()).results || [];
-      const events = [];
-      for (const chunk of chunks) { try { events.push(...JSON.parse(chunk.data)); } catch {} }
-      return recJson({...recMeta(row), format: 'slime-rec-1', events}, 200, true);
+      // Page the stored arrays to bound memory for long sessions, while preserving
+      // the original single-object response format used by offline analysis.
+      const meta = {...recMeta(row), format: 'slime-rec-1'};
+      const encoder = new TextEncoder();
+      let lastSeq = -1, hasEvents = false;
+      const stream = new ReadableStream({
+        start(controller) {
+          controller.enqueue(encoder.encode(JSON.stringify(meta).slice(0, -1) + ',"events":['));
+        },
+        async pull(controller) {
+          const {results} = await db.prepare('SELECT seq,data FROM recording_chunks WHERE recording=? AND seq>? ORDER BY seq LIMIT 16')
+            .bind(id, lastSeq).all();
+          for (const chunk of results) {
+            lastSeq = chunk.seq;
+            const items = chunk.data.slice(1, -1); // stored as JSON.stringify(events)
+            if (!items) continue;
+            controller.enqueue(encoder.encode((hasEvents ? ',' : '') + items));
+            hasEvents = true;
+          }
+          if (results.length < 16) {
+            controller.enqueue(encoder.encode(']}'));
+            controller.close();
+          }
+        }
+      });
+      return new Response(stream, {headers: {'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...recCors}});
     }
-
-    if (request.method !== 'POST') return recJson({error: 'method not allowed'}, 405);
-    const origin = request.headers.get('Origin');
-    if (origin && origin !== url.origin) return recJson({error: '來源不符'}, 403);
 
     if (!id) {
       const body = await recBody(request, 4096);
@@ -118,12 +168,13 @@ async function recordingApi(request, env, url, games) {
       const recorder = recText(body.recorder, 64);
       if (!/^[a-f0-9]{16,64}$/.test(recorder)) return recJson({error: 'recorder id invalid'}, 400);
       const day = dayKey();
-      const count = await db.prepare('SELECT COUNT(*) AS n FROM recordings WHERE recorder=? AND day=?').bind(recorder, day).first();
-      if ((count?.n || 0) >= REC_DAILY_LIMIT) return recJson({error: '今日記錄數已達上限'}, 429);
       const token = [...crypto.getRandomValues(new Uint8Array(24))].map(x => x.toString(16).padStart(2, '0')).join('');
       const rid = crypto.randomUUID(), now = Date.now();
-      await db.prepare('INSERT INTO recordings (id,token,recorder,day,version,label,client,started,updated) VALUES (?,?,?,?,?,?,?,?,?)')
-        .bind(rid, await hash(token), recorder, day, version, recText(body.label, 40), recClient(body.client, request), now, now).run();
+      const created = await db.prepare(`INSERT INTO recordings (id,token,recorder,day,version,label,client,started,updated)
+        SELECT ?,?,?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM recordings WHERE recorder=? AND day=?) < ?`)
+        .bind(rid, await hash(token), recorder, day, version, recText(body.label, 40), recClient(body.client, request), now, now,
+          recorder, day, REC_DAILY_LIMIT).run();
+      if (!created.meta.changes) return recJson({error: '今日記錄數已達上限'}, 429);
       return recJson({id: rid, token, day});
     }
 
@@ -135,23 +186,28 @@ async function recordingApi(request, env, url, games) {
     if (!Number.isInteger(seq) || seq < 0 || seq >= REC_MAX_CHUNKS) return recJson({error: 'seq invalid'}, 400);
     const events = Array.isArray(body.events) ? body.events : null;
     if (!events || events.length > REC_MAX_EVENTS || !events.every(e => Array.isArray(e) && e.length <= 12 && Number.isFinite(e[0]))) return recJson({error: 'events invalid'}, 400);
-    const now = Date.now(), statements = [];
-    const inserted = await db.prepare('INSERT OR IGNORE INTO recording_chunks (recording,seq,created,events,data) VALUES (?,?,?,?,?)')
-      .bind(id, seq, now, events.length, JSON.stringify(events)).run();
-    const fresh = (inserted?.meta?.changes ?? 1) > 0;
-    if (fresh) statements.push(db.prepare('UPDATE recordings SET chunks=chunks+1, events=events+?, updated=? WHERE id=?').bind(events.length, now, id));
-    const final = body.final && typeof body.final === 'object' ? body.final : null;
-    if (final && !row.ended) {
-      const result = REC_RESULTS.has(final.result) ? final.result : 'aborted';
-      statements.push(db.prepare('UPDATE recordings SET result=?, size=?, eaten=?, seconds=?, ended=?, updated=? WHERE id=?')
-        .bind(result, recNum(final.size, 0, 1000), Number.isInteger(final.eaten) && final.eaten >= 0 && final.eaten <= 100000 ? final.eaten : null,
-          recNum(final.seconds, 0, 3600), now, now, id));
-    }
-    if (statements.length) await db.batch(statements);
+    const now = Date.now(), final = body.final && typeof body.final === 'object' ? body.final : null;
+    const result = final ? REC_RESULTS.has(final.result) ? final.result : 'aborted' : null;
+    // D1 batch is one transaction: counters and final state change only for
+    // a newly inserted sequence, even if a beacon races the regular upload.
+    const [inserted] = await db.batch([
+      db.prepare('INSERT OR IGNORE INTO recording_chunks (recording,seq,created,events,data) VALUES (?,?,?,?,?)')
+        .bind(id, seq, now, events.length, JSON.stringify(events)),
+      db.prepare(`UPDATE recordings SET chunks=chunks+1, events=events+?, updated=?,
+        result=CASE WHEN ended IS NULL THEN ? ELSE result END,
+        size=CASE WHEN ended IS NULL THEN ? ELSE size END,
+        eaten=CASE WHEN ended IS NULL THEN ? ELSE eaten END,
+        seconds=CASE WHEN ended IS NULL THEN ? ELSE seconds END,
+        ended=COALESCE(ended,?) WHERE id=? AND changes()=1`)
+        .bind(events.length, now, result, final ? recNum(final.size, 0, 1000) : null,
+          Number.isInteger(final?.eaten) && final.eaten >= 0 && final.eaten <= 100000 ? final.eaten : null,
+          final ? recNum(final.seconds, 0, 3600) : null, final ? now : null, id)
+    ]);
+    const fresh = inserted.meta.changes === 1;
     return recJson({saved: true, seq, duplicate: !fresh, final: Boolean(final)});
   } catch (error) {
     const message = String(error?.message || error);
-    if (/payload too large|JSON/.test(message)) return recJson({error: 'bad input'}, 400);
+    if (error instanceof SyntaxError || /payload too large|JSON/.test(message)) return recJson({error: 'bad input'}, 400);
     return recJson({error: 'recording storage unavailable'}, 503, request.method === 'GET');
   }
 }

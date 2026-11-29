@@ -26,7 +26,7 @@ const DB = {
     catch (error) { sqlite.exec('ROLLBACK'); throw error; }
   }
 };
-const env = {DB, ...(process.env.RECORDING_READ_KEY ? {RECORDING_READ_KEY: process.env.RECORDING_READ_KEY} : {})};
+const env = {DB, SLIME_RECORDING_READERS: process.env.SLIME_RECORDING_READERS};
 
 http.createServer(async (req, res) => {
   try {
@@ -40,4 +40,4 @@ http.createServer(async (req, res) => {
     res.writeHead(result.status, Object.fromEntries(result.headers));
     res.end(Buffer.from(await result.arrayBuffer()));
   } catch (error) { res.writeHead(500); res.end(String(error?.stack || error)); }
-}).listen(port, '0.0.0.0', () => console.log(`record dev server http://localhost:${port}/record`));
+}).listen(port, '127.0.0.1', () => console.log(`record dev server http://localhost:${port}/record`));

@@ -10,7 +10,9 @@ verifies the stored recordings through the same read API the analysis page uses.
 
 Prints a JSON summary (no images). Exit code 0 only when every assertion passes.
 """
-import argparse, json, random, sys, time, urllib.request
+import argparse, json, os, random, sys, time
+from urllib.parse import urlencode
+from recording_test_client import get as signed_get
 from concurrent.futures import ThreadPoolExecutor
 from playwright.sync_api import sync_playwright
 
@@ -24,8 +26,7 @@ BASE = args.base.rstrip('/')
 
 
 def get(path):
-    with urllib.request.urlopen(BASE + path, timeout=30) as r:
-        return json.loads(r.read())
+    return signed_get(BASE, path)
 
 
 versions = [v for v in args.versions.split(',') if v] or [v['version'] for v in get('/api/versions')['versions']]
@@ -38,7 +39,7 @@ def overlay_result(frame):
 
 
 def open_recorder(p, version, label, mobile=False):
-    browser = p.chromium.launch()
+    browser = p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
     opts = dict(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True, device_scale_factor=2) if mobile \
         else dict(viewport={'width': 1280, 'height': 800})
     ctx = browser.new_context(locale='zh-TW', **opts)
@@ -102,7 +103,7 @@ def mobile_run(version):
 
 
 def verify(label, version, expect, mobile=False):
-    items = get(f'/api/recordings?label={label}&version={version}')['items']
+    items = get('/api/recordings?' + urlencode({'label': label, 'version': version}))['items']
     assert len(items) == 1, (label, version, len(items))
     meta = items[0]
     detail = get('/api/recordings/' + meta['id'])

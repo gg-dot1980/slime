@@ -110,19 +110,20 @@ function attach() {
   catch { setUpload('無法連結遊戲畫面', 'err'); return; }
   const ui = id => doc.getElementById(id);
   const held = new Set(), pointers = new Map();
-  let boostPointer = false, lastTilt = 0, lastVec = '', lastHud = '', lastCtl = '', lastRect = '';
+  let boostPointer = null, lastTilt = 0, lastVec = '', lastHud = '', lastCtl = '', lastRect = '';
   const off = [];
   const on = (target, type, fn, opts = {capture: true, passive: true}) => { target.addEventListener(type, fn, opts); off.push(() => target.removeEventListener(type, fn, opts)); };
   const rel = e => { const r = gameRect(doc); return [r3((e.clientX - r.left) / Math.max(1, r.width)), r3((e.clientY - r.top) / Math.max(1, r.height))]; };
   const targetId = e => { const el = e.target?.closest?.('[id]'); return el ? el.id : ''; };
-  const isInput = e => e.target instanceof win.HTMLInputElement;
+  const gameKeys = new Set(['w','a','s','d','ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' ','Escape']);
+  const isInput = e => e.target?.closest?.('input, textarea, select, [contenteditable]');
 
-  on(win, 'keydown', e => { if (isInput(e)) return; const k = normKey(e.key); if (e.repeat && held.has(k)) return; held.add(k); push('kd', k); });
-  on(win, 'keyup', e => { const k = normKey(e.key); held.delete(k); if (!isInput(e)) push('ku', k); });
+  on(win, 'keydown', e => { if (isInput(e)) return; const k = normKey(e.key); if (!gameKeys.has(k) || (e.repeat && held.has(k))) return; held.add(k); push('kd', k); });
+  on(win, 'keyup', e => { const k = normKey(e.key); held.delete(k); if (gameKeys.has(k) && !isInput(e)) push('ku', k); });
   on(win, 'pointerdown', e => {
     const [x, y] = rel(e), t = targetId(e);
     pointers.set(e.pointerId, 0);
-    if (t === 'boost') boostPointer = true;
+    if (t === 'boost') boostPointer = e.pointerId;
     push('pd', x, y, e.pointerId, e.pointerType || '', t);
   });
   let lastHover = 0;
@@ -133,16 +134,16 @@ function attach() {
     else return;
     const [x, y] = rel(e); push('pm', x, y, e.pointerId);
   });
-  const up = type => e => { const [x, y] = rel(e); pointers.delete(e.pointerId); if (targetId(e) === 'boost' || type === 'pc') boostPointer = false; push(type, x, y, e.pointerId); };
-  on(win, 'pointerup', e => { up('pu')(e); boostPointer = false; });
-  on(win, 'pointercancel', e => { up('pc')(e); boostPointer = false; });
+  const up = type => e => { const [x, y] = rel(e); pointers.delete(e.pointerId); if (boostPointer === e.pointerId) boostPointer = null; push(type, x, y, e.pointerId); };
+  on(win, 'pointerup', up('pu'));
+  on(win, 'pointercancel', up('pc'));
   on(win, 'click', e => { const t = targetId(e); if (BUTTON_IDS.has(t)) push('ui', t); });
   on(win, 'deviceorientation', e => {
     const now = performance.now(); if (now - lastTilt < TILT_MS) return; lastTilt = now;
-    if (e.beta == null && e.gamma == null) return;
+    if (ui('tiltToggle')?.getAttribute('aria-pressed') !== 'true' || (e.beta == null && e.gamma == null)) return;
     push('or', r2(e.beta ?? 0), r2(e.gamma ?? 0));
   });
-  on(win, 'blur', () => { held.clear(); push('blur'); });
+  on(win, 'blur', () => { held.clear(); pointers.clear(); boostPointer = null; push('blur'); });
   on(win, 'focus', () => push('focus'));
   on(doc, 'visibilitychange', () => push('hid', doc.hidden ? 1 : 0));
 
@@ -179,7 +180,7 @@ function attach() {
       if (Math.abs(jx) > .001 || Math.abs(jy) > .001) { dx += jx; dy += jy; src += 'j'; }
     }
     const len = Math.hypot(dx, dy); if (len > 1) { dx /= len; dy /= len; }
-    const boost = held.has(' ') || boostPointer ? 1 : 0;
+    const boost = held.has(' ') || boostPointer !== null ? 1 : 0;
     const key = r2(dx) + '|' + r2(dy) + '|' + boost;
     if (key !== lastVec) { lastVec = key; push('v', r2(dx), r2(dy), boost, src); }
     const tilt = ui('tiltToggle'), ctl = tilt ? (tilt.getAttribute('aria-pressed') === 'true' ? 'tilt' : 'joystick') + (tilt.classList.contains('active') ? '+' : '') : '';
@@ -297,10 +298,9 @@ function beaconAll() {
   for (const r of runs) {
     if (!r.queue.length || !r.id || r.flushing) continue;
     // sendBeacon survives tab close / app switch better than fetch; chunks are idempotent by seq.
-    const sent = r.queue.filter(c => navigator.sendBeacon?.('/api/recordings/' + encodeURIComponent(r.id) + '/chunks',
+    r.queue.forEach(c => navigator.sendBeacon?.('/api/recordings/' + encodeURIComponent(r.id) + '/chunks',
       new Blob([JSON.stringify({token: r.token, seq: c.seq, events: c.events, final: c.final})], {type: 'application/json'})));
-    r.queue = r.queue.filter(c => !sent.includes(c));
-    if (r.queue.length) flushRun(r, true);
+    // A queued beacon is not an acknowledgement. Retain chunks for a normal retry on resume.
   }
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) { if (run) enqueue(run); beaconAll(); } });

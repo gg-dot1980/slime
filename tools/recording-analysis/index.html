@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex">
 <title>操作記錄分析｜史萊姆競技場</title>
 <style>
+[hidden]{display:none!important}a{color:var(--accent)}
 .viz-root{color-scheme:dark;--surface-0:#111518;--surface-1:#191919;--surface-2:#22282b;--line:#353c40;--grid:#2c3134;
   --text-primary:#efefef;--text-secondary:#9c9c9c;--accent:#a3f3d1;--critical:#eb6263;
   --series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;--series-5:#e24d8b;--series-6:#0aac23;--series-7:#9887ef;--series-8:#eb6263}
@@ -46,17 +47,12 @@ svg text{fill:var(--text-secondary);font-size:11px}
   <section class="panel" aria-labelledby="srcTitle">
     <h2 id="srcTitle">資料來源</h2>
     <div class="row">
-      <label>網站網址<input id="site" type="url" value="https://slime.gameson.cc"></label>
-      <label>讀取金鑰（若有設定）<input id="key" type="password" autocomplete="off" placeholder="RECORDING_READ_KEY"></label>
+
+
       <label>版本<select id="fVersion"><option value="">全部</option></select></label>
-      <label>標籤<input id="fLabel" placeholder="全部" size="10"></label>
-      <label>結果<select id="fResult"><option value="">全部</option><option value="clear">過關</option><option value="eaten">被吃</option><option value="timeout">逾時</option><option value="aborted">中止</option><option value="open">未結束</option></select></label>
-      <label>起日<input id="fFrom" type="date"></label>
-      <label>迄日<input id="fTo" type="date"></label>
-      <label>最多筆數<input id="fMax" type="number" value="500" min="1" max="5000" step="50" style="width:90px"></label>
-      <button class="primary" id="load" type="button">從網站載入</button>
       <label class="note" style="display:flex;gap:6px;align-items:center"><input id="file" type="file" accept=".json,application/json" multiple style="max-width:210px">匯入 JSON</label>
     </div>
+    <p class="note">已授權讀者可在自己的電腦執行 <code>node slime-recordings.mjs export --key reader.pem --out recordings.json</code>，再於此選取 JSON。需要 Node.js 22 以上與 OpenSSL。<a href="/recording-analysis/client.mjs" download="slime-recordings.mjs">下載簽章讀取程式</a></p>
     <div id="msg" role="status"></div>
   </section>
 
@@ -117,10 +113,6 @@ let runs = [];          // analyzed runs
 let versionColor = {};  // stable color per version (sorted by version string, never by rank)
 let selected = null;
 
-const params = new URLSearchParams(location.search);
-if (params.get('site')) $('site').value = params.get('site');
-try { $('key').value = sessionStorage.getItem('slimeRecKey') || ''; } catch {}
-
 function msg(text, err) { $('msg').textContent = text; $('msg').className = err ? 'err' : ''; }
 const median = a => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
@@ -131,9 +123,9 @@ const vsort = (a, b) => b.localeCompare(a, undefined, {numeric: true});
 
 // ---------- analysis of one recording ----------
 function analyze(meta, events) {
-  events = (events || []).filter(e => Array.isArray(e) && Number.isFinite(e[0])).sort((a, b) => a[0] - b[0]);
+  events = (events || []).filter(e => Array.isArray(e) && Number.isFinite(e[0]) && e[0] >= 0 && e[0] <= 86400000 && typeof e[1] === 'string').sort((a, b) => a[0] - b[0]);
   const end = events.length ? events[events.length - 1][0] : 0;
-  const counts = {};
+  const counts = Object.create(null);
   for (const e of events) counts[e[1]] = (counts[e[1]] || 0) + 1;
   // integrate input vector over time, excluding pauses
   let vec = [0, 0, 0, ''], tPrev = 0, paused = false, active = 0, moving = 0, boost = 0, srcK = 0, srcJ = 0;
@@ -158,7 +150,7 @@ function analyze(meta, events) {
     step(e[0]);
     if (e[1] === 'v') vec = [Number(e[2]) || 0, Number(e[3]) || 0, Number(e[4]) || 0, e[5] || ''];
     else if (e[1] === 'pause') { paused = !!e[2]; if (e[2]) pauses++; }
-    else if (e[1] === 'h') size.push([e[0], Number(e[2]) || 0, Number(e[3]) || 0, e[4]]);
+    else if (e[1] === 'h') size.push([e[0], Math.max(0, Math.min(1000, Number(e[2]) || 0)), Number(e[3]) || 0, e[4]]);
     else if (e[1] === 'ctl' && String(e[2]).startsWith('tilt+')) tilt = true;
     else if (e[1] === 'end' && firstEnd == null) firstEnd = e[2];
   }
@@ -167,7 +159,7 @@ function analyze(meta, events) {
   const result = meta.result ?? firstEnd ?? null;
   const control = tilt && counts.or ? '傾斜' : srcJ > srcK ? '搖桿' : srcK > 0 ? '鍵盤' : (counts.pd ? '觸控' : '—');
   return {
-    id: meta.id || meta.localId, version: meta.version || 'unknown', label: meta.label || '', recorder: meta.recorder || '',
+    id: String(meta.id || meta.localId), version: String(meta.version || 'unknown'), label: meta.label || '', recorder: meta.recorder || '',
     started: meta.started || null, result, size: meta.size ?? lastH?.[1] ?? null, eaten: meta.eaten ?? lastH?.[2] ?? null,
     seconds: meta.seconds ?? (active ? active / 1000 : null), client: meta.client || {}, events, counts, sizeCurve: size,
     activeMs: active, movingFrac: active ? moving / active : null, boostFrac: active ? boost / active : null,
@@ -176,64 +168,18 @@ function analyze(meta, events) {
 }
 
 // ---------- loading ----------
-function headers() { const k = $('key').value.trim(); return k ? {'X-Recording-Key': k} : {}; }
-async function getJson(url) {
-  const res = await fetch(url, {headers: headers(), cache: 'no-store'});
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw Error(data.error || ('HTTP ' + res.status));
-  return data;
-}
-async function loadRemote() {
-  const site = $('site').value.trim().replace(/\/$/, '');
-  if (!/^https?:\/\//.test(site)) return msg('請輸入網站網址（https://…）', true);
-  try { sessionStorage.setItem('slimeRecKey', $('key').value.trim()); } catch {}
-  const q = new URLSearchParams();
-  if ($('fVersion').value) q.set('version', $('fVersion').value);
-  if ($('fLabel').value.trim()) q.set('label', $('fLabel').value.trim());
-  if ($('fResult').value) q.set('result', $('fResult').value);
-  if ($('fFrom').value) q.set('from', String(new Date($('fFrom').value + 'T00:00:00+08:00').getTime()));
-  if ($('fTo').value) q.set('to', String(new Date($('fTo').value + 'T00:00:00+08:00').getTime() + 86400000));
-  const max = Math.max(1, Math.min(5000, Number($('fMax').value) || 500));
-  $('load').disabled = true;
-  try {
-    const metas = []; let before = null;
-    while (metas.length < max) {
-      const page = new URLSearchParams(q); page.set('limit', String(Math.min(500, max - metas.length)));
-      if (before) page.set('before', String(before));
-      msg(`讀取清單… ${metas.length}`);
-      const data = await getJson(`${site}/api/recordings?${page}`);
-      metas.push(...data.items);
-      if (!data.next || !data.items.length) break;
-      before = data.next;
-    }
-    const out = new Array(metas.length); let done = 0, next = 0;
-    async function worker() {
-      while (next < metas.length) {
-        const i = next++;
-        const detail = await getJson(`${site}/api/recordings/${encodeURIComponent(metas[i].id)}`);
-        out[i] = analyze(detail, detail.events);
-        msg(`讀取事件… ${++done}/${metas.length}`);
-      }
-    }
-    await Promise.all(Array.from({length: Math.min(4, metas.length)}, worker));
-    setRuns(out.filter(Boolean));
-    msg(`已從 ${site} 載入 ${out.length} 局（${new Date().toLocaleString()}）`);
-  } catch (error) {
-    msg('載入失敗：' + error.message + '（確認網址、金鑰，以及網站已部署 /api/recordings）', true);
-  } finally { $('load').disabled = false; }
-}
 async function importFiles(files) {
-  const list = [];
+  const list = [], failures = [];
   for (const file of files) {
     try {
       const data = JSON.parse(await file.text());
       const items = Array.isArray(data) ? data : data.runs || data.recordings || (data.events ? [data] : []);
       items.forEach((r, i) => list.push(analyze({...r, localId: r.id || `${file.name}#${i + 1}`}, r.events)));
-    } catch (error) { msg(`${file.name} 無法讀取：${error.message}`, true); }
+    } catch (error) { failures.push(`${file.name} 無法讀取：${error.message}`); }
   }
   const known = new Set(runs.map(r => r.id));
   setRuns([...runs, ...list.filter(r => !known.has(r.id))]);
-  msg(`已匯入 ${list.length} 局，共 ${runs.length} 局`);
+  msg([`目前共 ${runs.length} 局`, ...failures].join('。 '), failures.length > 0);
 }
 
 function setRuns(list) {
@@ -339,7 +285,7 @@ function renderDirs() {
     });
   });
   svg.innerHTML = g;
-  svg.querySelectorAll('[data-tip]').forEach(el => { el.addEventListener('mousemove', e => showTip(e, el.dataset.tip)); el.addEventListener('mouseleave', hideTip); });
+  svg.querySelectorAll('[data-tip]').forEach(el => { el.addEventListener('mousemove', e => showTip(e, esc(el.dataset.tip))); el.addEventListener('mouseleave', hideTip); });
 }
 
 let sortKey = 'started', sortDir = -1;
@@ -348,7 +294,7 @@ const RUN_COLS = [
   ['label', '標籤', r => esc(r.label)], ['result', '結果', r => RESULT_LABEL[r.result] || '未結束'], ['size', '體型', r => fmt(r.size)],
   ['eaten', '吞食', r => fmt(r.eaten)], ['seconds', '秒數', r => fmt(r.seconds, 1)], ['control', '操作', r => r.control],
   ['apm', '操作/分', r => fmt(r.apm)], ['movingFrac', '移動', r => pct(r.movingFrac)], ['boostFrac', '加速', r => pct(r.boostFrac)],
-  ['pauses', '暫停', r => r.pauses], ['device', '畫面', r => r.client.gw ? `${r.client.gw}×${r.client.gh}${r.client.coarse ? ' 觸控' : ''}` : '—'], ['nev', '事件', r => r.events.length]
+  ['pauses', '暫停', r => r.pauses], ['device', '畫面', r => r.client.gw ? `${esc(r.client.gw)}×${esc(r.client.gh)}${r.client.coarse ? ' 觸控' : ''}` : '—'], ['nev', '事件', r => r.events.length]
 ];
 function renderRunTable() {
   const fv = $('fVersion').value, list = runs.filter(r => !fv || r.version === fv);
@@ -384,13 +330,13 @@ function renderDetail() {
   for (const e of r.events) if (e[1] === 'end' || e[1] === 'blur' || e[1] === 'hid') g += `<line x1="${x(e[0])}" x2="${x(e[0])}" y1="${T}" y2="${top + 46}" stroke="var(--text-secondary)" stroke-dasharray="2 3"/><text x="${x(e[0]) + 3}" y="${T + 10}">${e[1] === 'end' ? '結束' : e[1] === 'blur' ? '失焦' : '隱藏'}</text>`;
   $('detail').innerHTML = g;
   $('dirLegend').innerHTML = '方向色條：' + DIRS.map((d, i) => `<span><i class="sw" style="background:var(--series-${i + 1})"></i>${DIR_LABEL[d]}</span>`).join('') + '<span><i class="sw" style="background:var(--surface-2)"></i>暫停</span><span><i class="sw" style="background:var(--accent)"></i>加速</span>';
-  $('detail').querySelectorAll('[data-tip]').forEach(el => { el.addEventListener('mousemove', e => showTip(e, el.dataset.tip)); el.addEventListener('mouseleave', hideTip); });
+  $('detail').querySelectorAll('[data-tip]').forEach(el => { el.addEventListener('mousemove', e => showTip(e, esc(el.dataset.tip))); el.addEventListener('mouseleave', hideTip); });
   $('eventCounts').innerHTML = `<thead><tr><th>事件類型</th>${Object.keys(r.counts).sort().map(k => `<th>${esc(k)}</th>`).join('')}</tr></thead><tbody><tr><td>筆數</td>${Object.keys(r.counts).sort().map(k => `<td>${r.counts[k]}</td>`).join('')}</tr><tr><td>方向 %</td>${''}</tr></tbody>`;
   $('eventCounts').querySelector('tbody tr:last-child').innerHTML = `<td>方向占移動 %</td>` + DIRS.map(d => `<td>${DIR_LABEL[d]} ${r.dirTotal ? (r.dir[d] / r.dirTotal * 100).toFixed(0) : 0}</td>`).join('');
 }
 
 // ---------- exports ----------
-function csv(rows) { return '﻿' + rows.map(r => r.map(v => { const s = v == null ? '' : String(v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(',')).join('\n'); }
+function csv(rows) { return '﻿' + rows.map(r => r.map(v => { const raw = String(v ?? ''); const s = typeof v !== 'number' && /^[\s]*[=+@-]|^[\t\r\n]/.test(raw) ? "'" + raw : raw; return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(',')).join('\n'); }
 function download(name, text, type = 'text/csv') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
 const stamp = () => new Date().toISOString().slice(0, 10);
 const visible = () => runs.filter(r => !$('fVersion').value || r.version === $('fVersion').value);
@@ -414,11 +360,8 @@ $('csvSamples').addEventListener('click', () => {
 });
 $('json').addEventListener('click', () => download(`slime-recordings-${stamp()}.json`, JSON.stringify({format: 'slime-rec-1', exported: Date.now(), runs: visible().map(r => ({id: r.id, version: r.version, label: r.label, recorder: r.recorder, started: r.started, result: r.result, size: r.size, eaten: r.eaten, seconds: r.seconds, client: r.client, events: r.events}))}), 'application/json'));
 
-$('load').addEventListener('click', loadRemote);
 $('file').addEventListener('change', e => importFiles([...e.target.files]));
 $('fVersion').addEventListener('change', () => { if (runs.length) renderRunTable(); });
-if (params.get('autoload') === '1') loadRemote();
-window.__slimeAnalysis = {get runs() { return runs; }};
 })();
 </script>
 </body>
