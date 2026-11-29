@@ -1,8 +1,8 @@
 # OCR 策略與實驗索引
 
-本索引整理 187 筆版本、實驗與研究紀錄。從「控制台狀態」可查出哪些策略能在該家族的原生選單切換，哪些會隨家族載入。「歷史資料」可查閱原始碼、修訂或驗證紀錄。證據中的局數、截止時間及畫面尺寸屬於各自的實驗批次。
+本索引整理 188 筆版本、實驗與研究紀錄。從「控制台狀態」可查出哪些策略能在該家族的原生選單切換，哪些會隨家族載入。「歷史資料」可查閱原始碼、修訂或驗證紀錄。證據中的局數、截止時間及畫面尺寸屬於各自的實驗批次。
 
-[OCR1、OCR2、OCR3](#ocr1ocr2ocr3)（5） · [Grow](#grow)（49） · [Claude](#claude)（43） · [測試版修訂](#測試版修訂)（43） · [研究輪次](#研究輪次)（44） · [診斷工具與回放](#診斷工具與回放)（3）
+[OCR1、OCR2、OCR3](#ocr1ocr2ocr3)（5） · [Grow](#grow)（49） · [Claude](#claude)（44） · [測試版修訂](#測試版修訂)（43） · [研究輪次](#研究輪次)（44） · [診斷工具與回放](#診斷工具與回放)（3）
 
 ## OCR1、OCR2、OCR3
 
@@ -74,10 +74,11 @@ Grow 從小地圖紅白點追避，逐步加入接觸後退路、鏡頭定位及
 
 ## Claude
 
-Claude 的迭代從食物與小地圖目標選擇，延伸到貼邊物件大小、危險記憶、碎片合併與避牆。此家族可逐版切換 Claude1 至 Claude43，控制台預設 Claude26。原生選單另有 grow-6 和 test-026 兩個比較基準。Claude22 和 Claude26、Claude27 的成對比較在兩個遊戲版本皆無過關，依協議保留 Claude22；Claude27 兩版都顯著較差。
+Claude 的迭代從食物與小地圖目標選擇，延伸到貼邊物件大小、危險記憶、碎片合併與避牆。此家族可逐版切換 Claude1 至 Claude44，控制台預設 Claude26。原生選單另有 grow-6 和 test-026 兩個比較基準。Claude22 和 Claude26、Claude27 的成對比較在兩個遊戲版本皆無過關，依協議保留 Claude22；Claude27 兩版都顯著較差。
 
 | 版本或實驗 | 策略變更或研究問題 | 控制台狀態 | 來源與證據 |
 | --- | --- | --- | --- |
+| Claude44 | claude-42＋v2.22 逃跑方向保持與延後解除逃跑；v2.22 篩選 5/12，手機 0/4、0/4，未通過 | 可選 `claude-44` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/20a349cd7fa8953e22de91f70dcbd154a2ab1721/src/ocr-claude.html) · [探索紀錄](repro/claude-44/README.md) |
 | Claude43 | claude-42＋v2.22 中後期偏好 ≥0.5R 獵物（參考玩家記錄）；v2.22 篩選 1/12，未通過 | 可選 `claude-43` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/dfd272cef4d5826a69f18fc289618c0ea68e5660/src/ocr-claude.html) · [探索紀錄](repro/claude-43/README.md) |
 | Claude42 | 在 Claude41 的 v2.22 中，玩家達 186 後追所有畫面外白點。v2.22 篩選 3/12，手機 0/4、0/4 | 可選 `claude-42` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/12eefd884cd804f1a2b074c5e2e406f07acefc7e/src/ocr-claude.html) · [探索紀錄](repro/claude-42/README.md) |
 | Claude41 | 在 Claude40 加上 v2.22 的大型 NPC 追擊預測。v2.22 篩選 7/12，確認 6/12、3/12，手機 0/4、0/4 | 可選 `claude-41` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/c652c8a2ab130562d3b3dc6e6a9c664402a5c0fb/src/ocr-claude.html) · [探索紀錄](repro/claude-41/README.md) |

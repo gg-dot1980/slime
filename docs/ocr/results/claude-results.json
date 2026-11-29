@@ -5,10 +5,10 @@
     "branch": "ocr-claude",
     "commit": "80b1f7922aef468cfa131da23d22f87dc104d280"
   },
-  "scope": "Claude 1–43 的公開 OCR 控制器分批彙總、8 個成對比較，以及另列的測試工具與觀察器彙總。每組結果屬於一個批次與一個遊戲版本。 檔案的範圍為 claude-*、phase* 及直接使用 Claude 決策的 hybrid-1；R 系列與其他前代計畫另行記錄。",
+  "scope": "Claude 1–44 的公開 OCR 控制器分批彙總、8 個成對比較，以及另列的測試工具與觀察器彙總。每組結果屬於一個批次與一個遊戲版本。 檔案的範圍為 claude-*、phase* 及直接使用 Claude 決策的 hybrid-1；R 系列與其他前代計畫另行記錄。",
   "inventory": {
-    "naturalBatches": 41,
-    "naturalStrategyVersionGroups": 162,
+    "naturalBatches": 43,
+    "naturalStrategyVersionGroups": 166,
     "controllerDiagnosticGroups": 2,
     "proxyBatches": 15,
     "proxyGroups": 157,
@@ -3209,6 +3209,88 @@
           ]
         }
       ]
+    },
+    {
+      "batch": "claude-44-exploration",
+      "condition": "natural_v222_screen_qhd_plus_mobile",
+      "sourceId": "claude-44/exploration.json",
+      "conditionsSourceId": "claude-44/freeze.json",
+      "reportSourceId": "claude-44/README.md",
+      "groups": [
+        {
+          "group": "desktop-qhd",
+          "strategy": "claude-44",
+          "byVersion": [
+            {
+              "version": "v2.22",
+              "games": 12,
+              "valid": 11,
+              "excluded": 1,
+              "publishedWin150": 5,
+              "confirmedGameTimeWin150": 5,
+              "deaths": 6,
+              "sizeMedian": 163,
+              "npcEatsMedian": 14
+            }
+          ]
+        },
+        {
+          "group": "mobile-joystick",
+          "strategy": "claude-44",
+          "byVersion": [
+            {
+              "version": "v2.13",
+              "games": 4,
+              "valid": 4,
+              "excluded": 0,
+              "publishedWin150": 0,
+              "confirmedGameTimeWin150": 0,
+              "deaths": 0,
+              "sizeMedian": 82.0,
+              "npcEatsMedian": 4.0
+            },
+            {
+              "version": "v2.22",
+              "games": 4,
+              "valid": 4,
+              "excluded": 0,
+              "publishedWin150": 0,
+              "confirmedGameTimeWin150": 0,
+              "deaths": 2,
+              "sizeMedian": 87.0,
+              "npcEatsMedian": 1.0
+            }
+          ]
+        }
+      ],
+      "note": "desktop game 11 stopped by a controller decision timeout at 3 s (aborted, excluded from valid)"
+    },
+    {
+      "batch": "claude-44-baseline-diagnosis",
+      "condition": "natural_v222_diagnosis_qhd",
+      "sourceId": "claude-44/exploration.json",
+      "conditionsSourceId": "claude-42/freeze.json",
+      "reportSourceId": "claude-44/README.md",
+      "groups": [
+        {
+          "group": "desktop-qhd",
+          "strategy": "claude-42",
+          "byVersion": [
+            {
+              "version": "v2.22",
+              "games": 8,
+              "valid": 8,
+              "excluded": 0,
+              "publishedWin150": 3,
+              "confirmedGameTimeWin150": 3,
+              "deaths": 2,
+              "sizeMedian": 173.0,
+              "npcEatsMedian": null
+            }
+          ]
+        }
+      ],
+      "note": "diagnosis run before claude-44 (OBSERVE=1); not a screen"
     }
   ],
   "diagnosticController": [
@@ -6140,6 +6222,18 @@
     },
     "claude-43/README.md": {
       "path": "docs/ocr/repro/claude-43/README.md",
+      "branch": "ocr"
+    },
+    "claude-44/exploration.json": {
+      "path": "docs/ocr/repro/claude-44/exploration.json",
+      "branch": "ocr"
+    },
+    "claude-44/freeze.json": {
+      "path": "docs/ocr/repro/claude-44/freeze.json",
+      "branch": "ocr"
+    },
+    "claude-44/README.md": {
+      "path": "docs/ocr/repro/claude-44/README.md",
       "branch": "ocr"
     }
   }
