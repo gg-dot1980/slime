@@ -46,6 +46,11 @@ svg text{fill:var(--text-secondary);font-size:11px}
 #inputState{padding:8px 0;overflow-wrap:anywhere}
 #videoStatus.err{color:var(--critical)}
 #offset{width:8em}
+.gameplay{margin:10px 0 16px;padding:12px;border:1px solid var(--line);border-radius:8px}
+.gameplay h4{font-size:15px;margin:0}.gameplay p{margin:4px 0}.gameplay summary{cursor:pointer}
+#gameplayList{list-style:none;margin:6px 0;padding:0}
+#gameplayList li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:6px 0;border-top:1px solid var(--grid)}
+#gameplayList button{color:var(--accent);font-variant-numeric:tabular-nums}
 .eventList{height:17rem;overflow:auto;border:1px solid var(--line);border-radius:8px;margin-top:8px}
 .eventList table{table-layout:fixed}.eventList th{position:sticky;top:0;background:var(--surface-2);cursor:default}
 .eventList th,.eventList td{text-align:left;vertical-align:top}.eventList td:last-child{white-space:normal;overflow-wrap:anywhere}
@@ -122,6 +127,16 @@ button:disabled{opacity:.45;cursor:default}
         <output id="clockText" for="scrub"></output>
       </div>
       <div id="inputState"></div>
+      <section class="gameplay" aria-labelledby="gameplayTitle">
+        <h4 id="gameplayTitle">玩法分析</h4>
+        <ul id="gameplayList"></ul>
+        <p id="gameplayCoverage" class="note"></p>
+        <details class="note"><summary>片段如何選出？</summary>
+          <p>點選時間可回看該段。成長比較相鄰 HUD 樣本的體型增幅。持平片段需要體型和吞食數連續至少 3 秒相同。兩項都只比較相隔 2.5 秒內的樣本。</p>
+          <p>加速取持續按住加速最久的一段。轉向比較連續非零移動輸入，標出夾角至少 90° 的最大一次，保留最多 1 秒以便回看。這些向量來自鍵盤或螢幕搖桿，角色實際移動可對照影片。</p>
+          <p>暫停、失焦、頁面隱藏或超過 2.5 秒沒有事件都會切開片段。分析到第一筆結果或結束事件為止。</p>
+        </details>
+      </section>
       <div class="row eventNav">
         <button id="prevEvents" type="button">上一頁</button><button id="nextEvents" type="button">下一頁</button>
         <span id="eventPage" class="note"></span>
@@ -425,7 +440,96 @@ function renderDetail() {
   $('detail').querySelectorAll('[data-tip]').forEach(el => { el.addEventListener('mousemove', e => showTip(e, esc(el.dataset.tip))); el.addEventListener('mouseleave', hideTip); });
   $('eventCounts').innerHTML = `<thead><tr><th>事件類型</th>${Object.keys(r.counts).sort().map(k => `<th>${esc(k)}</th>`).join('')}</tr></thead><tbody><tr><td>筆數</td>${Object.keys(r.counts).sort().map(k => `<td>${r.counts[k]}</td>`).join('')}</tr><tr><td>方向 %</td>${''}</tr></tbody>`;
   $('eventCounts').querySelector('tbody tr:last-child').innerHTML = `<td>方向占移動 %</td>` + DIRS.map(d => `<td>${DIR_LABEL[d]} ${r.dirTotal ? (r.dir[d] / r.dirTotal * 100).toFixed(0) : 0}</td>`).join('');
+  renderGameplay(r.events);
   showReplay(r);
+}
+
+// HUD values and input vectors are sampled independently. A vector persists until changed.
+function gameplayEpisodes(events) {
+  const gapLimit = 2500;
+  const result = {growth: null, flat: null, boost: null, turn: null,
+    sizeMs: 0, bothMs: 0, boostMs: 0, directionPairs: 0};
+  let hud, flatStart, boost, boostStart, direction;
+  let previousTime = null, paused = false, hidden = false, blurred = false;
+  const reset = () => { hud = flatStart = boost = boostStart = direction = null; };
+  const validMetric = n => Number.isFinite(n) && n >= 0;
+  const firstStart = events.findIndex(e => e[1] === 'start');
+  for (let i = Math.max(0, firstStart); i < events.length; i++) {
+    const [t, type, a, b, c] = events[i];
+    const dt = previousTime === null ? 0 : t - previousTime;
+    previousTime = t;
+    if (dt > gapLimit) reset();
+    if (boost != null && dt > 0) {
+      result.boostMs += dt;
+      if (boost && t - boostStart > (result.boost?.duration || 0))
+        result.boost = {from: boostStart, to: t, duration: t - boostStart};
+    }
+    if (type === 'result' || type === 'end') break;
+    if (type === 'pause' || type === 'hid' || type === 'blur' || type === 'focus') {
+      if (type === 'pause') paused = !!a;
+      if (type === 'hid') hidden = !!a;
+      if (type === 'blur' || type === 'focus') blurred = type === 'blur';
+      reset();
+      continue;
+    }
+    if (paused || hidden || blurred) continue;
+    if (type === 'h') {
+      const elapsed = hud ? t - hud.t : 0;
+      const comparable = elapsed > 0 && elapsed <= gapLimit && validMetric(hud.size) && validMetric(a)
+        && !(validMetric(hud.eaten) && validMetric(b) && b < hud.eaten);
+      if (comparable) {
+        result.sizeMs += elapsed;
+        const gain = a - hud.size;
+        if (gain > (result.growth?.gain || 0)) result.growth = {from: hud.t, to: t, before: hud.size, after: a, gain};
+      }
+      const both = comparable && validMetric(hud.eaten) && validMetric(b);
+      if (both) result.bothMs += elapsed;
+      if (both && a === hud.size && b === hud.eaten) {
+        flatStart ??= hud.t;
+        const duration = t - flatStart;
+        if (duration >= 3000 && duration > (result.flat?.duration || 0))
+          result.flat = {from: flatStart, to: t, duration, size: a, eaten: b};
+      } else flatStart = null;
+      hud = {t, size: a, eaten: b};
+    } else if (type === 'v') {
+      const nextBoost = c === 1 || c === true ? true : c === 0 || c === false ? false : null;
+      if (nextBoost !== boost) boostStart = nextBoost ? t : null;
+      boost = nextBoost;
+      if (Number.isFinite(a) && Number.isFinite(b) && Math.hypot(a, b) > .12) {
+        if (direction) {
+          result.directionPairs++;
+          const angle = Math.atan2(Math.abs(direction.x * b - direction.y * a), direction.x * a + direction.y * b) * 180 / Math.PI;
+          if (angle >= 90 && angle > (result.turn?.angle || 0))
+            result.turn = {from: Math.max(direction.t, t - 1000), to: t, angle};
+        }
+        direction = {t, x: a, y: b};
+      } else direction = null;
+    }
+  }
+  return result;
+}
+
+function renderGameplay(events) {
+  const p = gameplayEpisodes(events), rows = [];
+  const seconds = ms => ms > 0 && ms < 100 ? ms + ' 毫秒' : fmt(ms / 1000, 1) + ' 秒';
+  const add = (episode, label, detail) => {
+    const when = clock(episode.from) + '–' + clock(episode.to);
+    rows.push(`<li><button type="button" data-seek="${episode.from}" aria-label="回看${label} ${when}">${when}</button><span><strong>${label}</strong> · ${detail}</span></li>`);
+  };
+  if (p.growth) add(p.growth, '體型增幅最大', `相鄰樣本 ${p.growth.before} → ${p.growth.after}（+${p.growth.gain}）`);
+  if (p.flat) add(p.flat, '體型與吞食數持平最久', `${seconds(p.flat.duration)}內，體型維持 ${p.flat.size}，吞食數維持 ${p.flat.eaten}`);
+  if (p.boost) add(p.boost, '加速輸入最久', `持續 ${seconds(p.boost.duration)}`);
+  if (p.turn) add(p.turn, '輸入方向轉幅最大', `轉向 ${fmt(p.turn.angle)}°`);
+  $('gameplayList').innerHTML = rows.join('');
+  const coverage = [];
+  if (!rows.length) coverage.push('現有紀錄沒有符合條件的片段');
+  if (p.sizeMs) coverage.push('可比較體型 ' + seconds(p.sizeMs));
+  else coverage.push('缺少可比較的體型樣本');
+  if (p.bothMs !== p.sizeMs) coverage.push('體型與吞食數均可比較 ' + seconds(p.bothMs));
+  if (p.boostMs) coverage.push('加速狀態有記錄 ' + seconds(p.boostMs));
+  else coverage.push('缺少可計時的加速輸入');
+  if (!p.directionPairs) coverage.push('缺少可比較的連續方向輸入');
+  $('gameplayCoverage').textContent = coverage.join('。') + '。';
 }
 
 // ---------- synchronized local replay ----------
@@ -627,6 +731,10 @@ $('offset').addEventListener('change', e => {
   if (mediaUrl) setTime(ms + player.currentTime * 1000, true); else setTime(timeMs, true);
 });
 $('scrub').addEventListener('input', e => seekTo(e.target.valueAsNumber));
+$('gameplayList').addEventListener('click', e => {
+  const button = e.target.closest('button[data-seek]');
+  if (button) seekTo(Number(button.dataset.seek));
+});
 $('eventRows').addEventListener('click', e => {
   const row = e.target.closest('button')?.closest('[data-i]');
   if (row) seekTo(replayRun.events[Number(row.dataset.i)][0]);
