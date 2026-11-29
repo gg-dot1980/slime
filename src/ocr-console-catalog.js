@@ -703,7 +703,7 @@
       sourceUrl: blob("04d00831e0d5a09d0289c729dd755a8a033f5a10", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-39"),
       evidenceUrl: blob("ocr", "docs/ocr/repro/claude-39/exploration.json"),
-      evidence: "凍結後自然探索：QHD 桌機 v2.13 1/4、v2.22 1/4，手機搖桿 0/4、0/4；未開確認。",
+      evidence: "凍結後自然探索：QHD 桌機 v2.13 1/4、v2.22 1/4，手機搖桿 0/4、0/4；v2.22 篩選 2/12 未通過。",
       strategyValue: "claude-39",
     },
     {
