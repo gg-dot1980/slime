@@ -115,7 +115,7 @@ for(const [version,strategyChoice] of order){
  }catch(e){row.outcome='infra-error';row.error=String(e).slice(0,300);}
  if(row.__touch){row.touch=await row.__touch.stop();delete row.__touch;}
  // TRACE=1 (with OBSERVE=1): 5 Hz true positions of player and NPCs within 3000 px, split at the minimap's red threshold 1.12R.
- if(process.env.TRACE&&observed){try{const f=await gameFrame(page);if(f)row.trace=await f.evaluate(()=>{clearInterval(window.__traceT);return window.__trace||null});}catch(e){row.traceError=String(e).slice(0,120);}}
+ if(process.env.TRACE){try{const f=await gameFrame(page);if(f)row.trace=await f.evaluate(()=>{clearInterval(window.__traceT);return window.__trace||null});}catch(e){row.traceError=String(e).slice(0,120);}}
  row.wallSeconds=Math.round((Date.now()-started)/1000);delete row.__lastLeft;delete row.__lastMove;
  await appendFile(out,JSON.stringify(row)+'\n');console.log(index,version,row.strategy,row.outcome,row.gameSeconds,row.size);
  await page.close();
