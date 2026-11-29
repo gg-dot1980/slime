@@ -1,6 +1,6 @@
-# Slime OCR
+# Slime OCR 與遊戲錄影
 
-`ocr` 分支集中維護遊戲實驗室、六個 OCR 系列的控制器、策略版本與公開測試彙總。可先開啟[策略與實驗索引](docs/ocr/STRATEGIES.md)查一個版本，再進入對應的來源、測試條件和結果。
+此分支在 OCR 遊戲實驗室加入玩家自願錄影及離線回放。玩家可在 `/record` 記錄無聲遊戲影片和操作，於 `/recording-analysis` 匯入本機檔案並同步回看。可先開啟[策略與實驗索引](docs/ocr/STRATEGIES.md)查一個版本，再進入對應的來源、測試條件和結果。
 
 | 要找的內容 | 入口 |
 | --- | --- |
@@ -9,14 +9,15 @@
 | 查某個策略或測試輪次 | [185 筆策略與實驗紀錄](docs/ocr/STRATEGIES.md) · [封存原始碼及來源](strategies/README.md) |
 | 查 Grow 與 Claude 各版的過關局數、分母、條件 | [策略比較與測試結果](docs/ocr/GROW-CLAUDE.md) · [分組彙總檔](docs/ocr/results/) |
 | 接續 Claude 測試（凍結、QHD 桌機 4+4 探索、12+12 確認、手機搖桿組） | [Claude 續測流程](docs/ocr/CLAUDE-WORKFLOW.md) |
+| 玩家自願錄製無聲影片與操作、於本機回放 | [遊戲錄影與操作記錄說明](docs/RECORDER.md) · [分析頁](tools/recording-analysis/index.html) |
 | 查 OCR1、OCR2、OCR3、OCR4 候選與測試版 | [舊版策略與驗證紀錄](docs/ocr/LEGACY-TESTS.md) · [test-008 至 test-020 的原始 patch](patches/) |
 
 ## 本機使用
 
-在已安裝 Node.js 22 或更新版本的電腦執行以下命令。建置與預覽使用 Node 內建模組。
+在已安裝 Node.js 22.13 或更新版本的電腦執行以下命令。建置與預覽使用 Node 內建模組。
 
 ```sh
-git clone --single-branch --branch ocr https://github.com/gg-dot1980/slime.git
+git clone --single-branch --branch feat/silent-play-recording https://github.com/gg-dot1980/slime.git
 cd slime
 npm run build
 node scripts/check-ocr-index.mjs

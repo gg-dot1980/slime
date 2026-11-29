@@ -54,7 +54,14 @@ const consoleAssets = [
   ['catalog.js', ['text/javascript', catalog]],
   ['runtime.js', ['text/javascript', await readText('src/ocr-console-runtime.js')]]
 ];
+const analysis = await readText('tools/recording-analysis/index.html');
+const embeddedScripts = [...analysis.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)];
+if (embeddedScripts.length !== 1) throw Error('Expected one embedded analysis script');
+const scriptHash = createHash('sha256').update(embeddedScripts[0][1].replace(/\r\n?/g, '\n')).digest('base64');
 const content = {
+  __RECORDING_ANALYSIS_HTML__: analysis,
+  __RECORDING_ANALYSIS_CSP__: `default-src 'none'; script-src 'sha256-${scriptHash}'; style-src 'unsafe-inline'; connect-src 'none'; media-src blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
+  __RECORD_HTML__: await readText('src/record.html'),
   __OCR_GUI_DESIGN_DOCUMENTS__: designDocuments(shell, catalog),
   __OCR_CONSOLE_ASSETS__: consoleAssets,
   __SITEMAP_XML__: await readText('src/sitemap.xml'),
@@ -74,7 +81,14 @@ const content = {
 
 // Insert only into the original Worker template. Native source can contain
 // dollar replacement patterns and strings that resemble other placeholders.
-const template = await readText('src/worker.js');
+let template = await readText('src/worker.js');
+for (const file of ['recording-video-store', 'recorder-api']) {
+  const marker = '// @' + file;
+  if (template.split(marker).length !== 2) throw Error('Missing or repeated Worker marker ' + marker);
+  const source = await readText('src/' + file + '.js');
+  if (/__[A-Z][A-Z0-9_]*__/.test(source)) throw Error('Unexpected Worker placeholder in ' + file);
+  template = template.replace(marker, () => source);
+}
 const used = new Set();
 const worker = template.replace(/__[A-Z][A-Z0-9_]*__/g, token => {
   if (!Object.hasOwn(content, token)) throw Error('Unknown Worker placeholder: ' + token);
