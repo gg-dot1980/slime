@@ -1,7 +1,7 @@
-"""Isolated Chromium touch exploration of one frozen Grow candidate. Linux/macOS."""
+"""Isolated Chromium touch evaluation of one frozen Grow candidate. Linux/macOS."""
 
 import argparse
-from contextlib import contextmanager, nullcontext
+from contextlib import contextmanager
 import hashlib
 from importlib.metadata import version as package_version
 import json
@@ -13,7 +13,7 @@ import time
 from urllib.parse import urlsplit
 from uuid import uuid4
 
-from mobile_ledger import (PLAN, VERSIONS, append, browser_lock, digest_argument, read_summary,
+from mobile_ledger import (PLANS, VERSIONS, append, browser_lock, digest_argument, read_summary,
                            rows, slot_states, summarize, writer)
 
 
@@ -259,7 +259,7 @@ def controls_verified(touch_summary):
 
 
 def attempt(db, slot, page, touch, ready):
-    edition = PLAN[slot - 1]
+    edition = ready["edition"]
     append(db, slot, "start-intent", {"version": edition, "visible": ready})
     native, interruption = False, None
     outcome, seconds, error = "unknown", None, None
@@ -344,6 +344,8 @@ def main():
         command_parser = commands.add_parser(command)
         command_parser.add_argument("--sha256", required=True, type=digest_argument)
         if command != "preflight":
+            command_parser.add_argument("--phase", choices=PLANS, default="explore",
+                                        help="Explicitly select independent confirmation after a qualifying exploration")
             command_parser.add_argument("--state-dir", required=True, type=Path, help="Stable private cohort directory")
         if command != "summary":
             command_parser.add_argument("--candidate", required=True, type=Path)
@@ -351,12 +353,12 @@ def main():
             command_parser.add_argument("--chromium", type=Path, help="Chromium executable; defaults to Playwright")
     args = parser.parse_args()
     if args.command == "summary":
-        print(json.dumps(read_summary(args.state_dir, args.sha256), indent=2))
+        print(json.dumps(read_summary(args.state_dir, args.sha256, args.phase), indent=2))
         return
     candidate, games = load_sources(args)
     from playwright.sync_api import sync_playwright
 
-    lock = browser_lock(args.state_dir) if args.command == "run" else nullcontext()
+    lock = browser_lock(getattr(args, "state_dir", None))
     with lock, sync_playwright() as playwright:
         executable = args.chromium or Path(playwright.chromium.executable_path)
         browser = playwright.chromium.launch(executable_path=str(executable), headless=True)
@@ -378,14 +380,15 @@ def main():
                 print(json.dumps({"phase": "preflight", "starts": 0, "candidateSha256": args.sha256,
                                   "contract": contract, "ready": ready}, ensure_ascii=False, indent=2))
                 return
-            with writer(args.state_dir, args.sha256, contract) as db:
-                states = slot_states(rows(db))
+            plan = PLANS[args.phase]
+            with writer(args.state_dir, args.sha256, contract, args.phase) as db:
+                states = slot_states(rows(db), plan)
                 for slot, state in states.items():
                     if state["result"] is None:
                         append(db, slot, "result", {"outcome": "unknown", "releaseVerified": False,
                                                    "error": "Previous process stopped before recording a result"})
-                for slot in range(len(states) + 1, len(PLAN) + 1):
-                    edition = PLAN[slot - 1]
+                for slot in range(len(states) + 1, len(plan) + 1):
+                    edition = plan[slot - 1]
                     with prepared(browser, candidate, games, args.sha256, edition) as (page, touch, ready):
                         attempt(db, slot, page, touch, ready)
                     print(json.dumps(summarize(db)), flush=True)
