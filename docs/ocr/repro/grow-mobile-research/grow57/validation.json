@@ -1,0 +1,53 @@
+{
+  "candidate": "Grow57 手機研究",
+  "parent": "Grow56",
+  "formalStatusAtFreeze": {
+    "stage": "exploration",
+    "started": 0,
+    "completed": 0,
+    "slotsPerEdition": 4,
+    "confirmation": "尚未啟動"
+  },
+  "parentExploration": {
+    "v2.13": "0/4，全部截止",
+    "v2.22": "0/4，全部截止"
+  },
+  "parentNaturalDiagnostics": {
+    "v2.13": {
+      "games": 1,
+      "replayedDecisions": 722,
+      "priorConfirmedFalsePrey": 21,
+      "excluded": 20,
+      "occlusionVeto": 1,
+      "positiveCaptureEvents": 2,
+      "preservedCaptureWindowDecisions": 12,
+      "unchangedFoodChoices": 113
+    },
+    "v2.22": {
+      "games": 1,
+      "started": 1,
+      "completed": 1,
+      "cutoffSeconds": 150,
+      "cutoffSize": 98,
+      "replayedDecisions": 1487,
+      "reproduced": 1487,
+      "flaggedFrames": 117,
+      "flaggedObjects": 129,
+      "changedTargets": 21,
+      "changedImmediateDirections": 10,
+      "preservedSwallowWindows": "4/4，24/24 個決策",
+      "preservedFoodChoices": "690/690",
+      "preservedEscapeDecisions": "98/98",
+      "hazardCountChanges": 0,
+      "verifiedNativeTouchAndRelease": true
+    }
+  },
+  "implementationCheck": {
+    "framesWithSmallPerimeterObject": 118,
+    "objectsCompared": 330,
+    "matchedReferenceFlags": 129,
+    "detectorDisagreements": 0
+  },
+  "playerComparison": "正式站有兩份可比階段的手機搖桿勝局，裝置像素比與畫布不同。體型與吞食紀錄支持追查 NPC 捕食收益。欠缺逐幀位置，無從由玩家資料判定外框誤選。",
+  "interpretation": "兩版各一條診斷軌跡，只核對原畫面上的即時決策。實際吞食、截止體型與獨立勝率須由新自然局評估。"
+}
