@@ -1,0 +1,119 @@
+{
+  "candidate": "claude-40",
+  "freeze": "freeze.json",
+  "stage": "v2.22 screen + mobile",
+  "groups": {
+    "desktop-qhd": [
+      {
+        "version": "v2.22",
+        "planned": 12,
+        "started": 12,
+        "valid": 12,
+        "win150": 5,
+        "deaths": 3,
+        "cutoff150": 4,
+        "aborted": 0,
+        "unknown": 0,
+        "sizes": [
+          200,
+          195,
+          98,
+          196,
+          194,
+          185,
+          108,
+          188,
+          135,
+          200,
+          85,
+          200
+        ],
+        "sizeMedian": 191.0,
+        "winSeconds": [
+          130,
+          131,
+          107,
+          132,
+          148
+        ],
+        "canvas": [
+          2250,
+          1308
+        ],
+        "observer": {
+          "npcEatsMedian": 11.5,
+          "foodGainMedian": 70.4,
+          "npcGainMedian": 80.8,
+          "killerRatios": [
+            2.04,
+            1.85,
+            2.34
+          ]
+        }
+      }
+    ],
+    "mobile-joystick": [
+      {
+        "version": "v2.13",
+        "planned": 4,
+        "started": 4,
+        "valid": 4,
+        "win150": 0,
+        "deaths": 0,
+        "cutoff150": 4,
+        "aborted": 0,
+        "unknown": 0,
+        "sizes": [
+          79,
+          66,
+          99,
+          100
+        ],
+        "sizeMedian": 89.0,
+        "winSeconds": [],
+        "canvas": [
+          384,
+          467
+        ],
+        "observer": {
+          "npcEatsMedian": 6.0,
+          "foodGainMedian": 56.8,
+          "npcGainMedian": 8.6,
+          "killerRatios": []
+        },
+        "touchMisses": 0
+      },
+      {
+        "version": "v2.22",
+        "planned": 4,
+        "started": 4,
+        "valid": 4,
+        "win150": 0,
+        "deaths": 0,
+        "cutoff150": 4,
+        "aborted": 0,
+        "unknown": 0,
+        "sizes": [
+          91,
+          86,
+          92,
+          92
+        ],
+        "sizeMedian": 91.5,
+        "winSeconds": [],
+        "canvas": [
+          384,
+          467
+        ],
+        "observer": {
+          "npcEatsMedian": 2.0,
+          "foodGainMedian": 57.7,
+          "npcGainMedian": 5.9,
+          "killerRatios": []
+        },
+        "touchMisses": 2
+      }
+    ]
+  },
+  "result": "v2.22 screen 5/12 < 6/12, not passed; v2.13 not rerun (workflow v2)"
+}
