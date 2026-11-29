@@ -96,7 +96,7 @@ for(const [version,strategyChoice] of order){
   let observed=false;
   for(;;){
    await page.waitForTimeout(1000);
-   if(process.env.OBSERVE&&!observed){try{const f=await gameFrame(page);if(f&&await f.evaluate(()=>typeof window.__dbg==='function'&&window.__dbg().elapsed>0)){row.observer=await f.evaluate(observer);observed=true;}}catch(e){row.observerError=String(e).slice(0,200);}}
+   if(process.env.OBSERVE&&!observed){try{const f=await gameFrame(page);if(f&&await f.evaluate(()=>typeof window.__dbg==='function'&&window.__dbg().elapsed>0)){row.observer=await f.evaluate(observer);observed=true;if(process.env.TRACE)await f.evaluate(()=>{window.__trace=[];window.__traceT=setInterval(()=>{try{const g=window.__dbg(),p=g.player;if(!g.elapsed)return;const R=p.r,red=[],white=[];for(const q of g.slimes){if(Math.hypot(q.x-p.x,q.y-p.y)>3000)continue;(q.r>R*1.12?red:white).push([Math.round(q.x),Math.round(q.y),Math.round(q.r)])}window.__trace.push([Math.round(g.elapsed*100)/100,Math.round(p.x),Math.round(p.y),Math.round(R*10)/10,red,white])}catch(e){}},200)});}}catch(e){row.observerError=String(e).slice(0,200);}}
    const s=await page.evaluate(()=>{const d=document.getElementById('game').contentDocument,t=(d.getElementById('time')?.textContent||'').match(/(\d+):(\d+)/);
     const rgb=(/RGB\s*(\d+)\s*·\s*(\d+)\s*·\s*(\d+)/.exec(d.getElementById('mix')?.textContent||'')||[]).slice(1).map(Number),cs=rgb.length===3?.72+(.2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2])/255*.58:null;
     return {cs,left:t?Number(t[1])*60+Number(t[2]):null,size:Number(d.getElementById('size')?.textContent)||null,runs:[...document.querySelectorAll('#runs li')].map(l=>l.textContent),status:document.getElementById('status').textContent,action:document.getElementById('action').textContent,title:d.getElementById('title')?.textContent||'',desc:d.getElementById('description')?.textContent||''};});
@@ -114,6 +114,8 @@ for(const [version,strategyChoice] of order){
   }
  }catch(e){row.outcome='infra-error';row.error=String(e).slice(0,300);}
  if(row.__touch){row.touch=await row.__touch.stop();delete row.__touch;}
+ // TRACE=1 (with OBSERVE=1): 5 Hz true positions of player and NPCs within 3000 px, split at the minimap's red threshold 1.12R.
+ if(process.env.TRACE&&observed){try{const f=await gameFrame(page);if(f)row.trace=await f.evaluate(()=>{clearInterval(window.__traceT);return window.__trace||null});}catch(e){row.traceError=String(e).slice(0,120);}}
  row.wallSeconds=Math.round((Date.now()-started)/1000);delete row.__lastLeft;delete row.__lastMove;
  await appendFile(out,JSON.stringify(row)+'\n');console.log(index,version,row.strategy,row.outcome,row.gameSeconds,row.size);
  await page.close();
