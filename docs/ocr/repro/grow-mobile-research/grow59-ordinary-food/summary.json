@@ -1,0 +1,33 @@
+{
+  "candidate": "Grow59",
+  "gameVersion": "v2.13",
+  "sourceSha256": "cd7c75bd04d94c4fc433b6d0632bdbb3e39337f76e30025f53ef343b79710826",
+  "naturalDiagnostic": {
+    "starts": 1,
+    "completed": 1,
+    "decisions": 1155,
+    "cutoffSize": 63,
+    "formalExplorationLedgerChanged": false
+  },
+  "replay": {
+    "exactDecisions": 1155,
+    "eligibleScoutOrNoTargetDecisions": 985,
+    "eligibleWithVisibleOrdinaryFood": 68,
+    "higherFoodGainSafePaths": 44,
+    "minimumSafetyPassingDecisions": 25,
+    "minimumSafetyPassingEncounters": 12,
+    "multiFrameEncounters": 5,
+    "strictlyNonDegradingDecisions": 1
+  },
+  "hudEvents": {
+    "ordinaryFood": 17,
+    "namedNpc": 3
+  },
+  "decision": "no-path-score-change",
+  "formalMobileExploration": {
+    "v2.13": "0/4",
+    "v2.22": "0/4"
+  },
+  "nextHypothesis": "Compare the two confirmed but uncaptured named-NPC episodes with the two captured episodes for premature pursuit loss before visible threat, overlap, or identity loss; keep the 150-second censored episode separate."
+}
+

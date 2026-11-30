@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "artifact": "Mobile-scout offline candidate validation",
+  "sourceSha256": {
+    "parent": "089f8b8e1dad3b1a7696c5b941d3783154c1b680c2f53eeaf3c114024b4327a4",
+    "candidate": "5a729b7b468b7bceccafdbb3dbea5f2b710d790b4ec19d8ceeaf58ae571daf95"
+  },
+  "verdict": "Passed offline checks for a separate research candidate. Fresh natural testing is required to estimate performance.",
+  "formalNaturalTest": {
+    "v2.13": {
+      "started": 0,
+      "denominator": 0
+    },
+    "v2.22": {
+      "started": 0,
+      "denominator": 0
+    }
+  },
+  "sampling": {
+    "previouslyRecordedDiagnosticGames": 1,
+    "diagnosticRelease": "v2.13",
+    "diagnosticDurationHudSeconds": 55,
+    "availableSavedFrames": 157,
+    "selectedFrames": 32,
+    "selection": "Evenly spaced indices across the available archived frames including both endpoints. Each decision was replayed independently."
+  },
+  "baselineReconstruction": {
+    "actualLane": "v2.13",
+    "identicalMinimapInputs": 32,
+    "identicalFirstDirectionAndTarget": 32,
+    "matchingReasonAndClearance": 32,
+    "velocityStoredUnchanged": 4,
+    "velocityInvertedOneFollowingTick": 28,
+    "method": "The diagnostic retained a velocity vector by reference. The vector could be read as recorded or inverted by one following smoothing step using the observed movement direction. The archived parent clearance selected the matching reconstruction. Direction and target agreed afterward; the direction used in inversion and the matched clearance are not independent holdouts."
+  },
+  "controlChecks": {
+    "recoveredMarksLeaveOriginalMapDataIntact": 32,
+    "framesRejectingAllFourOffGeometryOrDprInputs": 32
+  },
+  "results": {
+    "v2.13": {
+      "evidence": "recorded v2.13 observations",
+      "decisions": 32,
+      "parentTargets": {
+        "none": 18,
+        "food": 7,
+        "body": 3,
+        "scout": 4
+      },
+      "recoveredScoutSelectionsByParentTarget": {
+        "none": 4,
+        "food": 0,
+        "body": 0,
+        "scout": 0
+      },
+      "targetChangeMatrix": {
+        "none": {
+          "none": 14,
+          "food": 0,
+          "body": 0,
+          "scout": 4
+        },
+        "food": {
+          "none": 0,
+          "food": 7,
+          "body": 0,
+          "scout": 0
+        },
+        "body": {
+          "none": 0,
+          "food": 0,
+          "body": 3,
+          "scout": 0
+        },
+        "scout": {
+          "none": 0,
+          "food": 0,
+          "body": 0,
+          "scout": 4
+        }
+      },
+      "detectedAdditionalMapMarks": 158,
+      "additionalMarksWithinDistanceHorizon": 139,
+      "decisionsSelectingRecoveredScout": 4,
+      "firstDirectionChanges": 1,
+      "twoSegmentRouteChanges": 2,
+      "changeToSecondSegmentOnly": 1,
+      "displacedVisibleFoodTargets": 0,
+      "displacedEdibleNpcTargets": 0,
+      "displacedOriginalWhiteScouts": 0,
+      "changedEdibilityOrThreatCounts": 0,
+      "reducedProjectedGain": 0,
+      "increasedPredictedRisk": 0,
+      "reducedMinimumClearanceAtSixTenths": 0,
+      "reducedMinimumClearanceAtSixteenTenths": 0,
+      "reducedEndpointClearanceAtTwentyTwoTenths": 0,
+      "largestMinimumClearanceLoss": 0,
+      "safetyThresholdCrossings": 0,
+      "invalidatedWallChecks": 0,
+      "nonzeroGrowthAssignedToRecoveredScout": 0,
+      "identicalPlannerOutputWhenNoSupplement": 32,
+      "naturalEscapeDecisions": 0,
+      "constructedDangerControls": {
+        "decisions": 32,
+        "escapeModeChanges": 0,
+        "escapeRouteChanges": 0
+      }
+    },
+    "v2.22": {
+      "evidence": "counterfactual v2.22 planner over v2.13 observations",
+      "decisions": 32,
+      "parentTargets": {
+        "none": 18,
+        "food": 7,
+        "body": 3,
+        "scout": 4
+      },
+      "recoveredScoutSelectionsByParentTarget": {
+        "none": 4,
+        "food": 0,
+        "body": 0,
+        "scout": 0
+      },
+      "targetChangeMatrix": {
+        "none": {
+          "none": 14,
+          "food": 0,
+          "body": 0,
+          "scout": 4
+        },
+        "food": {
+          "none": 0,
+          "food": 7,
+          "body": 0,
+          "scout": 0
+        },
+        "body": {
+          "none": 0,
+          "food": 0,
+          "body": 3,
+          "scout": 0
+        },
+        "scout": {
+          "none": 0,
+          "food": 0,
+          "body": 0,
+          "scout": 4
+        }
+      },
+      "detectedAdditionalMapMarks": 158,
+      "additionalMarksWithinDistanceHorizon": 139,
+      "decisionsSelectingRecoveredScout": 4,
+      "firstDirectionChanges": 1,
+      "twoSegmentRouteChanges": 2,
+      "changeToSecondSegmentOnly": 1,
+      "displacedVisibleFoodTargets": 0,
+      "displacedEdibleNpcTargets": 0,
+      "displacedOriginalWhiteScouts": 0,
+      "changedEdibilityOrThreatCounts": 0,
+      "reducedProjectedGain": 0,
+      "increasedPredictedRisk": 0,
+      "reducedMinimumClearanceAtSixTenths": 0,
+      "reducedMinimumClearanceAtSixteenTenths": 0,
+      "reducedEndpointClearanceAtTwentyTwoTenths": 0,
+      "largestMinimumClearanceLoss": 0,
+      "safetyThresholdCrossings": 0,
+      "invalidatedWallChecks": 0,
+      "nonzeroGrowthAssignedToRecoveredScout": 0,
+      "identicalPlannerOutputWhenNoSupplement": 32,
+      "naturalEscapeDecisions": 0,
+      "constructedDangerControls": {
+        "decisions": 32,
+        "escapeModeChanges": 0,
+        "escapeRouteChanges": 0
+      }
+    }
+  },
+  "limitations": [
+    "v2.22 is a counterfactual planner comparison using the same v2.13 observations. No v2.22 diagnostic game or native v2.22 policy history was sampled.",
+    "The only natural source was one short v2.13 diagnostic. Repeated objects can appear in several frames. Projected gains and gaps are planner estimates. These comparisons do not measure realized growth, win rate, or run-time performance.",
+    "The sampled natural decisions included no escape frames. Each constructed escape control added a close red predator to the saved observation."
+  ],
+  "naturalBodyTargetReview": "Of the three local body targets selected by the parent in this sample, one was a visible named NPC. Two were identified on subsequent visual inspection as fragments of the player outline.",
+  "confirmedHuntCounterexample": {
+    "evidence": "Independent of the 32-frame selection, two saved v2.13 frames from a seven-decision pursuit followed by a visible NPC-swallow notification and a HUD size increase from 28 to 30.",
+    "additionalFrames": 2,
+    "unchangedTargetAndRoute": 2
+  },
+  "offlineTiming": {
+    "canvas": [
+      384,
+      467
+    ],
+    "dpr": 1,
+    "coarse": true,
+    "lanes": {
+      "v2.13": {
+        "parent": {
+          "measurements": 160,
+          "secondPassFramesPer32": 0,
+          "totalMsP50": 7,
+          "totalMsP95": 12.5,
+          "totalMsMax": 18.8,
+          "planMsP50": 2.5,
+          "planMsP95": 5.8,
+          "over100ms": 0,
+          "over200ms": 0
+        },
+        "candidate": {
+          "measurements": 160,
+          "secondPassFramesPer32": 15,
+          "totalMsP50": 6.4,
+          "totalMsP95": 14.7,
+          "totalMsMax": 22,
+          "planMsP50": 1.6,
+          "planMsP95": 8.7,
+          "over100ms": 0,
+          "over200ms": 0
+        }
+      },
+      "v2.22": {
+        "parent": {
+          "measurements": 160,
+          "secondPassFramesPer32": 0,
+          "totalMsP50": 6.2,
+          "totalMsP95": 12.7,
+          "totalMsMax": 45.4,
+          "planMsP50": 0.8,
+          "planMsP95": 3.7,
+          "over100ms": 0,
+          "over200ms": 0
+        },
+        "candidate": {
+          "measurements": 160,
+          "secondPassFramesPer32": 15,
+          "totalMsP50": 6.6,
+          "totalMsP95": 12.8,
+          "totalMsMax": 39.4,
+          "planMsP50": 1.3,
+          "planMsP95": 5.5,
+          "over100ms": 0,
+          "over200ms": 0
+        }
+      }
+    },
+    "browser": "151.0.7922.34",
+    "method": "32 archived v2.13 PNGs, one warm-up and five measured passes per planner/edition in one foreground browser, alternating candidate/baseline order. Static pixel upload before timing. Perception, diagnostic JSON clones and planning timed; no live simulation, touch dispatch, UI, rendering cadence or FPS measurement. Replayed stored sample velocity without inversion, so these timings must not be used to infer route changes. The v2.22 planner was measured on the same v2.13 inputs."
+  }
+}

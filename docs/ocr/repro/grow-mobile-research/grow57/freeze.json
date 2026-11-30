@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "candidate": "grow57",
+  "parent": "grow56",
+  "parentSha256": "5a729b7b468b7bceccafdbb3dbea5f2b710d790b4ec19d8ceeaf58ae571daf95",
+  "parentGitBlob": "b2412c7643f2c29f15bbce5a19640fb4b41924d6",
+  "candidatePath": "docs/ocr/repro/grow-mobile-research/grow57/ocr-grow57.html",
+  "candidateGitBlob": "2f267707aac27ecae5e966bea494456c70643b6e",
+  "candidateSha256": "1619001adcea9f8ab9f4e1ab70454f69ef781651302ac07eb81c162b635f1ec7",
+  "originalGames": {
+    "v2.13": {
+      "path": "src/game-v2.13.html",
+      "gitBlob": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+      "sha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+    },
+    "v2.22": {
+      "path": "src/game.html",
+      "gitBlob": "30af12f7608da91514711ecdbc01b57654ab2eab",
+      "sha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+    }
+  },
+  "lane": "mobile-joystick-research",
+  "requestGeometry": {
+    "viewport": [
+      402,
+      753
+    ],
+    "canvas": [
+      384,
+      467
+    ],
+    "dpr": 1,
+    "touchPoints": 2
+  },
+  "strategyOption": "grow-23",
+  "plannerOutputStrategies": {
+    "v2.13": "grow-23",
+    "v2.22": "grow-55"
+  },
+  "change": "Exclude a tiny uncertain NPC from edible targets only when three radial pixel profiles match the player outline without a separate exterior color patch. Threat processing sees every body.",
+  "formalProtocol": {
+    "explorationSlotsPerEdition": 4,
+    "explorationWinsPerEditionForConfirmation": 2,
+    "confirmationSlotsPerEdition": 12,
+    "confirmationWinsPerEdition": 6,
+    "gameSeconds": 150,
+    "targetSize": 200
+  },
+  "deploymentEligible": false,
+  "runnerCommit": "f2972d1192bd6e1fc01cbbacfdb045ad42332ce5",
+  "contract": {
+    "schema": 1,
+    "browser": "151.0.7922.34",
+    "browserSha256": "e11fc9ce65c96313476f7ee9844b6fb6a9220fb048693cfe9eee00acf4170a9f",
+    "playwright": "1.62.0",
+    "viewport": {
+      "width": 402,
+      "height": 753
+    },
+    "canvas": [
+      384,
+      467
+    ],
+    "dpr": 1,
+    "touchPoints": 2,
+    "strategy": "grow-23",
+    "sizeTarget": 200,
+    "deadlineGameSeconds": 150,
+    "sourceBlobs": {
+      "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+      "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+    },
+    "sourceSha256": {
+      "v2.13": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97",
+      "v2.22": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+    },
+    "runnerSha256": {
+      "run.py": "542d83288b2ae5203d25b8bdbd378d406e9a2acfcc1648af1cadfde0844eebdb",
+      "mobile_ledger.py": "ba28c06ab30116c36182b728a95ab97f1cc9dae9635abb5ab8d1cf1020309bda",
+      "touch.py": "47519893da7d6a835cfa553f85299a76704c453b3ba8cd6da8ea969ea67d0be4",
+      "touch-bridge.js": "0f152fb32e1cd885d7314e4b1d337bd557a2b5653d9f17c2afdaaa61a2ea741b"
+    }
+  }
+}

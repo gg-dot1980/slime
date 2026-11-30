@@ -1,0 +1,161 @@
+{
+  "candidate": "grow57",
+  "sha256": "1619001adcea9f8ab9f4e1ab70454f69ef781651302ac07eb81c162b635f1ec7",
+  "sourceCommit": "12ed96a2ddb9fbf83e5ee87830b5014eab103700",
+  "phase": "explore",
+  "conditions": "freeze.json",
+  "editions": {
+    "v2.13": {
+      "planned": 4,
+      "occupied": 4,
+      "nativeStarted": 4,
+      "validCompleted": 4,
+      "wins": 0,
+      "winsPerOccupiedSlotPercent": 0.0,
+      "outcomes": {
+        "abort": 0,
+        "deadline": 4,
+        "death": 0,
+        "game-timeout": 0,
+        "late-win": 0,
+        "unknown": 0,
+        "win": 0
+      },
+      "touchAndReleaseVerified": 4,
+      "endSize": {
+        "n": 4,
+        "median": 91.0,
+        "range": [
+          83,
+          98
+        ]
+      },
+      "sizeNearGameSeconds": {
+        "60": {
+          "n": 4,
+          "median": 61.0,
+          "range": [
+            56,
+            64
+          ]
+        },
+        "90": {
+          "n": 4,
+          "median": 67.5,
+          "range": [
+            65,
+            74
+          ]
+        },
+        "120": {
+          "n": 4,
+          "median": 81.0,
+          "range": [
+            74,
+            86
+          ]
+        },
+        "150": {
+          "n": 4,
+          "median": 91.0,
+          "range": [
+            83,
+            98
+          ]
+        }
+      },
+      "sizeGain90To150": {
+        "n": 4,
+        "median": 20.0,
+        "range": [
+          16,
+          33
+        ]
+      },
+      "longestObservedUnchangedSizeSecondsAtOrAbove70": {
+        "n": 4,
+        "median": 12.5,
+        "range": [
+          5,
+          15
+        ]
+      }
+    },
+    "v2.22": {
+      "planned": 4,
+      "occupied": 4,
+      "nativeStarted": 4,
+      "validCompleted": 4,
+      "wins": 0,
+      "winsPerOccupiedSlotPercent": 0.0,
+      "outcomes": {
+        "abort": 0,
+        "deadline": 4,
+        "death": 0,
+        "game-timeout": 0,
+        "late-win": 0,
+        "unknown": 0,
+        "win": 0
+      },
+      "touchAndReleaseVerified": 4,
+      "endSize": {
+        "n": 4,
+        "median": 81.5,
+        "range": [
+          75,
+          94
+        ]
+      },
+      "sizeNearGameSeconds": {
+        "60": {
+          "n": 4,
+          "median": 53.5,
+          "range": [
+            45,
+            55
+          ]
+        },
+        "90": {
+          "n": 4,
+          "median": 65.5,
+          "range": [
+            60,
+            71
+          ]
+        },
+        "120": {
+          "n": 4,
+          "median": 76.5,
+          "range": [
+            72,
+            82
+          ]
+        },
+        "150": {
+          "n": 4,
+          "median": 81.5,
+          "range": [
+            75,
+            94
+          ]
+        }
+      },
+      "sizeGain90To150": {
+        "n": 4,
+        "median": 17.5,
+        "range": [
+          6,
+          29
+        ]
+      },
+      "longestObservedUnchangedSizeSecondsAtOrAbove70": {
+        "n": 4,
+        "median": 10.0,
+        "range": [
+          5,
+          15
+        ]
+      }
+    }
+  }
+}

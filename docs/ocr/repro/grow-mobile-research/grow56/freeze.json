@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "candidate": "grow56",
+  "parent": "grow55",
+  "parentSha256": "089f8b8e1dad3b1a7696c5b941d3783154c1b680c2f53eeaf3c114024b4327a4",
+  "parentGitBlob": "03b4cd98ce1b581d62efaa602a71d909ba91b2cb",
+  "candidatePath": "docs/ocr/repro/grow-mobile-research/grow56/ocr-grow56.html",
+  "candidateGitBlob": "b2412c7643f2c29f15bbce5a19640fb4b41924d6",
+  "candidateSha256": "5a729b7b468b7bceccafdbb3dbea5f2b710d790b4ec19d8ceeaf58ae571daf95",
+  "originalGames": {
+    "v2.13": {
+      "path": "src/game-v2.13.html",
+      "gitBlob": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+      "sha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+    },
+    "v2.22": {
+      "path": "src/game.html",
+      "gitBlob": "30af12f7608da91514711ecdbc01b57654ab2eab",
+      "sha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+    }
+  },
+  "lane": "mobile-joystick-research",
+  "requestGeometry": {
+    "viewport": [
+      402,
+      753
+    ],
+    "canvas": [
+      384,
+      467
+    ],
+    "dpr": 1,
+    "touchPoints": 2
+  },
+  "strategyOption": "grow-23",
+  "plannerOutputStrategies": {
+    "v2.13": "grow-23",
+    "v2.22": "grow-55"
+  },
+  "change": "Use isolated supplementary minimap points for scouting on the exact mobile canvas only when the parent selected no target, with no eligible local food, NPC or strong scout, no escape or wall recovery. No reduction in the parent predicted gain or any of its three clearance measures, and no increase in modeled risk or wall cost is accepted.",
+  "formalProtocol": {
+    "explorationSlotsPerEdition": 4,
+    "explorationWinsPerEditionForConfirmation": 2,
+    "confirmationSlotsPerEdition": 12,
+    "confirmationWinsPerEdition": 6,
+    "gameSeconds": 150,
+    "targetSize": 200
+  },
+  "deploymentEligible": false,
+  "runnerCommit": "f2972d1192bd6e1fc01cbbacfdb045ad42332ce5"
+}

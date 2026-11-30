@@ -1,0 +1,131 @@
+{
+  "candidate": "grow56",
+  "candidateSha256": "5a729b7b468b7bceccafdbb3dbea5f2b710d790b4ec19d8ceeaf58ae571daf95",
+  "phase": "explore",
+  "runnerCommit": "f2972d1192bd6e1fc01cbbacfdb045ad42332ce5",
+  "sizeTarget": 200,
+  "deadlineGameSeconds": 150,
+  "viewport": [
+    402,
+    753
+  ],
+  "canvas": [
+    384,
+    467
+  ],
+  "dpr": 1,
+  "editions": {
+    "v2.13": {
+      "planned": 4,
+      "occupied": 4,
+      "nativeStarted": 4,
+      "validCompleted": 4,
+      "wins": 0,
+      "outcomes": {
+        "abort": 0,
+        "deadline": 4,
+        "death": 0,
+        "game-timeout": 0,
+        "late-win": 0,
+        "unknown": 0,
+        "win": 0
+      },
+      "winPercent": 0.0,
+      "endSize": {
+        "minimum": 74,
+        "median": 81.5,
+        "maximum": 102,
+        "n": 4
+      },
+      "maxObservedSize": 102,
+      "controlsVerified": 4
+    },
+    "v2.22": {
+      "planned": 4,
+      "occupied": 4,
+      "nativeStarted": 4,
+      "validCompleted": 4,
+      "wins": 0,
+      "outcomes": {
+        "abort": 0,
+        "deadline": 4,
+        "death": 0,
+        "game-timeout": 0,
+        "late-win": 0,
+        "unknown": 0,
+        "win": 0
+      },
+      "winPercent": 0.0,
+      "endSize": {
+        "minimum": 76,
+        "median": 93.5,
+        "maximum": 106,
+        "n": 4
+      },
+      "maxObservedSize": 106,
+      "controlsVerified": 4
+    }
+  },
+  "ledgerSha256": "9407b1d48475a8d3ea70cd0560586badfecd7d524340215ab06b2a3a789f3bb9",
+  "sourceCommit": "022e82b0f45db7fd7231a009ba1fce01695df511",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "candidateGitBlob": "b2412c7643f2c29f15bbce5a19640fb4b41924d6",
+  "hudSizeByElapsedGameSecond": {
+    "v2.13": {
+      "120": {
+        "medianSize": 78.0,
+        "sampled": 4
+      },
+      "150": {
+        "medianSize": 81.5,
+        "sampled": 4
+      },
+      "30": {
+        "medianSize": 43.5,
+        "sampled": 4
+      },
+      "60": {
+        "medianSize": 58.5,
+        "sampled": 4
+      },
+      "90": {
+        "medianSize": 67.5,
+        "sampled": 4
+      }
+    },
+    "v2.22": {
+      "120": {
+        "medianSize": 81.0,
+        "sampled": 4
+      },
+      "150": {
+        "medianSize": 93.5,
+        "sampled": 4
+      },
+      "30": {
+        "medianSize": 44.0,
+        "sampled": 4
+      },
+      "60": {
+        "medianSize": 54.0,
+        "sampled": 4
+      },
+      "90": {
+        "medianSize": 73.0,
+        "sampled": 4
+      }
+    }
+  },
+  "hudSampling": "Nearest visible HUD within 3 game seconds of each time. On ties use the earlier observation.",
+  "confirmation": {
+    "status": "not-qualified",
+    "startedByEdition": {
+      "v2.13": 0,
+      "v2.22": 0
+    },
+    "winRate": null
+  }
+}

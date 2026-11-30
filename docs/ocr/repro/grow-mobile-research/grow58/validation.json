@@ -1,0 +1,81 @@
+{
+  "candidate": "Grow58",
+  "candidateSha256": "a68d48c7cad47152a6808502ab8fa55169db9df85254de0b85a922551253a49a",
+  "source": "Grow57 mobile research decision snapshots",
+  "mode": "offline same-input replay; changed paths have no observed follow-up",
+  "cohorts": [
+    {
+      "cohort": "contour",
+      "version": "v2.22",
+      "frames": 1487,
+      "recordedParity": 1487,
+      "identicalOutput": 1474,
+      "qualifiedBeforeAlternatives": 125,
+      "changes": 13,
+      "segments": 4,
+      "changedByTarget": {
+        "none": 10,
+        "weak": 3
+      },
+      "changedByWall": {
+        "top": 13
+      }
+    },
+    {
+      "cohort": "edge",
+      "version": "v2.13",
+      "frames": 723,
+      "recordedParity": 723,
+      "identicalOutput": 723,
+      "qualifiedBeforeAlternatives": 0,
+      "changes": 0,
+      "segments": 0,
+      "changedByTarget": {},
+      "changedByWall": {}
+    },
+    {
+      "cohort": "native",
+      "version": "v2.22",
+      "frames": 1487,
+      "recordedParity": 1487,
+      "identicalOutput": 1487,
+      "qualifiedBeforeAlternatives": 0,
+      "changes": 0,
+      "segments": 0,
+      "changedByTarget": {},
+      "changedByWall": {}
+    }
+  ],
+  "formalAtFreeze": {
+    "v2.13": {
+      "planned": 4,
+      "started": 0,
+      "completed": 0,
+      "winRate": null
+    },
+    "v2.22": {
+      "planned": 4,
+      "started": 0,
+      "completed": 0,
+      "winRate": null
+    }
+  },
+  "independentChecks": {
+    "perEdition": {
+      "positive": 5,
+      "unchanged": 16
+    },
+    "routeVetoes": 18,
+    "stateVetoes": 2,
+    "wallOrientations": 4,
+    "arbitrationAndPerAttemptCounter": "pass"
+  },
+  "naturalPreflight": {
+    "acceptedStarts": 0,
+    "editions": [
+      "v2.13",
+      "v2.22"
+    ],
+    "allCounterValuesZero": true
+  }
+}
