@@ -1,0 +1,119 @@
+{
+  "candidate": "claude-51",
+  "freeze": "freeze.json",
+  "stage": "mobile v2.22 12 + v2.13 4 (desktop and mobile v2.13 paths equal claude-49)",
+  "groups": {
+    "mobile-joystick": [
+      {
+        "version": "v2.13",
+        "planned": 4,
+        "started": 4,
+        "valid": 4,
+        "win150": 0,
+        "deaths": 1,
+        "cutoff150": 3,
+        "aborted": 0,
+        "unknown": 0,
+        "sizes": [
+          93,
+          91,
+          71,
+          64
+        ],
+        "sizeMedian": 81.0,
+        "winSeconds": [],
+        "canvas": [
+          384,
+          467
+        ],
+        "observer": {
+          "npcEatsMedian": 3.0,
+          "foodGainMedian": 51.5,
+          "npcGainMedian": 4.0,
+          "killerRatios": [
+            4.23
+          ],
+          "killerStates": [
+            {
+              "chase": true,
+              "hunt": false,
+              "sprint": false,
+              "inView": true
+            }
+          ]
+        }
+      },
+      {
+        "version": "v2.22",
+        "planned": 12,
+        "started": 12,
+        "valid": 12,
+        "win150": 0,
+        "deaths": 2,
+        "cutoff150": 10,
+        "aborted": 0,
+        "unknown": 0,
+        "sizes": [
+          112,
+          86,
+          89,
+          79,
+          81,
+          84,
+          87,
+          96,
+          84,
+          106,
+          75,
+          85
+        ],
+        "sizeMedian": 85.5,
+        "winSeconds": [],
+        "canvas": [
+          384,
+          467
+        ],
+        "observer": {
+          "npcEatsMedian": 1.0,
+          "foodGainMedian": 58.3,
+          "npcGainMedian": 1.3,
+          "killerRatios": [
+            2.47,
+            2.66
+          ],
+          "killerStates": [
+            {
+              "chase": true,
+              "hunt": false,
+              "sprint": false,
+              "inView": true
+            },
+            {
+              "chase": false,
+              "hunt": true,
+              "sprint": false,
+              "inView": true
+            }
+          ]
+        },
+        "deathSeconds": [
+          138,
+          142
+        ]
+      }
+    ]
+  },
+  "diagnosticGame": {
+    "purpose": "1 mobile v2.22 game after the cohort with the full decision ring; not part of the cohort",
+    "outcome": "death",
+    "gameSeconds": 127,
+    "size": 78,
+    "npcEats": 3,
+    "lockEngagedShare": 0.62,
+    "lockRunMedianDecisions": 3,
+    "targetJumpsPerSecond": 1.21,
+    "claude50TargetChangesPerSecond": 3.94,
+    "headingRunMedianDecisions": 2
+  },
+  "result": "mobile v2.22 0/12, v2.13 0/4; no improvement"
+}
