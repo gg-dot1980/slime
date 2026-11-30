@@ -1,8 +1,8 @@
 # OCR 策略與實驗索引
 
-本索引整理 197 筆版本、實驗與研究紀錄。從「控制台狀態」可查出哪些策略能在該家族的原生選單切換，哪些會隨家族載入。「歷史資料」可查閱原始碼、修訂或驗證紀錄。證據中的局數、截止時間及畫面尺寸屬於各自的實驗批次。
+本索引整理 198 筆版本、實驗與研究紀錄。從「控制台狀態」可查出哪些策略能在該家族的原生選單切換，哪些會隨家族載入。「歷史資料」可查閱原始碼、修訂或驗證紀錄。證據中的局數、截止時間及畫面尺寸屬於各自的實驗批次。
 
-[OCR1、OCR2、OCR3](#ocr1ocr2ocr3)（5） · [Grow](#grow)（49） · [Claude](#claude)（53） · [測試版修訂](#測試版修訂)（43） · [研究輪次](#研究輪次)（44） · [診斷工具與回放](#診斷工具與回放)（3）
+[OCR1、OCR2、OCR3](#ocr1ocr2ocr3)（5） · [Grow](#grow)（49） · [Claude](#claude)（54） · [測試版修訂](#測試版修訂)（43） · [研究輪次](#研究輪次)（44） · [診斷工具與回放](#診斷工具與回放)（3）
 
 ## OCR1、OCR2、OCR3
 
@@ -74,10 +74,11 @@ Grow 從小地圖紅白點追避，逐步加入接觸後退路、鏡頭定位及
 
 ## Claude
 
-Claude 的迭代從食物與小地圖目標選擇，延伸到貼邊物件大小、危險記憶、碎片合併與避牆。此家族可逐版切換 Claude1 至 Claude53，控制台預設 Claude26。原生選單另有 grow-6 和 test-026 兩個比較基準。Claude22 和 Claude26、Claude27 的成對比較在兩個遊戲版本皆無過關，依協議保留 Claude22；Claude27 兩版都顯著較差。
+Claude 的迭代從食物與小地圖目標選擇，延伸到貼邊物件大小、危險記憶、碎片合併與避牆。此家族可逐版切換 Claude1 至 Claude54，控制台預設 Claude26。原生選單另有 grow-6 和 test-026 兩個比較基準。Claude22 和 Claude26、Claude27 的成對比較在兩個遊戲版本皆無過關，依協議保留 Claude22；Claude27 兩版都顯著較差。
 
 | 版本或實驗 | 策略變更或研究問題 | 控制台狀態 | 來源與證據 |
 | --- | --- | --- | --- |
+| Claude54 | claude-49＋v2.22 體型 100 後不追成長 <2 的 NPC；v2.22 篩選 4/12，手機 0/4、0/4，未通過 | 可選 `claude-54` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/ce8e8fb47a3e99b791486e446e83907d5a7477c7/src/ocr-claude.html) · [紀錄](repro/claude-54/README.md) |
 | Claude53 | claude-49＋手機小視野優先吃最近、落單、確定吃得掉的白點，接近時重新判斷（使用者構想）；手機 0/4、0/4，iPhone 尺寸 0/8、0/8，和 claude-49 無明顯差別（桌機路徑同 claude-49） | 可選 `claude-53` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/de3f5e4bca1d9dfb6e34f2513d9ab81ab799f7d2/src/ocr-claude.html) · [紀錄](repro/claude-53/README.md) |
 | Claude52 | claude-49＋v2.22 手機小視野以世界座標追蹤鎖定獵物 8 秒；手機 0/4、0/4，iPhone 尺寸 v2.22 0/12，比 claude-49 差（桌機與 v2.13 路徑同 claude-49） | 可選 `claude-52` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/685c1a9531c0c2e9f56ea2281bef94d7677d416d/src/ocr-claude.html) · [紀錄](repro/claude-52/README.md) |
 | Claude51 | claude-49＋v2.22 手機小視野鎖定上一個獵物 5 秒；手機 v2.22 0/12、v2.13 0/4，沒有改善（桌機與 v2.13 路徑同 claude-49） | 可選 `claude-51` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/814af0869f149061713e35bb04aca9dbc2dfecfb/src/ocr-claude.html) · [紀錄](repro/claude-51/README.md) |
