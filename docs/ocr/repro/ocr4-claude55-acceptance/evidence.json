@@ -1,0 +1,580 @@
+{
+  "schemaVersion": 1,
+  "status": "completed_not_passed",
+  "kind": "live",
+  "repo": "gg-dot1980/slime",
+  "protocolBranch": "test/ocr-test",
+  "testedBranch": "ocr",
+  "testedCommit": "79c5197b0fd89a242d0f12510aa673ce5954d90a",
+  "strategyVersion": "claude-55",
+  "strategyValue": "claude-55",
+  "sourceHashes": {
+    "src/ocr-claude.html (git blob)": "6fd7faf1456703bc1287d44efbcb53bd69e338d7",
+    "src/ocr-claude.html (sha256)": "cf5bab54e877e858107dfab98f5adc8bc23e16734660f26fdd9bb4330c2e8fe3",
+    "src/game-v2.13.html (sha256)": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97",
+    "src/game.html v2.22 (sha256)": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14",
+    "scripts/ocr-claude-batch.mjs (sha256)": "97eeb83a89067f13ca19f43488744e2f55d5287f2f293839575fbb15e93f9b38"
+  },
+  "environment": {
+    "os": "Linux 6.18 (Anthropic cloud workspace, headless)",
+    "device": "virtual",
+    "browser": "Google Chrome for Testing 153.0.8010.12 (Playwright 1.63.0, channel chrome)",
+    "runtime": "Node v22.23.5",
+    "viewport": "window 2560x1440 CSS px (OCR_GEOMETRY=qhd); game canvas as set by the batch script's QHD geometry",
+    "dpr": 1,
+    "input": "keyboard (controller-generated key events)",
+    "physicalOrSimulated": "simulated desktop",
+    "server": "npm run dev (scripts/preview.mjs) on localhost:4173, production score APIs disabled"
+  },
+  "commands": [
+    "git checkout 79c5197 (ocr)",
+    "npm ci",
+    "npm run build",
+    "npm run dev &",
+    "OCR_GEOMETRY=qhd STRATEGY=claude-55 OBSERVE=1 PLAYWRIGHT_DIR=<playwright dir> node scripts/ocr-claude-batch.mjs http://localhost:4173/ocr-gui-design/claude/ <private out>.jsonl v2.13,v2.22 30 ocr4-claude55"
+  ],
+  "protocol": {
+    "id": "ocr4-claude55-acceptance",
+    "versions": [
+      "v2.13",
+      "v2.22"
+    ],
+    "versionsOutOfScope": {
+      "v2.20": "user decision 2026-11-30",
+      "v2.21": "user decision 2026-11-30"
+    },
+    "plannedStarts": {
+      "v2.13": 30,
+      "v2.22": 30
+    },
+    "order": "alternating v2.13, v2.22, ... (batch index 1..60)",
+    "seed": null,
+    "seedStatus": "unknown (game uses Math.random; not controlled)",
+    "timingSource": "in-game elapsed time from the game's own state, cross-checked with the visible result screen; HUD timer counts down from 05:00",
+    "deadlineSeconds": 150,
+    "winRule": "visible success result screen with game time <= 150 s",
+    "failures": "death, cutoff at 150 game seconds (timeout) are valid failures",
+    "passCriterion": "each version separately: wins within 150 s >= 15 of 30 valid games",
+    "retryPolicy": "infrastructure errors (page crash, tool error, controller-stop misclassification, unknown) are excluded from the denominator and rerun at the end of the batch for that version, at most 3 per version; more than 3 voids the whole batch; original records kept",
+    "denominatorPolicy": "30 valid completed games per version (wins + deaths + timeouts)",
+    "observer": "OBSERVE=1 logs game state for the record only; the controller reads pixels only",
+    "independentVerification": "Codex re-checks from the same commit: commands, hashes, per-game rows and counts, optional partial rerun"
+  },
+  "counts": {
+    "v2.13": {
+      "starts": 30,
+      "valid": 30,
+      "wins": 15,
+      "deaths": 0,
+      "timeouts": 15,
+      "infraErrors": 0,
+      "reruns": 0,
+      "winRate": 0.5,
+      "required": 15,
+      "pass": true
+    },
+    "v2.22": {
+      "starts": 30,
+      "valid": 30,
+      "wins": 12,
+      "deaths": 6,
+      "timeouts": 12,
+      "infraErrors": 0,
+      "reruns": 0,
+      "winRate": 0.4,
+      "required": 15,
+      "pass": false
+    }
+  },
+  "runs": [
+    {
+      "index": 1,
+      "version": "v2.13",
+      "startedAt": "2026-11-30T14:34:39.018Z",
+      "outcome": "timeout",
+      "gameSeconds": 151,
+      "finalRadius": 141
+    },
+    {
+      "index": 2,
+      "version": "v2.22",
+      "startedAt": "2026-11-30T14:37:13.040Z",
+      "outcome": "timeout",
+      "gameSeconds": 151,
+      "finalRadius": 142
+    },
+    {
+      "index": 3,
+      "version": "v2.13",
+      "startedAt": "2026-11-30T14:39:48.120Z",
+      "outcome": "timeout",
+      "gameSeconds": 151,
+      "finalRadius": 198
+    },
+    {
+      "index": 4,
+      "version": "v2.22",
+      "startedAt": "2026-11-30T14:42:21.618Z",
+      "outcome": "win",
+      "gameSeconds": 143,
+      "finalRadius": 191
+    },
+    {
+      "index": 5,
+      "version": "v2.13",
+      "startedAt": "2026-11-30T14:44:50.400Z",
+      "outcome": "win",
+      "gameSeconds": 140,
+      "finalRadius": 197
+    },
+    {
+      "index": 6,
+      "version": "v2.22",
+      "startedAt": "2026-11-30T14:47:14.954Z",
+      "outcome": "timeout",
+      "gameSeconds": 151,
+      "finalRadius": 188
+    },
+    {
+      "index": 7,
+      "version": "v2.13",
+      "startedAt": "2026-11-30T14:49:49.837Z",
+      "outcome": "win",
+      "gameSeconds": 134,
+      "finalRadius": 200
+    },
+    {
+      "index": 8,
+      "version": "v2.22",
+      "startedAt": "2026-11-30T14:52:07.990Z",
+      "outcome": "win",
+      "gameSeconds": 126,
+      "finalRadius": 200
+    },
+    {
+      "index": 9,
+      "version": "v2.13",
+      "startedAt": "2026-11-30T14:54:19.137Z",
+      "outcome": "timeout",
+      "gameSeconds": 151,
+      "finalRadius": 174
+    },
+    {
+      "index": 10,
+      "version": "v2.22",
+      "startedAt": "2026-11-30T14:56:53.353Z",
+      "outcome": "timeout",
+      "gameSeconds": 151,
+      "finalRadius": 195
+    },
+    {
+      "index": 11,
+      "version": "v2.13",
+      "startedAt": "2026-11-30T14:59:29.073Z",
+      "outcome": "win",
+      "gameSeconds": 143,
+      "finalRadius": 197
+    },
+    {
+      "index": 12,
+      "version": "v2.22",
+      "startedAt": "2026-11-30T15:01:56.466Z",
+      "outcome": "death",
+      "gameSeconds": 108,
+      "finalRadius": 159
+    },
+    {
+      "index": 13,
+      "version": "v2.13",
+      "startedAt": "2026-11-30T15:03:49.284Z",
+      "outcome": "timeout",
+      "gameSeconds": 151,
+      "finalRadius": 159
+    },
+    {
+      "index": 14,
+      "version": "v2.22",
+      "startedAt": "2026-11-30T15:06:24.039Z",
+      "outcome": "timeout",
+      "gameSeconds": 151,
+      "finalRadius": 160
+    },
+    {
+      "index": 15,
+      "version": "v2.13",
+      "startedAt": "2026-11-30T15:09:01.671Z",
+      "outcome": "win",
+      "gameSeconds": 92,
+      "finalRadius": 200
+    },
+    {
+      "index": 16,
+      "version": "v2.22",
+      "startedAt": "2026-11-30T15:10:41.402Z",
+      "outcome": "win",
+      "gameSeconds": 135,
+      "finalRadius": 176
+    },
+    {
+      "index": 17,
+      "version": "v2.13",
+      "startedAt": "2026-11-30T15:13:08.299Z",
+      "outcome": "win",
+      "gameSeconds": 142,
+      "finalRadius": 176
+    },
+    {
+      "index": 18,
+      "version": "v2.22",
+      "startedAt": "2026-11-30T15:15:37.150Z",
+      "outcome": "death",
+      "gameSeconds": 139,
+      "finalRadius": 179
+    },
+    {
+      "index": 19,
+      "version": "v2.13",
+      "startedAt": "2026-11-30T15:18:07.768Z",
+      "outcome": "timeout",
+      "gameSeconds": 151,
+      "finalRadius": 148
+    },
+    {
+      "index": 20,
+      "version": "v2.22",
+      "startedAt": "2026-11-30T15:20:46.882Z",
+      "outcome": "timeout",
+      "gameSeconds": 151,
+      "finalRadius": 147
+    },
+    {
+      "index": 21,
+      "version": "v2.13",
+      "startedAt": "2026-11-30T15:23:28.775Z",
+      "outcome": "timeout",
+      "gameSeconds": 151,
+      "finalRadius": 159
+    },
+    {
+      "index": 22,
+      "version": "v2.22",
+      "startedAt": "2026-11-30T15:26:06.611Z",
+      "outcome": "timeout",
+      "gameSeconds": 151,
+      "finalRadius": 195
+    },
+    {
+      "index": 23,
+      "version": "v2.13",
+      "startedAt": "2026-11-30T15:28:46.001Z",
+      "outcome": "win",
+      "gameSeconds": 118,
+      "finalRadius": 180
+    },
+    {
+      "index": 24,
+      "version": "v2.22",
+      "startedAt": "2026-11-30T15:30:48.556Z",
+      "outcome": "win",
+      "gameSeconds": 142,
+      "finalRadius": 193
+    },
+    {
+      "index": 25,
+      "version": "v2.13",
+      "startedAt": "2026-11-30T15:33:16.771Z",
+      "outcome": "timeout",
+      "gameSeconds": 151,
+      "finalRadius": 179
+    },
+    {
+      "index": 26,
+      "version": "v2.22",
+      "startedAt": "2026-11-30T15:35:52.449Z",
+      "outcome": "win",
+      "gameSeconds": 101,
+      "finalRadius": 187
+    },
+    {
+      "index": 27,
+      "version": "v2.13",
+      "startedAt": "2026-11-30T15:37:41.591Z",
+      "outcome": "timeout",
+      "gameSeconds": 151,
+      "finalRadius": 176
+    },
+    {
+      "index": 28,
+      "version": "v2.22",
+      "startedAt": "2026-11-30T15:40:16.436Z",
+      "outcome": "win",
+      "gameSeconds": 126,
+      "finalRadius": 198
+    },
+    {
+      "index": 29,
+      "version": "v2.13",
+      "startedAt": "2026-11-30T15:42:27.946Z",
+      "outcome": "win",
+      "gameSeconds": 135,
+      "finalRadius": 200
+    },
+    {
+      "index": 30,
+      "version": "v2.22",
+      "startedAt": "2026-11-30T15:44:47.564Z",
+      "outcome": "win",
+      "gameSeconds": 149,
+      "finalRadius": 186
+    },
+    {
+      "index": 31,
+      "version": "v2.13",
+      "startedAt": "2026-11-30T15:47:24.140Z",
+      "outcome": "win",
+      "gameSeconds": 131,
+      "finalRadius": 176
+    },
+    {
+      "index": 32,
+      "version": "v2.22",
+      "startedAt": "2026-11-30T15:49:39.577Z",
+      "outcome": "death",
+      "gameSeconds": 139,
+      "finalRadius": 184
+    },
+    {
+      "index": 33,
+      "version": "v2.13",
+      "startedAt": "2026-11-30T15:52:04.407Z",
+      "outcome": "timeout",
+      "gameSeconds": 151,
+      "finalRadius": 104
+    },
+    {
+      "index": 34,
+      "version": "v2.22",
+      "startedAt": "2026-11-30T15:54:38.900Z",
+      "outcome": "timeout",
+      "gameSeconds": 152,
+      "finalRadius": 152
+    },
+    {
+      "index": 35,
+      "version": "v2.13",
+      "startedAt": "2026-11-30T15:57:15.096Z",
+      "outcome": "timeout",
+      "gameSeconds": 151,
+      "finalRadius": 183
+    },
+    {
+      "index": 36,
+      "version": "v2.22",
+      "startedAt": "2026-11-30T15:59:49.123Z",
+      "outcome": "win",
+      "gameSeconds": 142,
+      "finalRadius": 193
+    },
+    {
+      "index": 37,
+      "version": "v2.13",
+      "startedAt": "2026-11-30T16:02:16.543Z",
+      "outcome": "win",
+      "gameSeconds": 91,
+      "finalRadius": 180
+    },
+    {
+      "index": 38,
+      "version": "v2.22",
+      "startedAt": "2026-11-30T16:03:51.633Z",
+      "outcome": "timeout",
+      "gameSeconds": 151,
+      "finalRadius": 195
+    },
+    {
+      "index": 39,
+      "version": "v2.13",
+      "startedAt": "2026-11-30T16:06:28.500Z",
+      "outcome": "timeout",
+      "gameSeconds": 151,
+      "finalRadius": 167
+    },
+    {
+      "index": 40,
+      "version": "v2.22",
+      "startedAt": "2026-11-30T16:09:04.725Z",
+      "outcome": "win",
+      "gameSeconds": 114,
+      "finalRadius": 188
+    },
+    {
+      "index": 41,
+      "version": "v2.13",
+      "startedAt": "2026-11-30T16:11:05.254Z",
+      "outcome": "timeout",
+      "gameSeconds": 151,
+      "finalRadius": 138
+    },
+    {
+      "index": 42,
+      "version": "v2.22",
+      "startedAt": "2026-11-30T16:13:41.233Z",
+      "outcome": "win",
+      "gameSeconds": 146,
+      "finalRadius": 200
+    },
+    {
+      "index": 43,
+      "version": "v2.13",
+      "startedAt": "2026-11-30T16:16:15.404Z",
+      "outcome": "win",
+      "gameSeconds": 98,
+      "finalRadius": 179
+    },
+    {
+      "index": 44,
+      "version": "v2.22",
+      "startedAt": "2026-11-30T16:17:58.841Z",
+      "outcome": "timeout",
+      "gameSeconds": 151,
+      "finalRadius": 200
+    },
+    {
+      "index": 45,
+      "version": "v2.13",
+      "startedAt": "2026-11-30T16:20:35.020Z",
+      "outcome": "timeout",
+      "gameSeconds": 151,
+      "finalRadius": 95
+    },
+    {
+      "index": 46,
+      "version": "v2.22",
+      "startedAt": "2026-11-30T16:23:09.583Z",
+      "outcome": "death",
+      "gameSeconds": 104,
+      "finalRadius": 164
+    },
+    {
+      "index": 47,
+      "version": "v2.13",
+      "startedAt": "2026-11-30T16:24:59.657Z",
+      "outcome": "win",
+      "gameSeconds": 100,
+      "finalRadius": 187
+    },
+    {
+      "index": 48,
+      "version": "v2.22",
+      "startedAt": "2026-11-30T16:26:43.478Z",
+      "outcome": "death",
+      "gameSeconds": 139,
+      "finalRadius": 137
+    },
+    {
+      "index": 49,
+      "version": "v2.13",
+      "startedAt": "2026-11-30T16:29:08.634Z",
+      "outcome": "timeout",
+      "gameSeconds": 151,
+      "finalRadius": 132
+    },
+    {
+      "index": 50,
+      "version": "v2.22",
+      "startedAt": "2026-11-30T16:31:43.270Z",
+      "outcome": "timeout",
+      "gameSeconds": 151,
+      "finalRadius": 185
+    },
+    {
+      "index": 51,
+      "version": "v2.13",
+      "startedAt": "2026-11-30T16:34:18.871Z",
+      "outcome": "win",
+      "gameSeconds": 143,
+      "finalRadius": 194
+    },
+    {
+      "index": 52,
+      "version": "v2.22",
+      "startedAt": "2026-11-30T16:36:46.668Z",
+      "outcome": "timeout",
+      "gameSeconds": 151,
+      "finalRadius": 124
+    },
+    {
+      "index": 53,
+      "version": "v2.13",
+      "startedAt": "2026-11-30T16:39:22.595Z",
+      "outcome": "win",
+      "gameSeconds": 127,
+      "finalRadius": 200
+    },
+    {
+      "index": 54,
+      "version": "v2.22",
+      "startedAt": "2026-11-30T16:41:35.304Z",
+      "outcome": "win",
+      "gameSeconds": 149,
+      "finalRadius": 197
+    },
+    {
+      "index": 55,
+      "version": "v2.13",
+      "startedAt": "2026-11-30T16:44:11.469Z",
+      "outcome": "win",
+      "gameSeconds": 135,
+      "finalRadius": 190
+    },
+    {
+      "index": 56,
+      "version": "v2.22",
+      "startedAt": "2026-11-30T16:46:30.998Z",
+      "outcome": "win",
+      "gameSeconds": 148,
+      "finalRadius": 188
+    },
+    {
+      "index": 57,
+      "version": "v2.13",
+      "startedAt": "2026-11-30T16:49:06.913Z",
+      "outcome": "timeout",
+      "gameSeconds": 151,
+      "finalRadius": 142
+    },
+    {
+      "index": 58,
+      "version": "v2.22",
+      "startedAt": "2026-11-30T16:51:41.576Z",
+      "outcome": "death",
+      "gameSeconds": 64,
+      "finalRadius": 80
+    },
+    {
+      "index": 59,
+      "version": "v2.13",
+      "startedAt": "2026-11-30T16:52:50.684Z",
+      "outcome": "win",
+      "gameSeconds": 142,
+      "finalRadius": 198
+    },
+    {
+      "index": 60,
+      "version": "v2.22",
+      "startedAt": "2026-11-30T16:55:17.617Z",
+      "outcome": "timeout",
+      "gameSeconds": 151,
+      "finalRadius": 169
+    }
+  ],
+  "limitations": [
+    "simulated desktop in a cloud workspace; not real hardware",
+    "randomness not seeded",
+    "mobile skipped per SPEC (not passed)",
+    "per-game raw rows kept privately; GitHub gets per-game outcome rows without pixels"
+  ],
+  "runDate": "2026-11-30T14:34Z..2026-12-01 (UTC)",
+  "verdict": "not passed: v2.13 15/30 (meets >=15) but v2.22 12/30 (below 15); SPEC v1.2 requires both",
+  "independentVerification_status": "pending (Codex)"
+}
