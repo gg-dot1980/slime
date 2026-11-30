@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "status": "frozen_not_run",
+  "kind": "live",
+  "repo": "gg-dot1980/slime",
+  "protocolBranch": "test/ocr-test",
+  "testedBranch": "ocr",
+  "testedCommit": "79c5197b0fd89a242d0f12510aa673ce5954d90a",
+  "strategyVersion": "claude-55",
+  "strategyValue": "claude-55",
+  "sourceHashes": {
+    "src/ocr-claude.html (git blob)": "6fd7faf1456703bc1287d44efbcb53bd69e338d7",
+    "src/ocr-claude.html (sha256)": "cf5bab54e877e858107dfab98f5adc8bc23e16734660f26fdd9bb4330c2e8fe3",
+    "src/game-v2.13.html (sha256)": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97",
+    "src/game.html v2.22 (sha256)": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14",
+    "scripts/ocr-claude-batch.mjs (sha256)": "97eeb83a89067f13ca19f43488744e2f55d5287f2f293839575fbb15e93f9b38"
+  },
+  "environment": {
+    "os": "Linux 6.18 (Anthropic cloud workspace, headless)",
+    "device": "virtual",
+    "browser": "Google Chrome for Testing 153.0.8010.12 (Playwright 1.63.0, channel chrome)",
+    "runtime": "Node v22.23.5",
+    "viewport": "window 2560x1440 CSS px (OCR_GEOMETRY=qhd); game canvas as set by the batch script's QHD geometry",
+    "dpr": 1,
+    "input": "keyboard (controller-generated key events)",
+    "physicalOrSimulated": "simulated desktop",
+    "server": "npm run dev (scripts/preview.mjs) on localhost:4173, production score APIs disabled"
+  },
+  "commands": [
+    "git checkout 79c5197 (ocr)",
+    "npm ci",
+    "npm run build",
+    "npm run dev &",
+    "OCR_GEOMETRY=qhd STRATEGY=claude-55 OBSERVE=1 PLAYWRIGHT_DIR=<playwright dir> node scripts/ocr-claude-batch.mjs http://localhost:4173/ocr-gui-design/claude/ <private out>.jsonl v2.13,v2.22 30 ocr4-claude55"
+  ],
+  "protocol": {
+    "id": "ocr4-claude55-acceptance",
+    "versions": [
+      "v2.13",
+      "v2.22"
+    ],
+    "versionsOutOfScope": {
+      "v2.20": "user decision 2026-11-30",
+      "v2.21": "user decision 2026-11-30"
+    },
+    "plannedStarts": {
+      "v2.13": 30,
+      "v2.22": 30
+    },
+    "order": "alternating v2.13, v2.22, ... (batch index 1..60)",
+    "seed": null,
+    "seedStatus": "unknown (game uses Math.random; not controlled)",
+    "timingSource": "in-game elapsed time from the game's own state, cross-checked with the visible result screen; HUD timer counts down from 05:00",
+    "deadlineSeconds": 150,
+    "winRule": "visible success result screen with game time <= 150 s",
+    "failures": "death, cutoff at 150 game seconds (timeout) are valid failures",
+    "passCriterion": "each version separately: wins within 150 s >= 15 of 30 valid games",
+    "retryPolicy": "infrastructure errors (page crash, tool error, controller-stop misclassification, unknown) are excluded from the denominator and rerun at the end of the batch for that version, at most 3 per version; more than 3 voids the whole batch; original records kept",
+    "denominatorPolicy": "30 valid completed games per version (wins + deaths + timeouts)",
+    "observer": "OBSERVE=1 logs game state for the record only; the controller reads pixels only",
+    "independentVerification": "Codex re-checks from the same commit: commands, hashes, per-game rows and counts, optional partial rerun"
+  },
+  "counts": null,
+  "runs": [],
+  "limitations": [
+    "simulated desktop in a cloud workspace; not real hardware",
+    "randomness not seeded",
+    "mobile skipped per SPEC (not passed)",
+    "per-game raw rows kept privately; GitHub gets per-game outcome rows without pixels"
+  ]
+}

@@ -1,5 +1,9 @@
 # Slime OCR 測試交接索引
 
+## ocr4-claude55-acceptance — OCR4 正式驗收批次（流程已凍結，尚未執行）
+
+[逐版入口](repro/ocr4-claude55-acceptance/README.md) · [凍結流程](repro/ocr4-claude55-acceptance/protocol.json)。2026-11-30 依使用者決定（[SPEC v1.2](SPEC.md)）：claude-55（`ocr` @ 79c5197），v2.13、v2.22 各 30 局，150 秒內過關 ≥15 局；中止批末補跑，每版最多 3 局；Codex 獨立核對。結果另以新 commit 追加。
+
 ## contour-path-1 — 固定跨幀輪廓回放，未形成候選
 
 [逐版入口](repro/contour-path-1/README.md) · [完整無影像數值](repro/contour-path-1/result-noimages.json)。3局既有片段12圖、43配對檢查，31未匹配／6未知／6暫定；0個三幀大型逼近警示。PNG解碼12/12獨立雜湊核對、程式重跑數值一致。無策略改動、新增實跑0局；保留裁切及成功接觸反例。`/ocr-test` 分開標示實際辨識test-033／規劃test-026與最新未採用實驗；線上驗證狀態另見逐版 publication.json。影像僅本機，公開checkout需本機依賴才可像素重播。
