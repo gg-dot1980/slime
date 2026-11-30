@@ -5,10 +5,10 @@
     "branch": "ocr-claude",
     "commit": "80b1f7922aef468cfa131da23d22f87dc104d280"
   },
-  "scope": "Claude 1–51 的公開 OCR 控制器分批彙總、8 個成對比較，以及另列的測試工具與觀察器彙總。每組結果屬於一個批次與一個遊戲版本。 檔案的範圍為 claude-*、phase* 及直接使用 Claude 決策的 hybrid-1；R 系列與其他前代計畫另行記錄。",
+  "scope": "Claude 1–52 的公開 OCR 控制器分批彙總、8 個成對比較，以及另列的測試工具與觀察器彙總。每組結果屬於一個批次與一個遊戲版本。 檔案的範圍為 claude-*、phase* 及直接使用 Claude 決策的 hybrid-1；R 系列與其他前代計畫另行記錄。",
   "inventory": {
-    "naturalBatches": 54,
-    "naturalStrategyVersionGroups": 193,
+    "naturalBatches": 55,
+    "naturalStrategyVersionGroups": 196,
     "controllerDiagnosticGroups": 2,
     "proxyBatches": 15,
     "proxyGroups": 157,
@@ -3790,6 +3790,60 @@
           ]
         }
       ]
+    },
+    {
+      "batch": "claude-52-mobile",
+      "condition": "natural_mobile_and_iphone_exploration",
+      "sourceId": "claude-52/exploration.json",
+      "conditionsSourceId": "claude-52/freeze.json",
+      "reportSourceId": "claude-52/README.md",
+      "groups": [
+        {
+          "group": "mobile-joystick",
+          "strategy": "claude-52",
+          "byVersion": [
+            {
+              "version": "v2.13",
+              "games": 4,
+              "valid": 4,
+              "excluded": 0,
+              "publishedWin150": 0,
+              "confirmedGameTimeWin150": 0,
+              "deaths": 0,
+              "sizeMedian": 67.5,
+              "npcEatsMedian": 3.0
+            },
+            {
+              "version": "v2.22",
+              "games": 4,
+              "valid": 4,
+              "excluded": 0,
+              "publishedWin150": 0,
+              "confirmedGameTimeWin150": 0,
+              "deaths": 0,
+              "sizeMedian": 73.5,
+              "npcEatsMedian": 4.0
+            }
+          ]
+        },
+        {
+          "group": "iphone-joystick",
+          "strategy": "claude-52",
+          "byVersion": [
+            {
+              "version": "v2.22",
+              "games": 12,
+              "valid": 12,
+              "excluded": 0,
+              "publishedWin150": 0,
+              "confirmedGameTimeWin150": 0,
+              "deaths": 4,
+              "sizeMedian": 78.5,
+              "npcEatsMedian": 4.0
+            }
+          ]
+        }
+      ]
     }
   ],
   "diagnosticController": [
@@ -6817,6 +6871,18 @@
     },
     "claude-51/README.md": {
       "path": "docs/ocr/repro/claude-51/README.md",
+      "branch": "ocr"
+    },
+    "claude-52/exploration.json": {
+      "path": "docs/ocr/repro/claude-52/exploration.json",
+      "branch": "ocr"
+    },
+    "claude-52/freeze.json": {
+      "path": "docs/ocr/repro/claude-52/freeze.json",
+      "branch": "ocr"
+    },
+    "claude-52/README.md": {
+      "path": "docs/ocr/repro/claude-52/README.md",
       "branch": "ocr"
     }
   }
