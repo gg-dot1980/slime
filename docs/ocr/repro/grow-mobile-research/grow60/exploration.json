@@ -2,6 +2,9 @@
   "schema": 1,
   "candidate": "grow60",
   "candidateSha256": "f34ff3a277a3b058a6bba0d4f2421b9a91629e290cbb3254c311005fd3be90a7",
+  "freezeCommit": "b2a4578d7aba9ee2c0d2d112c4e477e8f5abb10c",
+  "phase": "explore",
+  "status": "closed",
   "lane": "mobile-joystick-research",
   "geometry": {
     "viewport": [
@@ -20,22 +23,67 @@
     "targetSize": 200,
     "successfulSettlementRequired": true
   },
-  "status": "frozen-not-started",
+  "ledgerSha256": "4484b39ccfbc80e8595e3f2a66da0d2d52b8a7458b235afc05bec21b9efc7c41",
   "editions": {
     "v2.13": {
       "planned": 4,
-      "starts": 0,
-      "validCompleted": 0,
+      "slotsOccupied": 4,
+      "starts": 4,
+      "validCompleted": 4,
       "wins": 0,
-      "winRate": null
+      "denominator": 4,
+      "winRatePercent": 0,
+      "outcomes": {
+        "abort": 0,
+        "deadline": 4,
+        "death": 0,
+        "game-timeout": 0,
+        "late-win": 0,
+        "unknown": 0,
+        "win": 0
+      },
+      "lastVisibleSizeMedian": 91,
+      "observedSizes": 4,
+      "verifiedTouch": 4,
+      "verifiedRelease": 4,
+      "anglesSelected": {
+        "localIntercept": 11,
+        "sameScout": 220
+      },
+      "gamesWithAngleSelected": 4,
+      "analogCommands": 144
     },
     "v2.22": {
       "planned": 4,
-      "starts": 0,
-      "validCompleted": 0,
+      "slotsOccupied": 4,
+      "starts": 4,
+      "validCompleted": 4,
       "wins": 0,
-      "winRate": null
+      "denominator": 4,
+      "winRatePercent": 0,
+      "outcomes": {
+        "abort": 0,
+        "deadline": 2,
+        "death": 2,
+        "game-timeout": 0,
+        "late-win": 0,
+        "unknown": 0,
+        "win": 0
+      },
+      "lastVisibleSizeMedian": 84,
+      "observedSizes": 4,
+      "verifiedTouch": 4,
+      "verifiedRelease": 4,
+      "anglesSelected": {
+        "localIntercept": 0,
+        "sameScout": 121
+      },
+      "gamesWithAngleSelected": 4,
+      "analogCommands": 68
     }
   },
-  "independentConfirmationOpened": false
+  "gatePassed": false,
+  "independentConfirmationOpened": false,
+  "decision": "close-exploration-without-adopting-angle-refinement",
+  "nextHypothesis": "Measure short relative motion of uniquely matched strong minimap dots before granting a scouting preference. Test actual entry, edible classification and HUD-confirmed capture with threat, misidentification and food counterexamples."
 }

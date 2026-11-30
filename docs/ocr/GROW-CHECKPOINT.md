@@ -7,7 +7,7 @@
 | 研究分支 | `feat/grow-evaluation-20261125` |
 | 已核對來源提交 | Grow55 策略來源 `f471ad478cea50a27119c97f68bf83b405dc53f5`，HTML Git blob `03b4cd98ce1b581d62efaa602a71d909ba91b2cb`。 |
 | 候選／凍結來源 | Grow55（父版 Grow54），HTML SHA-256 `089f8b8e1dad3b1a7696c5b941d3783154c1b680c2f53eeaf3c114024b4327a4`；凍結提交 `75c2d3ebb4b768116c571cee3a1ac69f69bbb5a3`。[凍結條件](repro/grow-55-public/freeze.json)。 |
-| 手機研究候選 | Grow60 僅用於手機研究，檢查八向之間的半格角度，HTML SHA-256 `f34ff3a277a3b058a6bba0d4f2421b9a91629e290cbb3254c311005fd3be90a7`。[凍結策略](repro/grow-mobile-research/grow60/freeze.json) · [探索狀態](repro/grow-mobile-research/grow60/exploration.json)。 |
+| 手機研究候選 | Grow60 僅用於手機研究，檢查八向之間的半格角度，HTML SHA-256 `f34ff3a277a3b058a6bba0d4f2421b9a91629e290cbb3254c311005fd3be90a7`。[凍結策略](repro/grow-mobile-research/grow60/freeze.json) · [封帳彙總](repro/grow-mobile-research/grow60/exploration.json)。 |
 | 桌機環境 | QHD，視窗 2560×1440、原畫布 2250×1308、DPR 1；不混用其他幾何。 |
 | 模擬手機搖桿 | Grow55 最新部署策略已完成固定 4+4：v2.13 0/4（4 截止）；v2.22 0/4（4 截止）；8/8 有效、0 中止、0 未知。外窗 402×753、畫布 384×467、DPR 1；手機組不混入桌機驗收。 |
 | 離線固定回歸 | Grow55 回放 1,077 個快照，1,076 個精確重現基準路徑／模式；兩個 Grow54 死亡尾端共 8 個合格決策、6 個改路，6/6 均改善立即間隙，沒有降低預測收益或新增牆邊卡住；相反例未觸發。僅供開發，不算自然局。 |
@@ -36,7 +36,8 @@
 | Grow59 具名 NPC 追擊實現 | 同一凍結 v2.13 診斷 1,155／1,155 次決策重現。兩段成功捕食合計 12／12 個獵物可見影格均有最低安全追擊路線且全選中；兩段未捕食共 20 幀，大型截邊 NPC 出現 19／20 幀。只有 3／20 幀仍有最低安全追擊路線，3／3 全選中；其餘 17／20 無合格朝向路線。截止樣本 1 幀另列。未見安全路徑存在時提早放棄，不改追擊。[彙總](repro/grow-mobile-research/grow59-pursuit-realization/README.md)。 |
 | Grow59 截邊危險幾何 | 兩段未捕食畫面保留 3 條顏色穩定的相鄰截邊身體軌跡；2 條有後續露出面積增加且弧線擬合誤差合格。比較幀的凍結上界為 143.0、200.0，較完整可見弧線估計半徑為 144.824、284.877；0／2 顯示凍結上界比估計半徑大至少 8%。另 1 條顏色中斷後只退場，列未知。無身體完整入場，不縮小現保護。[彙總](repro/grow-mobile-research/grow59-clipped-hazard-geometry/README.md)。 |
 | Grow60 玩家與 Claude 對照 | 兩局玩家影片可配對的白點吞食追擊 9 次均持續加速；Claude-52 延長鎖定後 v2.22 手機 0/4、較大 iPhone 畫布 0/12，普通食物收益下降。Grow60 用原 384×467 畫布測半格轉向，回放 1,790 幀有 68 幀改善同白點接近、1 幀預測提前攔截，並保存原補食和安全條件。[驗證](repro/grow-mobile-research/grow60/validation.json)。 |
-| 唯一下一步 | 用同一凍結 Grow60 和原生搖桿完成已登記的手機自然探索 v2.13、v2.22 各 4 局，先核對私人帳本與執行程序。兩版各有 4 個有效結果且各至少 2 勝才開 12+12 確認。 |
+| Grow60 手機探索 | v2.13 0/4（4 截止，終場體型中位 91），v2.22 0/4（2 死亡、2 截止，中位 84）。8/8 有效，觸控與釋放完整，無中止、未知。v2.13 改角 220 次追同一白點、11 次提前攔截；v2.22 121 次均為白點。探索封帳，獨立確認未開局。[結果](repro/grow-mobile-research/grow60/exploration.json)。 |
+| 唯一下一步 | 量測可連續辨認的強白點相對移動，檢查它是否在靠近可安全攔截的路線，而非只縮短當前畫面距離。先查既有手機相鄰畫面，有缺口再對同一凍結 Grow60 取一段固定名額的 v2.22 私人診斷。以白點入主畫面、確定可食、HUD 吞食為結果，保留失配、威脅與可沿路補食的反例。 |
 | 手機診斷依據 | Grow55 手機 8/8 截止，體型 86–116。另取 v2.13 一局 55 秒診斷，後段體型 37 時有 245/336 次決策無目標。在同局 32 張畫面重現原決策，Grow56 有 4 張從無目標改為偵察，保留 7 次食物、3 次被原策略判為 NPC 的目標與 4 次強白點選擇（3 次 NPC 分類中有 2 次是玩家輪廓）；這些數字是畫面次數。v2.22 的離線結果使用同一批 v2.13 畫面。參見[回放彙總](repro/grow-mobile-research/grow56/public-validation.json)。 |
 
 來源：[Grow55 自然結果](repro/grow-55-public/results/README.md) · [Grow55 彙總](repro/grow-55-public/results/aggregates.json) · [Grow55 回放摘要](repro/grow-55-public/validation/replay-summary.json) · [Grow55 說明](repro/grow-55-public/README.md) · [Grow55 凍結條件](repro/grow-55-public/freeze.json) · [Grow51 手機與自然結果](repro/grow-51-public/results/README.md) · [精簡續跑流程](GROW-WORKFLOW.md)。
