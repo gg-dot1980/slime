@@ -1,0 +1,20 @@
+{
+  "candidate": "claude-55",
+  "strategyValue": "claude-55",
+  "sourceCommit": "16bc22681028fd6f4561a57abccf774f51351cca",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "cf5bab54e877e858107dfab98f5adc8bc23e16734660f26fdd9bb4330c2e8fe3",
+  "sourceGitBlob": "6fd7faf1456703bc1287d44efbcb53bd69e338d7",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "frozenAt": "2026-11-30 (Asia/Taipei)",
+  "tickMs": 100,
+  "workflow": "v2 (v2.22-only change)",
+  "v2.13": "lateMeal13 changes only the v2.13 path (planGrow23); the v2.22 path equals claude-49 (screen 8/12, confirmation 6/12)",
+  "base": "claude-49",
+  "testPlan": "mirror of workflow v2 for a v2.13-only change: QHD v2.13 screen 12 (>=6/12), mobile 4+4; if passed, independent QHD v2.13 confirmation 12 (>=6/12), reusing claude-49's v2.22 confirmation",
+  "basis": "claude-49 v2.13 confirmation: 0 deaths, 5 cutoffs at 123-182"
+}
