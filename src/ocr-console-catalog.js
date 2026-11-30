@@ -698,7 +698,7 @@
       version: "Claude50",
       label: "Claude50 · 手機小視野提早追白點",
       title: "手機小視野提早追白點",
-      description: "claude-49 加上畫面寬度 <700px 時，從開局就套用後期的小地圖白點偵察，體型 50 後食物價值減半；桌機路徑同 claude-49。",
+      description: "claude-49 加上 v2.22 畫面寬度 <700px 時，從開局就套用後期的小地圖白點偵察，體型 50 後食物價值減半；桌機與 v2.13 路徑同 claude-49。",
       url: blob("ocr", "docs/ocr/repro/claude-50/README.md"),
       sourceUrl: blob("ae99cf0e862aec4190b60cd7bb5a3298c1e7f6b9", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-50"),
