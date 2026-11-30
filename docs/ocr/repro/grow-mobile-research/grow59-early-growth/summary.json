@@ -1,0 +1,134 @@
+{
+  "groups": [
+    {
+      "cohort": "grow56-v213",
+      "frames": 347,
+      "sourceSha256": "180a244d01a0467c83e12344665db71ae85cd2fc3b9d82cd024ae7bd27064bbf",
+      "unselectedReportedEdible": {
+        "player_outline": 18,
+        "obscured_label": 1,
+        "ordinary_food": 1
+      },
+      "pixelScreen": {
+        "frames": 347,
+        "flaggedFrames": 8,
+        "unselectedFlaggedFrames": 0,
+        "flaggedBodies": 8,
+        "matchedSelectedBodies": 8,
+        "unmatchedBodyFrames": 0
+      },
+      "inBandPositiveControlsMatched": 2
+    },
+    {
+      "cohort": "grow56-v222",
+      "frames": 391,
+      "sourceSha256": "b556d5cd375811421f1f9094e5f0cc6b66386f29894a1f44adaa57412043a79e",
+      "unselectedReportedEdible": {
+        "player_outline": 20,
+        "ordinary_food": 3
+      },
+      "pixelScreen": {
+        "frames": 391,
+        "flaggedFrames": 8,
+        "unselectedFlaggedFrames": 0,
+        "flaggedBodies": 8,
+        "matchedSelectedBodies": 8,
+        "unmatchedBodyFrames": 0
+      },
+      "inBandPositiveControlsMatched": 1
+    },
+    {
+      "cohort": "grow57-v222",
+      "frames": 951,
+      "sourceSha256": "ba41a35bbe90deb5f55408573d2f400f50f0ca61994ff9c429507171b37552ac",
+      "unselectedReportedEdible": {
+        "obscured_label": 1,
+        "ordinary_food": 2
+      },
+      "pixelScreen": {
+        "frames": 951,
+        "flaggedFrames": 8,
+        "unselectedFlaggedFrames": 0,
+        "flaggedBodies": 8,
+        "matchedSelectedBodies": 8,
+        "unmatchedBodyFrames": 0
+      },
+      "inBandPositiveControlsMatched": 1
+    }
+  ],
+  "cases": [
+    {
+      "cohort": "grow56-v213",
+      "hudBefore": 68,
+      "hudAfter": 70,
+      "strictlyInBand": true,
+      "framesAvailable": 15,
+      "windowMs": 1404,
+      "firstBorderToReadyMs": 200,
+      "firstMatchedSelectionBeforeToastMs": 504,
+      "matchedSelectionOnFirstConfirmedFrame": true,
+      "confirmedToBiteFrames": 5,
+      "matchedSelections": 5
+    },
+    {
+      "cohort": "grow56-v213",
+      "hudBefore": 78,
+      "hudAfter": 79,
+      "strictlyInBand": true,
+      "framesAvailable": 20,
+      "windowMs": 1900,
+      "firstBorderToReadyMs": 99,
+      "firstMatchedSelectionBeforeToastMs": 500,
+      "matchedSelectionOnFirstConfirmedFrame": true,
+      "confirmedToBiteFrames": 5,
+      "matchedSelections": 5
+    },
+    {
+      "cohort": "grow56-v222",
+      "hudBefore": 54,
+      "hudAfter": 57,
+      "strictlyInBand": true,
+      "framesAvailable": 20,
+      "windowMs": 1904,
+      "firstBorderToReadyMs": 299,
+      "firstMatchedSelectionBeforeToastMs": 905,
+      "matchedSelectionOnFirstConfirmedFrame": true,
+      "confirmedToBiteFrames": 9,
+      "matchedSelections": 9
+    },
+    {
+      "cohort": "grow57-v222",
+      "hudBefore": 48,
+      "hudAfter": 50,
+      "strictlyInBand": false,
+      "framesAvailable": 20,
+      "windowMs": 1928,
+      "firstBorderToReadyMs": 195,
+      "firstMatchedSelectionBeforeToastMs": 606,
+      "matchedSelectionOnFirstConfirmedFrame": true,
+      "confirmedToBiteFrames": 6,
+      "matchedSelections": 6
+    },
+    {
+      "cohort": "grow57-v222",
+      "hudBefore": 60,
+      "hudAfter": 64,
+      "strictlyInBand": true,
+      "framesAvailable": 20,
+      "windowMs": 1903,
+      "firstBorderToReadyMs": 302,
+      "firstMatchedSelectionBeforeToastMs": 998,
+      "matchedSelectionOnFirstConfirmedFrame": true,
+      "confirmedToBiteFrames": 10,
+      "matchedSelections": 9
+    }
+  ],
+  "inBandBites": 4,
+  "firstConfirmedSelected": 4,
+  "medianFirstSelectionBeforeToastMs": 704,
+  "formalNewStarts": 0,
+  "formalExploration": {
+    "v213": "0/4",
+    "v222": "0/4"
+  }
+}

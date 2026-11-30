@@ -30,7 +30,8 @@
 | Grow59 底緣入場 | 635/635 次離線重現。下緣近區具名角色共 4 幀、1 段，先觸底緣，完整色塊露出 1 幀，再觸右緣 2 幀。以完整幀上界試算，完整幀 0 條維持原安全指標的朝向路徑，右緣後兩幀各 2 條，中心敏感度測試亦保留。[診斷](repro/grow-mobile-research/grow59/multi-prey-diagnostic.md)。 |
 | Grow59 行動視野對照 | v2.22 獨立診斷 1 開始、1 完成，150 秒體型 75。原生 402×618 與中心裁切 384×467 同影格 659 對，兩側均 0 次嚴格可食辨識。體型 80–110 為 0 個樣本。合成及真實正反例預檢通過。正式分母不變。[診斷與重現](repro/grow-mobile-research/grow59-viewport-diagnostic/README.md)。 |
 | Grow59 右緣身分接續原型 | 四組既有紀錄共 4,332 次決策，477 張符合預篩的原畫面。僅 1 次遭遇成功跨到裁切，共 2 幀。兩幀在保守界與原決策安全指標下均為 0 條追擊路線，原型未凍結。正式探索分母不變。[程式與結果](repro/grow-mobile-research/grow59-edge-continuity/README.md)。 |
-| 唯一下一步 | 用既有 384×467 手機診斷的體型 50–79 連續畫面，以可見吞食提示和 HUD 核對 NPC 接觸前 2 秒。先分辨可食 NPC 已入畫卻沒被辨認、已辨認但路徑未選，以及無可確認獵物三類。以相近體型的玩家影片作對照，待樣本支持再選一項提高早段成長率的修改。 |
+| 手機早段吞食回放 | 三局既有 384×467 診斷的體型 50–79 共 1,689 張原圖。4 次期內吞食、1 次體型 48→50 邊界吞食，5 次均於首張可確認影格選中同一 NPC。獨立像素篩查命中 24 幀且全部配對原選目標；46 幀「有可食判定未追」複核為 38 外框、6 普通食物、2 遮擋標籤。正式分母無新增。[分析與重現](repro/grow-mobile-research/grow59-early-growth/README.md)。 |
+| 唯一下一步 | 用既有 384×467 早段畫面驗證安全探索的區域重複率。以可見小地圖位置與鏡頭位移估算過去數秒已掃過的區域，配對體型、威脅距離及牆面，比較新覆蓋與後續首次入畫的可確認獵物。如果無法分辨機會差異，保留未知。只在證據支持時才試避開重掃的改動。 |
 | 手機診斷依據 | Grow55 手機 8/8 截止，體型 86–116。另取 v2.13 一局 55 秒診斷，後段體型 37 時有 245/336 次決策無目標。在同局 32 張畫面重現原決策，Grow56 有 4 張從無目標改為偵察，保留 7 次食物、3 次被原策略判為 NPC 的目標與 4 次強白點選擇（3 次 NPC 分類中有 2 次是玩家輪廓）；這些數字是畫面次數。v2.22 的離線結果使用同一批 v2.13 畫面。參見[回放彙總](repro/grow-mobile-research/grow56/public-validation.json)。 |
 
 來源：[Grow55 自然結果](repro/grow-55-public/results/README.md) · [Grow55 彙總](repro/grow-55-public/results/aggregates.json) · [Grow55 回放摘要](repro/grow-55-public/validation/replay-summary.json) · [Grow55 說明](repro/grow-55-public/README.md) · [Grow55 凍結條件](repro/grow-55-public/freeze.json) · [Grow51 手機與自然結果](repro/grow-51-public/results/README.md) · [精簡續跑流程](GROW-WORKFLOW.md)。
