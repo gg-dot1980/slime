@@ -17,9 +17,14 @@ const browser=await chromium.launch({channel:'chrome',headless:true});
 // OCR_GEOMETRY=mobile: the Grow mobile joystick cohort (d283cb8): portrait window 402×753, touch, DPR 1, native
 // 384×467 canvas. The controller's key output is captured by scripts/ocr-claude-touch-bridge.js inside the game frame
 // and replayed as trusted CDP touches: one contact on the visible joystick, a second on the boost button.
-const MOBILE=process.env.OCR_GEOMETRY==='mobile';
-const QHD=process.env.OCR_GEOMETRY==='qhd',VIEWPORT=QHD?{width:2560,height:1440}:MOBILE?{width:402,height:753}:{width:2000,height:1163};
-const applyGeometry=async page=>{if(!QHD)return null;await page.evaluate(()=>{const g=document.getElementById('game');document.documentElement.style.setProperty('--view-scale',2250/g.parentElement.clientWidth);});await page.waitForTimeout(700);
+// OCR_GEOMETRY=iphone (added 2026-11-30 with the user's approval): same touch bridge as mobile, but the game iframe is set to
+// 402×618 CSS px, the game view of the players' iPhone recordings (iOS Safari, /record). Window 420×900 so the iframe fits; DPR 1.
+const IPHONE=process.env.OCR_GEOMETRY==='iphone';
+const MOBILE=process.env.OCR_GEOMETRY==='mobile'||IPHONE;
+const QHD=process.env.OCR_GEOMETRY==='qhd',VIEWPORT=QHD?{width:2560,height:1440}:IPHONE?{width:420,height:900}:MOBILE?{width:402,height:753}:{width:2000,height:1163};
+const applyGeometry=async page=>{if(IPHONE){await page.evaluate(()=>{const g=document.getElementById('game');Object.assign(g.style,{width:'402px',height:'618px',maxWidth:'none',aspectRatio:'auto'});});await page.waitForTimeout(700);
+  const f=await (await page.$('#game')).contentFrame();return f.evaluate(()=>{const c=document.querySelector('canvas').getBoundingClientRect();return [Math.round(c.width),Math.round(c.height)];});}
+ if(!QHD)return null;await page.evaluate(()=>{const g=document.getElementById('game');document.documentElement.style.setProperty('--view-scale',2250/g.parentElement.clientWidth);});await page.waitForTimeout(700);
  const f=await (await page.$('#game')).contentFrame();return f.evaluate(()=>{const c=document.querySelector('canvas').getBoundingClientRect();return [Math.round(c.width),Math.round(c.height)];});};
 const ctx=await browser.newContext({viewport:VIEWPORT,deviceScaleFactor:1,hasTouch:MOBILE});
 const {fileURLToPath}=await import('node:url');

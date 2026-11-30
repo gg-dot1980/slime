@@ -7,8 +7,8 @@
   },
   "scope": "Claude 1–51 的公開 OCR 控制器分批彙總、8 個成對比較，以及另列的測試工具與觀察器彙總。每組結果屬於一個批次與一個遊戲版本。 檔案的範圍為 claude-*、phase* 及直接使用 Claude 決策的 hybrid-1；R 系列與其他前代計畫另行記錄。",
   "inventory": {
-    "naturalBatches": 53,
-    "naturalStrategyVersionGroups": 191,
+    "naturalBatches": 54,
+    "naturalStrategyVersionGroups": 193,
     "controllerDiagnosticGroups": 2,
     "proxyBatches": 15,
     "proxyGroups": 157,
@@ -3753,6 +3753,43 @@
         }
       ],
       "note": "plus 1 diagnostic mobile v2.22 game (death at 127 s, size 78) reported in the README, not part of the cohort"
+    },
+    {
+      "batch": "claude-49-iphone",
+      "condition": "natural_iphone_402x618_exploration",
+      "sourceId": "claude-49/exploration.json",
+      "conditionsSourceId": "claude-49/freeze.json",
+      "reportSourceId": "claude-49/README.md",
+      "groups": [
+        {
+          "group": "iphone-joystick",
+          "strategy": "claude-49",
+          "byVersion": [
+            {
+              "version": "v2.13",
+              "games": 4,
+              "valid": 4,
+              "excluded": 0,
+              "publishedWin150": 0,
+              "confirmedGameTimeWin150": 0,
+              "deaths": 0,
+              "sizeMedian": 104.0,
+              "npcEatsMedian": 8.5
+            },
+            {
+              "version": "v2.22",
+              "games": 12,
+              "valid": 12,
+              "excluded": 0,
+              "publishedWin150": 0,
+              "confirmedGameTimeWin150": 0,
+              "deaths": 3,
+              "sizeMedian": 100.0,
+              "npcEatsMedian": 2.5
+            }
+          ]
+        }
+      ]
     }
   ],
   "diagnosticController": [
