@@ -1,0 +1,187 @@
+{
+  "candidate": "claude-53",
+  "freeze": "freeze.json",
+  "stage": "mobile 4+4 + iPhone 8+8 (desktop paths equal claude-49)",
+  "groups": {
+    "mobile-joystick": [
+      {
+        "version": "v2.13",
+        "planned": 4,
+        "started": 4,
+        "valid": 4,
+        "win150": 0,
+        "deaths": 1,
+        "cutoff150": 3,
+        "aborted": 0,
+        "unknown": 0,
+        "sizes": [
+          71,
+          90,
+          78,
+          59
+        ],
+        "sizeMedian": 74.5,
+        "winSeconds": [],
+        "canvas": [
+          384,
+          467
+        ],
+        "observer": {
+          "npcEatsMedian": 1.5,
+          "foodGainMedian": 48.0,
+          "npcGainMedian": 2.8,
+          "killerRatios": [
+            2.23
+          ],
+          "killerStates": [
+            {
+              "chase": false,
+              "hunt": true,
+              "sprint": false,
+              "inView": true
+            }
+          ]
+        }
+      },
+      {
+        "version": "v2.22",
+        "planned": 4,
+        "started": 4,
+        "valid": 4,
+        "win150": 0,
+        "deaths": 0,
+        "cutoff150": 4,
+        "aborted": 0,
+        "unknown": 0,
+        "sizes": [
+          84,
+          98,
+          102,
+          94
+        ],
+        "sizeMedian": 96.0,
+        "winSeconds": [],
+        "canvas": [
+          384,
+          467
+        ],
+        "observer": {
+          "npcEatsMedian": 0.5,
+          "foodGainMedian": 68.4,
+          "npcGainMedian": 1.9,
+          "killerRatios": [],
+          "killerStates": []
+        },
+        "deathSeconds": []
+      }
+    ],
+    "iphone-joystick": [
+      {
+        "version": "v2.13",
+        "planned": 8,
+        "started": 8,
+        "valid": 8,
+        "win150": 0,
+        "deaths": 1,
+        "cutoff150": 7,
+        "aborted": 0,
+        "unknown": 0,
+        "sizes": [
+          123,
+          80,
+          114,
+          83,
+          95,
+          73,
+          134,
+          96
+        ],
+        "sizeMedian": 95.5,
+        "winSeconds": [],
+        "canvas": [
+          402,
+          618
+        ],
+        "observer": {
+          "npcEatsMedian": 5.0,
+          "foodGainMedian": 51.6,
+          "npcGainMedian": 15.2,
+          "killerRatios": [
+            1.93
+          ],
+          "killerStates": [
+            {
+              "chase": false,
+              "hunt": true,
+              "sprint": false,
+              "inView": true
+            }
+          ]
+        }
+      },
+      {
+        "version": "v2.22",
+        "planned": 8,
+        "started": 8,
+        "valid": 8,
+        "win150": 0,
+        "deaths": 3,
+        "cutoff150": 5,
+        "aborted": 0,
+        "unknown": 0,
+        "sizes": [
+          99,
+          99,
+          133,
+          120,
+          101,
+          108,
+          70,
+          79
+        ],
+        "sizeMedian": 100.0,
+        "winSeconds": [],
+        "canvas": [
+          402,
+          618
+        ],
+        "observer": {
+          "npcEatsMedian": 3.0,
+          "foodGainMedian": 63.8,
+          "npcGainMedian": 9.0,
+          "killerRatios": [
+            1.86,
+            2.86,
+            2.02
+          ],
+          "killerStates": [
+            {
+              "chase": true,
+              "hunt": false,
+              "sprint": false,
+              "inView": true
+            },
+            {
+              "chase": true,
+              "hunt": false,
+              "sprint": false,
+              "inView": true
+            },
+            {
+              "chase": false,
+              "hunt": true,
+              "sprint": false,
+              "inView": true
+            }
+          ]
+        },
+        "deathSeconds": [
+          142,
+          112,
+          123
+        ]
+      }
+    ]
+  },
+  "result": "all 0 wins; no clear change from claude-49"
+}

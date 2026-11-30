@@ -110,6 +110,8 @@ Claude51 在 Claude49 上讓 v2.22 手機小視野鎖定上一個獵物 5 秒：
 
 Claude52 在 Claude49 上讓 v2.22 手機小視野以世界座標追蹤鎖定獵物：手機 0/4、0/4，iPhone 尺寸 v2.22 0/12。多吃到 NPC，但少吃食物，反而長得更慢；手機候選暫停。[Claude52 紀錄](repro/claude-52/README.md)
 
+Claude53 依使用者構想，在手機小視野優先吃最近、落單、確定吃得掉的白點，接近時重新判斷：手機 0/4、0/4，iPhone 尺寸 0/8、0/8，和 Claude49 無明顯差別。[Claude53 紀錄](repro/claude-53/README.md)
+
 ## 同一起始條件下如何比較
 
 公開對照使用相同原遊戲、初始種子與 2250×1308 畫布，各策略每版兩局。Grow38 在 v2.13、v2.22 分別為 **2/2、1/2**，明選的 Claude22 則為 **0/2、0/2**。兩者仍使用各自的取樣解析度，遊戲由虛擬時鐘驅動。這組測試適合重現同一開局下的路線差異。Grow46、Grow49 和 Claude22／26 的自然批次使用不同畫面設定與開局，仍缺這四個策略在相同原生條件下的直接比較。[同種子比較與重現方法](https://github.com/gg-dot1980/slime/blob/47d1495979dcf304e2d45c12f356f569040c9e94/docs/ocr/repro/grow-claude-comparison-20261126/README.md)
