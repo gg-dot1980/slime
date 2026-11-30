@@ -1,0 +1,531 @@
+{
+  "candidate": "claude-47",
+  "freeze": "freeze.json",
+  "stage": "v2.22 screen + mobile + desktop confirmation",
+  "groups": {
+    "desktop-qhd-screen": [
+      {
+        "version": "v2.22",
+        "planned": 12,
+        "started": 12,
+        "valid": 11,
+        "win150": 6,
+        "deaths": 1,
+        "cutoff150": 4,
+        "aborted": 1,
+        "unknown": 0,
+        "sizes": [
+          192,
+          180,
+          142,
+          200,
+          191,
+          198,
+          200,
+          143,
+          200,
+          26,
+          188,
+          157
+        ],
+        "sizeMedian": 191,
+        "winSeconds": [
+          131,
+          126,
+          103,
+          121,
+          144,
+          112
+        ],
+        "canvas": [
+          2250,
+          1308
+        ],
+        "observer": {
+          "npcEatsMedian": 14,
+          "foodGainMedian": 72.5,
+          "npcGainMedian": 89.6,
+          "killerRatios": [
+            1.41
+          ],
+          "killerStates": [
+            {
+              "chase": false,
+              "hunt": false,
+              "sprint": false,
+              "inView": true
+            }
+          ]
+        },
+        "abortedDetail": [
+          {
+            "index": 10,
+            "outcome": "controller-stop",
+            "gameSeconds": 3,
+            "status": "本次決策逾時已丟棄，釋放按鍵後重讀新畫面",
+            "cause": "test tool misclassified the recoverable status 本次決策逾時已丟棄，釋放按鍵後重讀新畫面 as a controller stop and ended the game at 3-4 s (fixed in the batch script with this record)"
+          }
+        ],
+        "deathSeconds": [
+          120
+        ]
+      }
+    ],
+    "mobile-joystick": [
+      {
+        "version": "v2.13",
+        "planned": 4,
+        "started": 4,
+        "valid": 4,
+        "win150": 0,
+        "deaths": 0,
+        "cutoff150": 4,
+        "aborted": 0,
+        "unknown": 0,
+        "sizes": [
+          118,
+          71,
+          75,
+          91
+        ],
+        "sizeMedian": 83.0,
+        "winSeconds": [],
+        "canvas": [
+          384,
+          467
+        ],
+        "observer": {
+          "npcEatsMedian": 5.0,
+          "foodGainMedian": 47.8,
+          "npcGainMedian": 10.2,
+          "killerRatios": [],
+          "killerStates": []
+        }
+      },
+      {
+        "version": "v2.22",
+        "planned": 4,
+        "started": 4,
+        "valid": 4,
+        "win150": 0,
+        "deaths": 1,
+        "cutoff150": 3,
+        "aborted": 0,
+        "unknown": 0,
+        "sizes": [
+          95,
+          86,
+          82,
+          92
+        ],
+        "sizeMedian": 89.0,
+        "winSeconds": [],
+        "canvas": [
+          384,
+          467
+        ],
+        "observer": {
+          "npcEatsMedian": 1.5,
+          "foodGainMedian": 59.5,
+          "npcGainMedian": 2.5,
+          "killerRatios": [
+            2.42
+          ],
+          "killerStates": [
+            {
+              "chase": false,
+              "hunt": true,
+              "sprint": true,
+              "inView": true
+            }
+          ]
+        },
+        "deathSeconds": [
+          95
+        ]
+      }
+    ],
+    "desktop-qhd-confirmation": [
+      {
+        "version": "v2.13",
+        "planned": 12,
+        "started": 12,
+        "valid": 12,
+        "win150": 6,
+        "deaths": 2,
+        "cutoff150": 4,
+        "aborted": 0,
+        "unknown": 0,
+        "sizes": [
+          175,
+          110,
+          183,
+          150,
+          197,
+          197,
+          180,
+          200,
+          81,
+          135,
+          200,
+          182
+        ],
+        "sizeMedian": 181.0,
+        "winSeconds": [
+          107,
+          118,
+          124,
+          109,
+          133,
+          134
+        ],
+        "canvas": [
+          2250,
+          1308
+        ],
+        "observer": {
+          "npcEatsMedian": 17.0,
+          "foodGainMedian": 64.9,
+          "npcGainMedian": 93.4,
+          "killerRatios": [
+            1.54,
+            1.98
+          ],
+          "killerStates": [
+            {
+              "chase": true,
+              "hunt": false,
+              "sprint": false,
+              "inView": true
+            },
+            {
+              "chase": false,
+              "hunt": true,
+              "sprint": false,
+              "inView": true
+            }
+          ]
+        }
+      },
+      {
+        "version": "v2.22",
+        "planned": 12,
+        "started": 12,
+        "valid": 10,
+        "win150": 5,
+        "deaths": 4,
+        "cutoff150": 1,
+        "aborted": 2,
+        "unknown": 0,
+        "sizes": [
+          198,
+          26,
+          167,
+          191,
+          200,
+          122,
+          194,
+          155,
+          104,
+          26,
+          200,
+          134
+        ],
+        "sizeMedian": 179.0,
+        "winSeconds": [
+          139,
+          140,
+          125,
+          140,
+          141
+        ],
+        "canvas": [
+          2250,
+          1308
+        ],
+        "observer": {
+          "npcEatsMedian": 13.5,
+          "foodGainMedian": 67.0,
+          "npcGainMedian": 77.3,
+          "killerRatios": [
+            1.65,
+            1.29,
+            1.93,
+            1.31
+          ],
+          "killerStates": [
+            {
+              "chase": true,
+              "hunt": false,
+              "sprint": false,
+              "inView": true
+            },
+            {
+              "chase": false,
+              "hunt": true,
+              "sprint": false,
+              "inView": true
+            },
+            {
+              "chase": false,
+              "hunt": false,
+              "sprint": false,
+              "inView": true
+            },
+            {
+              "chase": false,
+              "hunt": false,
+              "sprint": false,
+              "inView": true
+            }
+          ]
+        },
+        "abortedDetail": [
+          {
+            "index": 4,
+            "outcome": "controller-stop",
+            "gameSeconds": 3,
+            "status": "本次決策逾時已丟棄，釋放按鍵後重讀新畫面",
+            "cause": "test tool misclassified the recoverable status 本次決策逾時已丟棄，釋放按鍵後重讀新畫面 as a controller stop and ended the game at 3-4 s (fixed in the batch script with this record)"
+          },
+          {
+            "index": 20,
+            "outcome": "controller-stop",
+            "gameSeconds": 4,
+            "status": "本次決策逾時已丟棄，釋放按鍵後重讀新畫面",
+            "cause": "test tool misclassified the recoverable status 本次決策逾時已丟棄，釋放按鍵後重讀新畫面 as a controller stop and ended the game at 3-4 s (fixed in the batch script with this record)"
+          }
+        ],
+        "deathSeconds": [
+          59,
+          103,
+          96,
+          114
+        ]
+      }
+    ]
+  },
+  "traceMetrics": {
+    "desktop-qhd-screen": [
+      {
+        "label": "claude v2.22 #1 win<=150 131s size 192",
+        "nearestRedPx": {
+          "5": 376,
+          "25": 534,
+          "50": 679,
+          "75": 776
+        },
+        "timeRedWithin": {
+          "400": 0.074,
+          "700": 0.548,
+          "1000": 0.935,
+          "1500": 1.0
+        },
+        "towardNearestWhiteShare": 0.38,
+        "reversalsPerMin": 13.5
+      },
+      {
+        "label": "claude v2.22 #2 cutoff150 151s size 180",
+        "nearestRedPx": {
+          "5": 407,
+          "25": 567,
+          "50": 716,
+          "75": 852
+        },
+        "timeRedWithin": {
+          "400": 0.047,
+          "700": 0.479,
+          "1000": 0.863,
+          "1500": 0.993
+        },
+        "towardNearestWhiteShare": 0.24,
+        "reversalsPerMin": 10.6
+      },
+      {
+        "label": "claude v2.22 #3 death 120s size 142",
+        "nearestRedPx": {
+          "5": 406,
+          "25": 516,
+          "50": 655,
+          "75": 820
+        },
+        "timeRedWithin": {
+          "400": 0.042,
+          "700": 0.571,
+          "1000": 0.887,
+          "1500": 1.0
+        },
+        "towardNearestWhiteShare": 0.29,
+        "reversalsPerMin": 23.5
+      },
+      {
+        "label": "claude v2.22 #4 win<=150 126s size 200",
+        "nearestRedPx": {
+          "5": 434,
+          "25": 601,
+          "50": 764,
+          "75": 964
+        },
+        "timeRedWithin": {
+          "400": 0.032,
+          "700": 0.39,
+          "1000": 0.783,
+          "1500": 0.918
+        },
+        "towardNearestWhiteShare": 0.43,
+        "reversalsPerMin": 11.1
+      },
+      {
+        "label": "claude v2.22 #5 win<=150 103s size 191",
+        "nearestRedPx": {
+          "5": 417,
+          "25": 601,
+          "50": 756,
+          "75": 1119
+        },
+        "timeRedWithin": {
+          "400": 0.044,
+          "700": 0.396,
+          "1000": 0.699,
+          "1500": 0.945
+        },
+        "towardNearestWhiteShare": 0.41,
+        "reversalsPerMin": 11.2
+      },
+      {
+        "label": "claude v2.22 #6 cutoff150 151s size 198",
+        "nearestRedPx": {
+          "5": 380,
+          "25": 510,
+          "50": 678,
+          "75": 931
+        },
+        "timeRedWithin": {
+          "400": 0.07,
+          "700": 0.535,
+          "1000": 0.797,
+          "1500": 0.986
+        },
+        "towardNearestWhiteShare": 0.36,
+        "reversalsPerMin": 9.9
+      },
+      {
+        "label": "claude v2.22 #7 win<=150 121s size 200",
+        "nearestRedPx": {
+          "5": 356,
+          "25": 457,
+          "50": 587,
+          "75": 818
+        },
+        "timeRedWithin": {
+          "400": 0.128,
+          "700": 0.586,
+          "1000": 0.912,
+          "1500": 0.993
+        },
+        "towardNearestWhiteShare": 0.4,
+        "reversalsPerMin": 8.1
+      },
+      {
+        "label": "claude v2.22 #8 cutoff150 151s size 143",
+        "nearestRedPx": {
+          "5": 383,
+          "25": 533,
+          "50": 706,
+          "75": 870
+        },
+        "timeRedWithin": {
+          "400": 0.067,
+          "700": 0.492,
+          "1000": 0.852,
+          "1500": 0.996
+        },
+        "towardNearestWhiteShare": 0.24,
+        "reversalsPerMin": 20.0
+      },
+      {
+        "label": "claude v2.22 #9 win<=150 144s size 200",
+        "nearestRedPx": {
+          "5": 384,
+          "25": 513,
+          "50": 658,
+          "75": 802
+        },
+        "timeRedWithin": {
+          "400": 0.062,
+          "700": 0.562,
+          "1000": 0.87,
+          "1500": 0.944
+        },
+        "towardNearestWhiteShare": 0.47,
+        "reversalsPerMin": 14.8
+      },
+      {
+        "label": "claude v2.22 #10 controller-stop 3s size 26",
+        "nearestRedPx": {
+          "5": 500,
+          "25": 504,
+          "50": 522,
+          "75": 608
+        },
+        "timeRedWithin": {
+          "400": 0.0,
+          "700": 0.9,
+          "1000": 1.0,
+          "1500": 1.0
+        },
+        "towardNearestWhiteShare": 0.7,
+        "reversalsPerMin": 0.0
+      },
+      {
+        "label": "claude v2.22 #11 win<=150 112s size 188",
+        "nearestRedPx": {
+          "5": 411,
+          "25": 520,
+          "50": 651,
+          "75": 871
+        },
+        "timeRedWithin": {
+          "400": 0.036,
+          "700": 0.548,
+          "1000": 0.816,
+          "1500": 0.989
+        },
+        "towardNearestWhiteShare": 0.37,
+        "reversalsPerMin": 19.7
+      },
+      {
+        "label": "claude v2.22 #12 cutoff150 151s size 157",
+        "nearestRedPx": {
+          "5": 349,
+          "25": 529,
+          "50": 741,
+          "75": 976
+        },
+        "timeRedWithin": {
+          "400": 0.103,
+          "700": 0.452,
+          "1000": 0.76,
+          "1500": 0.928
+        },
+        "towardNearestWhiteShare": 0.32,
+        "reversalsPerMin": 13.3
+      }
+    ],
+    "wallTime600px": [
+      0.06,
+      0.1,
+      0.13,
+      0.19,
+      0.09,
+      0.06,
+      0.06,
+      0.0,
+      0.08,
+      0.0,
+      0.18,
+      0.17
+    ]
+  },
+  "result": "screen v2.22 6/12 passed; confirmation v2.13 6/12, v2.22 5/12 -> not passed (v2.22 < 6)"
+}
