@@ -1,0 +1,48 @@
+{
+  "candidate": "claude-51",
+  "strategyValue": "claude-51",
+  "sourceCommit": "814af0869f149061713e35bb04aca9dbc2dfecfb",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "cf8c04b62f74b2bccf07015539ab35952d94007ad662821f46e08fb48eaf4fbb",
+  "sourceGitBlob": "2abcde915d823159afe7e02c6a314fa3db73b68a",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "groups": {
+    "desktop-qhd": {
+      "window": [
+        2560,
+        1440
+      ],
+      "canvas": [
+        2250,
+        1308
+      ],
+      "dpr": 1,
+      "input": "keyboard",
+      "runner": "OCR_GEOMETRY=qhd scripts/ocr-claude-batch.mjs"
+    },
+    "mobile-joystick": {
+      "window": [
+        402,
+        753
+      ],
+      "canvas": [
+        384,
+        467
+      ],
+      "dpr": 1,
+      "input": "touch joystick + second-contact boost",
+      "runner": "OCR_GEOMETRY=mobile scripts/ocr-claude-batch.mjs"
+    }
+  },
+  "frozenAt": "2026-11-30 (Asia/Taipei)",
+  "tickMs": 100,
+  "workflow": "v2 (v2.22-only change)",
+  "v2.13": "lock lives in planHunt46, which only v2.22 uses, and acts only when the view is under 700 px; desktop paths (both versions) and mobile v2.13 equal claude-49",
+  "base": "claude-49 (not claude-50)",
+  "basis": "docs/ocr/repro/claude-player-analysis/README.md (mobile pursuit section)",
+  "testPlan": "mobile joystick v2.22 12 games + v2.13 4 games (exploration statistics only)"
+}
