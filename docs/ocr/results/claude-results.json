@@ -5,10 +5,10 @@
     "branch": "ocr-claude",
     "commit": "80b1f7922aef468cfa131da23d22f87dc104d280"
   },
-  "scope": "Claude 1–49 的公開 OCR 控制器分批彙總、8 個成對比較，以及另列的測試工具與觀察器彙總。每組結果屬於一個批次與一個遊戲版本。 檔案的範圍為 claude-*、phase* 及直接使用 Claude 決策的 hybrid-1；R 系列與其他前代計畫另行記錄。",
+  "scope": "Claude 1–50 的公開 OCR 控制器分批彙總、8 個成對比較，以及另列的測試工具與觀察器彙總。每組結果屬於一個批次與一個遊戲版本。 檔案的範圍為 claude-*、phase* 及直接使用 Claude 決策的 hybrid-1；R 系列與其他前代計畫另行記錄。",
   "inventory": {
-    "naturalBatches": 51,
-    "naturalStrategyVersionGroups": 187,
+    "naturalBatches": 52,
+    "naturalStrategyVersionGroups": 189,
     "controllerDiagnosticGroups": 2,
     "proxyBatches": 15,
     "proxyGroups": 157,
@@ -3677,6 +3677,44 @@
         }
       ],
       "note": "v2.13 7/12, v2.22 6/12: passed the Claude workflow confirmation (each >= 6/12); not formal OCR4 acceptance"
+    },
+    {
+      "batch": "claude-50-mobile",
+      "condition": "natural_mobile_exploration",
+      "sourceId": "claude-50/exploration.json",
+      "conditionsSourceId": "claude-50/freeze.json",
+      "reportSourceId": "claude-50/README.md",
+      "groups": [
+        {
+          "group": "mobile-joystick",
+          "strategy": "claude-50",
+          "byVersion": [
+            {
+              "version": "v2.13",
+              "games": 8,
+              "valid": 8,
+              "excluded": 0,
+              "publishedWin150": 0,
+              "confirmedGameTimeWin150": 0,
+              "deaths": 1,
+              "sizeMedian": 82.0,
+              "npcEatsMedian": 4.5
+            },
+            {
+              "version": "v2.22",
+              "games": 8,
+              "valid": 8,
+              "excluded": 0,
+              "publishedWin150": 0,
+              "confirmedGameTimeWin150": 0,
+              "deaths": 0,
+              "sizeMedian": 91.0,
+              "npcEatsMedian": 1.0
+            }
+          ]
+        }
+      ],
+      "note": "plus 2 diagnostic mobile v2.22 games (cutoff, size 95 and 89) reported in the README, not part of the cohort"
     }
   ],
   "diagnosticController": [
@@ -6680,6 +6718,18 @@
     },
     "claude-49/README.md": {
       "path": "docs/ocr/repro/claude-49/README.md",
+      "branch": "ocr"
+    },
+    "claude-50/exploration.json": {
+      "path": "docs/ocr/repro/claude-50/exploration.json",
+      "branch": "ocr"
+    },
+    "claude-50/freeze.json": {
+      "path": "docs/ocr/repro/claude-50/freeze.json",
+      "branch": "ocr"
+    },
+    "claude-50/README.md": {
+      "path": "docs/ocr/repro/claude-50/README.md",
       "branch": "ocr"
     }
   }
