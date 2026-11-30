@@ -1,0 +1,37 @@
+{
+  "candidate": "Grow59",
+  "gameVersion": "v2.13",
+  "sourceSha256": "cd7c75bd04d94c4fc433b6d0632bdbb3e39337f76e30025f53ef343b79710826",
+  "naturalDiagnostic": {
+    "starts": 1,
+    "completed": 1,
+    "decisions": 1155,
+    "cutoffSize": 63,
+    "formalExplorationLedgerChanged": false
+  },
+  "replay": {
+    "exactDecisions": 1155,
+    "capturedEpisodes": 2,
+    "capturedPreyVisibleFrames": 12,
+    "capturedFramesWithMinimumSafePursuit": 12,
+    "capturedFramesSelectingPrey": 12,
+    "capturedFramesWithOtherLargeClippedNpc": 0,
+    "uncapturedEpisodes": 2,
+    "uncapturedPreyVisibleFrames": 20,
+    "uncapturedFramesWithOtherLargeClippedNpc": 19,
+    "uncapturedFramesWithMinimumSafePursuit": 3,
+    "uncapturedMinimumSafeFramesSelectingPrey": 3,
+    "uncapturedFramesWithoutMinimumSafePursuit": 17,
+    "censoredEpisodes": 1,
+    "censoredPreyVisibleFrames": 1,
+    "censoredFramesWithMinimumSafePursuit": 1,
+    "censoredFramesSelectingPrey": 1
+  },
+  "decision": "no-premature-pursuit-loss-and-no-strategy-change",
+  "formalMobileExploration": {
+    "v2.13": "0/4",
+    "v2.22": "0/4"
+  },
+  "nextHypothesis": "Pair the large clipped NPC across adjacent frames in the two uncaptured episodes and test whether the frozen clipped-body danger bound materially exceeds the later more-complete geometry of the same body, while retaining unmatched, genuinely close, overlap, and escape counterexamples."
+}
+
