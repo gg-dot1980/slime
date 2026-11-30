@@ -5,10 +5,10 @@
     "branch": "ocr-claude",
     "commit": "80b1f7922aef468cfa131da23d22f87dc104d280"
   },
-  "scope": "Claude 1–48 的公開 OCR 控制器分批彙總、8 個成對比較，以及另列的測試工具與觀察器彙總。每組結果屬於一個批次與一個遊戲版本。 檔案的範圍為 claude-*、phase* 及直接使用 Claude 決策的 hybrid-1；R 系列與其他前代計畫另行記錄。",
+  "scope": "Claude 1–49 的公開 OCR 控制器分批彙總、8 個成對比較，以及另列的測試工具與觀察器彙總。每組結果屬於一個批次與一個遊戲版本。 檔案的範圍為 claude-*、phase* 及直接使用 Claude 決策的 hybrid-1；R 系列與其他前代計畫另行記錄。",
   "inventory": {
-    "naturalBatches": 49,
-    "naturalStrategyVersionGroups": 182,
+    "naturalBatches": 51,
+    "naturalStrategyVersionGroups": 187,
     "controllerDiagnosticGroups": 2,
     "proxyBatches": 15,
     "proxyGroups": 157,
@@ -3585,6 +3585,98 @@
           ]
         }
       ]
+    },
+    {
+      "batch": "claude-49-exploration",
+      "condition": "natural_v222_screen_qhd_plus_mobile",
+      "sourceId": "claude-49/exploration.json",
+      "conditionsSourceId": "claude-49/freeze.json",
+      "reportSourceId": "claude-49/README.md",
+      "groups": [
+        {
+          "group": "desktop-qhd",
+          "strategy": "claude-49",
+          "byVersion": [
+            {
+              "version": "v2.22",
+              "games": 12,
+              "valid": 12,
+              "excluded": 0,
+              "publishedWin150": 8,
+              "confirmedGameTimeWin150": 8,
+              "deaths": 1,
+              "sizeMedian": 184.5,
+              "npcEatsMedian": 12.0
+            }
+          ]
+        },
+        {
+          "group": "mobile-joystick",
+          "strategy": "claude-49",
+          "byVersion": [
+            {
+              "version": "v2.13",
+              "games": 4,
+              "valid": 4,
+              "excluded": 0,
+              "publishedWin150": 0,
+              "confirmedGameTimeWin150": 0,
+              "deaths": 0,
+              "sizeMedian": 83.5,
+              "npcEatsMedian": 7.5
+            },
+            {
+              "version": "v2.22",
+              "games": 4,
+              "valid": 4,
+              "excluded": 0,
+              "publishedWin150": 0,
+              "confirmedGameTimeWin150": 0,
+              "deaths": 0,
+              "sizeMedian": 95.5,
+              "npcEatsMedian": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "claude-49-confirmation",
+      "condition": "natural_confirmation_qhd",
+      "sourceId": "claude-49/exploration.json",
+      "conditionsSourceId": "claude-49/freeze.json",
+      "reportSourceId": "claude-49/README.md",
+      "groups": [
+        {
+          "group": "desktop-qhd",
+          "strategy": "claude-49",
+          "byVersion": [
+            {
+              "version": "v2.13",
+              "games": 12,
+              "valid": 12,
+              "excluded": 0,
+              "publishedWin150": 7,
+              "confirmedGameTimeWin150": 7,
+              "deaths": 0,
+              "sizeMedian": 181.0,
+              "npcEatsMedian": 20.5
+            },
+            {
+              "version": "v2.22",
+              "games": 12,
+              "valid": 12,
+              "excluded": 0,
+              "publishedWin150": 6,
+              "confirmedGameTimeWin150": 6,
+              "deaths": 3,
+              "sizeMedian": 188.0,
+              "npcEatsMedian": 12.5
+            }
+          ]
+        }
+      ],
+      "note": "v2.13 7/12, v2.22 6/12: passed the Claude workflow confirmation (each >= 6/12); not formal OCR4 acceptance"
     }
   ],
   "diagnosticController": [
@@ -6576,6 +6668,18 @@
     },
     "claude-48/README.md": {
       "path": "docs/ocr/repro/claude-48/README.md",
+      "branch": "ocr"
+    },
+    "claude-49/exploration.json": {
+      "path": "docs/ocr/repro/claude-49/exploration.json",
+      "branch": "ocr"
+    },
+    "claude-49/freeze.json": {
+      "path": "docs/ocr/repro/claude-49/freeze.json",
+      "branch": "ocr"
+    },
+    "claude-49/README.md": {
+      "path": "docs/ocr/repro/claude-49/README.md",
       "branch": "ocr"
     }
   }
