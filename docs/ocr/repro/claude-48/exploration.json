@@ -1,0 +1,356 @@
+{
+  "candidate": "claude-48",
+  "freeze": "freeze.json",
+  "stage": "v2.22 screen + mobile",
+  "groups": {
+    "desktop-qhd": [
+      {
+        "version": "v2.22",
+        "planned": 12,
+        "started": 12,
+        "valid": 12,
+        "win150": 5,
+        "deaths": 2,
+        "cutoff150": 5,
+        "aborted": 0,
+        "unknown": 0,
+        "sizes": [
+          182,
+          200,
+          189,
+          193,
+          167,
+          168,
+          200,
+          155,
+          199,
+          200,
+          196,
+          199
+        ],
+        "sizeMedian": 194.5,
+        "winSeconds": [
+          108,
+          144,
+          133,
+          126,
+          123
+        ],
+        "canvas": [
+          2250,
+          1308
+        ],
+        "observer": {
+          "npcEatsMedian": 13.0,
+          "foodGainMedian": 70.8,
+          "npcGainMedian": 90.2,
+          "killerRatios": [
+            1.19,
+            1.19
+          ],
+          "killerStates": [
+            {
+              "chase": false,
+              "hunt": true,
+              "sprint": false,
+              "inView": true
+            },
+            {
+              "chase": true,
+              "hunt": false,
+              "sprint": false,
+              "inView": true
+            }
+          ]
+        },
+        "deathSeconds": [
+          134,
+          117
+        ]
+      }
+    ],
+    "mobile-joystick": [
+      {
+        "version": "v2.13",
+        "planned": 4,
+        "started": 4,
+        "valid": 4,
+        "win150": 0,
+        "deaths": 0,
+        "cutoff150": 4,
+        "aborted": 0,
+        "unknown": 0,
+        "sizes": [
+          90,
+          77,
+          92,
+          70
+        ],
+        "sizeMedian": 83.5,
+        "winSeconds": [],
+        "canvas": [
+          384,
+          467
+        ],
+        "observer": {
+          "npcEatsMedian": 6.5,
+          "foodGainMedian": 45.5,
+          "npcGainMedian": 9.6,
+          "killerRatios": [],
+          "killerStates": []
+        }
+      },
+      {
+        "version": "v2.22",
+        "planned": 4,
+        "started": 4,
+        "valid": 4,
+        "win150": 0,
+        "deaths": 1,
+        "cutoff150": 3,
+        "aborted": 0,
+        "unknown": 0,
+        "sizes": [
+          54,
+          92,
+          120,
+          72
+        ],
+        "sizeMedian": 82.0,
+        "winSeconds": [],
+        "canvas": [
+          384,
+          467
+        ],
+        "observer": {
+          "npcEatsMedian": 2.5,
+          "foodGainMedian": 50.4,
+          "npcGainMedian": 6.3,
+          "killerRatios": [
+            3.72
+          ],
+          "killerStates": [
+            {
+              "chase": true,
+              "hunt": false,
+              "sprint": false,
+              "inView": true
+            }
+          ]
+        },
+        "deathSeconds": [
+          66
+        ]
+      }
+    ]
+  },
+  "traceMetrics": {
+    "desktop-qhd": [
+      {
+        "label": "claude v2.22 #1 win<=150 108s size 182",
+        "nearestRedPx": {
+          "5": 435,
+          "25": 627,
+          "50": 826,
+          "75": 1018
+        },
+        "timeRedWithin": {
+          "400": 0.017,
+          "700": 0.345,
+          "1000": 0.722,
+          "1500": 0.962
+        },
+        "towardNearestWhiteShare": 0.46,
+        "reversalsPerMin": 7.1
+      },
+      {
+        "label": "claude v2.22 #2 win<=150 144s size 200",
+        "nearestRedPx": {
+          "5": 390,
+          "25": 576,
+          "50": 737,
+          "75": 963
+        },
+        "timeRedWithin": {
+          "400": 0.057,
+          "700": 0.459,
+          "1000": 0.776,
+          "1500": 0.974
+        },
+        "towardNearestWhiteShare": 0.27,
+        "reversalsPerMin": 12.2
+      },
+      {
+        "label": "claude v2.22 #3 cutoff150 151s size 189",
+        "nearestRedPx": {
+          "5": 337,
+          "25": 515,
+          "50": 659,
+          "75": 838
+        },
+        "timeRedWithin": {
+          "400": 0.119,
+          "700": 0.569,
+          "1000": 0.853,
+          "1500": 0.993
+        },
+        "towardNearestWhiteShare": 0.3,
+        "reversalsPerMin": 10.7
+      },
+      {
+        "label": "claude v2.22 #4 cutoff150 151s size 193",
+        "nearestRedPx": {
+          "5": 369,
+          "25": 484,
+          "50": 632,
+          "75": 776
+        },
+        "timeRedWithin": {
+          "400": 0.094,
+          "700": 0.654,
+          "1000": 0.908,
+          "1500": 0.97
+        },
+        "towardNearestWhiteShare": 0.33,
+        "reversalsPerMin": 11.9
+      },
+      {
+        "label": "claude v2.22 #5 death 134s size 167",
+        "nearestRedPx": {
+          "5": 344,
+          "25": 531,
+          "50": 751,
+          "75": 1023
+        },
+        "timeRedWithin": {
+          "400": 0.105,
+          "700": 0.439,
+          "1000": 0.737,
+          "1500": 0.958
+        },
+        "towardNearestWhiteShare": 0.37,
+        "reversalsPerMin": 12.9
+      },
+      {
+        "label": "claude v2.22 #6 death 117s size 168",
+        "nearestRedPx": {
+          "5": 349,
+          "25": 499,
+          "50": 717,
+          "75": 913
+        },
+        "timeRedWithin": {
+          "400": 0.104,
+          "700": 0.476,
+          "1000": 0.828,
+          "1500": 0.962
+        },
+        "towardNearestWhiteShare": 0.43,
+        "reversalsPerMin": 14.8
+      },
+      {
+        "label": "claude v2.22 #7 cutoff150 151s size 200",
+        "nearestRedPx": {
+          "5": 373,
+          "25": 576,
+          "50": 733,
+          "75": 944
+        },
+        "timeRedWithin": {
+          "400": 0.06,
+          "700": 0.447,
+          "1000": 0.777,
+          "1500": 0.963
+        },
+        "towardNearestWhiteShare": 0.34,
+        "reversalsPerMin": 12.0
+      },
+      {
+        "label": "claude v2.22 #8 cutoff150 151s size 155",
+        "nearestRedPx": {
+          "5": 405,
+          "25": 565,
+          "50": 745,
+          "75": 969
+        },
+        "timeRedWithin": {
+          "400": 0.047,
+          "700": 0.429,
+          "1000": 0.777,
+          "1500": 0.978
+        },
+        "towardNearestWhiteShare": 0.33,
+        "reversalsPerMin": 30.0
+      },
+      {
+        "label": "claude v2.22 #9 win<=150 133s size 199",
+        "nearestRedPx": {
+          "5": 335,
+          "25": 497,
+          "50": 736,
+          "75": 1041
+        },
+        "timeRedWithin": {
+          "400": 0.157,
+          "700": 0.467,
+          "1000": 0.72,
+          "1500": 0.988
+        },
+        "towardNearestWhiteShare": 0.33,
+        "reversalsPerMin": 15.9
+      },
+      {
+        "label": "claude v2.22 #10 win<=150 126s size 200",
+        "nearestRedPx": {
+          "5": 396,
+          "25": 503,
+          "50": 633,
+          "75": 823
+        },
+        "timeRedWithin": {
+          "400": 0.055,
+          "700": 0.639,
+          "1000": 0.87,
+          "1500": 0.99
+        },
+        "towardNearestWhiteShare": 0.43,
+        "reversalsPerMin": 10.6
+      },
+      {
+        "label": "claude v2.22 #11 cutoff150 151s size 196",
+        "nearestRedPx": {
+          "5": 351,
+          "25": 573,
+          "50": 746,
+          "75": 915
+        },
+        "timeRedWithin": {
+          "400": 0.121,
+          "700": 0.421,
+          "1000": 0.8,
+          "1500": 0.952
+        },
+        "towardNearestWhiteShare": 0.38,
+        "reversalsPerMin": 19.7
+      },
+      {
+        "label": "claude v2.22 #12 win<=150 123s size 199",
+        "nearestRedPx": {
+          "5": 366,
+          "25": 480,
+          "50": 606,
+          "75": 780
+        },
+        "timeRedWithin": {
+          "400": 0.09,
+          "700": 0.662,
+          "1000": 0.923,
+          "1500": 1.0
+        },
+        "towardNearestWhiteShare": 0.47,
+        "reversalsPerMin": 5.4
+      }
+    ]
+  },
+  "result": "v2.22 screen 5/12 not passed (<6)"
+}

@@ -5,10 +5,10 @@
     "branch": "ocr-claude",
     "commit": "80b1f7922aef468cfa131da23d22f87dc104d280"
   },
-  "scope": "Claude 1–47 的公開 OCR 控制器分批彙總、8 個成對比較，以及另列的測試工具與觀察器彙總。每組結果屬於一個批次與一個遊戲版本。 檔案的範圍為 claude-*、phase* 及直接使用 Claude 決策的 hybrid-1；R 系列與其他前代計畫另行記錄。",
+  "scope": "Claude 1–48 的公開 OCR 控制器分批彙總、8 個成對比較，以及另列的測試工具與觀察器彙總。每組結果屬於一個批次與一個遊戲版本。 檔案的範圍為 claude-*、phase* 及直接使用 Claude 決策的 hybrid-1；R 系列與其他前代計畫另行記錄。",
   "inventory": {
-    "naturalBatches": 48,
-    "naturalStrategyVersionGroups": 179,
+    "naturalBatches": 49,
+    "naturalStrategyVersionGroups": 182,
     "controllerDiagnosticGroups": 2,
     "proxyBatches": 15,
     "proxyGroups": 157,
@@ -3531,6 +3531,60 @@
         }
       ],
       "note": "second independent v2.22 confirmation approved by the user with the fixed batch script; first confirmation (5/12) kept as not passed"
+    },
+    {
+      "batch": "claude-48-exploration",
+      "condition": "natural_v222_screen_qhd_plus_mobile",
+      "sourceId": "claude-48/exploration.json",
+      "conditionsSourceId": "claude-48/freeze.json",
+      "reportSourceId": "claude-48/README.md",
+      "groups": [
+        {
+          "group": "desktop-qhd",
+          "strategy": "claude-48",
+          "byVersion": [
+            {
+              "version": "v2.22",
+              "games": 12,
+              "valid": 12,
+              "excluded": 0,
+              "publishedWin150": 5,
+              "confirmedGameTimeWin150": 5,
+              "deaths": 2,
+              "sizeMedian": 194.5,
+              "npcEatsMedian": 13.0
+            }
+          ]
+        },
+        {
+          "group": "mobile-joystick",
+          "strategy": "claude-48",
+          "byVersion": [
+            {
+              "version": "v2.13",
+              "games": 4,
+              "valid": 4,
+              "excluded": 0,
+              "publishedWin150": 0,
+              "confirmedGameTimeWin150": 0,
+              "deaths": 0,
+              "sizeMedian": 83.5,
+              "npcEatsMedian": 6.5
+            },
+            {
+              "version": "v2.22",
+              "games": 4,
+              "valid": 4,
+              "excluded": 0,
+              "publishedWin150": 0,
+              "confirmedGameTimeWin150": 0,
+              "deaths": 1,
+              "sizeMedian": 82.0,
+              "npcEatsMedian": 2.5
+            }
+          ]
+        }
+      ]
     }
   ],
   "diagnosticController": [
@@ -6510,6 +6564,18 @@
     },
     "claude-47/README.md": {
       "path": "docs/ocr/repro/claude-47/README.md",
+      "branch": "ocr"
+    },
+    "claude-48/exploration.json": {
+      "path": "docs/ocr/repro/claude-48/exploration.json",
+      "branch": "ocr"
+    },
+    "claude-48/freeze.json": {
+      "path": "docs/ocr/repro/claude-48/freeze.json",
+      "branch": "ocr"
+    },
+    "claude-48/README.md": {
+      "path": "docs/ocr/repro/claude-48/README.md",
       "branch": "ocr"
     }
   }
