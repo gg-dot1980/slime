@@ -49,7 +49,7 @@ const touchAdapter=async page=>{const cdp=await ctx.newCDPSession(page);await cd
   await new Promise(r=>setTimeout(r,30));}})();
  return {async stop(){stopped=true;await loop;try{await end(true);}catch{}const audit=await page.evaluate(()=>document.querySelector('#game')?.contentWindow?.__growTouchBridge?.snapshot()).catch(()=>null);return {sends,misses,audit};}};};
 // Numeric-only decision ring via the controller's existing ocrTestRecord hook (no pixels kept).
-await ctx.addInitScript(()=>{const ring=[];window.ocrClaudeRing=ring;window.ocrTestRecord=r=>{const o=r.planOutput||{},npcs=(r.objects||[]).filter(x=>x.npc);const near=npcs.map(x=>({d:Math.round(Math.hypot(x.x,x.y)),r:Math.round(x.r),red:!!x.isRed,clip:!!x.clipped})).sort((a,b)=>a.d-b.d).slice(0,3);ring.push({t:r.hudTime,hud:r.hud,dir:o.name,clr:Math.round(o.clearance),thr:o.threats,esc:!!o.escaping,rsn:o.reason||null,ms:Math.round(r.elapsedCompute),near});if(ring.length>15)ring.shift();
+await ctx.addInitScript(()=>{const ring=[];window.ocrClaudeRing=ring;window.ocrTestRecord=r=>{const o=r.planOutput||{},npcs=(r.objects||[]).filter(x=>x.npc);const near=npcs.map(x=>({d:Math.round(Math.hypot(x.x,x.y)),r:Math.round(x.r),red:!!x.isRed,clip:!!x.clipped})).sort((a,b)=>a.d-b.d).slice(0,3);ring.push({t:r.hudTime,hud:r.hud,dir:o.name,clr:Math.round(o.clearance),thr:o.threats,esc:!!o.escaping,rsn:o.reason||null,ms:Math.round(r.elapsedCompute),near,tr:o.tracked52?1:0});if(ring.length>15)ring.shift();
  // Perception sampling (OBSERVE only): every 10th decision keep the controller's NPC detections next to the true
  // in-view NPCs (relative to the player). Numbers only. The controller never sees this.
  const dbg=document.getElementById('game')?.contentWindow?.__dbg;
