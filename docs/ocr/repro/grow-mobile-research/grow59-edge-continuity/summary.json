@@ -1,0 +1,72 @@
+{
+  "base": "grow59",
+  "scope": "offline-controller-research",
+  "officialNewStarts": 0,
+  "syntheticTestsPassed": 4,
+  "sourceOrder": [
+    "grow59-v222",
+    "grow56-v213",
+    "grow56-v222",
+    "grow58-v222"
+  ],
+  "cohorts": [
+    {
+      "edition": "v2.22",
+      "frames": 635,
+      "pixelFrames": 71,
+      "anchors": 1,
+      "matchedDecisionFrames": 2,
+      "historicalDecisionParity": 635,
+      "nominalRoutesToward": [
+        7,
+        6
+      ],
+      "nominalPreservesSafety": [
+        0,
+        0
+      ],
+      "robustNondegradingRoutes": [
+        0,
+        0
+      ]
+    },
+    {
+      "edition": "v2.13",
+      "frames": 723,
+      "pixelFrames": 68,
+      "anchors": 0,
+      "matchedDecisionFrames": 0,
+      "historicalDecisionParity": 723,
+      "nominalRoutesToward": [],
+      "nominalPreservesSafety": [],
+      "robustNondegradingRoutes": []
+    },
+    {
+      "edition": "v2.22",
+      "frames": 1487,
+      "pixelFrames": 254,
+      "anchors": 6,
+      "matchedDecisionFrames": 0,
+      "historicalDecisionParity": 1470,
+      "nominalRoutesToward": [],
+      "nominalPreservesSafety": [],
+      "robustNondegradingRoutes": []
+    },
+    {
+      "edition": "v2.22",
+      "frames": 1487,
+      "pixelFrames": 84,
+      "anchors": 0,
+      "matchedDecisionFrames": 0,
+      "historicalDecisionParity": 1487,
+      "nominalRoutesToward": [],
+      "nominalPreservesSafety": [],
+      "robustNondegradingRoutes": []
+    }
+  ],
+  "formalExploration": {
+    "v213": "0/4",
+    "v222": "0/4"
+  },
+  "decision": "prototype not frozen"
+}
