@@ -703,7 +703,7 @@
       sourceUrl: blob("71eb01e5c120037406201c15c6fb046c7e2de5bb", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-47"),
       evidenceUrl: blob("ocr", "docs/ocr/repro/claude-47/exploration.json"),
-      evidence: "v2.22 篩選 6/12 通過；確認 v2.13 6/12、v2.22 5/12（2 局測試工具誤判中止），未通過；手機搖桿 0/4、0/4。",
+      evidence: "v2.22 篩選 6/12 通過；確認 v2.13 6/12、v2.22 5/12（2 局測試工具誤判中止），第二次 v2.22 確認 4/12，未通過；手機搖桿 0/4、0/4。",
       strategyValue: "claude-47",
     },
     {

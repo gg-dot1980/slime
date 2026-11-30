@@ -78,7 +78,7 @@ Claude 的迭代從食物與小地圖目標選擇，延伸到貼邊物件大小�
 
 | 版本或實驗 | 策略變更或研究問題 | 控制台狀態 | 來源與證據 |
 | --- | --- | --- | --- |
-| Claude47 | claude-46＋v2.22 把牆邊當成危險區；v2.22 篩選 6/12 通過，確認 v2.13 6/12、v2.22 5/12（2 局測試工具誤判中止），未通過 | 可選 `claude-47` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/71eb01e5c120037406201c15c6fb046c7e2de5bb/src/ocr-claude.html) · [紀錄](repro/claude-47/README.md) |
+| Claude47 | claude-46＋v2.22 把牆邊當成危險區；v2.22 篩選 6/12 通過，確認 v2.13 6/12、v2.22 5/12（2 局測試工具誤判中止），第二次 v2.22 確認 4/12，未通過 | 可選 `claude-47` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/71eb01e5c120037406201c15c6fb046c7e2de5bb/src/ocr-claude.html) · [紀錄](repro/claude-47/README.md) |
 | Claude46 | claude-42＋v2.22 與大型 NPC 保持距離、偏好前方紅點少的方向（參考玩家影片）；v2.22 篩選 1/12，手機 0/4、0/4，未通過 | 可選 `claude-46` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/abd120baf603d3edf0a4e7fc955fc7f5f4194eff/src/ocr-claude.html) · [探索紀錄](repro/claude-46/README.md) |
 | Claude45 | claude-42＋v2.22 優先吃短時間可到的 0.35～0.85R 獵物（參考 2 局玩家記錄）；v2.22 篩選 1/12，未通過 | 可選 `claude-45` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/225278946e09a021cf0e34c8eb344f1291d0bff8/src/ocr-claude.html) · [探索紀錄](repro/claude-45/README.md) |
 | Claude44 | claude-42＋v2.22 逃跑方向保持與延後解除逃跑；v2.22 篩選 5/12，手機 0/4、0/4，未通過 | 可選 `claude-44` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/20a349cd7fa8953e22de91f70dcbd154a2ab1721/src/ocr-claude.html) · [探索紀錄](repro/claude-44/README.md) |

@@ -7,8 +7,8 @@
   },
   "scope": "Claude 1–47 的公開 OCR 控制器分批彙總、8 個成對比較，以及另列的測試工具與觀察器彙總。每組結果屬於一個批次與一個遊戲版本。 檔案的範圍為 claude-*、phase* 及直接使用 Claude 決策的 hybrid-1；R 系列與其他前代計畫另行記錄。",
   "inventory": {
-    "naturalBatches": 47,
-    "naturalStrategyVersionGroups": 178,
+    "naturalBatches": 48,
+    "naturalStrategyVersionGroups": 179,
     "controllerDiagnosticGroups": 2,
     "proxyBatches": 15,
     "proxyGroups": 157,
@@ -3504,6 +3504,33 @@
         }
       ],
       "note": "v2.22 games 4 and 20 ended at 3-4 s by the same test-tool misclassification (aborted); v2.13 6/12, v2.22 5/12 -> not passed"
+    },
+    {
+      "batch": "claude-47-confirmation-2",
+      "condition": "natural_confirmation_qhd",
+      "sourceId": "claude-47/exploration.json",
+      "conditionsSourceId": "claude-47/freeze.json",
+      "reportSourceId": "claude-47/README.md",
+      "groups": [
+        {
+          "group": "desktop-qhd",
+          "strategy": "claude-47",
+          "byVersion": [
+            {
+              "version": "v2.22",
+              "games": 12,
+              "valid": 12,
+              "excluded": 0,
+              "publishedWin150": 4,
+              "confirmedGameTimeWin150": 4,
+              "deaths": 3,
+              "sizeMedian": 192.0,
+              "npcEatsMedian": 12.5
+            }
+          ]
+        }
+      ],
+      "note": "second independent v2.22 confirmation approved by the user with the fixed batch script; first confirmation (5/12) kept as not passed"
     }
   ],
   "diagnosticController": [
