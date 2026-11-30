@@ -32,7 +32,8 @@
 | Grow59 右緣身分接續原型 | 四組既有紀錄共 4,332 次決策，477 張符合預篩的原畫面。僅 1 次遭遇成功跨到裁切，共 2 幀。兩幀在保守界與原決策安全指標下均為 0 條追擊路線，原型未凍結。正式探索分母不變。[程式與結果](repro/grow-mobile-research/grow59-edge-continuity/README.md)。 |
 | 手機早段吞食回放 | 三局既有 384×467 診斷的體型 50–79 共 1,689 張原圖。4 次期內吞食、1 次體型 48→50 邊界吞食，5 次均於首張可確認影格選中同一 NPC。獨立像素篩查命中 24 幀且全部配對原選目標；46 幀「有可食判定未追」複核為 38 外框、6 普通食物、2 遮擋標籤。正式分母無新增。[分析與重現](repro/grow-mobile-research/grow59-early-growth/README.md)。 |
 | Grow59 早段搜尋覆蓋 | 既有三局共 4 對，新做凍結 Grow59 v2.13 診斷 1 開始、1 完成，150 秒截止體型 63，另 3 對。7 對中新區、重掃首見獵物均 0/7。新診斷確認 5 次獵物入畫、2 次吞食，探索與確認分母不變。[彙總](repro/grow-mobile-research/grow59-search-coverage/README.md)。 |
-| 唯一下一步 | 用已保存的 Grow59 v2.13 體型 50–63 畫面，檢查白點或無目標且未避險時是否略過可安全連吃的普通食物。以可見食物消失、原路徑淨空與 HUD 變化核對，保留匹配失敗和威脅反例。若支持安全補食且不妨礙已辨認獵物或避險，才驗證新的路徑評分。 |
+| Grow59 普通食物路線複核 | 同一凍結 v2.13 診斷 1,155／1,155 次決策重現。白點或無目標、未避險且無可食 NPC 的 985 次中，68 次看見普通食物；44 次有較高預測補食收益，套用原安全量測後僅 1 次不降低任何安全指標，且只有單幀。實際原路線其後仍有三次普通食物 HUD 提示，未證實漏食，不改路徑評分。[彙總](repro/grow-mobile-research/grow59-ordinary-food/README.md)。 |
+| 唯一下一步 | 用同一局已保存畫面，比較兩段已確認但未捕食的具名 NPC 與兩段成功捕食，逐幀核對首次選中後是否在可見威脅、重疊或身分中斷前提早放棄追擊；150 秒截止前才出現的一段另列截尾樣本。若沒有共同的過早放棄證據，保留現有追擊與避險優先，改查下一個主要收益損失。 |
 | 手機診斷依據 | Grow55 手機 8/8 截止，體型 86–116。另取 v2.13 一局 55 秒診斷，後段體型 37 時有 245/336 次決策無目標。在同局 32 張畫面重現原決策，Grow56 有 4 張從無目標改為偵察，保留 7 次食物、3 次被原策略判為 NPC 的目標與 4 次強白點選擇（3 次 NPC 分類中有 2 次是玩家輪廓）；這些數字是畫面次數。v2.22 的離線結果使用同一批 v2.13 畫面。參見[回放彙總](repro/grow-mobile-research/grow56/public-validation.json)。 |
 
 來源：[Grow55 自然結果](repro/grow-55-public/results/README.md) · [Grow55 彙總](repro/grow-55-public/results/aggregates.json) · [Grow55 回放摘要](repro/grow-55-public/validation/replay-summary.json) · [Grow55 說明](repro/grow-55-public/README.md) · [Grow55 凍結條件](repro/grow-55-public/freeze.json) · [Grow51 手機與自然結果](repro/grow-51-public/results/README.md) · [精簡續跑流程](GROW-WORKFLOW.md)。
