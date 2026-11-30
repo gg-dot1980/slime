@@ -39,7 +39,8 @@
 | Grow60 手機探索 | v2.13 0/4（4 截止，終場體型中位 91），v2.22 0/4（2 死亡、2 截止，中位 84）。8/8 有效，觸控與釋放完整，無中止、未知。v2.13 改角 220 次追同一白點、11 次提前攔截；v2.22 121 次均為白點。探索封帳，獨立確認未開局。[結果](repro/grow-mobile-research/grow60/exploration.json)。 |
 | Grow60 白點相對移動診斷 | v2.22 固定私人診斷 1 開始、1 完成，150 秒截止體型 73。25 段可追蹤白點中 3 段通過預篩，0/3 能連到可確認主畫面身體／吞食，2/3 下一秒改選普通食物。舊兩局回放 6 段通過預篩，0/6 能連到身體。封帳白點相對速度假說，探索與確認分母不變。[診斷](repro/grow-mobile-research/grow60/relative-motion-diagnostic.md)。 |
 | Claude 正式部署比對 | 已核對 Claude-55 凍結與部署的策略及原版遊戲雜湊。384×467 原版同源手機搖桿批次已封帳，8/8 有效，逐局帳本與成績私存。上游帶診斷注入的批次另作對照。 |
-| 唯一下一步 | 回放 Grow60 已保存的近身片段，比較加速釋放與轉向是否能在大型輪廓切入時保留安全追擊路徑。先查既有同機制回放，保留應取消追擊的重疊反例。只從相鄰畫面、HUD 與已記錄的操作量測；新增候選前核對可比玩家樣本。 |
+| Grow60 放開加速回放 | 精確重現 1,488/1,488 筆。12 張近身畫面中原速 9/12、前 0.6 秒降速 8/12 有合格接觸路線；原速無路線的 3 張中 0/3 恢復。大型輪廓切入的 6 張中 0/6 取得保留原安全與普通食物收益的路線。假說封存。[回放彙總](repro/grow-mobile-research/grow60/boost-release-replay.md)。 |
+| 唯一下一步 | 回放 Grow60 體型 40–74 的既有逃生片段。86 對相鄰逃生決策有 21 對轉向至少 90°。先建立同一威脅的畫面配對及相鄰原淨空／牆界，查是否在威脅方向與安全出口未變時反覆轉向。把切入、重疊、近牆與必須立即轉向者保留為反例。 |
 | 手機診斷依據 | Grow55 手機 8/8 截止，體型 86–116。另取 v2.13 一局 55 秒診斷，後段體型 37 時有 245/336 次決策無目標。在同局 32 張畫面重現原決策，Grow56 有 4 張從無目標改為偵察，保留 7 次食物、3 次被原策略判為 NPC 的目標與 4 次強白點選擇（3 次 NPC 分類中有 2 次是玩家輪廓）；這些數字是畫面次數。v2.22 的離線結果使用同一批 v2.13 畫面。參見[回放彙總](repro/grow-mobile-research/grow56/public-validation.json)。 |
 
 來源：[Grow55 自然結果](repro/grow-55-public/results/README.md) · [Grow55 彙總](repro/grow-55-public/results/aggregates.json) · [Grow55 回放摘要](repro/grow-55-public/validation/replay-summary.json) · [Grow55 說明](repro/grow-55-public/README.md) · [Grow55 凍結條件](repro/grow-55-public/freeze.json) · [Grow51 手機與自然結果](repro/grow-51-public/results/README.md) · [精簡續跑流程](GROW-WORKFLOW.md)。
