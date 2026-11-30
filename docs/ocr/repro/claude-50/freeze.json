@@ -1,0 +1,48 @@
+{
+  "candidate": "claude-50",
+  "strategyValue": "claude-50",
+  "sourceCommit": "ae99cf0e862aec4190b60cd7bb5a3298c1e7f6b9",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "94e4eb1fd5fc8be79557b26dda3cab58470dd79cfdde65ae013e2917e58aa961",
+  "sourceGitBlob": "323e7bd3a9bc932d819a8c56f11d0945cb4f0744",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "groups": {
+    "desktop-qhd": {
+      "window": [
+        2560,
+        1440
+      ],
+      "canvas": [
+        2250,
+        1308
+      ],
+      "dpr": 1,
+      "input": "keyboard",
+      "runner": "OCR_GEOMETRY=qhd scripts/ocr-claude-batch.mjs"
+    },
+    "mobile-joystick": {
+      "window": [
+        402,
+        753
+      ],
+      "canvas": [
+        384,
+        467
+      ],
+      "dpr": 1,
+      "input": "touch joystick + second-contact boost",
+      "runner": "OCR_GEOMETRY=mobile scripts/ocr-claude-batch.mjs"
+    }
+  },
+  "frozenAt": "2026-11-30 (Asia/Taipei)",
+  "tickMs": 100,
+  "workflow": "v2 (v2.22-only change)",
+  "v2.13": "mobileScout acts only when the view is under 700 px wide (mobile geometry 384 px), in both versions; desktop QHD (2250 px) code paths in both versions are identical to claude-49 (confirmed v2.13 7/12, v2.22 6/12), so no desktop rerun",
+  "base": "claude-49",
+  "basis": "claude-49 mobile observer: edible NPCs in view 0-0.2 vs within 2600 px 3-5; NPC eats after 60 s almost none",
+  "testPlan": "mobile joystick v2.13 and v2.22, 8 games each (exploration statistics only, per workflow)"
+}
