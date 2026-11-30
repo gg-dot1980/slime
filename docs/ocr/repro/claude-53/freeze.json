@@ -1,0 +1,20 @@
+{
+  "candidate": "claude-53",
+  "strategyValue": "claude-53",
+  "sourceCommit": "de3f5e4bca1d9dfb6e34f2513d9ab81ab799f7d2",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "9ed75b69c45c32eff29932cbb9394f2ee7baa0655ad0e01884ef552886498c69",
+  "sourceGitBlob": "4dba4a32870643b036475da72b38d309da5e1d68",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "frozenAt": "2026-11-30 (Asia/Taipei)",
+  "tickMs": 100,
+  "workflow": "v2 (v2.22-only change)",
+  "v2.13": "iso acts in both planners (v2.13 planGrow23 and v2.22 planHunt46) only when the view is under 700 px; desktop paths (both versions) equal claude-49",
+  "base": "claude-49 (not claude-50/51/52)",
+  "basis": "user's idea 2026-11-30: chase the nearest isolated small white dot and re-judge on approach",
+  "testPlan": "mobile joystick v2.13 4 + v2.22 4, iPhone-size v2.13 8 + v2.22 8"
+}
