@@ -1,0 +1,37 @@
+{
+  "candidate": "Grow59",
+  "gameVersion": "v2.13",
+  "sourceSha256": "cd7c75bd04d94c4fc433b6d0632bdbb3e39337f76e30025f53ef343b79710826",
+  "naturalDiagnostic": {
+    "starts": 1,
+    "completed": 1,
+    "formalExplorationLedgerChanged": false
+  },
+  "geometryReview": {
+    "continuousColorStableTracks": 3,
+    "tracksWithLaterMoreVisibleReference": 2,
+    "tracksWhereFrozenUpperExceedsFitBy8Percent": 0,
+    "referenceFrames": [
+      {
+        "visiblePixels": 12267,
+        "frozenUpper": 143.0,
+        "visibleArcFitRadius": 144.824,
+        "fitP95ResidualRatio": 0.03427
+      },
+      {
+        "visiblePixels": 13731,
+        "frozenUpper": 200.0,
+        "visibleArcFitRadius": 284.877,
+        "fitP95ResidualRatio": 0.01546
+      }
+    ],
+    "fullyVisibleReferenceBodies": 0
+  },
+  "decision": "retain-clipped-hazard-protection",
+  "formalMobileExploration": {
+    "v2.13": "0/4",
+    "v2.22": "0/4"
+  },
+  "nextHypothesis": "Compare paired player input/video evidence for acceleration release during hazard-mediated turns, then replay the retained failed episodes with bounded lower-speed steering; require restored minimum-safe pursuit without worse clearance or collision counterexamples before creating a candidate."
+}
+
