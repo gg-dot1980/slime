@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "candidate": "grow60",
+  "candidateSha256": "f34ff3a277a3b058a6bba0d4f2421b9a91629e290cbb3254c311005fd3be90a7",
+  "parentSha256": "cd7c75bd04d94c4fc433b6d0632bdbb3e39337f76e30025f53ef343b79710826",
+  "historicalReplay": [
+    {
+      "edition": "v2.13",
+      "frames": 1155,
+      "baselineParity": 1155,
+      "sameScoutFrames": 29,
+      "contiguousScoutSegments": 14,
+      "earlierContactFrames": 1,
+      "contiguousContactSegments": 1
+    },
+    {
+      "edition": "v2.22",
+      "frames": 635,
+      "baselineParity": 635,
+      "sameScoutFrames": 39,
+      "contiguousScoutSegments": 14,
+      "earlierContactFrames": 0,
+      "contiguousContactSegments": 0
+    }
+  ],
+  "replayMode": "same recorded observations and incoming baseline state per frame; no simulation of a new game's future observations",
+  "retainedRecordedPlayerVideos": 2,
+  "synthetic": {
+    "editions": 2,
+    "positiveCasesPerEdition": 2,
+    "counterexamplesPerEdition": 10
+  },
+  "ledgerTestsPassed": 11,
+  "trustworthyAngularTouchFixturePassed": true,
+  "preflight": {
+    "starts": 0,
+    "originalGames": 2
+  }
+}
