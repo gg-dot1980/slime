@@ -1,0 +1,77 @@
+{
+  "candidate": "Grow59",
+  "edition": "v2.22",
+  "diagnostic": {
+    "started": 1,
+    "completed": 1,
+    "reason": "150-second diagnostic cutoff",
+    "secondsByHud": 150,
+    "endingSize": 75
+  },
+  "geometry": {
+    "window": [
+      402,
+      753
+    ],
+    "canvas": [
+      402,
+      618
+    ],
+    "centerCrop": [
+      384,
+      467
+    ],
+    "dpr": 1
+  },
+  "controls": {
+    "joystickReceived": true,
+    "boostReceived": true,
+    "simultaneousContacts": 2,
+    "released": true
+  },
+  "frames": 659,
+  "windows": {
+    "under50": {
+      "frames": 186,
+      "widePositive": 0,
+      "cropPositive": 0,
+      "extraAtBoundary": 0,
+      "wideDetections": 0,
+      "cropDetections": 0,
+      "boundaryExtraDetections": 0
+    },
+    "50to79": {
+      "frames": 473,
+      "widePositive": 0,
+      "cropPositive": 0,
+      "extraAtBoundary": 0,
+      "wideDetections": 0,
+      "cropDetections": 0,
+      "boundaryExtraDetections": 0
+    }
+  },
+  "repeatedWideFirstTracks": 0,
+  "laterReachedCrop": 0,
+  "observedLeadMs": [],
+  "medianObservedLeadMs": null,
+  "trackMethod": "Mutually unique adjacent detections, same hue/radius and bounded motion",
+  "visualControls": {
+    "syntheticPassed": 3,
+    "archivedPositive": {
+      "wide": 1,
+      "crop": 1
+    },
+    "archivedNegative": {
+      "wide": 0,
+      "crop": 0
+    }
+  },
+  "formal": {
+    "newStarts": 0,
+    "v213Wins": 0,
+    "v213Slots": 4,
+    "v222Wins": 0,
+    "v222Slots": 4,
+    "ledgerSha256": "03ca67e142ec8ff79818db775f7108f2f105ebf52b65b60f7f2f954255ebf28c"
+  }
+}
