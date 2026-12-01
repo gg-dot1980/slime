@@ -1,0 +1,113 @@
+{
+  "source": "Frozen Grow67 exploration screenshots of automated play; all eight slots.",
+  "comparison": "Frozen Grow68 readImage on the same pixels, independently per frame.",
+  "originalFailureSlot": 1,
+  "independentSlots": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "bySlot": [
+    {
+      "slot": 1,
+      "edition": "v2.13",
+      "post60Frames": 1124,
+      "outlineFrames": 9,
+      "outlineObjects": 9
+    },
+    {
+      "slot": 2,
+      "edition": "v2.22",
+      "post60Frames": 694,
+      "outlineFrames": 0,
+      "outlineObjects": 0,
+      "nearbyPreySelections": 1,
+      "paletteMatchedFrames": 1,
+      "paletteMatchedEncounters": 1
+    },
+    {
+      "slot": 3,
+      "edition": "v2.13",
+      "post60Frames": 666,
+      "outlineFrames": 0,
+      "outlineObjects": 0,
+      "nearbyPreySelections": 5,
+      "paletteMatchedFrames": 1,
+      "paletteMatchedEncounters": 1
+    },
+    {
+      "slot": 4,
+      "edition": "v2.22",
+      "post60Frames": 432,
+      "outlineFrames": 0,
+      "outlineObjects": 0,
+      "nearbyPreySelections": 1,
+      "paletteMatchedFrames": 1,
+      "paletteMatchedEncounters": 1
+    },
+    {
+      "slot": 5,
+      "edition": "v2.13",
+      "post60Frames": 946,
+      "outlineFrames": 0,
+      "outlineObjects": 0,
+      "nearbyPreySelections": 1,
+      "paletteMatchedFrames": 1,
+      "paletteMatchedEncounters": 1
+    },
+    {
+      "slot": 6,
+      "edition": "v2.22",
+      "post60Frames": 973,
+      "outlineFrames": 0,
+      "outlineObjects": 0,
+      "nearbyPreySelections": 1,
+      "paletteMatchedFrames": 1,
+      "paletteMatchedEncounters": 1
+    },
+    {
+      "slot": 7,
+      "edition": "v2.13",
+      "post60Frames": 812,
+      "outlineFrames": 0,
+      "outlineObjects": 0,
+      "nearbyPreySelections": 5,
+      "paletteMatchedFrames": 3,
+      "paletteMatchedEncounters": 3
+    },
+    {
+      "slot": 8,
+      "edition": "v2.22",
+      "post60Frames": 886,
+      "outlineFrames": 0,
+      "outlineObjects": 0,
+      "nearbyPreySelections": 4,
+      "paletteMatchedFrames": 3,
+      "paletteMatchedEncounters": 3
+    }
+  ],
+  "totalPost60Frames": 6533,
+  "independentPost60Frames": 5409,
+  "nearbyPreySelections": 18,
+  "paletteMatchedFrames": 11,
+  "paletteMatchedEncounters": 11,
+  "encounterRule": "Same slot, successive matched observations <=250 ms apart and centers <=50 px apart.",
+  "shortestSameSlotGapMs": 3000.4,
+  "paletteCoverageRange": [
+    0.3359,
+    0.702
+  ],
+  "manualImageReview": {
+    "outlineFramesInspected": 9,
+    "visiblePlayerOutlineOnly": 9,
+    "foodCropsInspected": 11,
+    "visuallyConfirmedSingleFoodAtPlayerRim": 11,
+    "otherNearbyFrames": 7,
+    "otherNearbyFramesClassified": false,
+    "scope": "Frame review of flagged locations and palette-matched selections only; no population error-rate estimate."
+  }
+}
