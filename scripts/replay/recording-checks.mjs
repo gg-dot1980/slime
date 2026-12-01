@@ -40,13 +40,23 @@ export function checkRun(run) {
   // --- check 1: completeness and consistency ---
   if (!ev.length) issues.push('no-events');
   const start = ev.find(e => e[1] === 'start'), end = [...ev].reverse().find(e => e[1] === 'end');
-  if (!start || ev[0]?.[1] !== 'start') issues.push('no-start');
+  // Real /record exports (2026-12-01): 42 of 44 runs begin with a ['ui', ...] event (the start button) before 'start'.
+  const firstGame = ev.find(e => e[1] !== 'ui');
+  if (!start || firstGame?.[1] !== 'start') issues.push('no-start');
   if (start && run.version && start[2] !== run.version) issues.push('version-mismatch');
   if (!end) warn.push('no-end');
   const result = end?.[2] ?? run.result ?? null;
   if (end && run.result && end[2] !== run.result) issues.push('result-mismatch');
-  let back = 0; for (let i = 1; i < ev.length; i++) if (ev[i][0] < ev[i - 1][0]) back++;
+  // Pointer events (pm/pd/pu/lostcapture) carry the browser's coalesced pointer timestamps, which are not ordered with the
+  // recorder's own clock (real exports: 162,506 of 266,367 pm events behind the running maximum). They are checked apart.
+  const POINTER = new Set(['pm', 'pd', 'pu', 'lostcapture']);
+  let back = 0, tMax = -Infinity, pBack = 0, pLast = -Infinity;
+  for (const e of ev) {
+    if (POINTER.has(e[1])) { if (e[0] < pLast) pBack++; pLast = Math.max(pLast, e[0]); continue; }
+    if (e[0] < tMax) back++; tMax = Math.max(tMax, e[0]);
+  }
   if (back) issues.push('time-backwards:' + back);
+  if (pBack) warn.push('pointer-time-unordered');
   const hud = hudOf(ev);
   if (!hud.length) issues.push('no-hud');
   let shrink = 0, eatBack = 0, clockUp = 0, tooBig = 0, impossible = 0;

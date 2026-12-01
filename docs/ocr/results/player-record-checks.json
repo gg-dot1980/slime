@@ -1,0 +1,107 @@
+{
+  "format": "slime-rec-check-1",
+  "tool": "scripts/replay/validate-recordings.mjs",
+  "runs": 44,
+  "status": {
+    "clean": 43,
+    "aborted": 1
+  },
+  "issues": {},
+  "warnings": {
+    "pointer-time-unordered": 29,
+    "hud-gap-ms": 15,
+    "game-clock-ratio": 7
+  },
+  "clockRatio": [
+    0.95,
+    0.99,
+    0.99
+  ],
+  "groups": {
+    "v2.22 / eaten": {
+      "runs": 29,
+      "clean": 29,
+      "sizeAtMedian": {
+        "30": 37,
+        "60": 44,
+        "90": 44,
+        "120": 44,
+        "150": 44
+      },
+      "finalSecMedian": 39,
+      "mealsPerRunMedian": 3,
+      "preyRatioMid": [
+        0.49,
+        0.66,
+        0.79
+      ],
+      "preyRatioWidth": [
+        0.22,
+        0.32,
+        0.48
+      ],
+      "naiveOverMid": [
+        0.84,
+        0.84,
+        0.88
+      ]
+    },
+    "v2.22 / clear": {
+      "runs": 14,
+      "clean": 14,
+      "sizeAtMedian": {
+        "30": 41,
+        "60": 72,
+        "90": 119,
+        "120": 162,
+        "150": 193
+      },
+      "finalSecMedian": 141,
+      "mealsPerRunMedian": 19,
+      "preyRatioMid": [
+        0.43,
+        0.67,
+        0.8
+      ],
+      "preyRatioWidth": [
+        0.18,
+        0.24,
+        0.41
+      ],
+      "naiveOverMid": [
+        0.84,
+        0.84,
+        0.88
+      ]
+    },
+    "v2.22 / aborted": {
+      "runs": 1,
+      "clean": 0,
+      "sizeAtMedian": {
+        "30": null,
+        "60": null,
+        "90": null,
+        "120": null,
+        "150": null
+      },
+      "finalSecMedian": null,
+      "mealsPerRunMedian": null,
+      "preyRatioMid": [
+        null,
+        null,
+        null
+      ],
+      "preyRatioWidth": [
+        null,
+        null,
+        null
+      ],
+      "naiveOverMid": [
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  "source": "/record export 2026-12-01 08:20 (Asia/Taipei), 44 runs, all v2.22 iPhone 402x618; run locally, summary only"
+}
