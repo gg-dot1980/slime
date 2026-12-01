@@ -1,0 +1,24 @@
+{
+  "candidate": "claude-66",
+  "strategyValue": "claude-66",
+  "sourceCommit": "9043f64f5d751be102b278f95ecd12f688fb9ffb",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "69b251c6ed172a28ffb191a7c8c4c2c15f3ef00447ddd8116c67a746aafcfb80",
+  "sourceGitBlob": "53804feda855f136285b57b0905bb30fd5d4c85e",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "frozenAt": "2026-12-01 (Asia/Taipei)",
+  "tickMs": 100,
+  "base": "claude-64 (not claude-65's roam)",
+  "workflow": "v2 (v2.22-only change) with NEXT-PLAN-CLAUDE.md thresholds: QHD v2.22 screen 12 >=8/12, then 20-game v2.22 confirmation >=12/20",
+  "v2.13": "code path equals claude-55 (screen 9/12, confirmation 6/12); not rerun",
+  "geometry": {
+    "qhd": "window 2560x1440, canvas 2250x1308 CSS px, DPR 1, keyboard (OCR_GEOMETRY=qhd)"
+  },
+  "mobile": "not run: NEXT-PLAN-CLAUDE.md (2026-12-01)",
+  "basis": "claude-64/65 still stalled 7-45 s after immunity. Food alone gives ~0.12-0.35 size/s; an edible 114-172 NPC finishes in one bite, but its minimap dot is saturated like a cap-200 giant's. claude-66: immune phase keeps saturated untagged white dots as meal candidates (assumed 120); visible NPCs >=0.93R are tagged as giants in world coordinates and their dots skipped (tag follows nearest white within 180 px, dropped after 1.5 s unmatched)",
+  "runMode": "consecutive 1-game invocations of the batch runner"
+}
