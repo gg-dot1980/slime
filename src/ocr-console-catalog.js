@@ -703,7 +703,7 @@
       sourceUrl: blob("683a9ea95fa2815421016686342fef163caeb760", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-84"),
       evidenceUrl: blob("ocr", "docs/ocr/repro/claude-84/exploration.json"),
-      evidence: "測試中。",
+      evidence: "手機組 384×467 v2.22 前 6 局 0 勝（4 死、2 截止），提前停止；NPC 吃得較多，但截斷讀值約一半是大型 NPC 的一角。",
       strategyValue: "claude-84",
     },
     {

@@ -78,6 +78,7 @@ Claude 的迭代從食物與小地圖目標選擇，延伸到貼邊物件大小�
 
 | 版本或實驗 | 策略變更或研究問題 | 控制台狀態 | 來源與證據 |
 | --- | --- | --- | --- |
+| Claude84 | claude-69＋手機：小的截斷 NPC 依讀到的大小判斷可吃；手機組 v2.22 前 6 局 0 勝、4 死，提前停止；NPC 吃得較多（最多 12 隻、體型 141），但約一半被接受的截斷讀值其實是大型 NPC 的一角 | 可選 `claude-84` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/683a9ea95fa2815421016686342fef163caeb760/src/ocr-claude.html) · [紀錄](repro/claude-84/README.md) |
 | Claude83 | claude-81＋手機：體型 60 前只追 500px 內的白點；手機組 v2.22 2 局（1 死、1 截止，53、69），食物仍低，2 局後停止 | 可選 `claude-83` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/7893502dfdd515f2865af959164e25fe1fc71274/src/ocr-claude.html) · [紀錄](repro/claude-83/README.md) |
 | Claude82 | claude-81＋手機：白點目標進入畫面仍保留、截斷判定比對 whiteDots；手機組 v2.22 2 局截止（58、55），食物大減，比 claude-81 差 | 可選 `claude-82` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/6aefef2e271f5fe721f52daa4bd532e8e4ebe7e9/src/ocr-claude.html) · [紀錄](repro/claude-82/README.md) |
 | Claude81 | claude-71＋手機小視野：讀不出大小的最小白點也當獵物（編號避開另一對話的 claude-72）；手機組 v2.22 2 局截止（78、81），NPC 吃得較多但食物變少，2 局後停止 | 可選 `claude-81` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/e9b4c592bdb6411877e4b7d784bac9806dfcc9f6/src/ocr-claude.html) · [紀錄](repro/claude-81/README.md) |

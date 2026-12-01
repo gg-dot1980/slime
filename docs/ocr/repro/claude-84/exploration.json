@@ -1,0 +1,126 @@
+{
+  "candidate": "claude-84",
+  "freeze": "freeze.json",
+  "stage": "mobile 384x467 v2.22 screen (stopped after 6 games)",
+  "groups": {
+    "mobile-384x467": [
+      {
+        "version": "v2.22",
+        "planned": 12,
+        "started": 6,
+        "valid": 6,
+        "win150": 0,
+        "deaths": 4,
+        "cutoff150": 2,
+        "aborted": 0,
+        "unknown": 0,
+        "sizes": [
+          48,
+          95,
+          90,
+          84,
+          101,
+          141
+        ],
+        "deathSeconds": [
+          100,
+          103,
+          86,
+          143
+        ],
+        "canvas": [
+          384,
+          467
+        ],
+        "stoppedEarly": "after game 6 (0/6, 4 deaths) the screen threshold (>=6/12) needed 6 of the last 6; stopped",
+        "observer": {
+          "npcEats": [
+            2,
+            3,
+            6,
+            1,
+            8,
+            12
+          ],
+          "npcGain": [
+            3.6,
+            17.7,
+            23.4,
+            5.6,
+            43.5,
+            78.2
+          ],
+          "foodGain": [
+            19.5,
+            51.9,
+            41.5,
+            53.4,
+            31.8,
+            37.4
+          ],
+          "killerRatios": [
+            4.16,
+            2.1,
+            1.98,
+            1.42
+          ]
+        },
+        "perception": {
+          "samples": 2447,
+          "onScreenPrey": {
+            "n": 297,
+            "detected": 0.875,
+            "clippedOfDetected": 0.8,
+            "redOfDetected": 0.05,
+            "usableAsMeal": 0.165,
+            "usableUnderClipFit": 0.572,
+            "sizeReadOverTrue": [
+              0.65,
+              0.98,
+              1.12
+            ]
+          },
+          "onScreenLethal": {
+            "n": 734,
+            "detected": 0.711,
+            "flaggedOfDetected": 1,
+            "acceptedAsMealUnderClipFit": 0.238
+          },
+          "offScreenPrey": {
+            "n": 8591,
+            "whiteDotsRecall": 0.614,
+            "growMarkersWhiteRecall": 0.118,
+            "within1000": 2182,
+            "whiteDotsRecallWithin1000": 0.584,
+            "sizeReadOfFound": 0.241,
+            "sizeReadOverTrue": [
+              0.92,
+              1,
+              3.4
+            ]
+          },
+          "offScreenLethal": {
+            "n": 27874,
+            "redRecall": 0.44,
+            "shownAsWhiteOnly": 0.007
+          },
+          "whiteDotsOffView": {
+            "n": 16643,
+            "matched": 0.431,
+            "edibleOfMatched": 0.856,
+            "lethalOfMatched": 0.041
+          }
+        },
+        "clipFitSafety": {
+          "clipFitAcceptedDetections": 519,
+          "bestExplainedByLethalNpc": 251,
+          "note": "pooled claude-69 + claude-84 mobile PMETRIC samples: about half of the clipped bodies that pass the clipFit size rule are best explained by a lethal NPC whose true centre lies 70-210 px beyond the read centre, i.e. a sliver of a giant at the view edge read as a small circle"
+        }
+      }
+    ]
+  },
+  "notes": [
+    "OBSERVE=1 PMETRIC=1: test-side only.",
+    "Per-game raw records are not published."
+  ]
+}

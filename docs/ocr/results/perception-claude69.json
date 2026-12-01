@@ -13,6 +13,7 @@
           "clippedOfDetected": 0.6,
           "redOfDetected": 0,
           "usableAsMeal": 0.111,
+          "usableUnderClipFit": 0.222,
           "sizeReadOverTrue": [
             1,
             1.09,
@@ -22,7 +23,8 @@
         "onScreenLethal": {
           "n": 73,
           "detected": 0.616,
-          "flaggedOfDetected": 1
+          "flaggedOfDetected": 1,
+          "acceptedAsMealUnderClipFit": 0.089
         },
         "offScreenPrey": {
           "n": 2108,
@@ -57,6 +59,7 @@
           "clippedOfDetected": 0.895,
           "redOfDetected": 0,
           "usableAsMeal": 0.09,
+          "usableUnderClipFit": 0.803,
           "sizeReadOverTrue": [
             0.53,
             0.91,
@@ -66,7 +69,8 @@
         "onScreenLethal": {
           "n": 245,
           "detected": 0.624,
-          "flaggedOfDetected": 1
+          "flaggedOfDetected": 1,
+          "acceptedAsMealUnderClipFit": 0.248
         },
         "offScreenPrey": {
           "n": 4938,
@@ -101,6 +105,7 @@
           "clippedOfDetected": 0.912,
           "redOfDetected": 0.088,
           "usableAsMeal": 0.079,
+          "usableUnderClipFit": 0.763,
           "sizeReadOverTrue": [
             0.42,
             0.78,
@@ -110,7 +115,8 @@
         "onScreenLethal": {
           "n": 73,
           "detected": 0.603,
-          "flaggedOfDetected": 1
+          "flaggedOfDetected": 1,
+          "acceptedAsMealUnderClipFit": 0.409
         },
         "offScreenPrey": {
           "n": 797,
@@ -145,6 +151,7 @@
           "clippedOfDetected": 0.889,
           "redOfDetected": 0.021,
           "usableAsMeal": 0.089,
+          "usableUnderClipFit": 0.763,
           "sizeReadOverTrue": [
             0.51,
             0.91,
@@ -154,7 +161,8 @@
         "onScreenLethal": {
           "n": 391,
           "detected": 0.619,
-          "flaggedOfDetected": 1
+          "flaggedOfDetected": 1,
+          "acceptedAsMealUnderClipFit": 0.248
         },
         "offScreenPrey": {
           "n": 7843,
@@ -191,6 +199,7 @@
           "clippedOfDetected": 0.045,
           "redOfDetected": 0,
           "usableAsMeal": 0.751,
+          "usableUnderClipFit": 0.751,
           "sizeReadOverTrue": [
             0.91,
             1,
@@ -200,7 +209,8 @@
         "onScreenLethal": {
           "n": 695,
           "detected": 0.957,
-          "flaggedOfDetected": 1
+          "flaggedOfDetected": 1,
+          "acceptedAsMealUnderClipFit": 0
         },
         "offScreenPrey": {
           "n": 852,
@@ -235,6 +245,7 @@
           "clippedOfDetected": 0.056,
           "redOfDetected": 0,
           "usableAsMeal": 0.857,
+          "usableUnderClipFit": 0.857,
           "sizeReadOverTrue": [
             0.95,
             0.97,
@@ -244,7 +255,8 @@
         "onScreenLethal": {
           "n": 479,
           "detected": 0.914,
-          "flaggedOfDetected": 1
+          "flaggedOfDetected": 1,
+          "acceptedAsMealUnderClipFit": 0
         },
         "offScreenPrey": {
           "n": 531,
@@ -279,6 +291,7 @@
           "clippedOfDetected": 0.185,
           "redOfDetected": 0.022,
           "usableAsMeal": 0.767,
+          "usableUnderClipFit": 0.767,
           "sizeReadOverTrue": [
             0.96,
             0.98,
@@ -288,7 +301,8 @@
         "onScreenLethal": {
           "n": 1189,
           "detected": 0.95,
-          "flaggedOfDetected": 0.995
+          "flaggedOfDetected": 0.995,
+          "acceptedAsMealUnderClipFit": 0
         },
         "offScreenPrey": {
           "n": 574,
@@ -323,6 +337,7 @@
           "clippedOfDetected": 0.236,
           "redOfDetected": 0.007,
           "usableAsMeal": 0.698,
+          "usableUnderClipFit": 0.698,
           "sizeReadOverTrue": [
             0.89,
             0.98,
@@ -332,7 +347,8 @@
         "onScreenLethal": {
           "n": 29,
           "detected": 1,
-          "flaggedOfDetected": 1
+          "flaggedOfDetected": 1,
+          "acceptedAsMealUnderClipFit": 0
         },
         "offScreenPrey": {
           "n": 426,
@@ -367,6 +383,7 @@
           "clippedOfDetected": 1,
           "redOfDetected": 0,
           "usableAsMeal": 0,
+          "usableUnderClipFit": 0,
           "sizeReadOverTrue": [
             0.79,
             0.96,
@@ -376,7 +393,8 @@
         "onScreenLethal": {
           "n": 0,
           "detected": null,
-          "flaggedOfDetected": null
+          "flaggedOfDetected": null,
+          "acceptedAsMealUnderClipFit": null
         },
         "offScreenPrey": {
           "n": 40,
@@ -411,6 +429,7 @@
           "clippedOfDetected": 0.133,
           "redOfDetected": 0.01,
           "usableAsMeal": 0.771,
+          "usableUnderClipFit": 0.771,
           "sizeReadOverTrue": [
             0.94,
             0.98,
@@ -420,7 +439,8 @@
         "onScreenLethal": {
           "n": 2392,
           "detected": 0.946,
-          "flaggedOfDetected": 0.997
+          "flaggedOfDetected": 0.997,
+          "acceptedAsMealUnderClipFit": 0
         },
         "offScreenPrey": {
           "n": 2423,
@@ -449,5 +469,5 @@
       }
     }
   },
-  "source": "claude-69 (frozen 4c9b689), v2.22, OBSERVE=1 PMETRIC=1: mobile cohort 384x467 4 games (outcomes 89 cutoff, 87 death, 64 cutoff, 88 cutoff), QHD 2250x1308 2 games (1 win, 1 cutoff). Diagnostic games, not counted toward any screen."
+  "source": "claude-69 (frozen 4c9b689), v2.22, OBSERVE=1 PMETRIC=1: mobile cohort 384x467 4 games, QHD 2 games. Diagnostic games, not counted toward any screen."
 }

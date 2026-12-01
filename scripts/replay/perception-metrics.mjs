@@ -15,9 +15,9 @@ const band = R => R < 40 ? '<40' : R < 80 ? '40-80' : R < 130 ? '80-130' : R < 1
 const BANDS = ['<40', '40-80', '80-130', '130-185', 'immune', 'all'];
 const blank = () => ({
   // on-screen edible prey (r*1.08 <= R, any part in view)
-  preyInView: 0, preyDetected: 0, preyClipped: 0, preyRed: 0, preyUsable: 0, preySizeRatio: [],
+  preyInView: 0, preyUsableClipFit: 0, preyDetected: 0, preyClipped: 0, preyRed: 0, preyUsable: 0, preySizeRatio: [],
   // on-screen lethal NPCs (r >= 1.08R)
-  lethalInView: 0, lethalDetected: 0, lethalFlagged: 0,
+  lethalInView: 0, lethalDetected: 0, lethalFlagged: 0, lethalAcceptedClipFit: 0,
   // off-screen edible prey within 2500 px
   preyOff: 0, preyOffWhiteDots: 0, preyOffGrowWhite: 0, preyOffSizeRead: 0, preyOffSizeErr: [], preyOffNear: 0, preyOffNearWhiteDots: 0,
   // off-screen lethal within 2500 px
@@ -56,10 +56,12 @@ for (const f of files) {
                 g.preySizeRatio.push(det[2] / r);
                 // usable as a meal under the controller's rule: not clipped, not red, upper (reliable +7%) clears 1.08
                 if (!det[3] && !det[4] && det[2] * 1.07 * 1.08 <= R) g.preyUsable++;
+                // claude-84 clipFit rule (view <700 px): a clipped, non-red body counts if 1.15r clears 1.08
+                if (!det[4] && (det[3] ? s.vw < 700 && det[2] * 1.15 * 1.08 <= R - .5 : det[2] * 1.07 * 1.08 <= R)) g.preyUsableClipFit++;
               }
             } else if (lethal) {
               g.lethalInView++;
-              if (det) { g.lethalDetected++; if (det[3] || det[4] || det[2] >= R * .93) g.lethalFlagged++; }
+              if (det) { g.lethalDetected++; if (det[3] || det[4] || det[2] >= R * .93) g.lethalFlagged++; if (!det[4] && det[3] && s.vw < 700 && det[2] * 1.15 * 1.08 <= R - .5) g.lethalAcceptedClipFit++; }
             }
           } else if (d < 2500) {
             const wd = s.wd.find(m => Math.hypot(m[0] - x, m[1] - y) < tol);
@@ -95,8 +97,8 @@ for (const [geom, bs] of Object.entries(groups)) {
     summary.groups[geom][b] = {
       samples: g.samples,
       onScreenPrey: {n: g.preyInView, detected: rate(g.preyDetected, g.preyInView), clippedOfDetected: rate(g.preyClipped, g.preyDetected),
-        redOfDetected: rate(g.preyRed, g.preyDetected), usableAsMeal: rate(g.preyUsable, g.preyInView), sizeReadOverTrue: [q(g.preySizeRatio, .1), q(g.preySizeRatio, .5), q(g.preySizeRatio, .9)]},
-      onScreenLethal: {n: g.lethalInView, detected: rate(g.lethalDetected, g.lethalInView), flaggedOfDetected: rate(g.lethalFlagged, g.lethalDetected)},
+        redOfDetected: rate(g.preyRed, g.preyDetected), usableAsMeal: rate(g.preyUsable, g.preyInView), usableUnderClipFit: rate(g.preyUsableClipFit, g.preyInView), sizeReadOverTrue: [q(g.preySizeRatio, .1), q(g.preySizeRatio, .5), q(g.preySizeRatio, .9)]},
+      onScreenLethal: {n: g.lethalInView, detected: rate(g.lethalDetected, g.lethalInView), flaggedOfDetected: rate(g.lethalFlagged, g.lethalDetected), acceptedAsMealUnderClipFit: rate(g.lethalAcceptedClipFit, g.lethalDetected)},
       offScreenPrey: {n: g.preyOff, whiteDotsRecall: rate(g.preyOffWhiteDots, g.preyOff), growMarkersWhiteRecall: rate(g.preyOffGrowWhite, g.preyOff),
         within1000: g.preyOffNear, whiteDotsRecallWithin1000: rate(g.preyOffNearWhiteDots, g.preyOffNear),
         sizeReadOfFound: rate(g.preyOffSizeRead, g.preyOffWhiteDots), sizeReadOverTrue: [q(g.preyOffSizeErr, .1), q(g.preyOffSizeErr, .5), q(g.preyOffSizeErr, .9)]},
