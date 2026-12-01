@@ -1,7 +1,7 @@
 {
   "candidate": "claude-69",
   "freeze": "freeze.json",
-  "stage": "user-requested 5-game v2.22 exploration",
+  "stage": "user-requested 5-game v2.22 exploration + user-requested 11 desktop + 11 iPhone v2.22 games",
   "groups": {
     "desktop-qhd-explore5": [
       {
@@ -72,11 +72,190 @@
           ]
         }
       }
+    ],
+    "desktop-qhd-11": [
+      {
+        "version": "v2.22",
+        "planned": 11,
+        "started": 11,
+        "valid": 11,
+        "win150": 4,
+        "deaths": 4,
+        "cutoff150": 3,
+        "aborted": 0,
+        "unknown": 0,
+        "sizes": [
+          192,
+          200,
+          187,
+          170,
+          176,
+          184,
+          188,
+          115,
+          116,
+          176,
+          186
+        ],
+        "sizeMedian": 184,
+        "winSeconds": [
+          143,
+          148,
+          119,
+          131
+        ],
+        "canvas": [
+          2250,
+          1308
+        ],
+        "geometry": "OCR_GEOMETRY=qhd (2250x1308, keyboard)",
+        "observer": {
+          "npcEatsMedian": 12,
+          "foodGainMedian": 62.3,
+          "npcGainMedian": 78.8,
+          "killerRatios": [
+            1.14,
+            1.09,
+            1.74,
+            1.72
+          ],
+          "killerStates": [
+            {
+              "chase": true,
+              "hunt": false,
+              "sprint": false,
+              "inView": true,
+              "wallDist": 469
+            },
+            {
+              "chase": true,
+              "hunt": false,
+              "sprint": false,
+              "inView": true,
+              "wallDist": 654
+            },
+            {
+              "chase": true,
+              "hunt": false,
+              "sprint": true,
+              "inView": true,
+              "wallDist": 480
+            },
+            {
+              "chase": true,
+              "hunt": false,
+              "sprint": false,
+              "inView": true,
+              "wallDist": 528
+            }
+          ]
+        },
+        "deathSeconds": [
+          106,
+          144,
+          120,
+          105
+        ],
+        "turnRateMedianDegPerS": 78,
+        "sizeMedianAt": {
+          "30": 50.7,
+          "60": 78.3,
+          "90": 117.7,
+          "120": 141.5
+        },
+        "immunePhase": {
+          "reached185_5": 6,
+          "secondsFromImmunityToEnd": [
+            4.4,
+            12.5,
+            7.5,
+            2.0,
+            0.0,
+            2.7
+          ]
+        },
+        "deathR": [
+          176,
+          184,
+          115,
+          116
+        ],
+        "deathThreatsLastDecision": [
+          9,
+          11,
+          8,
+          10
+        ]
+      }
+    ],
+    "iphone-11": [
+      {
+        "version": "v2.22",
+        "planned": 11,
+        "started": 11,
+        "valid": 11,
+        "win150": 0,
+        "deaths": 1,
+        "cutoff150": 10,
+        "aborted": 0,
+        "unknown": 0,
+        "sizes": [
+          108,
+          106,
+          132,
+          87,
+          105,
+          87,
+          90,
+          90,
+          89,
+          105,
+          83
+        ],
+        "sizeMedian": 90,
+        "winSeconds": [],
+        "canvas": [
+          402,
+          618
+        ],
+        "geometry": "OCR_GEOMETRY=iphone (game iframe 402x618 as on the players' iPhones, window 420x900, DPR 1, touch joystick bridge with boost)",
+        "observer": {
+          "npcEatsMedian": 5,
+          "foodGainMedian": 54.7,
+          "npcGainMedian": 17.4,
+          "killerRatios": [
+            2.41
+          ],
+          "killerStates": [
+            {
+              "chase": true,
+              "hunt": false,
+              "sprint": false,
+              "inView": true,
+              "wallDist": 919
+            }
+          ]
+        },
+        "deathSeconds": [
+          110
+        ],
+        "turnRateMedianDegPerS": 101,
+        "sizeMedianAt": {
+          "30": 42.8,
+          "60": 64.5,
+          "90": 78.4,
+          "120": 85.2
+        },
+        "deathR": [
+          83
+        ]
+      }
     ]
   },
   "notes": [
     "TRACE=1 OBSERVE=1 for diagnosis only; the controller never reads them.",
     "Run as consecutive 1-game invocations of the batch runner (same frozen build).",
-    "Per-game raw records and traces are not published."
+    "Per-game raw records and traces are not published.",
+    "The desktop and iPhone 11-game batches were interleaved (one desktop game, then one iPhone game) on the same frozen build."
   ]
 }
