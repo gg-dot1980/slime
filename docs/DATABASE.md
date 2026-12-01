@@ -6,6 +6,8 @@ overview on 2026-11-12. Source manifest declares `d1: "DB"`.
 Tables: `devices` (anonymous device hash/nickname), `runs` (start/completion),
 `daily_scores` (legacy daily ranking), `daily_version_scores` (per-version ranking).
 `src/worker.js` implements profile, run, score submission and leaderboard APIs.
+The recorder stores per-run metadata and consent in `recordings`, ordered input events in
+`recording_chunks`, and optional silent video in the R2 binding `BUCKET`.
 Browser device cookies and real database rows are intentionally not exported.
 
 ## Schema generation
@@ -16,7 +18,8 @@ npm run db:generate
 ```
 
 `db/schema.ts` is Drizzle's schema, `drizzle.config.ts` its configuration. Existing
-ordered migrations are `0000_easy_mentallo.sql` then `0001_shallow_brood.sql`.
+ordered migrations are `0000_easy_mentallo.sql`, `0001_shallow_brood.sql`, and
+`0002_recordings.sql`.
 The second adds the version column and version-specific scores table. Do not
 regenerate or reapply historical migrations to production casually.
 
@@ -26,7 +29,7 @@ regenerate or reapply historical migrations to production casually.
 python3 scripts/init-local-db.py /tmp/slime-test.sqlite
 ```
 
-Creates a NEW empty SQLite database and applies both existing SQL migrations in
+Creates a NEW empty SQLite database and applies all three SQL migrations in
 one transaction. Refuses an existing file. This verifies schema SQL, not D1 network
 behavior or production data. No seed user or leaderboard data is required.
 

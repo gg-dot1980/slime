@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>操作記錄分析｜史萊姆競技場</title>
+<style>
+[hidden]{display:none!important}a{color:var(--accent)}
+.viz-root{color-scheme:dark;--surface-0:#111518;--surface-1:#191919;--surface-2:#22282b;--line:#353c40;--grid:#2c3134;
+  --text-primary:#efefef;--text-secondary:#9c9c9c;--accent:#a3f3d1;--critical:#eb6263;
+  --series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;--series-5:#e24d8b;--series-6:#0aac23;--series-7:#9887ef;--series-8:#eb6263}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface-0);color:var(--text-primary);font:14px/1.5 system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}
+.sub{color:var(--text-secondary);margin:0 0 18px}
+.panel{background:var(--surface-1);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+label{display:grid;gap:3px;color:var(--text-secondary);font-size:12px}
+input,select,button{font:inherit;color:var(--text-primary);background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:6px 9px}
+label,input[type=file]{max-width:100%}input[type=url]{width:260px}button{cursor:pointer}button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:#10211b;border-color:var(--accent);font-weight:700}
+#msg{margin-top:10px;color:var(--text-secondary);min-height:1.5em}#msg.err{color:var(--critical)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.tile{background:var(--surface-1);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tile span{display:block;color:var(--text-secondary);font-size:12px}.tile b{font-size:24px;font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:13px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}th{color:var(--text-secondary);font-weight:600;cursor:pointer;user-select:none}
+tbody tr:hover{background:var(--surface-2)}tr.sel{background:#2a3a3a}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--text-secondary);font-size:12px;margin-bottom:6px}
+svg text{fill:var(--text-secondary);font-size:11px}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:860px){.charts{grid-template-columns:1fr}}
+.tip{position:fixed;pointer-events:none;background:#0b0f11ee;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:12px;display:none;z-index:9;white-space:nowrap}
+.note{color:var(--text-secondary);font-size:12px}
+.muted{color:var(--text-secondary)}
+.replay{margin:16px 0;border-block:1px solid var(--line);padding:14px 0}
+.replay h3{margin:0 0 8px;font-size:15px}
+.replay video{display:block;width:100%;max-height:62vh;margin:10px 0;background:#07090a}
+.replay .clock{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0}
+.clock label{flex:1;min-width:160px}.clock input{width:100%;accent-color:var(--accent)}
+#clockText,#inputState{font-variant-numeric:tabular-nums}
+#inputState{padding:8px 0;overflow-wrap:anywhere}
+#videoStatus.err{color:var(--critical)}
+#offset{width:8em}
+.gameplay{margin:10px 0 16px;padding:12px;border:1px solid var(--line);border-radius:8px}
+.gameplay h4{font-size:15px;margin:0}.gameplay p{margin:4px 0}.gameplay summary{cursor:pointer}
+#gameplayList{list-style:none;margin:6px 0;padding:0}
+#gameplayList li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:6px 0;border-top:1px solid var(--grid)}
+#gameplayList button{color:var(--accent);font-variant-numeric:tabular-nums}
+.eventList{height:17rem;overflow:auto;border:1px solid var(--line);border-radius:8px;margin-top:8px}
+.eventList table{table-layout:fixed}.eventList th{position:sticky;top:0;background:var(--surface-2);cursor:default}
+.eventList th,.eventList td{text-align:left;vertical-align:top}.eventList td:last-child{white-space:normal;overflow-wrap:anywhere}
+.eventList th:nth-child(1){width:6.3em}.eventList th:nth-child(2){width:7.5em}
+.eventList .current{background:#24463d}.eventList .current td:first-child{box-shadow:inset 3px 0 var(--accent)}
+.eventList button{color:var(--accent);padding:1px 4px;background:transparent}
+.eventNav{margin-top:8px;align-items:center}.eventNav label{display:flex;align-items:center;gap:4px}
+button:disabled{opacity:.45;cursor:default}
+</style>
+</head>
+<body class="viz-root">
+<main>
+  <h1>史萊姆操作記錄分析</h1>
+  <p class="sub">載入玩家的操作記錄，比較各版本表現，或在播放遊戲影片時查看當下的輸入與 HUD 數值。檔案只在你的瀏覽器處理。</p>
+
+  <section class="panel" aria-labelledby="srcTitle">
+    <h2 id="srcTitle">資料來源</h2>
+    <div class="row">
+      <label>版本<select id="fVersion"><option value="">全部</option></select></label>
+      <label>匯入操作 JSON 與對應影片<input id="file" type="file" accept=".json,.webm,.mp4,application/json,video/webm,video/mp4" multiple></label>
+    </div>
+    <p class="note">可一次選取多局 JSON 和影片。選取一局即可查看時間軸，也可在單局細節中另選影片。</p>
+    <div id="msg" role="status"></div>
+  </section>
+
+  <div class="tiles" id="tiles" hidden></div>
+
+  <section class="panel" id="versionPanel" hidden aria-labelledby="vTitle">
+    <h2 id="vTitle">各版本彙總</h2>
+    <div class="tablewrap"><table id="versionTable"></table></div>
+    <p class="note">過關率＝過關局 ÷ 已結束局（含被吃、逾時、中止）。移動／加速比例以操作向量計時，不含暫停時間。操作頻率＝每分鐘按鍵＋觸控按下次數。</p>
+  </section>
+
+  <div class="charts" id="charts" hidden>
+    <section class="panel" aria-labelledby="c1Title">
+      <h2 id="c1Title">體型成長（各版本中位數）</h2>
+      <div class="legend" id="lg1"></div>
+      <svg id="growth" viewBox="0 0 560 300" role="img" aria-label="各版本體型對遊戲時間的中位數曲線" style="width:100%;height:auto"></svg>
+    </section>
+    <section class="panel" aria-labelledby="c2Title">
+      <h2 id="c2Title">移動方向分布（占移動時間 %）</h2>
+      <div class="legend" id="lg2"></div>
+      <svg id="dirs" viewBox="0 0 560 300" role="img" aria-label="各版本八方向移動時間比例" style="width:100%;height:auto"></svg>
+    </section>
+  </div>
+
+  <section class="panel" id="runPanel" hidden aria-labelledby="rTitle">
+    <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px">
+      <h2 id="rTitle" style="margin:0">逐局記錄 <span class="muted" id="runCount"></span></h2>
+      <div class="row">
+        <button id="csvRuns" type="button">匯出逐局 CSV</button>
+        <button id="csvSamples" type="button">匯出 100ms 取樣 CSV</button>
+        <button id="csvEvents" type="button">匯出原始事件 CSV</button>
+        <button id="json" type="button">匯出 JSON</button>
+      </div>
+    </div>
+    <div class="tablewrap"><table id="runTable"></table></div>
+  </section>
+
+  <section class="panel" id="detailPanel" hidden aria-labelledby="dTitle">
+    <h2 id="dTitle">單局細節</h2>
+    <div id="detailMeta" class="note"></div>
+    <section class="replay" aria-labelledby="replayTitle">
+      <h3 id="replayTitle">影片與操作回放</h3>
+      <div class="row">
+        <label>本局影片<input id="videoFile" type="file" accept=".webm,.mp4,video/webm,video/mp4"></label>
+        <label>影片起點（局內毫秒）<input id="offset" type="number" step="1" value="0"></label>
+        <button id="removeVideo" type="button" hidden>卸載影片</button>
+      </div>
+      <p id="videoStatus" class="note" role="status"></p>
+      <video id="player" controls playsinline preload="metadata" aria-label="本局遊戲畫面" hidden></video>
+      <div class="clock">
+        <label>局內時間<input id="scrub" type="range" min="0" max="0" step="1" value="0"></label>
+        <output id="clockText" for="scrub"></output>
+      </div>
+      <div id="inputState"></div>
+      <section class="gameplay" aria-labelledby="gameplayTitle">
+        <h4 id="gameplayTitle">玩法分析</h4>
+        <ul id="gameplayList"></ul>
+        <p id="gameplayCoverage" class="note"></p>
+        <details class="note"><summary>片段如何選出？</summary>
+          <p>點選時間可回看該段。成長比較相鄰 HUD 樣本的體型增幅。持平片段需要體型和吞食數連續至少 3 秒相同。兩項都只比較相隔 2.5 秒內的樣本。</p>
+          <p>加速取持續按住加速最久的一段。轉向比較連續非零移動輸入，標出夾角至少 90° 的最大一次，保留最多 1 秒以便回看。這些向量來自鍵盤或螢幕搖桿，角色實際移動可對照影片。</p>
+          <p>暫停、失焦、頁面隱藏或超過 2.5 秒沒有事件都會切開片段。分析到第一筆結果或結束事件為止。</p>
+        </details>
+      </section>
+      <div class="row eventNav">
+        <button id="prevEvents" type="button">上一頁</button><button id="nextEvents" type="button">下一頁</button>
+        <span id="eventPage" class="note"></span>
+        <label><input id="followEvents" type="checkbox" checked>跟隨播放時間</label>
+      </div>
+      <div class="eventList" id="eventList" tabindex="0" aria-label="逐筆操作">
+        <table><thead><tr><th>局內時間</th><th>事件</th><th>操作資料</th></tr></thead><tbody id="eventRows"></tbody></table>
+      </div>
+    </section>
+    <div class="legend" id="dirLegend"></div>
+    <svg id="detail" viewBox="0 0 1100 260" role="img" aria-label="單局體型與操作時間軸" style="width:100%;height:auto"></svg>
+    <div class="tablewrap"><table id="eventCounts"></table></div>
+  </section>
+
+  <p class="note">事件格式 <code>slime-rec-1</code>：每筆 <code>[毫秒, 類型, …]</code>。kd/ku＝按鍵、pd/pm/pu/pc＝指標（x,y 為遊戲畫面比例 0–1、id、種類、目標元素）、v＝合成操作向量（dx,dy,加速,來源 k 鍵盤／j 搖桿）、or＝傾斜 beta/gamma、h＝HUD 體型/吞食/剩餘秒、pause、blur、hid、ctl＝控制模式、rs＝遊戲畫面尺寸、ui＝按鈕、start/end。</p>
+</main>
+<div class="tip" id="tip"></div>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const SERIES = ['--series-1', '--series-2', '--series-3', '--series-4', '--series-5', '--series-6', '--series-7', '--series-8'];
+const DIRS = ['E', 'SE', 'S', 'SW', 'W', 'NW', 'N', 'NE'];
+const DIR_LABEL = {E: '→', SE: '↘', S: '↓', SW: '↙', W: '←', NW: '↖', N: '↑', NE: '↗'};
+const RESULT_LABEL = {clear: '過關', eaten: '被吃', timeout: '逾時', aborted: '中止'};
+let runs = [];          // analyzed runs
+let versionColor = {};  // stable color per version (sorted by version string, never by rank)
+let selected = null;
+
+function msg(text, err) { $('msg').textContent = text; $('msg').className = err ? 'err' : ''; }
+const median = a => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+const fmt = (v, d = 0) => v == null || Number.isNaN(v) ? '—' : Number(v).toFixed(d);
+const pct = (v, d = 0) => v == null || Number.isNaN(v) ? '—' : (v * 100).toFixed(d) + '%';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const vsort = (a, b) => b.localeCompare(a, undefined, {numeric: true});
+
+// ---------- analysis of one recording ----------
+function analyze(meta, events) {
+  events = (events || []).filter(e => Array.isArray(e) && Number.isFinite(e[0]) && e[0] >= 0 && e[0] <= 86400000 && typeof e[1] === 'string').sort((a, b) => a[0] - b[0]);
+  const end = events.length ? events[events.length - 1][0] : 0;
+  const counts = Object.create(null);
+  for (const e of events) counts[e[1]] = (counts[e[1]] || 0) + 1;
+  // integrate input vector over time, excluding pauses
+  let vec = [0, 0, 0, ''], tPrev = 0, paused = false, active = 0, moving = 0, boost = 0, srcK = 0, srcJ = 0;
+  const dir = Object.fromEntries(DIRS.map(d => [d, 0]));
+  const step = t => {
+    const dt = Math.max(0, t - tPrev); tPrev = t;
+    if (paused) return;
+    active += dt;
+    const [dx, dy, b, src] = vec;
+    if (Math.hypot(dx, dy) > .12) {
+      moving += dt;
+      const a = (Math.atan2(dy, dx) * 180 / Math.PI + 360 + 22.5) % 360;
+      dir[DIRS[Math.floor(a / 45)]] += dt;
+      if (String(src).includes('k')) srcK += dt;
+      if (String(src).includes('j')) srcJ += dt;
+    }
+    if (b) boost += dt;
+  };
+  const size = [];
+  let pauses = 0, tilt = false, firstEnd = null;
+  for (const e of events) {
+    step(e[0]);
+    if (e[1] === 'v') vec = [Number(e[2]) || 0, Number(e[3]) || 0, Number(e[4]) || 0, e[5] || ''];
+    else if (e[1] === 'pause') { paused = !!e[2]; if (e[2]) pauses++; }
+    else if (e[1] === 'h') size.push([e[0], Math.max(0, Math.min(1000, Number(e[2]) || 0)), Number(e[3]) || 0, e[4]]);
+    else if (e[1] === 'ctl' && String(e[2]).startsWith('tilt+')) tilt = true;
+    else if (e[1] === 'end' && firstEnd == null) firstEnd = e[2];
+  }
+  const lastH = size[size.length - 1];
+  const actions = (counts.kd || 0) + (counts.pd || 0);
+  const result = meta.result ?? firstEnd ?? null;
+  const control = tilt && counts.or ? '傾斜' : srcJ > srcK ? '搖桿' : srcK > 0 ? '鍵盤' : (counts.pd ? '觸控' : '—');
+  return {
+    id: String(meta.id || meta.localId), video: videoInfo(meta.video), version: String(meta.version || 'unknown'), label: meta.label || '', recorder: meta.recorder || '',
+    started: meta.started || null, result, size: meta.size ?? lastH?.[1] ?? null, eaten: meta.eaten ?? lastH?.[2] ?? null,
+    seconds: meta.seconds ?? (active ? active / 1000 : null), client: meta.client || {}, events, counts, sizeCurve: size,
+    activeMs: active, movingFrac: active ? moving / active : null, boostFrac: active ? boost / active : null,
+    dir, dirTotal: moving, apm: active ? actions / (active / 60000) : null, pauses, control, durationMs: end
+  };
+}
+
+// ---------- loading ----------
+function videoInfo(info) {
+  if (!info || typeof info !== 'object') return null;
+  return {
+    fileName: typeof info.fileName === 'string' ? info.fileName : '',
+    mimeType: typeof info.mimeType === 'string' ? info.mimeType : '',
+    bytes: Number.isFinite(info.bytes) ? info.bytes : null,
+    durationMs: Number.isFinite(info.durationMs) && info.durationMs >= 0 ? info.durationMs : null,
+    offsetMs: Number.isFinite(info.offsetMs) ? Math.round(info.offsetMs) : 0
+  };
+}
+function mediaType(file) {
+  if (/^video\/(webm|mp4)(;|$)/i.test(file.type)) return file.type;
+  if (/\.webm$/i.test(file.name)) return 'video/webm';
+  if (/\.mp4$/i.test(file.name)) return 'video/mp4';
+  return null;
+}
+function pairVideo(run, file) {
+  const type = mediaType(file);
+  if (!file.size || !type) throw Error('請選擇有內容的 WebM 或 MP4 影片。');
+  run.mediaFile = file;
+  run.video = {...videoInfo(run.video || {}), fileName: file.name, mimeType: type, bytes: file.size};
+}
+
+async function importFiles(files) {
+  const list = [], movies = [], failures = [];
+  for (const file of files) {
+    if (mediaType(file)) { movies.push(file); continue; }
+    try {
+      const data = JSON.parse(await file.text());
+      const items = Array.isArray(data) ? data : data.runs || data.recordings || (data.events ? [data] : null);
+      if (!Array.isArray(items)) throw Error('缺少局次或事件資料');
+      for (const [i, r] of items.entries()) {
+        if (!r || !Array.isArray(r.events)) throw Error(`第 ${i + 1} 局缺少事件`);
+        list.push(analyze({...r, localId: r.localId || `${file.name}#${i + 1}`}, r.events));
+      }
+    } catch (error) { failures.push(`${file.name} 無法讀取：${error.message}`); }
+  }
+  const known = new Map(runs.map(r => [r.id, r]));
+  for (const r of list) {
+    const existing = known.get(r.id);
+    if (!existing) known.set(r.id, r);
+    else if (!existing.video) existing.video = r.video;
+  }
+  const allRuns = [...known.values()];
+  let paired = 0;
+  for (const movie of movies) {
+    const matches = allRuns.filter(r => r.video?.fileName === movie.name || r.id === movie.name.replace(/\.(mp4|webm)$/i, ''));
+    if (matches.length !== 1) {
+      failures.push(`${movie.name} 無法自動配對，請在對應局次的「本局影片」選取檔案`);
+      continue;
+    }
+    try { pairVideo(matches[0], movie); paired++; }
+    catch (error) { failures.push(`${movie.name}：${error.message}`); }
+  }
+  setRuns(allRuns);
+  msg([`目前共 ${runs.length} 局`, ...(paired ? [`已配對 ${paired} 部影片`] : []), ...failures].join('。 '), failures.length > 0);
+}
+
+function setRuns(list) {
+  runs = list.sort((a, b) => (b.started || 0) - (a.started || 0));
+  const versions = [...new Set(runs.map(r => r.version))].sort(vsort);
+  const all = [...new Set([...Object.keys(versionColor), ...versions])].sort(vsort);
+  versionColor = Object.fromEntries(all.map((v, i) => [v, `var(${SERIES[Math.min(i, SERIES.length - 1)]})`]));
+  const f = $('fVersion'), cur = f.value;
+  f.replaceChildren(new Option('全部', ''), ...all.map(v => new Option(v, v))); f.value = cur;
+  selected = runs.includes(selected) ? selected : runs.length === 1 ? runs[0] : null;
+  render();
+}
+
+// ---------- rendering ----------
+function render() {
+  const any = runs.length > 0;
+  for (const id of ['tiles', 'versionPanel', 'charts', 'runPanel']) $(id).hidden = !any;
+  $('detailPanel').hidden = !selected;
+  if (!any) return;
+  const ended = runs.filter(r => r.result);
+  const clears = ended.filter(r => r.result === 'clear');
+  $('tiles').innerHTML = [
+    ['局數', runs.length], ['已結束', ended.length], ['過關率', pct(ended.length ? clears.length / ended.length : null, 1)],
+    ['過關時間中位數', clears.length ? fmt(median(clears.map(r => r.seconds)), 1) + ' 秒' : '—'],
+    ['終局體型中位數', fmt(median(ended.map(r => r.size).filter(v => v != null)))], ['版本數', new Set(runs.map(r => r.version)).size]
+  ].map(([k, v]) => `<div class="tile"><span>${k}</span><b>${v}</b></div>`).join('');
+  renderVersionTable(); renderGrowth(); renderDirs(); renderRunTable(); renderDetail();
+}
+
+function byVersion() {
+  const map = new Map();
+  for (const r of runs) { if (!map.has(r.version)) map.set(r.version, []); map.get(r.version).push(r); }
+  return [...map.entries()].sort((a, b) => vsort(a[0], b[0]));
+}
+function controlMix(list) {
+  const c = {}; list.forEach(r => c[r.control] = (c[r.control] || 0) + 1);
+  return Object.entries(c).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join('、');
+}
+function renderVersionTable() {
+  const rows = byVersion().map(([v, list]) => {
+    const ended = list.filter(r => r.result), n = k => ended.filter(r => r.result === k).length;
+    const clears = ended.filter(r => r.result === 'clear');
+    return `<tr><td><i class="sw" style="background:${versionColor[v]}"></i>${esc(v)}</td><td>${list.length}</td><td>${ended.length}</td>
+      <td>${pct(ended.length ? n('clear') / ended.length : null, 1)}</td><td>${n('eaten')}</td><td>${n('timeout')}</td><td>${n('aborted')}</td>
+      <td>${fmt(median(ended.map(r => r.size).filter(x => x != null)))}</td><td>${fmt(median(clears.map(r => r.seconds)), 1)}</td>
+      <td>${fmt(mean(ended.map(r => r.seconds).filter(x => x != null)), 1)}</td><td>${fmt(median(list.map(r => r.apm).filter(x => x != null)))}</td>
+      <td>${pct(mean(list.map(r => r.movingFrac).filter(x => x != null)))}</td><td>${pct(mean(list.map(r => r.boostFrac).filter(x => x != null)))}</td>
+      <td style="text-align:left">${esc(controlMix(list))}</td></tr>`;
+  }).join('');
+  $('versionTable').innerHTML = `<thead><tr><th>版本</th><th>局數</th><th>已結束</th><th>過關率</th><th>被吃</th><th>逾時</th><th>中止</th><th>終局體型中位</th><th>過關秒數中位</th><th>平均局長(秒)</th><th>操作/分</th><th>移動比例</th><th>加速比例</th><th style="text-align:left">主要操作</th></tr></thead><tbody>${rows}</tbody>`;
+}
+
+function legend(el, versions) { el.innerHTML = versions.map(v => `<span><i class="sw" style="background:${versionColor[v]}"></i>${esc(v)}</span>`).join(''); }
+const tip = $('tip');
+function showTip(e, html) { tip.innerHTML = html; tip.style.display = 'block'; tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, e.clientX + 12) + 'px'; tip.style.top = e.clientY + 12 + 'px'; }
+function hideTip() { tip.style.display = 'none'; }
+
+function renderGrowth() {
+  const svg = $('growth'), W = 560, H = 300, L = 40, R = 12, T = 12, B = 30;
+  const groups = byVersion(); legend($('lg1'), groups.map(g => g[0]));
+  const bucket = 10, series = groups.map(([v, list]) => {
+    const pts = [];
+    for (let s = 0; s <= 300; s += bucket) {
+      const vals = list.map(r => { let val = null; for (const h of r.sizeCurve) { const el = h[3] != null ? 300 - h[3] : h[0] / 1000; if (el <= s) val = h[1]; else break; } return val; }).filter(x => x != null);
+      // only runs still alive at s (or ended after s) contribute
+      const alive = list.filter(r => (r.seconds ?? r.durationMs / 1000) >= s).length;
+      if (vals.length && alive) pts.push([s, median(vals), alive]);
+    }
+    return [v, pts];
+  });
+  const maxY = Math.max(200, ...series.flatMap(([, p]) => p.map(x => x[1])));
+  const x = s => L + (s / 300) * (W - L - R), y = v => T + (1 - v / maxY) * (H - T - B);
+  let g = '';
+  for (let v = 0; v <= maxY; v += 50) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+  for (let s = 0; s <= 300; s += 60) g += `<text x="${x(s)}" y="${H - 10}" text-anchor="middle">${s / 60}:00</text>`;
+  g += `<line x1="${L}" x2="${W - R}" y1="${y(200)}" y2="${y(200)}" stroke="var(--text-secondary)" stroke-dasharray="4 4"/><text x="${W - R}" y="${y(200) - 5}" text-anchor="end">過關 200</text>`;
+  for (const [v, pts] of series) if (pts.length) g += `<polyline fill="none" stroke="${versionColor[v]}" stroke-width="2" stroke-linejoin="round" points="${pts.map(p => x(p[0]) + ',' + y(p[1])).join(' ')}"/>`;
+  g += `<line id="gx" y1="${T}" y2="${H - B}" stroke="var(--text-secondary)" visibility="hidden"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent" id="ghit"/>`;
+  svg.innerHTML = g;
+  const hit = svg.querySelector('#ghit'), gx = svg.querySelector('#gx');
+  hit.addEventListener('mousemove', e => {
+    const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const loc = p.matrixTransform(svg.getScreenCTM().inverse());
+    const s = Math.round(Math.max(0, Math.min(300, (loc.x - L) / (W - L - R) * 300)) / bucket) * bucket;
+    gx.setAttribute('x1', x(s)); gx.setAttribute('x2', x(s)); gx.setAttribute('visibility', 'visible');
+    showTip(e, `<b>${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}</b><br>` + series.map(([v, pts]) => { const q = pts.find(p => p[0] === s); return `<i class="sw" style="background:${versionColor[v]}"></i>${esc(v)}：${q ? fmt(q[1]) + `（${q[2]} 局）` : '—'}`; }).join('<br>'));
+  });
+  hit.addEventListener('mouseleave', () => { gx.setAttribute('visibility', 'hidden'); hideTip(); });
+}
+
+function renderDirs() {
+  const svg = $('dirs'), W = 560, H = 300, L = 36, R = 8, T = 12, B = 30;
+  const groups = byVersion(); legend($('lg2'), groups.map(g => g[0]));
+  const data = groups.map(([v, list]) => { const tot = list.reduce((s, r) => s + r.dirTotal, 0); return [v, DIRS.map(d => tot ? list.reduce((s, r) => s + r.dir[d], 0) / tot : 0)]; });
+  const maxY = Math.max(.05, ...data.flatMap(d => d[1])), y = v => T + (1 - v / maxY) * (H - T - B);
+  const gw = (W - L - R) / DIRS.length, n = Math.max(1, data.length), bw = Math.max(3, (gw - 10) / n - 2);
+  let g = '';
+  for (let i = 0; i <= 4; i++) { const v = maxY * i / 4; g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L - 5}" y="${y(v) + 4}" text-anchor="end">${Math.round(v * 100)}</text>`; }
+  DIRS.forEach((d, i) => {
+    g += `<text x="${L + gw * i + gw / 2}" y="${H - 10}" text-anchor="middle">${DIR_LABEL[d]}</text>`;
+    data.forEach(([v, vals], j) => {
+      const x0 = L + gw * i + 5 + j * (bw + 2), h = (H - B) - y(vals[i]);
+      g += `<path d="M${x0},${H - B} v${-Math.max(0, h - 2)} q0,-2 2,-2 h${bw - 4} q2,0 2,2 v${Math.max(0, h - 2)} z" fill="${versionColor[v]}" data-tip="${esc(v)} · ${DIR_LABEL[d]} ${(vals[i] * 100).toFixed(1)}%"/>`;
+    });
+  });
+  svg.innerHTML = g;
+  svg.querySelectorAll('[data-tip]').forEach(el => { el.addEventListener('mousemove', e => showTip(e, esc(el.dataset.tip))); el.addEventListener('mouseleave', hideTip); });
+}
+
+let sortKey = 'started', sortDir = -1;
+const filmStatus = r => r.mediaFile ? '已載入' : r.video ? '待載入' : '—';
+const RUN_COLS = [
+  ['started', '開始時間', r => r.started ? new Date(r.started).toLocaleString() : '—'], ['version', '版本', r => `<i class="sw" style="background:${versionColor[r.version]}"></i>${esc(r.version)}`],
+  ['label', '標籤', r => esc(r.label)], ['film', '影片', filmStatus], ['result', '結果', r => RESULT_LABEL[r.result] || '未結束'], ['size', '體型', r => fmt(r.size)],
+  ['eaten', '吞食', r => fmt(r.eaten)], ['seconds', '秒數', r => fmt(r.seconds, 1)], ['control', '操作', r => r.control],
+  ['apm', '操作/分', r => fmt(r.apm)], ['movingFrac', '移動', r => pct(r.movingFrac)], ['boostFrac', '加速', r => pct(r.boostFrac)],
+  ['pauses', '暫停', r => r.pauses], ['device', '畫面', r => r.client.gw ? `${esc(r.client.gw)}×${esc(r.client.gh)}${r.client.coarse ? ' 觸控' : ''}` : '—'], ['nev', '事件', r => r.events.length]
+];
+function renderRunTable() {
+  const fv = $('fVersion').value, list = runs.filter(r => !fv || r.version === fv);
+  const val = (r, k) => k === 'film' ? filmStatus(r) : k === 'nev' ? r.events.length : k === 'device' ? (r.client.gw || 0) : r[k];
+  list.sort((a, b) => { const x = val(a, sortKey), y = val(b, sortKey); return (x == null) - (y == null) || (x > y ? 1 : x < y ? -1 : 0) * sortDir; });
+  $('runCount').textContent = `（${list.length}）`;
+  $('runTable').innerHTML = `<thead><tr>${RUN_COLS.map(([k, t]) => `<th data-k="${k}">${t}${k === sortKey ? (sortDir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('')}</tr></thead><tbody>${list.slice(0, 1000).map(r => `<tr data-id="${esc(r.id)}" tabindex="0" class="${selected === r ? 'sel' : ''}">${RUN_COLS.map(c => `<td>${c[2](r)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  $('runTable').querySelectorAll('th').forEach(th => th.addEventListener('click', () => { const k = th.dataset.k; sortDir = k === sortKey ? -sortDir : -1; sortKey = k; renderRunTable(); }));
+  $('runTable').querySelectorAll('tbody tr').forEach(tr => {
+    const open = () => {
+      selected = runs.find(r => r.id === tr.dataset.id);
+      $('detailPanel').hidden = false;
+      renderRunTable(); renderDetail();
+      $('detailPanel').scrollIntoView({behavior: 'smooth'});
+    };
+    tr.addEventListener('click', open);
+    tr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  });
+}
+
+function renderDetail() {
+  const r = selected; if (!r) return;
+  $('detailMeta').innerHTML = `${esc(r.version)} · ${RESULT_LABEL[r.result] || '未結束'} · 體型 ${fmt(r.size)} · 吞食 ${fmt(r.eaten)} · ${fmt(r.seconds, 1)} 秒 · ${esc(r.control)} · 記錄 ID <code>${esc(r.id)}</code>`;
+  const W = 1100, H = 260, L = 40, R = 10, T = 10, top = 160, dur = Math.max(1000, r.durationMs), x = t => L + t / dur * (W - L - R);
+  const maxY = Math.max(200, ...r.sizeCurve.map(h => h[1])), y = v => T + (1 - v / maxY) * (top - T);
+  let g = '';
+  for (let v = 0; v <= maxY; v += 50) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+  for (let s = 0; s * 1000 <= dur; s += dur > 120000 ? 60 : 15) g += `<text x="${x(s * 1000)}" y="${H - 4}" text-anchor="middle">${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}</text>`;
+  if (r.sizeCurve.length) g += `<polyline fill="none" stroke="${versionColor[r.version]}" stroke-width="2" points="${r.sizeCurve.map((h, i) => { const nx = r.sizeCurve[i + 1]; return `${x(h[0])},${y(h[1])} ${x(nx ? nx[0] : dur)},${y(h[1])}`; }).join(' ')}"/>`;
+  // direction strip: hue by angle is identity-free; use version color with opacity by speed, boost as accent strip
+  let vec = null, tv = 0, paused = false, strip = '', bst = '';
+  const flush = t => {
+    if (!vec || t <= tv) return;
+    const [dx, dy, b] = vec, m = Math.hypot(dx, dy);
+    if (paused) strip += `<rect x="${x(tv)}" y="${top + 14}" width="${x(t) - x(tv)}" height="22" fill="var(--surface-2)"/>`;
+    else if (m > .12) { const d = DIRS[Math.floor(((Math.atan2(dy, dx) * 180 / Math.PI + 382.5) % 360) / 45)]; strip += `<rect x="${x(tv)}" y="${top + 14}" width="${Math.max(.5, x(t) - x(tv))}" height="22" fill="var(--series-${DIRS.indexOf(d) + 1})" data-tip="${DIR_LABEL[d]} ${((t - tv) / 1000).toFixed(1)}s"/>`; }
+    if (b && !paused) bst += `<rect x="${x(tv)}" y="${top + 40}" width="${Math.max(.5, x(t) - x(tv))}" height="6" fill="var(--accent)"/>`;
+  };
+  for (const e of r.events) { if (e[1] === 'v') { flush(e[0]); vec = [e[2], e[3], e[4]]; tv = e[0]; } else if (e[1] === 'pause') { flush(e[0]); paused = !!e[2]; tv = e[0]; } }
+  flush(dur);
+  g += `<text x="${L - 6}" y="${top + 29}" text-anchor="end">方向</text>${strip}<text x="${L - 6}" y="${top + 47}" text-anchor="end">加速</text>${bst}`;
+  for (const e of r.events) if (e[1] === 'end' || e[1] === 'blur' || e[1] === 'hid') g += `<line x1="${x(e[0])}" x2="${x(e[0])}" y1="${T}" y2="${top + 46}" stroke="var(--text-secondary)" stroke-dasharray="2 3"/><text x="${x(e[0]) + 3}" y="${T + 10}">${e[1] === 'end' ? '結束' : e[1] === 'blur' ? '失焦' : '隱藏'}</text>`;
+  $('detail').innerHTML = g + `<line id="playhead" y1="${T}" y2="${top + 46}" stroke="var(--accent)" stroke-width="2" hidden/>`;
+  $('dirLegend').innerHTML = '方向色條：' + DIRS.map((d, i) => `<span><i class="sw" style="background:var(--series-${i + 1})"></i>${DIR_LABEL[d]}</span>`).join('') + '<span><i class="sw" style="background:var(--surface-2)"></i>暫停</span><span><i class="sw" style="background:var(--accent)"></i>加速</span>';
+  $('detail').querySelectorAll('[data-tip]').forEach(el => { el.addEventListener('mousemove', e => showTip(e, esc(el.dataset.tip))); el.addEventListener('mouseleave', hideTip); });
+  $('eventCounts').innerHTML = `<thead><tr><th>事件類型</th>${Object.keys(r.counts).sort().map(k => `<th>${esc(k)}</th>`).join('')}</tr></thead><tbody><tr><td>筆數</td>${Object.keys(r.counts).sort().map(k => `<td>${r.counts[k]}</td>`).join('')}</tr><tr><td>方向 %</td>${''}</tr></tbody>`;
+  $('eventCounts').querySelector('tbody tr:last-child').innerHTML = `<td>方向占移動 %</td>` + DIRS.map(d => `<td>${DIR_LABEL[d]} ${r.dirTotal ? (r.dir[d] / r.dirTotal * 100).toFixed(0) : 0}</td>`).join('');
+  renderGameplay(r.events);
+  showReplay(r);
+}
+
+// HUD values and input vectors are sampled independently. A vector persists until changed.
+function gameplayEpisodes(events) {
+  const gapLimit = 2500;
+  const result = {growth: null, flat: null, boost: null, turn: null,
+    sizeMs: 0, bothMs: 0, boostMs: 0, directionPairs: 0};
+  let hud, flatStart, boost, boostStart, direction;
+  let previousTime = null, paused = false, hidden = false, blurred = false;
+  const reset = () => { hud = flatStart = boost = boostStart = direction = null; };
+  const validMetric = n => Number.isFinite(n) && n >= 0;
+  const firstStart = events.findIndex(e => e[1] === 'start');
+  for (let i = Math.max(0, firstStart); i < events.length; i++) {
+    const [t, type, a, b, c] = events[i];
+    const dt = previousTime === null ? 0 : t - previousTime;
+    previousTime = t;
+    if (dt > gapLimit) reset();
+    if (boost != null && dt > 0) {
+      result.boostMs += dt;
+      if (boost && t - boostStart > (result.boost?.duration || 0))
+        result.boost = {from: boostStart, to: t, duration: t - boostStart};
+    }
+    if (type === 'result' || type === 'end') break;
+    if (type === 'pause' || type === 'hid' || type === 'blur' || type === 'focus') {
+      if (type === 'pause') paused = !!a;
+      if (type === 'hid') hidden = !!a;
+      if (type === 'blur' || type === 'focus') blurred = type === 'blur';
+      reset();
+      continue;
+    }
+    if (paused || hidden || blurred) continue;
+    if (type === 'h') {
+      const elapsed = hud ? t - hud.t : 0;
+      const comparable = elapsed > 0 && elapsed <= gapLimit && validMetric(hud.size) && validMetric(a)
+        && !(validMetric(hud.eaten) && validMetric(b) && b < hud.eaten);
+      if (comparable) {
+        result.sizeMs += elapsed;
+        const gain = a - hud.size;
+        if (gain > (result.growth?.gain || 0)) result.growth = {from: hud.t, to: t, before: hud.size, after: a, gain};
+      }
+      const both = comparable && validMetric(hud.eaten) && validMetric(b);
+      if (both) result.bothMs += elapsed;
+      if (both && a === hud.size && b === hud.eaten) {
+        flatStart ??= hud.t;
+        const duration = t - flatStart;
+        if (duration >= 3000 && duration > (result.flat?.duration || 0))
+          result.flat = {from: flatStart, to: t, duration, size: a, eaten: b};
+      } else flatStart = null;
+      hud = {t, size: a, eaten: b};
+    } else if (type === 'v') {
+      const nextBoost = c === 1 || c === true ? true : c === 0 || c === false ? false : null;
+      if (nextBoost !== boost) boostStart = nextBoost ? t : null;
+      boost = nextBoost;
+      if (Number.isFinite(a) && Number.isFinite(b) && Math.hypot(a, b) > .12) {
+        if (direction) {
+          result.directionPairs++;
+          const angle = Math.atan2(Math.abs(direction.x * b - direction.y * a), direction.x * a + direction.y * b) * 180 / Math.PI;
+          if (angle >= 90 && angle > (result.turn?.angle || 0))
+            result.turn = {from: Math.max(direction.t, t - 1000), to: t, angle};
+        }
+        direction = {t, x: a, y: b};
+      } else direction = null;
+    }
+  }
+  return result;
+}
+
+function renderGameplay(events) {
+  const p = gameplayEpisodes(events), rows = [];
+  const seconds = ms => ms > 0 && ms < 100 ? ms + ' 毫秒' : fmt(ms / 1000, 1) + ' 秒';
+  const add = (episode, label, detail) => {
+    const when = clock(episode.from) + '–' + clock(episode.to);
+    rows.push(`<li><button type="button" data-seek="${episode.from}" aria-label="回看${label} ${when}">${when}</button><span><strong>${label}</strong> · ${detail}</span></li>`);
+  };
+  if (p.growth) add(p.growth, '體型增幅最大', `相鄰樣本 ${p.growth.before} → ${p.growth.after}（+${p.growth.gain}）`);
+  if (p.flat) add(p.flat, '體型與吞食數持平最久', `${seconds(p.flat.duration)}內，體型維持 ${p.flat.size}，吞食數維持 ${p.flat.eaten}`);
+  if (p.boost) add(p.boost, '加速輸入最久', `持續 ${seconds(p.boost.duration)}`);
+  if (p.turn) add(p.turn, '輸入方向轉幅最大', `轉向 ${fmt(p.turn.angle)}°`);
+  $('gameplayList').innerHTML = rows.join('');
+  const coverage = [];
+  if (!rows.length) coverage.push('現有紀錄沒有符合條件的片段');
+  if (p.sizeMs) coverage.push('可比較體型 ' + seconds(p.sizeMs));
+  else coverage.push('缺少可比較的體型樣本');
+  if (p.bothMs !== p.sizeMs) coverage.push('體型與吞食數均可比較 ' + seconds(p.bothMs));
+  if (p.boostMs) coverage.push('加速狀態有記錄 ' + seconds(p.boostMs));
+  else coverage.push('缺少可計時的加速輸入');
+  if (!p.directionPairs) coverage.push('缺少可比較的連續方向輸入');
+  $('gameplayCoverage').textContent = coverage.join('。') + '。';
+}
+
+// ---------- synchronized local replay ----------
+const player = $('player'), pageSize = 30;
+const eventLabels = {kd:'按下按鍵', ku:'放開按鍵', pd:'指標按下', pm:'指標移動', pu:'指標放開', pc:'指標取消',
+  v:'移動向量', or:'裝置傾斜', h:'HUD', pause:'暫停狀態', blur:'失去焦點', focus:'取得焦點', hid:'頁面可見性',
+  ctl:'控制模式', rs:'畫面尺寸', ui:'按鈕', start:'開始', end:'結束'};
+const eventFields = {kd:['鍵'], ku:['鍵'], pd:['x','y','指標 ID','種類','目標'], pm:['x','y','指標 ID'],
+  pu:['x','y','指標 ID'], pc:['x','y','指標 ID'], v:['dx','dy','加速','來源'], or:['beta','gamma'],
+  h:['體型','吞食','剩餘秒數'], pause:['暫停'], hid:['隱藏'], rs:['寬','高']};
+let replayRun = null, replayVideo = null, mediaFile = null, mediaUrl = '', animation = 0;
+let timeMs = 0, pendingSeek = null, outsideTime = null, eventIndex = -1, eventPage = -1, state;
+function clock(ms) {
+  const n = Math.round(Math.abs(ms));
+  return (ms < 0 ? '−' : '') + Math.floor(n / 60000) + ':' + String(Math.floor(n / 1000) % 60).padStart(2, '0') + '.' + String(n % 1000).padStart(3, '0');
+}
+function readable(value) {
+  if (value === ' ') return '空白鍵';
+  if (value === '') return '—';
+  return typeof value === 'string' ? value : JSON.stringify(value);
+}
+function describeEvent(e) {
+  const fields = Object.hasOwn(eventFields, e[1]) ? eventFields[e[1]] : [];
+  return e.slice(2).map((v, i) => (fields[i] ? fields[i] + ' ' : '') + readable(v)).join(' · ') || '—';
+}
+function lastEventAt(events, t) {
+  let lo = 0, hi = events.length;
+  while (lo < hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    if (events[mid][0] <= t) lo = mid + 1; else hi = mid;
+  }
+  return lo - 1;
+}
+function updateState(index) {
+  if (!state || index < eventIndex) {
+    state = {keys: new Set(), vector: null, hud: null, paused: false};
+    eventIndex = -1;
+  }
+  while (eventIndex < index) {
+    const e = replayRun.events[++eventIndex];
+    switch (e[1]) {
+      case 'kd': state.keys.add(e[2]); break;
+      case 'ku': state.keys.delete(e[2]); break;
+      case 'blur': state.keys.clear(); state.vector = null; break;
+      case 'v': state.vector = e; break;
+      case 'h': state.hud = e; break;
+      case 'pause': state.paused = !!e[2]; break;
+    }
+  }
+  const parts = ['按住 ' + ([...state.keys].map(readable).join(' + ') || '—')];
+  if (state.vector) parts.push('移動 (' + state.vector[2] + ', ' + state.vector[3] + ')', state.vector[4] ? '加速中' : '未加速');
+  if (state.hud) parts.push(describeEvent(state.hud));
+  if (state.paused) parts.push('已暫停');
+  $('inputState').textContent = parts.join('　');
+}
+function drawEventPage(page, follow) {
+  const events = replayRun.events;
+  const pages = Math.ceil(events.length / pageSize);
+  page = Math.max(0, Math.min(page, pages - 1));
+  const rows = $('eventRows');
+  if (eventPage !== page) {
+    eventPage = page;
+    const start = page * pageSize;
+    rows.innerHTML = events.slice(start, start + pageSize).map((e, i) => {
+      const label = Object.hasOwn(eventLabels, e[1]) ? eventLabels[e[1]] + ' · ' + e[1] : e[1];
+      return `<tr data-i="${start + i}"><td><button type="button" title="跳至局內時間">${clock(e[0])}</button></td><td>${esc(label)}</td><td>${esc(describeEvent(e))}</td></tr>`;
+    }).join('');
+    $('eventPage').textContent = events.length ? `${start + 1}–${Math.min(start + pageSize, events.length)}／${events.length} 筆` : '本局沒有事件';
+    $('prevEvents').disabled = page === 0;
+    $('nextEvents').disabled = page + 1 >= pages;
+    $('eventList').scrollTop = 0;
+  }
+  const old = rows.querySelector('.current');
+  const active = rows.querySelector('[data-i="' + eventIndex + '"]');
+  if (old !== active) { old?.classList.remove('current'); active?.classList.add('current'); }
+  if (!follow || !active) return;
+  const list = $('eventList'), rect = active.getBoundingClientRect(), bounds = list.getBoundingClientRect();
+  const headerHeight = list.querySelector('thead').offsetHeight;
+  if (rect.bottom > bounds.bottom) list.scrollTop += rect.bottom - bounds.bottom;
+  else if (rect.top < bounds.top + headerHeight) list.scrollTop += rect.top - bounds.top - headerHeight;
+}
+function mediaDurationMs() {
+  return Number.isFinite(player.duration) && mediaUrl ? player.duration * 1000 : replayRun?.video?.durationMs;
+}
+function setTime(t, refresh = false) {
+  if (!replayRun || !Number.isFinite(t)) return;
+  const offset = replayRun.video?.offsetMs || 0;
+  const min = Math.min(0, offset);
+  const max = Math.max(replayRun.durationMs, offset + (mediaDurationMs() || 0), t);
+  timeMs = Math.max(min, Math.min(max, Math.round(t)));
+  const scrub = $('scrub');
+  scrub.min = min; scrub.max = max; scrub.value = timeMs;
+  $('clockText').textContent = clock(timeMs) + ' / ' + clock(max) + (outsideTime !== null ? '（此時間沒有影片畫面）' : '');
+  const line = $('playhead');
+  if (line) {
+    const duration = Math.max(1000, replayRun.durationMs);
+    const x = 40 + timeMs / duration * 1050;
+    line.toggleAttribute('hidden', timeMs < 0 || timeMs > duration);
+    line.setAttribute('x1', x); line.setAttribute('x2', x);
+  }
+  const index = lastEventAt(replayRun.events, timeMs);
+  if (!refresh && state && index === eventIndex) return;
+  updateState(index);
+  const follow = $('followEvents').checked;
+  drawEventPage(follow ? Math.floor(Math.max(0, index) / pageSize) : eventPage, follow);
+}
+function syncFromPlayer() {
+  if (!mediaUrl || !replayRun || player.readyState < 1 || pendingSeek !== null) return;
+  const t = player.currentTime * 1000 + (replayRun.video?.offsetMs || 0);
+  setTime(outsideTime ?? t);
+}
+function seekTo(t) {
+  outsideTime = null; pendingSeek = null;
+  if (mediaUrl) {
+    const offset = replayRun.video.offsetMs;
+    const duration = mediaDurationMs();
+    let elapsed = t - offset;
+    if (elapsed < 0 || (duration != null && elapsed > duration)) {
+      player.pause(); outsideTime = t;
+      elapsed = elapsed < 0 ? 0 : duration;
+    }
+    if (player.readyState < 1) pendingSeek = t;
+    else player.currentTime = elapsed / 1000;
+  }
+  setTime(t, true);
+}
+function animate() {
+  cancelAnimationFrame(animation);
+  syncFromPlayer();
+  if (mediaUrl && !player.paused && !player.ended) animation = requestAnimationFrame(animate);
+}
+function closeMedia() {
+  cancelAnimationFrame(animation); animation = 0;
+  pendingSeek = outsideTime = null;
+  if (mediaUrl) {
+    const oldUrl = mediaUrl;
+    mediaUrl = ''; player.pause(); player.removeAttribute('src'); player.load();
+    URL.revokeObjectURL(oldUrl);
+  }
+  mediaFile = null; player.hidden = true;
+}
+function showReplay(r) {
+  const switched = replayRun !== r;
+  if (switched || replayVideo !== r.video || mediaFile !== (r.mediaFile || null)) {
+    closeMedia(); replayRun = r; replayVideo = r.video;
+    state = null; eventIndex = eventPage = -1;
+    $('followEvents').checked = true;
+    $('videoFile').value = '';
+    $('videoStatus').className = 'note';
+    $('offset').value = r.video?.offsetMs || 0;
+    const file = r.mediaFile;
+    if (file) {
+      mediaFile = file;
+      mediaUrl = URL.createObjectURL(file.slice(0, file.size, mediaType(file)));
+      player.src = mediaUrl; player.hidden = false;
+      $('videoStatus').textContent = '本機影片　' + file.name;
+    } else {
+      $('videoStatus').textContent = r.video ? '請選取本局影片' + (r.video.fileName ? ' ' + r.video.fileName : '') + '。' : '本局為事件記錄，可拖曳局內時間查看操作。';
+    }
+    $('removeVideo').hidden = !file;
+    $('offset').disabled = !r.video;
+    setTime(file ? r.video.offsetMs : 0, true);
+  } else setTime(timeMs, true);
+}
+$('player').addEventListener('loadedmetadata', () => {
+  if (!mediaUrl || player.currentSrc !== mediaUrl) return;
+  if (replayRun.video.durationMs == null && Number.isFinite(player.duration)) replayRun.video.durationMs = Math.round(player.duration * 1000);
+  if (pendingSeek !== null) seekTo(pendingSeek);
+  else syncFromPlayer();
+});
+player.addEventListener('seeking', () => {
+  if (outsideTime !== null && replayRun) {
+    const duration = mediaDurationMs();
+    const boundary = outsideTime < replayRun.video.offsetMs ? 0 : duration;
+    if (boundary != null && Math.abs(player.currentTime * 1000 - boundary) > 1) outsideTime = null;
+  }
+  syncFromPlayer();
+});
+for (const ev of ['timeupdate','seeked','pause','ended','durationchange']) player.addEventListener(ev, syncFromPlayer);
+player.addEventListener('play', () => { outsideTime = null; animate(); });
+player.addEventListener('error', () => {
+  if (!mediaUrl || !player.error || player.currentSrc !== mediaUrl) return;
+  delete replayRun.mediaFile;
+  renderRunTable(); showReplay(replayRun);
+  $('videoStatus').textContent = '無法播放這部影片。可重新選取 WebM 或 MP4，或拖曳局內時間查看操作。';
+  $('videoStatus').className = 'err';
+});
+$('videoFile').addEventListener('change', e => {
+  const file = e.target.files[0]; e.target.value = '';
+  if (!file || !replayRun) return;
+  try { pairVideo(replayRun, file); renderRunTable(); showReplay(replayRun); }
+  catch (error) { $('videoStatus').textContent = error.message; $('videoStatus').className = 'err'; }
+});
+$('removeVideo').addEventListener('click', () => { delete replayRun.mediaFile; renderRunTable(); showReplay(replayRun); });
+$('offset').addEventListener('change', e => {
+  const ms = e.target.valueAsNumber;
+  if (!Number.isSafeInteger(ms) || Math.abs(ms) > 86400000) { e.target.value = replayRun.video.offsetMs; return; }
+  replayRun.video.offsetMs = ms; outsideTime = null;
+  if (mediaUrl) setTime(ms + player.currentTime * 1000, true); else setTime(timeMs, true);
+});
+$('scrub').addEventListener('input', e => seekTo(e.target.valueAsNumber));
+$('gameplayList').addEventListener('click', e => {
+  const button = e.target.closest('button[data-seek]');
+  if (button) seekTo(Number(button.dataset.seek));
+});
+$('eventRows').addEventListener('click', e => {
+  const row = e.target.closest('button')?.closest('[data-i]');
+  if (row) seekTo(replayRun.events[Number(row.dataset.i)][0]);
+});
+for (const [id, delta] of [['prevEvents', -1], ['nextEvents', 1]]) {
+  $(id).addEventListener('click', () => { $('followEvents').checked = false; drawEventPage(eventPage + delta, false); });
+}
+$('followEvents').addEventListener('change', () => setTime(timeMs, true));
+addEventListener('pagehide', () => { closeMedia(); replayRun = null; });
+addEventListener('pageshow', e => { if (e.persisted && selected) showReplay(selected); });
+
+// ---------- exports ----------
+function csv(rows) { return '﻿' + rows.map(r => r.map(v => { const raw = String(v ?? ''); const s = typeof v !== 'number' && /^[\s]*[=+@-]|^[\t\r\n]/.test(raw) ? "'" + raw : raw; return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(',')).join('\n'); }
+function download(name, text, type = 'text/csv') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+const stamp = () => new Date().toISOString().slice(0, 10);
+const visible = () => runs.filter(r => !$('fVersion').value || r.version === $('fVersion').value);
+$('csvRuns').addEventListener('click', () => download(`slime-runs-${stamp()}.csv`, csv([
+  ['id', 'version', 'label', 'recorder', 'started_iso', 'result', 'size', 'eaten', 'seconds', 'control', 'apm', 'moving_frac', 'boost_frac', 'pauses', 'game_w', 'game_h', 'coarse_pointer', 'events', ...DIRS.map(d => 'dir_' + d)],
+  ...visible().map(r => [r.id, r.version, r.label, r.recorder, r.started ? new Date(r.started).toISOString() : '', r.result, r.size, r.eaten, r.seconds, r.control, r.apm?.toFixed(2), r.movingFrac?.toFixed(4), r.boostFrac?.toFixed(4), r.pauses, r.client.gw, r.client.gh, r.client.coarse ? 1 : 0, r.events.length, ...DIRS.map(d => r.dirTotal ? (r.dir[d] / r.dirTotal).toFixed(4) : 0)])
+])));
+$('csvEvents').addEventListener('click', () => download(`slime-events-${stamp()}.csv`, csv([
+  ['id', 'version', 't_ms', 'type', 'a', 'b', 'c', 'd', 'e'], ...visible().flatMap(r => r.events.map(e => [r.id, r.version, e[0], e[1], ...e.slice(2, 7)]))
+])));
+$('csvSamples').addEventListener('click', () => {
+  const rows = [['id', 'version', 't_ms', 'paused', 'size', 'eaten', 'remain_s', 'dx', 'dy', 'boost', 'src']];
+  for (const r of visible()) {
+    let i = 0, v = [0, 0, 0, ''], h = [null, null, null], p = 0;
+    for (let t = 0; t <= r.durationMs; t += 100) {
+      while (i < r.events.length && r.events[i][0] <= t) { const e = r.events[i++]; if (e[1] === 'v') v = e.slice(2, 6); else if (e[1] === 'h') h = e.slice(2, 5); else if (e[1] === 'pause') p = e[2] ? 1 : 0; }
+      rows.push([r.id, r.version, t, p, h[0], h[1], h[2], v[0], v[1], v[2], v[3]]);
+    }
+  }
+  download(`slime-samples-100ms-${stamp()}.csv`, csv(rows));
+});
+$('json').addEventListener('click', () => download(`slime-recordings-${stamp()}.json`, JSON.stringify({format: 'slime-rec-1', exported: Date.now(), runs: visible().map(r => ({id: r.id, version: r.version, label: r.label, recorder: r.recorder, started: r.started, result: r.result, size: r.size, eaten: r.eaten, seconds: r.seconds, client: r.client, video: r.video, events: r.events}))}), 'application/json'));
+
+$('file').addEventListener('change', e => {
+  const files = [...e.target.files];
+  e.target.value = '';
+  if (files.length) importFiles(files);
+});
+$('fVersion').addEventListener('change', () => {
+  if ($('fVersion').value && selected && selected.version !== $('fVersion').value) {
+    selected = null; closeMedia(); replayRun = null; $('detailPanel').hidden = true;
+  }
+  if (runs.length) renderRunTable();
+});
+})();
+</script>
+</body>
+</html>

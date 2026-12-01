@@ -9,6 +9,9 @@ const RELEASE_HTML = __RELEASE_HTML__;
 const OCR1_HTML = __OCR1_HTML__;
 const OCR_HTML = __OCR_HTML__;
 const OCR2_HTML = __OCR2_HTML__;
+const RECORD_HTML = __RECORD_HTML__;
+const RECORDING_ANALYSIS_HTML = __RECORDING_ANALYSIS_HTML__;
+const RECORDING_ANALYSIS_CSP = __RECORDING_ANALYSIS_CSP__;
 const cookieName='slime_device';
 const dayKey=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const json=(value,status=200,headers={})=>Response.json(value,{status,headers:{'Cache-Control':'no-store',...headers}});
@@ -16,7 +19,30 @@ const database=env=>{if(!env.DB)throw Error('Missing database');return env.DB};
 async function identity(request){const raw=request.headers.get('Cookie')?.split(';').map(x=>x.trim()).find(x=>x.startsWith(cookieName+'='))?.slice(cookieName.length+1);if(!raw||! /^[a-f0-9]{64}$/.test(raw))return null;return hash(raw)}
 async function hash(value){return [...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value)))].map(x=>x.toString(16).padStart(2,'0')).join('')}
 async function payload(request){if(Number(request.headers.get('Content-Length')||0)>4096)throw Error('Bad input');const raw=await request.text();if(raw.length>4096)throw Error('Bad input');return JSON.parse(raw)}
-export default {async fetch(request,env){const url=new URL(request.url);if(['/ocr-test','/ocr-test/','/ocr-test.html'].includes(url.pathname))return new Response(OCR_TEST_HTML,{headers:{'content-type':'text/html; charset=utf-8','Cache-Control':'no-store'}});if(['/ocr1','/ocr1/','/ocr1.html'].includes(url.pathname))return new Response(OCR1_HTML,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}});if(['/ocr3','/ocr3/','/ocr3.html'].includes(url.pathname))return new Response(OCR3_HTML,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}});if(['/ocr2','/ocr2/','/ocr2.html'].includes(url.pathname))return new Response(OCR2_HTML,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}});if(url.pathname==='/ocr'||url.pathname==='/ocr/'||url.pathname==='/ocr.html')return new Response(OCR_HTML,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}});if(url.pathname==='/controller.html')return new Response(CONTROLLER_HTML,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}});if(url.pathname==='/release'||url.pathname==='/release/')return new Response(RELEASE_HTML,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}});if(['/api/versions','/api/versions/','/api/versions.json'].includes(url.pathname))return json(VERSIONS);const version=url.pathname.replace(/^\//,'').replace(/\/$/,'');if(Object.hasOwn(GAMES,version))return new Response(GAMES[version],{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}});if(!url.pathname.startsWith('/api/'))return new Response(HTML,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}});
+// @recording-video-store
+// @recorder-api
+function playerGame(request, source, version) {
+  if (request.headers.get('Sec-Fetch-Dest') !== 'document') return source;
+  const entry = '<button class="secondary-btn" id="openLeaderboard"';
+  const record = '<a href="/record?v=' + encodeURIComponent(version) + '" style="display:inline-block;margin:.5rem;color:inherit">錄影與操作記錄</a>';
+  return source.replace(entry, record + entry);
+}
+export default {async fetch(request,env){const url=new URL(request.url);
+if (url.pathname === '/api/recordings' || url.pathname.startsWith('/api/recordings/')) {
+  return recordingApi(request, env, url, GAMES);
+}
+const recordPage = ['/record', '/record/', '/record.html'].includes(url.pathname);
+const analysisPage = ['/recording-analysis', '/recording-analysis/'].includes(url.pathname);
+if (recordPage || analysisPage) {
+  if (!['GET', 'HEAD'].includes(request.method)) return new Response(null, {status: 405, headers: {Allow: 'GET, HEAD'}});
+  const headers = {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store',
+    'X-Robots-Tag': 'noindex', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer'};
+  if (analysisPage) headers['Content-Security-Policy'] = RECORDING_ANALYSIS_CSP;
+  return new Response(request.method === 'HEAD' ? null : analysisPage ? RECORDING_ANALYSIS_HTML : RECORD_HTML, {headers});
+}
+if (url.pathname.startsWith('/recording-analysis/')) return new Response(null, {status: 404});
+
+if(['/ocr-test','/ocr-test/','/ocr-test.html'].includes(url.pathname))return new Response(OCR_TEST_HTML,{headers:{'content-type':'text/html; charset=utf-8','Cache-Control':'no-store'}});if(['/ocr1','/ocr1/','/ocr1.html'].includes(url.pathname))return new Response(OCR1_HTML,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}});if(['/ocr3','/ocr3/','/ocr3.html'].includes(url.pathname))return new Response(OCR3_HTML,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}});if(['/ocr2','/ocr2/','/ocr2.html'].includes(url.pathname))return new Response(OCR2_HTML,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}});if(url.pathname==='/ocr'||url.pathname==='/ocr/'||url.pathname==='/ocr.html')return new Response(OCR_HTML,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}});if(url.pathname==='/controller.html')return new Response(CONTROLLER_HTML,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}});if(url.pathname==='/release'||url.pathname==='/release/')return new Response(RELEASE_HTML,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}});if(['/api/versions','/api/versions/','/api/versions.json'].includes(url.pathname))return json(VERSIONS);const version=url.pathname.replace(/^\//,'').replace(/\/$/,'');if(Object.hasOwn(GAMES,version))return new Response(playerGame(request,GAMES[version],version),{headers:{'Vary':'Sec-Fetch-Dest','Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}});if(!url.pathname.startsWith('/api/'))return new Response(url.pathname==='/' ? playerGame(request,HTML,VERSIONS.currentVersion) : HTML,{headers:{'Vary':'Sec-Fetch-Dest','Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}});
 try{if(request.method==='POST'&&request.headers.get('Origin')&&request.headers.get('Origin')!==url.origin)return json({error:'來源不符'},403);const db=database(env);let id=await identity(request);
 if(url.pathname==='/api/profile'&&request.method==='POST'){const body=await payload(request);const nickname=String(body.nickname||'').trim().replace(/[\u0000-\u001f\u007f]/g,'').slice(0,16);if(!nickname)return json({error:'請輸入暱稱'},400);const headers={};if(!id){const token=[...crypto.getRandomValues(new Uint8Array(32))].map(x=>x.toString(16).padStart(2,'0')).join('');id=await hash(token);headers['Set-Cookie']=`${cookieName}=${token}; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax`;}await db.prepare('INSERT INTO devices (id,nickname,created) VALUES (?,?,?) ON CONFLICT(id) DO UPDATE SET nickname=excluded.nickname').bind(id,nickname,Date.now()).run();return json({device:id.slice(0,6)},200,headers)}
 if(url.pathname==='/api/runs'&&request.method==='POST'){if(!id||!await db.prepare('SELECT id FROM devices WHERE id=?').bind(id).first())return json({error:'請重新開始遊戲'},401);const body=await payload(request),version=body.version||'unknown';if(version!=='unknown'&&!Object.hasOwn(GAMES,version))return json({error:'遊戲版本無效'},400);const run=crypto.randomUUID(),day=dayKey();await db.prepare('INSERT INTO runs (id,device,day,version,started,completed) VALUES (?,?,?,?,?,0)').bind(run,id,day,version,Date.now()).run();return json({run,day})}
