@@ -1,0 +1,85 @@
+{
+  "originalGames": {
+    "v2.13": {
+      "path": "src/game-v2.13.html",
+      "gitBlob": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+      "sha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+    },
+    "v2.22": {
+      "path": "src/game.html",
+      "gitBlob": "30af12f7608da91514711ecdbc01b57654ab2eab",
+      "sha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+    }
+  },
+  "lane": "mobile-joystick-research",
+  "requestGeometry": {
+    "viewport": [
+      402,
+      753
+    ],
+    "canvas": [
+      384,
+      467
+    ],
+    "dpr": 1,
+    "touchPoints": 2
+  },
+  "strategyOption": "grow-23",
+  "plannerOutputStrategies": {
+    "v2.13": "grow-23",
+    "v2.22": "grow-55"
+  },
+  "formalProtocol": {
+    "explorationSlotsPerEdition": 4,
+    "explorationWinsPerEditionForConfirmation": 2,
+    "confirmationSlotsPerEdition": 12,
+    "confirmationWinsPerEdition": 6,
+    "gameSeconds": 150,
+    "targetSize": 200
+  },
+  "deploymentEligible": false,
+  "contract": {
+    "schema": 1,
+    "browser": "151.0.7922.34",
+    "browserSha256": "e11fc9ce65c96313476f7ee9844b6fb6a9220fb048693cfe9eee00acf4170a9f",
+    "playwright": "1.62.0",
+    "viewport": {
+      "width": 402,
+      "height": 753
+    },
+    "canvas": [
+      384,
+      467
+    ],
+    "dpr": 1,
+    "touchPoints": 2,
+    "strategy": "grow-23",
+    "sizeTarget": 200,
+    "deadlineGameSeconds": 150,
+    "sourceBlobs": {
+      "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+      "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+    },
+    "sourceSha256": {
+      "v2.13": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97",
+      "v2.22": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+    },
+    "runnerSha256": {
+      "run.py": "e9054e224c0f4637432f8309286f1f343f5d24edc47a93bb87fd5a1f68af81eb",
+      "mobile_ledger.py": "ba28c06ab30116c36182b728a95ab97f1cc9dae9635abb5ab8d1cf1020309bda",
+      "touch.py": "47519893da7d6a835cfa553f85299a76704c453b3ba8cd6da8ea969ea67d0be4",
+      "touch-bridge.js": "6292c4b576b2c0a4fc98755c9a593e12aac43921813fe6b68767cb2f29db11b6"
+    }
+  },
+  "seed": null,
+  "candidate": "grow64",
+  "parent": "grow63",
+  "parentSha256": "935dc6b482a4b80745aef1fb97497cf0f0b1989487a5edcee0b5d15e18bfbf96",
+  "candidateSha256": "b77d4b1573012dbed185568f02e25094f882e047424752c30d432339915d3ae7",
+  "candidatePath": "docs/ocr/repro/grow-mobile-research/grow64/ocr-grow64.html",
+  "builder": "build.py",
+  "runner": "run-view.py",
+  "runnerEntrySha256": "56d50477316f0408307f28e47cb4132f9b79b21667a331a7e8b75865053848a4",
+  "change": "At HUD >=60 with no eligible prey, compare the final Grow63 decision to original safe paths for earlier viewport entry of a strong minimap dot. Use the first 2.2 s, fixed visible marker position, a readable area outside the player and map overlay, and at least 0.3 s improvement or a new predicted entry. Preserve food, growth, clearance, risk and wall metrics.",
+  "measurement": "After first HUD >=60, independently screen each sampled visible arena frame for complete edible-size bright-lettered bodies and visually review positives. Report first wait, total observed seconds, longest interval without a verified body including boundary censoring, displayed swallow gains and natural game outcomes. Compared with Grow63 four starts per edition for outcomes and one archived image-diagnostic per edition for named sightings. Game RNG unseeded."
+}
