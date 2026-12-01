@@ -46,9 +46,18 @@ async function recBody(request, limit) {
 const recText = (value, max) => String(value ?? '').replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, max);
 const recNum = (value, min, max) => Number.isFinite(value) && value >= min && value <= max ? value : null;
 
-function recClient(raw, request) {
+function recConsent(raw, receivedAt) {
+  if (raw?.version !== 'record-2026-12-01-v1' || raw.operations !== true ||
+      typeof raw.video !== 'boolean' || typeof raw.publicAggregate !== 'boolean' ||
+      !Number.isSafeInteger(raw.acceptedAt) || raw.acceptedAt <= 0) return null;
+  return {version: raw.version, operations: true, video: raw.video,
+    publicAggregate: raw.publicAggregate, acceptedAt: raw.acceptedAt, receivedAt};
+}
+
+function recClient(raw, request, consent) {
   const c = raw && typeof raw === 'object' ? raw : {};
   const out = {
+    consent,
     ua: recText(request.headers.get('User-Agent'), 240),
     lang: recText(c.lang, 24),
     vw: recNum(c.vw, 0, 10000), vh: recNum(c.vh, 0, 10000),
@@ -82,9 +91,11 @@ async function recordingApi(request, env, url, games) {
       const day = dayKey();
       const token = [...crypto.getRandomValues(new Uint8Array(24))].map(x => x.toString(16).padStart(2, '0')).join('');
       const rid = crypto.randomUUID(), now = Date.now();
+      const consent = recConsent(body.consent, now);
+      if (!consent) return recJson({error: '請重新開啟記錄頁並確認本版授權'}, 400);
       const created = await db.prepare(`INSERT INTO recordings (id,token,recorder,day,version,label,client,started,updated)
         SELECT ?,?,?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM recordings WHERE recorder=? AND day=?) < ?`)
-        .bind(rid, await hash(token), recorder, day, version, recText(body.label, 40), recClient(body.client, request), now, now,
+        .bind(rid, await hash(token), recorder, day, version, recText(body.label, 40), recClient(body.client, request, consent), now, now,
           recorder, day, REC_DAILY_LIMIT).run();
       if (!created.meta.changes) return recJson({error: '今日記錄數已達上限'}, 429);
       return recJson({id: rid, token, day});
@@ -92,8 +103,10 @@ async function recordingApi(request, env, url, games) {
 
     if (action === 'video') {
       const token = request.headers.get('X-Recording-Token') || '';
-      const row = await db.prepare('SELECT token FROM recordings WHERE id=?').bind(id).first();
+      const row = await db.prepare('SELECT token,client FROM recordings WHERE id=?').bind(id).first();
       if (!row || !/^[a-f0-9]{48}$/.test(token) || row.token !== await hash(token)) return recJson({error: '找不到此記錄'}, 404);
+      const consent = JSON.parse(row.client || '{}').consent;
+      if (consent?.video !== true) return recJson({error: '此局缺少影片授權'}, 403);
       return await storeRecordingVideo(request, env.BUCKET, id);
     }
     const body = await recBody(request, REC_MAX_CHUNK);

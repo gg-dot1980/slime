@@ -29,7 +29,7 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;b
 .run-row{border-top:1px solid var(--line);padding:10px 0}.run-row span{flex:1;min-width:140px}.run-row small{display:block;color:var(--muted)}
 .card{width:min(460px,100%);background:#17272e;border:1px solid #ffffff22;border-radius:18px;padding:22px}
 .card h1{margin:0 0 8px;font-size:20px}.card p,.card li{color:#b2c6c2;line-height:1.65}.card ul{padding-left:20px;margin:8px 0}
-.card .go{margin-top:12px;border:0;border-radius:12px;padding:11px 22px;background:var(--mint);color:#10211b;font-weight:800;font-size:14px;cursor:pointer}
+.card a{color:var(--mint)}.card .choice,.card details,.card #ordinaryGame{margin:12px 0;line-height:1.6}.card #ordinaryGame{display:block}.card .go{margin-top:12px;border:0;border-radius:12px;padding:11px 22px;background:var(--mint);color:#10211b;font-weight:800;font-size:14px;cursor:pointer}
 @media (max-width:640px){.hide-sm{display:none}.bar{gap:5px;flex-wrap:wrap}.bar .status{order:1;flex-basis:100%;margin-left:0}}
 </style>
 </head>
@@ -44,21 +44,32 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;b
   <button id="about" type="button">記錄設定</button>
 </header>
 <div class="stage">
-  <iframe id="game" title="史萊姆競技場（記錄中）" allow="accelerometer; gyroscope; magnetometer; fullscreen"></iframe>
-  <div class="consent hidden" id="consent" role="dialog" aria-modal="true" aria-labelledby="consentTitle">
+  <iframe inert id="game" title="史萊姆競技場（記錄中）" allow="accelerometer; gyroscope; magnetometer; fullscreen"></iframe>
+  <div class="consent" id="consent" role="dialog" aria-modal="true" aria-labelledby="consentTitle">
     <div class="card">
-      <h1 id="consentTitle">遊戲操作與錄影</h1>
+      <h1 id="consentTitle">選擇遊戲資料的用途</h1>
+      <p>你可以直接玩一般遊戲，或提供接下來的對局供策略研究。每次重新開啟此頁會再詢問。</p>
       <p>這個頁面會在你玩每一局時記錄操作，並上傳到本站供遊戲平衡與策略分析：</p>
       <ul>
         <li>鍵盤按鍵、滑鼠／觸控位置（相對遊戲畫面比例）、螢幕搖桿與加速鍵</li>
         <li>手機傾斜角度（使用傾斜控制時）、暫停／切換視窗</li>
         <li>畫面上的體型、吞食、剩餘時間與結果</li>
-        <li>瀏覽器類型與畫面尺寸</li>
+        <li>隨機瀏覽器代碼、瀏覽器類型、語言、畫面尺寸與觸控能力；自填標籤、對局時間及授權選項。標籤請勿填寫姓名或聯絡資料。</li>
       </ul>
       <p>預設僅上傳操作。勾選下方選項後，本頁接下來開始的每一局也會錄製並上傳無聲影片。影片包含競技場、遊戲數值、控制鍵及結果。暱稱欄位與排行榜不會入鏡。</p>
       <label class="choice"><input type="checkbox" id="videoChoice">同意錄製並上傳無聲遊戲影片</label>
       <small id="videoSupport" class="err" hidden>這個瀏覽器無法錄影，仍可記錄操作。</small>
-      <button class="go" id="agree" type="button">同意並開始</button>
+      <label class="choice"><input type="checkbox" id="publicChoice">我另外同意將我的操作納入多位玩家的匿名統計，在公開 GitHub 發布過關率、操作頻率或策略比較。</label>
+      <p>任何地區的人都能閱覽、下載公開統計。未勾選仍可參與站內研究。公開範圍僅限無法合理回推個人的彙總；逐局資料、時間、代碼、標籤及影片均不列入。</p>
+      <details><summary>資料處理與我的權利</summary>
+        <p id="operatorNotice">營運者資料待確認。</p>
+        <p id="retentionNotice">原始資料保存與利用地區待確認。</p>
+        <p>授權的維護人員與分析人員可為遊戲平衡及策略分析讀取原始紀錄，代管服務處理儲存與傳輸。可請求查詢、閱覽、複製、更正、停止蒐集／處理／利用或刪除，亦可撤回對日後統計的授權。已公開且無從回推個人的統計，無法逐人抽回。</p>
+        <p id="rightsContact">私下受理方式待確認。請勿在公開 Issue 留下個資。</p>
+        <a href="https://github.com/gg-dot1980/slime" target="_blank" rel="noopener">查看發布統計的 GitHub 專案</a>
+      </details>
+      <button class="go" id="agree" type="button">同意記錄操作並開始</button>
+      <a id="ordinaryGame" href="/">不提供操作紀錄，直接遊玩</a>
     </div>
   </div>
 </div>
@@ -80,7 +91,7 @@ const store = {
 };
 const randomHex = n => [...crypto.getRandomValues(new Uint8Array(n))].map(x => x.toString(16).padStart(2, '0')).join('');
 let recorderId = store.get('slimeRecorderId');
-if (!/^[a-f0-9]{32}$/.test(recorderId || '')) { recorderId = randomHex(16); store.set('slimeRecorderId', recorderId); }
+
 labelInput.value = params.get('label') ?? store.get('slimeRecorderLabel') ?? '';
 labelInput.addEventListener('change', () => store.set('slimeRecorderLabel', labelInput.value.trim()));
 
@@ -93,7 +104,9 @@ let videoConsent = false; // Video permission applies only to newly started runs
 const runs = [];          // every run recorded in this page view (for export)
 let run = null;           // current run
 let hooks = null;         // listeners attached to the current iframe
-let consented = store.get('slimeRecorderConsent') === '1';
+const consentVersion = 'record-2026-12-01-v1';
+let consented = false;
+let consentReceipt = null;
 let frameError = '';
 
 function setStatus() {
@@ -454,7 +467,7 @@ function startRun(doc, gesture = []) {
   if (!consented || run) return;
   const version = versionSelect.value, now = performance.now(), t0 = gesture[0]?.[0] ?? now;
   run = {
-    localId: crypto.randomUUID(), version, label: labelInput.value.trim(), client: clientInfo(doc),
+    localId: crypto.randomUUID(), version, consent: consentReceipt, label: labelInput.value.trim(), client: clientInfo(doc),
     startedAt: Math.round(Date.now() - (now - t0)), t0, playStart: now, events: [], all: [], queue: [], seq: 0,
     id: null, token: null, final: null, paused: 0, pausedMs: 0, pauseStart: 0, hud: null
   };
@@ -508,7 +521,7 @@ async function syncRun(r, manual = false) {
   try {
     if (!r.id) {
       const res = await fetch('/api/recordings', {method: 'POST', headers: {'Content-Type': 'application/json'}, credentials: 'same-origin',
-        body: JSON.stringify({version: r.version, label: r.label, recorder: recorderId, client: r.client})});
+        body: JSON.stringify({version: r.version, label: r.label, recorder: recorderId, client: r.client, consent: r.consent})});
       if (!res.ok) throw Error('HTTP ' + res.status);
       const data = await res.json();
       if (!data.id || !data.token) throw Error('缺少記錄編號');
@@ -605,6 +618,7 @@ function loadVersion() {
   detach();
   const v = versionSelect.value;
   const url = new URL(location.href); url.searchParams.set('v', v); history.replaceState(null, '', url);
+  $('ordinaryGame').href = '/' + v;
   frame.src = '/' + v;
 }
 frame.addEventListener('load', attach);
@@ -627,13 +641,29 @@ async function init() {
 }
 $('agree').addEventListener('click', () => {
   videoConsent = videoSupported && $('videoChoice').checked;
-  frame.inert = false; consented = true; store.set('slimeRecorderConsent', '1'); $('consent').classList.add('hidden'); setStatus();
+  if (!/^[a-f0-9]{32}$/.test(recorderId || '')) {
+    recorderId = randomHex(16);
+    store.set('slimeRecorderId', recorderId);
+  }
+  consentReceipt = Object.freeze({version: consentVersion, operations: true, video: videoConsent,
+    publicAggregate: $('publicChoice').checked, acceptedAt: Date.now()});
+  frame.inert = false; consented = true; $('consent').classList.add('hidden'); setStatus();
   try { frame.contentWindow.focus(); } catch {}
 });
-$('about').addEventListener('click', () => { frame.inert = true; $('videoChoice').checked = videoConsent; $('consent').classList.remove('hidden'); $('agree').focus(); });
+$('about').addEventListener('click', () => {
+  if (!$('consent').classList.contains('hidden')) return;
+  if (run) endRun('aborted', true);
+  consented = false;
+  frame.inert = true;
+  $('videoChoice').checked = videoConsent;
+  $('publicChoice').checked = consentReceipt?.publicAggregate === true;
+  $('consent').classList.remove('hidden');
+  $('agree').focus();
+  setStatus();
+});
 $('export').addEventListener('click', () => {
-  const data = {format: 'slime-rec-1', exported: Date.now(), recorder: recorderId.slice(0, 8), runs: runs.map(r => ({
-    id: r.id || r.localId, localId: r.localId, version: r.version, label: r.label, client: r.client, started: r.startedAt,
+  const data = {format: 'slime-rec-1', exported: Date.now(), recorder: recorderId?.slice(0, 8) || null, runs: runs.map(r => ({
+    id: r.id || r.localId, localId: r.localId, version: r.version, consent: r.consent, label: r.label, client: r.client, started: r.startedAt,
     result: r.final?.result ?? null, size: r.final?.size ?? r.hud?.size ?? null, eaten: r.final?.eaten ?? r.hud?.eaten ?? null,
     seconds: r.final?.seconds ?? null, ended: r.final?.endedAt ?? null, video: videoInfo(r.video), events: r.all
   }))};

@@ -26,6 +26,14 @@ try {
 
   const data = {version: 'v2.22', recorder: '0'.repeat(32), label: 'fixture'};
   assert.equal((await json(url, data, 'http://other.invalid')).status, 403);
+  assert.equal((await json(url, data)).status, 400);
+  data.consent = {version: 'record-2026-12-01-v1', operations: true,
+    publicAggregate: false, video: false, acceptedAt: Date.now()};
+  assert.equal((await json(url, {...data, consent: {...data.consent, publicAggregate: 'true'}})).status, 400);
+  const plain = await (await json(url, data)).json();
+  assert.equal((await fetch(url + '/' + plain.id + '/video', {method: 'POST', body: 'test',
+    headers: {Origin: origin, 'X-Recording-Token': plain.token}})).status, 403);
+  data.consent.video = true;
   const created = await json(url, data);
   assert.equal(created.status, 200);
   const {id, token} = await created.json();
