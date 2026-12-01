@@ -74,10 +74,11 @@ Grow 從小地圖紅白點追避，逐步加入接觸後退路、鏡頭定位及
 
 ## Claude
 
-Claude 的迭代從食物與小地圖目標選擇，延伸到貼邊物件大小、危險記憶、碎片合併與避牆。此家族可逐版切換 Claude1 至 Claude57，控制台預設 Claude26。原生選單另有 grow-6 和 test-026 兩個比較基準。Claude22 和 Claude26、Claude27 的成對比較在兩個遊戲版本皆無過關，依協議保留 Claude22；Claude27 兩版都顯著較差。
+Claude 的迭代從食物與小地圖目標選擇，延伸到貼邊物件大小、危險記憶、碎片合併與避牆。此家族可逐版切換 Claude1 至 Claude58，控制台預設 Claude26。原生選單另有 grow-6 和 test-026 兩個比較基準。Claude22 和 Claude26、Claude27 的成對比較在兩個遊戲版本皆無過關，依協議保留 Claude22；Claude27 兩版都顯著較差。
 
 | 版本或實驗 | 策略變更或研究問題 | 控制台狀態 | 來源與證據 |
 | --- | --- | --- | --- |
+| Claude58 | claude-56＋v2.22 R 100～185 偏好周圍沒有更大 NPC 的落單獵物（使用者構想）；v2.22 篩選 6/12，未達 ≥8/12；R≥100 後 0 死亡、120 秒體型中位 162，死亡都在 R 90～94 | 可選 `claude-58` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/92b6104b40ea9d1f193b0d26a2799a4a3f89e50e/src/ocr-claude.html) · [紀錄](repro/claude-58/README.md) |
 | Claude57 | claude-56＋v2.22 逃跑與方向偏好看整個小地圖紅點分布；v2.22 篩選有效 6 局 0 勝（1 局環境中止，達標已不可能，提前停止），後段成長變慢，不採用 | 可選 `claude-57` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/7ea28be176a8587f6f705beffb502a636e17052e/src/ocr-claude.html) · [紀錄](repro/claude-57/README.md) |
 | Claude56 | claude-55＋v2.22 避開牆邊生成區（新 NPC 會生在牆邊玩家身上）、體型 200 的 NPC 在免疫前算硬威脅；v2.22 篩選 5/12，未達 ≥8/12；牆邊與體型 200 的死因消失，仍有 3 局被包圍（v2.13 路徑同 claude-55） | 可選 `claude-56` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/ad305c074d55098844fdfbba839ebf7c6fab840c/src/ocr-claude.html) · [紀錄](repro/claude-56/README.md) |
 | Claude55 | claude-49＋v2.13 體型 120 後優先追小地圖白點、少吃食物；v2.13 篩選 9/12、確認 6/12，v2.22 沿用 claude-49（8/12、6/12），**依續測流程通過**（非正式驗收）；手機 0/4、0/4 | 可選 `claude-55` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/16bc22681028fd6f4561a57abccf774f51351cca/src/ocr-claude.html) · [紀錄](repro/claude-55/README.md) |

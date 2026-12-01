@@ -1,0 +1,102 @@
+{
+  "candidate": "claude-58",
+  "freeze": "freeze.json",
+  "stage": "v2.22 screen",
+  "groups": {
+    "desktop-qhd-screen": [
+      {
+        "version": "v2.22",
+        "planned": 12,
+        "started": 12,
+        "valid": 12,
+        "win150": 6,
+        "deaths": 3,
+        "cutoff150": 3,
+        "aborted": 0,
+        "unknown": 0,
+        "sizes": [
+          186,
+          200,
+          94,
+          198,
+          188,
+          90,
+          200,
+          189,
+          92,
+          200,
+          200,
+          189
+        ],
+        "sizeMedian": 189.0,
+        "winSeconds": [
+          121,
+          145,
+          148,
+          141,
+          113,
+          117
+        ],
+        "canvas": [
+          2250,
+          1308
+        ],
+        "observer": {
+          "npcEatsMedian": 12.0,
+          "foodGainMedian": 68.7,
+          "npcGainMedian": 99.7,
+          "killerRatios": [
+            2.12,
+            2.22,
+            2.17
+          ],
+          "killerStates": [
+            {
+              "chase": true,
+              "hunt": false,
+              "sprint": false,
+              "inView": true,
+              "wallDist": 458
+            },
+            {
+              "chase": false,
+              "hunt": true,
+              "sprint": true,
+              "inView": true,
+              "wallDist": 459
+            },
+            {
+              "chase": true,
+              "hunt": false,
+              "sprint": false,
+              "inView": true,
+              "wallDist": 443
+            }
+          ]
+        },
+        "deathSeconds": [
+          101,
+          58,
+          72
+        ],
+        "deathR": [
+          94,
+          90,
+          92
+        ],
+        "sizeMedianAt": {
+          "30": 50.8,
+          "60": 79.9,
+          "90": 128.8,
+          "120": 162.2
+        },
+        "batchNote": "run as twelve consecutive 1-game invocations of the batch runner (same frozen build) so an environment restart cannot kill a long background batch"
+      }
+    ]
+  },
+  "notes": [
+    "TRACE=1 OBSERVE=1 for diagnosis only; the controller never reads them.",
+    "Mobile cohorts not run: NEXT-PLAN-CLAUDE.md (2026-12-01).",
+    "Per-game raw records and traces are not published."
+  ]
+}

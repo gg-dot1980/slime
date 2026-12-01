@@ -7,8 +7,8 @@
   },
   "scope": "Claude 1–55 的公開 OCR 控制器分批彙總、8 個成對比較，以及另列的測試工具與觀察器彙總。每組結果屬於一個批次與一個遊戲版本。 檔案的範圍為 claude-*、phase* 及直接使用 Claude 決策的 hybrid-1；R 系列與其他前代計畫另行記錄。",
   "inventory": {
-    "naturalBatches": 60,
-    "naturalStrategyVersionGroups": 210,
+    "naturalBatches": 61,
+    "naturalStrategyVersionGroups": 211,
     "controllerDiagnosticGroups": 2,
     "proxyBatches": 15,
     "proxyGroups": 157,
@@ -4103,6 +4103,32 @@
           ]
         }
       ]
+    },
+    {
+      "batch": "claude-58-exploration",
+      "condition": "natural_v222_screen_qhd",
+      "sourceId": "claude-58/exploration.json",
+      "conditionsSourceId": "claude-58/freeze.json",
+      "reportSourceId": "claude-58/README.md",
+      "groups": [
+        {
+          "group": "desktop-qhd-screen",
+          "strategy": "claude-58",
+          "byVersion": [
+            {
+              "version": "v2.22",
+              "games": 12,
+              "valid": 12,
+              "excluded": 0,
+              "publishedWin150": 6,
+              "confirmedGameTimeWin150": 6,
+              "deaths": 3,
+              "sizeMedian": 189.0,
+              "npcEatsMedian": 12.0
+            }
+          ]
+        }
+      ]
     }
   ],
   "diagnosticController": [
@@ -7202,6 +7228,18 @@
     },
     "claude-57/README.md": {
       "path": "docs/ocr/repro/claude-57/README.md",
+      "branch": "ocr"
+    },
+    "claude-58/exploration.json": {
+      "path": "docs/ocr/repro/claude-58/exploration.json",
+      "branch": "ocr"
+    },
+    "claude-58/freeze.json": {
+      "path": "docs/ocr/repro/claude-58/freeze.json",
+      "branch": "ocr"
+    },
+    "claude-58/README.md": {
+      "path": "docs/ocr/repro/claude-58/README.md",
       "branch": "ocr"
     }
   }

@@ -703,7 +703,7 @@
       sourceUrl: blob("92b6104b40ea9d1f193b0d26a2799a4a3f89e50e", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-58"),
       evidenceUrl: blob("ocr", "docs/ocr/repro/claude-58/exploration.json"),
-      evidence: "測試中。",
+      evidence: "QHD v2.22 篩選 6/12（死亡 3、截止 3），未達 ≥8/12；R≥100 後沒有死亡，死亡都在 R 90～94；v2.13 沿用 claude-55。",
       strategyValue: "claude-58",
     },
     {
