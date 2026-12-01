@@ -1,0 +1,23 @@
+{
+  "candidate": "claude-72",
+  "strategyValue": "claude-72",
+  "sourceCommit": "ec575e9646c1a15a14b02002c0cc430f1ee9dc44",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "20a2056fd418109c97b2ce8bc445e5eaeac8937b0c389269d15366f0fe283294",
+  "sourceGitBlob": "f8507e0d56ccda34884d5163e42e2eaf616be27a",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "frozenAt": "2026-12-01 (Asia/Taipei)",
+  "tickMs": 100,
+  "base": "claude-69 (not claude-70/71)",
+  "workflow": "user-requested 5-game mobile exploration (2026-12-01): OCR_GEOMETRY=mobile (384x467) v2.22, 5 games; not a workflow screen",
+  "v2.13": "code path equals claude-55 (C38.memo is v2.22 only); not run",
+  "geometry": {
+    "mobile": "window 402x753 portrait, native canvas 384x467, DPR 1, touch joystick + boost (OCR_GEOMETRY=mobile)"
+  },
+  "mobile": "primary",
+  "basis": "claude-69 mobile v2.22 2 TRACE games: 1 and 3 NPC eats; edible NPCs (0.5-0.85R) often 200-450 px away. On a 384x467 view such an NPC is clipped at the edge (clipped bodies are never meals and are hard hazards) or hidden under the minimap player marker (~300 px). C38.memo (planHunt46, view <700 px): remember NPCs seen whole (shifted by the player's own velocity, own velocity for <=1.2 s); a clipped body within reach of a remembered one (and not larger than it) takes its size and predicted centre; unmatched remembered bodies off view stay meals/hazards for <=2.5 s; remembered upper size x1.07. Pre-freeze smoke game (not counted): 5 NPC eats in 95-116 s, then a death to a clipped 1.09x NPC matched to a smaller memory; fixed by the 'clipped part not larger than the whole' check before freezing."
+}
