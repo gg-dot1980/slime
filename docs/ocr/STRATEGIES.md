@@ -74,10 +74,11 @@ Grow 從小地圖紅白點追避，逐步加入接觸後退路、鏡頭定位及
 
 ## Claude
 
-Claude 的迭代從食物與小地圖目標選擇，延伸到貼邊物件大小、危險記憶、碎片合併與避牆。此家族可逐版切換 Claude1 至 Claude65，控制台預設 Claude26。原生選單另有 grow-6 和 test-026 兩個比較基準。Claude22 和 Claude26、Claude27 的成對比較在兩個遊戲版本皆無過關，依協議保留 Claude22；Claude27 兩版都顯著較差。
+Claude 的迭代從食物與小地圖目標選擇，延伸到貼邊物件大小、危險記憶、碎片合併與避牆。此家族可逐版切換 Claude1 至 Claude66，控制台預設 Claude26。原生選單另有 grow-6 和 test-026 兩個比較基準。Claude22 和 Claude26、Claude27 的成對比較在兩個遊戲版本皆無過關，依協議保留 Claude22；Claude27 兩版都顯著較差。
 
 | 版本或實驗 | 策略變更或研究問題 | 控制台狀態 | 來源與證據 |
 | --- | --- | --- | --- |
+| Claude66 | claude-64＋v2.22 免疫後去看看不出大小的白點，用世界座標記住大型 NPC；v2.22 前 8 局 3 勝，提前停止；多數免疫局 1～8 秒收尾，大型 NPC 密集時仍有 1 局停滯 47 秒 | 可選 `claude-66` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/9043f64f5d751be102b278f95ecd12f688fb9ffb/src/ocr-claude.html) · [紀錄](repro/claude-66/README.md) |
 | Claude65 | claude-64＋v2.22 免疫後往小地圖點最少的方向走；2 局都在免疫後停滯而截止，放棄（只靠食物無法快速收尾） | 可選 `claude-65` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/0428dc6a5a1be2f071d4bae3f8ec67d9d6e84536/src/ocr-claude.html) · [紀錄](repro/claude-65/README.md) |
 | Claude64 | claude-60＋v2.22 免疫後只追看得出大小的白點、食物不打折；v2.22 篩選前 8 局 3 勝（提前停止）；經使用者同意另開 20 局確認：7/20（35%），死亡 7、截止 6，未達 ≥12/20；免疫後仍有 4 局在 NPC 群中停滯 | 可選 `claude-64` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/5cb23eddbd43705a22aafbc5104282902a8e09b7/src/ocr-claude.html) · [紀錄](repro/claude-64/README.md) |
 | Claude63 | claude-60＋v2.22 追獵物時對紅點群扣分、安全餘裕延伸到 R 185（使用者構想）；v2.22 前 10 局 4 勝、1 死、5 截止，達標已不可能，提前停止；發現免疫後停滯 | 可選 `claude-63` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/ce9eaa8f6563231a8bbb7de9b3659edbe3129a96/src/ocr-claude.html) · [紀錄](repro/claude-63/README.md) |

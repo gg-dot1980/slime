@@ -1,0 +1,68 @@
+{
+  "candidate": "claude-66",
+  "freeze": "freeze.json",
+  "stage": "v2.22 screen (stopped early)",
+  "groups": {
+    "desktop-qhd-screen": [
+      {
+        "version": "v2.22",
+        "planned": 12,
+        "started": 8,
+        "valid": 8,
+        "win150": 3,
+        "deaths": 1,
+        "cutoff150": 4,
+        "aborted": 0,
+        "unknown": 0,
+        "stoppedEarly": "after game 8 (3/8) the screen threshold (>=8/12) could no longer be reached; games 9-12 not started",
+        "sizes": [
+          200,
+          186,
+          76,
+          192,
+          200,
+          143,
+          141,
+          191
+        ],
+        "sizeMedian": 188.5,
+        "winSeconds": [
+          91,
+          93,
+          148
+        ],
+        "canvas": [
+          2250,
+          1308
+        ],
+        "observer": {
+          "npcEatsMedian": 13.5,
+          "foodGainMedian": 55.7,
+          "npcGainMedian": 88.0,
+          "killerRatios": [
+            2.62
+          ]
+        },
+        "deathSeconds": [
+          93
+        ],
+        "immunePhase": {
+          "reached185_5": 5,
+          "secondsFromImmunityToEnd": [
+            4.2,
+            0.8,
+            2.9,
+            8.0,
+            47.3
+          ],
+          "stallGame": "reached immunity at 103.5 s, cutoff at 191: for ~25 s edible NPCs (r 122-153) were 860-1250 px away while 7-15 giants were within 1500 px and the player stayed in a ~1000 px area"
+        }
+      }
+    ]
+  },
+  "notes": [
+    "TRACE=1 OBSERVE=1 for diagnosis only; the controller never reads them.",
+    "Run as consecutive 1-game invocations of the batch runner (same frozen build).",
+    "Per-game raw records and traces are not published."
+  ]
+}

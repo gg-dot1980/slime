@@ -703,7 +703,7 @@
       sourceUrl: blob("9043f64f5d751be102b278f95ecd12f688fb9ffb", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-66"),
       evidenceUrl: blob("ocr", "docs/ocr/repro/claude-66/exploration.json"),
-      evidence: "測試中。",
+      evidence: "QHD v2.22 前 8 局 3 勝（死亡 1、截止 4），達標已不可能，提前停止；多數免疫局 1～8 秒收尾；v2.13 沿用 claude-55。",
       strategyValue: "claude-66",
     },
     {
