@@ -15,6 +15,9 @@ def sample_metrics(data):
     if swallows is not None:
         # Events after the first HUD >=60 are assigned to the hunt phase;
         # the crossing swallow precedes that sample and is excluded.
+        earlyEnd = cross if cross is not None else last['at']
+        early = [s for s in swallows if first['at'] <= s['at'] <= earlyEnd]
+        result.update(preOrCrossPreyEvents=len(early),preOrCrossPreyGain=round(sum(s['gain'] for s in early),2))
         after=[s for s in swallows if cross is not None and cross < s['at'] <= last['at']]
         span=(last['at']-cross)/1000 if cross is not None else None
         gain=round(sum(e['gain'] for e in after),2)
@@ -36,7 +39,8 @@ def summarize(rounds):
     if all('postSeconds' in r for r in rounds):
         span=sum(r['postSeconds'] or 0 for r in rounds)
         gain=sum(r['postPreyGain'] for r in rounds)
-        out.update(postDecisions=sum(r['postDecisions'] for r in rounds),postEligible=sum(r['postEligible'] for r in rounds),
+        out.update(preOrCrossPreyEvents=sum(r['preOrCrossPreyEvents'] for r in rounds),
+                   preOrCrossPreyGain=round(sum(r['preOrCrossPreyGain'] for r in rounds),2),postDecisions=sum(r['postDecisions'] for r in rounds),postEligible=sum(r['postEligible'] for r in rounds),
                    postTargeted=sum(r['postTargeted'] for r in rounds),postPreyEvents=sum(r['postPreyEvents'] for r in rounds),postSeconds=span,
                    postPreyGain=round(gain,2),postPreyGainPer10s=10*gain/span if span else None)
         changes=Counter()
