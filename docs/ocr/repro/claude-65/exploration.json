@@ -1,0 +1,44 @@
+{
+  "candidate": "claude-65",
+  "freeze": "freeze.json",
+  "stage": "v2.22 screen (abandoned after 2 games)",
+  "groups": {
+    "desktop-qhd-screen": [
+      {
+        "version": "v2.22",
+        "planned": 12,
+        "started": 2,
+        "valid": 2,
+        "win150": 0,
+        "deaths": 0,
+        "cutoff150": 2,
+        "aborted": 0,
+        "unknown": 0,
+        "stoppedEarly": "stopped after 2 games: both reached immunity (138.6 s, 105.6 s) and still stalled (186.3->187.5 in 12 s; 185.7->191.2 in 45 s) while roaming toward empty space, showing the mechanism does not address the stall; games 3-12 not started",
+        "sizes": [
+          188,
+          192
+        ],
+        "canvas": [
+          2250,
+          1308
+        ],
+        "immunePhase": {
+          "reached185_5": 2,
+          "secondsFromImmunityToEnd": [
+            11.9,
+            45.2
+          ],
+          "movementPxPerSecond": [
+            143,
+            142
+          ]
+        }
+      }
+    ]
+  },
+  "notes": [
+    "TRACE=1 OBSERVE=1 for diagnosis only; the controller never reads them.",
+    "Per-game raw records and traces are not published."
+  ]
+}

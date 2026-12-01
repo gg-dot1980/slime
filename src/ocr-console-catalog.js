@@ -703,7 +703,7 @@
       sourceUrl: blob("0428dc6a5a1be2f071d4bae3f8ec67d9d6e84536", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-65"),
       evidenceUrl: blob("ocr", "docs/ocr/repro/claude-65/exploration.json"),
-      evidence: "測試中。",
+      evidence: "QHD v2.22 2 局都在免疫後停滯而截止（188、192），放棄；v2.13 沿用 claude-55。",
       strategyValue: "claude-65",
     },
     {
