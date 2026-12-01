@@ -8,9 +8,9 @@ from PIL import Image
 
 here = Path(__file__).resolve().parent
 windows = [(7, 1445, 1457), (6, 1352, 1378), (8, 1160, 1199)]
-def replay(trace):
+def replay(trace, selected=windows):
     result = {}
-    for slot, start, stop in windows:
+    for slot, start, stop in selected:
         edition = 'v2.13' if slot % 2 else 'v2.22'
         key = f'{slot}-{edition}'
         data = json.loads((trace / (key + '.json')).read_text())
@@ -31,4 +31,5 @@ def replay(trace):
     return result
 
 if __name__ == '__main__':
-    print(json.dumps(replay(Path(sys.argv[1])), indent=2))
+    selected = [tuple(map(int, sys.argv[2:5]))] if len(sys.argv)>2 else windows
+    print(json.dumps(replay(Path(sys.argv[1]), selected), indent=2))
