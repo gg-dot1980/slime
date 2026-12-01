@@ -1,6 +1,6 @@
 # OCR Grow 接續檢查點
 
-**2026-12-01（台灣）Grow68 手機八局已完成。** v2.13 與 v2.22 均為 0/4 勝，終場體型中位數分別 93.5、102。新局 5,299 幀中三幀辨出四個自身輪廓物件。同輸入回放有兩幀更換原假目標，輸出方向均相同。下一步驗證已確認可食的具名獵物移到側邊後的短時追蹤，第 7 局有五個仍可看到標籤的裁切反例。研究版已按整點部署格式交付。[逐局報告](repro/grow-mobile-research/grow68/README.md) · [自然探索](repro/grow-mobile-research/grow68/exploration.json) · [遭遇診斷](repro/grow-mobile-research/grow68/encounters.json)。
+**2026-12-01（台灣）Grow68 手機八局已完成。** v2.13 與 v2.22 均為 0/4 勝，終場體型中位數分別 93.5、102。新局 5,299 幀中三幀辨出四個自身輪廓物件。同輸入回放有兩幀更換原假目標，輸出方向均相同。下一步驗證已確認可食的具名獵物移到側邊後的短時追蹤，第 7 局有五個仍可看到標籤的裁切反例。20:00 整點排程已完成 Sites v247 部署，並從 `/ocr-grow` 與 `/ocr-all` 啟動 Grow68、確認產生決策。[逐局報告](repro/grow-mobile-research/grow68/README.md) · [自然探索](repro/grow-mobile-research/grow68/exploration.json) · [遭遇診斷](repro/grow-mobile-research/grow68/encounters.json)。
 
 **2026-12-01（台灣）Grow67 手機研究版已完成固定八局探索。** v2.13 及 v2.22 均為 0/4 勝，終場體型中位數分別為 92.5、79。舊局成對食物誤判從 13/13 幀降至 0/13，五次真實吞食前的 40 幀保持相同可食數。新局確認兩段成對食物。下一步核對自身輪廓被辨為高收益獵物的六段畫面。測試版已按整點部署格式交付。[報告](repro/grow-mobile-research/grow67/README.md) · [凍結條件](repro/grow-mobile-research/grow67/freeze.json) · [探索結果](repro/grow-mobile-research/grow67/exploration.json)。
 
