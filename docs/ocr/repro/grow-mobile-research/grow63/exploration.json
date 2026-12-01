@@ -1,0 +1,571 @@
+{
+  "candidateSha256": "935dc6b482a4b80745aef1fb97497cf0f0b1989487a5edcee0b5d15e18bfbf96",
+  "targetSize": 200,
+  "deadline": 150,
+  "grow63": {
+    "label": "8 fixed exploration slots",
+    "rounds": [
+      {
+        "slot": 1,
+        "edition": "v2.13",
+        "outcome": "deadline",
+        "gameSeconds": 151,
+        "lastSize": 83,
+        "frames": 1499,
+        "initialSize": 25,
+        "lastSampleSize": 83,
+        "secondsTo60": 80.95490000000596,
+        "sizeAfter50s": 51,
+        "preOrCrossPreyEvents": 1,
+        "preOrCrossPreyGain": 1.9,
+        "postDecisions": 696,
+        "postEligible": 17,
+        "postTargeted": 15,
+        "postSeconds": 70.41670000000298,
+        "postPreyEvents": 2,
+        "postPreyGain": 1.8,
+        "postPreyGainPer10s": 0.2556211807710279,
+        "ruleSelections": {
+          "preFood": 12,
+          "postFood": 6
+        }
+      },
+      {
+        "slot": 2,
+        "edition": "v2.22",
+        "outcome": "deadline",
+        "gameSeconds": 151,
+        "lastSize": 71,
+        "frames": 1499,
+        "initialSize": 25,
+        "lastSampleSize": 71,
+        "secondsTo60": 55.101599999994036,
+        "sizeAfter50s": 55,
+        "preOrCrossPreyEvents": 3,
+        "preOrCrossPreyGain": 10.7,
+        "postDecisions": 953,
+        "postEligible": 13,
+        "postTargeted": 9,
+        "postSeconds": 96.14420000000298,
+        "postPreyEvents": 0,
+        "postPreyGain": 0,
+        "postPreyGainPer10s": 0.0,
+        "ruleSelections": {
+          "preFood": 11,
+          "postFood": 2
+        }
+      },
+      {
+        "slot": 3,
+        "edition": "v2.13",
+        "outcome": "deadline",
+        "gameSeconds": 151,
+        "lastSize": 92,
+        "frames": 1497,
+        "initialSize": 25,
+        "lastSampleSize": 92,
+        "secondsTo60": 77.598,
+        "sizeAfter50s": 51,
+        "preOrCrossPreyEvents": 0,
+        "preOrCrossPreyGain": 0,
+        "postDecisions": 725,
+        "postEligible": 12,
+        "postTargeted": 9,
+        "postSeconds": 72.46639999999105,
+        "postPreyEvents": 1,
+        "postPreyGain": 1,
+        "postPreyGainPer10s": 0.13799498802205207,
+        "ruleSelections": {
+          "preFood": 11,
+          "postFood": 47
+        }
+      },
+      {
+        "slot": 4,
+        "edition": "v2.22",
+        "outcome": "deadline",
+        "gameSeconds": 151,
+        "lastSize": 89,
+        "frames": 1500,
+        "initialSize": 25,
+        "lastSampleSize": 89,
+        "secondsTo60": 58.77520000000298,
+        "sizeAfter50s": 54,
+        "preOrCrossPreyEvents": 1,
+        "preOrCrossPreyGain": 3,
+        "postDecisions": 913,
+        "postEligible": 13,
+        "postTargeted": 8,
+        "postSeconds": 91.41070000000298,
+        "postPreyEvents": 0,
+        "postPreyGain": 0,
+        "postPreyGainPer10s": 0.0,
+        "ruleSelections": {
+          "preFood": 4,
+          "postFood": 8
+        }
+      },
+      {
+        "slot": 5,
+        "edition": "v2.13",
+        "outcome": "deadline",
+        "gameSeconds": 151,
+        "lastSize": 86,
+        "frames": 1497,
+        "initialSize": 25,
+        "lastSampleSize": 86,
+        "secondsTo60": 86.2415,
+        "sizeAfter50s": 52,
+        "preOrCrossPreyEvents": 1,
+        "preOrCrossPreyGain": 2.4,
+        "postDecisions": 639,
+        "postEligible": 5,
+        "postTargeted": 3,
+        "postSeconds": 63.91459999999404,
+        "postPreyEvents": 0,
+        "postPreyGain": 0,
+        "postPreyGainPer10s": 0.0,
+        "ruleSelections": {
+          "preFood": 33,
+          "postFood": 7
+        }
+      },
+      {
+        "slot": 6,
+        "edition": "v2.22",
+        "outcome": "deadline",
+        "gameSeconds": 151,
+        "lastSize": 77,
+        "frames": 1499,
+        "initialSize": 25,
+        "lastSampleSize": 77,
+        "secondsTo60": 74.1425,
+        "sizeAfter50s": 48,
+        "preOrCrossPreyEvents": 3,
+        "preOrCrossPreyGain": 9.1,
+        "postDecisions": 759,
+        "postEligible": 5,
+        "postTargeted": 2,
+        "postSeconds": 75.8335,
+        "postPreyEvents": 0,
+        "postPreyGain": 0,
+        "postPreyGainPer10s": 0.0,
+        "ruleSelections": {
+          "preFood": 8,
+          "postFood": 10
+        }
+      },
+      {
+        "slot": 7,
+        "edition": "v2.13",
+        "outcome": "deadline",
+        "gameSeconds": 151,
+        "lastSize": 92,
+        "frames": 1500,
+        "initialSize": 25,
+        "lastSampleSize": 92,
+        "secondsTo60": 71.99329999999702,
+        "sizeAfter50s": 54,
+        "preOrCrossPreyEvents": 1,
+        "preOrCrossPreyGain": 2.6,
+        "postDecisions": 780,
+        "postEligible": 22,
+        "postTargeted": 16,
+        "postSeconds": 77.93070000000299,
+        "postPreyEvents": 2,
+        "postPreyGain": 1.5,
+        "postPreyGainPer10s": 0.1924787022315907,
+        "ruleSelections": {
+          "preFood": 11,
+          "postFood": 19
+        }
+      },
+      {
+        "slot": 8,
+        "edition": "v2.22",
+        "outcome": "deadline",
+        "gameSeconds": 151,
+        "lastSize": 100,
+        "frames": 1499,
+        "initialSize": 25,
+        "lastSampleSize": 100,
+        "secondsTo60": 77.76979999999702,
+        "sizeAfter50s": 47,
+        "preOrCrossPreyEvents": 4,
+        "preOrCrossPreyGain": 10.1,
+        "postDecisions": 722,
+        "postEligible": 15,
+        "postTargeted": 12,
+        "postSeconds": 72.14870000000298,
+        "postPreyEvents": 2,
+        "postPreyGain": 13.4,
+        "postPreyGainPer10s": 1.8572753216619908,
+        "ruleSelections": {
+          "preFood": 12,
+          "postFood": 2
+        }
+      }
+    ],
+    "editions": {
+      "v2.13": {
+        "starts": 4,
+        "wins": 0,
+        "deaths": 0,
+        "deadlines": 4,
+        "reached60": 4,
+        "medianSecondsTo60": 79.27645000000298,
+        "medianFinalSize": 89.0,
+        "finalSizeRange": [
+          83,
+          92
+        ],
+        "preOrCrossPreyEvents": 3,
+        "preOrCrossPreyGain": 6.9,
+        "postDecisions": 2840,
+        "postEligible": 56,
+        "postTargeted": 43,
+        "postPreyEvents": 5,
+        "postSeconds": 284.72839999999104,
+        "postPreyGain": 4.3,
+        "postPreyGainPer10s": 0.15102111345408942,
+        "ruleSelections": {
+          "preFood": 67,
+          "postFood": 79
+        }
+      },
+      "v2.22": {
+        "starts": 4,
+        "wins": 0,
+        "deaths": 0,
+        "deadlines": 4,
+        "reached60": 4,
+        "medianSecondsTo60": 66.45885000000149,
+        "medianFinalSize": 83.0,
+        "finalSizeRange": [
+          71,
+          100
+        ],
+        "preOrCrossPreyEvents": 11,
+        "preOrCrossPreyGain": 32.9,
+        "postDecisions": 3347,
+        "postEligible": 46,
+        "postTargeted": 31,
+        "postPreyEvents": 2,
+        "postSeconds": 335.53710000000893,
+        "postPreyGain": 13.4,
+        "postPreyGainPer10s": 0.3993597131285823,
+        "ruleSelections": {
+          "preFood": 35,
+          "postFood": 22
+        }
+      }
+    }
+  },
+  "grow62": {
+    "label": "8 archived exploration slots",
+    "rounds": [
+      {
+        "slot": 1,
+        "edition": "v2.13",
+        "outcome": "deadline",
+        "gameSeconds": 151,
+        "lastSize": 82,
+        "frames": 1499,
+        "initialSize": 25,
+        "lastSampleSize": 82,
+        "secondsTo60": 91.01329999999702,
+        "sizeAfter50s": 44
+      },
+      {
+        "slot": 2,
+        "edition": "v2.22",
+        "outcome": "deadline",
+        "gameSeconds": 151,
+        "lastSize": 66,
+        "frames": 1499,
+        "initialSize": 25,
+        "lastSampleSize": 66,
+        "secondsTo60": 60.85929999999702,
+        "sizeAfter50s": 48
+      },
+      {
+        "slot": 3,
+        "edition": "v2.13",
+        "outcome": "deadline",
+        "gameSeconds": 151,
+        "lastSize": 97,
+        "frames": 1498,
+        "initialSize": 25,
+        "lastSampleSize": 97,
+        "secondsTo60": 57.34329999999702,
+        "sizeAfter50s": 53
+      },
+      {
+        "slot": 4,
+        "edition": "v2.22",
+        "outcome": "death",
+        "gameSeconds": 109,
+        "lastSize": 64,
+        "frames": 1098,
+        "initialSize": 25,
+        "lastSampleSize": 64,
+        "secondsTo60": 69.51570000000298,
+        "sizeAfter50s": 50
+      },
+      {
+        "slot": 5,
+        "edition": "v2.13",
+        "outcome": "deadline",
+        "gameSeconds": 151,
+        "lastSize": 84,
+        "frames": 1498,
+        "initialSize": 25,
+        "lastSampleSize": 84,
+        "secondsTo60": 91.19559999999404,
+        "sizeAfter50s": 45
+      },
+      {
+        "slot": 6,
+        "edition": "v2.22",
+        "outcome": "death",
+        "gameSeconds": 106,
+        "lastSize": 72,
+        "frames": 1062,
+        "initialSize": 25,
+        "lastSampleSize": 72,
+        "secondsTo60": 64.88709999999404,
+        "sizeAfter50s": 51
+      },
+      {
+        "slot": 7,
+        "edition": "v2.13",
+        "outcome": "deadline",
+        "gameSeconds": 151,
+        "lastSize": 79,
+        "frames": 1500,
+        "initialSize": 25,
+        "lastSampleSize": 79,
+        "secondsTo60": 71.04219999998809,
+        "sizeAfter50s": 50
+      },
+      {
+        "slot": 8,
+        "edition": "v2.22",
+        "outcome": "death",
+        "gameSeconds": 98,
+        "lastSize": 70,
+        "frames": 990,
+        "initialSize": 25,
+        "lastSampleSize": 70,
+        "secondsTo60": 72.12920000000298,
+        "sizeAfter50s": 50
+      }
+    ],
+    "editions": {
+      "v2.13": {
+        "starts": 4,
+        "wins": 0,
+        "deaths": 0,
+        "deadlines": 4,
+        "reached60": 4,
+        "medianSecondsTo60": 81.02774999999255,
+        "medianFinalSize": 83.0,
+        "finalSizeRange": [
+          79,
+          97
+        ]
+      },
+      "v2.22": {
+        "starts": 4,
+        "wins": 0,
+        "deaths": 3,
+        "deadlines": 1,
+        "reached60": 4,
+        "medianSecondsTo60": 67.2013999999985,
+        "medianFinalSize": 68.0,
+        "finalSizeRange": [
+          64,
+          72
+        ]
+      }
+    }
+  },
+  "grow62Control": {
+    "label": "2 additional diagnostic starts with visible prey-gain telemetry",
+    "rounds": [
+      {
+        "slot": 1,
+        "edition": "v2.13",
+        "outcome": "deadline",
+        "gameSeconds": 151,
+        "lastSize": 111,
+        "frames": 1500,
+        "initialSize": 25,
+        "lastSampleSize": 111,
+        "secondsTo60": 61.25820000000298,
+        "sizeAfter50s": 53,
+        "preOrCrossPreyEvents": 0,
+        "preOrCrossPreyGain": 0,
+        "postDecisions": 888,
+        "postEligible": 23,
+        "postTargeted": 15,
+        "postSeconds": 88.91219999998808,
+        "postPreyEvents": 2,
+        "postPreyGain": 7.6,
+        "postPreyGainPer10s": 0.8547758350373761,
+        "ruleSelections": {}
+      },
+      {
+        "slot": 2,
+        "edition": "v2.22",
+        "outcome": "death",
+        "gameSeconds": 126,
+        "lastSize": 74,
+        "frames": 1267,
+        "initialSize": 25,
+        "lastSampleSize": 74,
+        "secondsTo60": 60.75470000000298,
+        "sizeAfter50s": 56,
+        "preOrCrossPreyEvents": 4,
+        "preOrCrossPreyGain": 16.0,
+        "postDecisions": 660,
+        "postEligible": 2,
+        "postTargeted": 1,
+        "postSeconds": 65.91420000000298,
+        "postPreyEvents": 0,
+        "postPreyGain": 0,
+        "postPreyGainPer10s": 0.0,
+        "ruleSelections": {}
+      }
+    ],
+    "editions": {
+      "v2.13": {
+        "starts": 1,
+        "wins": 0,
+        "deaths": 0,
+        "deadlines": 1,
+        "reached60": 1,
+        "medianSecondsTo60": 61.25820000000298,
+        "medianFinalSize": 111,
+        "finalSizeRange": [
+          111,
+          111
+        ],
+        "preOrCrossPreyEvents": 0,
+        "preOrCrossPreyGain": 0,
+        "postDecisions": 888,
+        "postEligible": 23,
+        "postTargeted": 15,
+        "postPreyEvents": 2,
+        "postSeconds": 88.91219999998808,
+        "postPreyGain": 7.6,
+        "postPreyGainPer10s": 0.8547758350373761,
+        "ruleSelections": {}
+      },
+      "v2.22": {
+        "starts": 1,
+        "wins": 0,
+        "deaths": 1,
+        "deadlines": 0,
+        "reached60": 1,
+        "medianSecondsTo60": 60.75470000000298,
+        "medianFinalSize": 74,
+        "finalSizeRange": [
+          74,
+          74
+        ],
+        "preOrCrossPreyEvents": 4,
+        "preOrCrossPreyGain": 16.0,
+        "postDecisions": 660,
+        "postEligible": 2,
+        "postTargeted": 1,
+        "postPreyEvents": 0,
+        "postSeconds": 65.91420000000298,
+        "postPreyGain": 0,
+        "postPreyGainPer10s": 0.0,
+        "ruleSelections": {}
+      }
+    }
+  },
+  "replay": {
+    "v2.22": {
+      "under60": {
+        "frames": 605,
+        "turned": 7,
+        "foodHigher": 6,
+        "preyHigher": 0,
+        "escapeChanges": 0,
+        "lowerClearance": 1,
+        "clearanceDrops": [
+          [
+            238.619313025199,
+            237.5550234469659
+          ]
+        ]
+      },
+      "from60": {
+        "frames": 883,
+        "turned": 17,
+        "foodHigher": 17,
+        "preyHigher": 0,
+        "escapeChanges": 0,
+        "lowerClearance": 0
+      }
+    },
+    "v2.13": {
+      "under60": {
+        "frames": 944,
+        "turned": 21,
+        "foodHigher": 21,
+        "preyHigher": 0,
+        "escapeChanges": 0,
+        "lowerClearance": 0
+      },
+      "from60": {
+        "frames": 543,
+        "turned": 23,
+        "foodHigher": 23,
+        "preyHigher": 0,
+        "escapeChanges": 0,
+        "lowerClearance": 0
+      }
+    },
+    "independent": {
+      "under60": {
+        "frames": 691,
+        "turned": 6,
+        "foodHigher": 6,
+        "preyHigher": 0,
+        "escapeChanges": 0,
+        "lowerClearance": 0
+      },
+      "from60": {
+        "frames": 800,
+        "turned": 6,
+        "foodHigher": 6,
+        "preyHigher": 0,
+        "escapeChanges": 0,
+        "lowerClearance": 0
+      }
+    },
+    "historical": {
+      "under60": {
+        "frames": 1208,
+        "turned": 11,
+        "foodHigher": 11,
+        "preyHigher": 0,
+        "escapeChanges": 0,
+        "lowerClearance": 0
+      },
+      "from60": {
+        "frames": 280,
+        "turned": 0,
+        "foodHigher": 0,
+        "preyHigher": 0,
+        "escapeChanges": 0,
+        "lowerClearance": 0
+      }
+    }
+  },
+  "qualifiesForConfirmation": false
+}
