@@ -1,0 +1,23 @@
+{
+  "candidate": "claude-71",
+  "strategyValue": "claude-71",
+  "sourceCommit": "d8cc0f9651dd872735f20fed97f37ef2fdf7a387",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "d526778eaf3364d08e845d3acbe5df327d12c95727b0821c42859d21f45992fb",
+  "sourceGitBlob": "780c2d26628e78494a72441988d590c50dbc0dac",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "frozenAt": "2026-12-01 (Asia/Taipei)",
+  "tickMs": 100,
+  "base": "claude-70",
+  "workflow": "mobile-first (CLAUDE-WORKFLOW 2026-12-01): mobile cohort OCR_GEOMETRY=mobile (384x467) v2.22 screen 12 games, threshold >=6/12",
+  "v2.13": "code path equals claude-55 (screen 9/12, confirmation 6/12); not rerun",
+  "geometry": {
+    "mobile": "window 402x753 portrait, native canvas 384x467, DPR 1, touch joystick + boost (OCR_GEOMETRY=mobile)"
+  },
+  "mobile": "primary",
+  "basis": "claude-70 mobile 2 games: still almost no NPC hunting. Minimap dots are drawn at radius clamp(r/38,1.2,3) px, so every NPC with r<=45.6 reads rEst ~46-48 and the claude-33 off-view white block's filter r<=0.909*HUD dropped all of them while HUD<53. claude-71 (v2.22, view <700 px): a white dot read below rEst 50 is assumed r=min(rEst*1.058, 0.8*HUD); the screen size decides once it is in view"
+}
