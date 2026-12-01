@@ -1,0 +1,23 @@
+{
+  "candidate": "claude-82",
+  "strategyValue": "claude-82",
+  "sourceCommit": "6aefef2e271f5fe721f52daa4bd532e8e4ebe7e9",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "38355cfea223cdce28fbc7d5d38fc29cc0fa16ebb0a5814e6cc5242dc9b2afc6",
+  "sourceGitBlob": "5166fb383f7e4ed5904ba651ad3ee2fc7ff77c34",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "frozenAt": "2026-12-01 (Asia/Taipei)",
+  "tickMs": 100,
+  "base": "claude-81",
+  "workflow": "mobile-first (CLAUDE-WORKFLOW 2026-12-01): mobile cohort OCR_GEOMETRY=mobile (384x467) v2.22 screen 12 games, threshold >=6/12",
+  "v2.13": "code path equals claude-55 (screen 9/12, confirmation 6/12); not rerun",
+  "geometry": {
+    "mobile": "window 402x753 portrait, native canvas 384x467, DPR 1, touch joystick + boost (OCR_GEOMETRY=mobile)"
+  },
+  "mobile": "primary",
+  "basis": "claude-81 mobile: 2 games 78/81 with 4 and 7 NPC eats; a probe chased white-dot targets 66% of decisions but ate 9 NPCs in 150 s: the white target disappeared once inside the small view unless the screen read an edible body there, and clipWhite70 only matched growMarkers, which find few white dots. claude-82: clipWhite70 also matches whiteDots, and an off-view white target stays a goal inside the view while no on-screen body lies within max(120 px, r) of it"
+}
