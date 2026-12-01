@@ -1,0 +1,80 @@
+{
+  "candidate": "claude-67",
+  "freeze": "freeze.json",
+  "stage": "v2.22 screen (stopped early)",
+  "groups": {
+    "desktop-qhd-screen": [
+      {
+        "version": "v2.22",
+        "planned": 12,
+        "started": 8,
+        "valid": 7,
+        "win150": 2,
+        "deaths": 0,
+        "cutoff150": 5,
+        "aborted": 1,
+        "unknown": 0,
+        "abortNote": "game 8: the controller's own compute-overrun guard stopped it at 2 s (3 consecutive or one >1 s decision); counted as aborted, not rerun",
+        "stoppedEarly": "after game 8 (2/7 valid, 1 aborted) the screen threshold (>=8/12) could no longer be reached; games 9-12 not started",
+        "sizes": [
+          198,
+          131,
+          91,
+          190,
+          200,
+          161,
+          194
+        ],
+        "sizeMedian": 190,
+        "winSeconds": [
+          113,
+          127
+        ],
+        "canvas": [
+          2250,
+          1308
+        ],
+        "observer": {
+          "npcEatsMedian": 12,
+          "foodGainMedian": 74.4,
+          "npcGainMedian": 67.8,
+          "killerRatios": []
+        },
+        "deathSeconds": [],
+        "sizeMedianAt": {
+          "30": 52,
+          "60": 75.6,
+          "90": 112,
+          "120": 142.6
+        },
+        "immunePhase": {
+          "reached185_5": 4,
+          "secondsFromImmunityToEnd": [
+            8.3,
+            19.0,
+            8.9,
+            5.4
+          ]
+        },
+        "cutoffsWithoutImmunity": {
+          "count": 3,
+          "endSizes": [
+            131,
+            91,
+            161
+          ],
+          "sizeAt90": [
+            69,
+            74,
+            84
+          ]
+        }
+      }
+    ]
+  },
+  "notes": [
+    "TRACE=1 OBSERVE=1 for diagnosis only; the controller never reads them.",
+    "Run as consecutive 1-game invocations of the batch runner (same frozen build).",
+    "Per-game raw records and traces are not published."
+  ]
+}
