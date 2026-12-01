@@ -1,0 +1,43 @@
+{
+  "candidate": "grow61",
+  "sourceCommit": "2164dd943bce8eb4962c163b35604f2786b04884",
+  "candidateSha256": "5648de3a7b646750bed3cb586d87f655daa1de83c589d90d9d96c80654ac080e",
+  "phase": "mobile-exploration",
+  "editions": {
+    "v2.13": {
+      "starts": 4,
+      "valid": 4,
+      "wins": 0,
+      "deaths": 1,
+      "deadlines": 3,
+      "aborts": 0,
+      "unknown": 0,
+      "medianLastVisibleSize": 81.0,
+      "lastVisibleSizeRange": [
+        68,
+        86
+      ],
+      "guardDecisions": 0,
+      "gamesWithGuard": 0
+    },
+    "v2.22": {
+      "starts": 4,
+      "valid": 4,
+      "wins": 0,
+      "deaths": 1,
+      "deadlines": 3,
+      "aborts": 0,
+      "unknown": 0,
+      "medianLastVisibleSize": 77.5,
+      "lastVisibleSizeRange": [
+        67,
+        101
+      ],
+      "guardDecisions": 3,
+      "gamesWithGuard": 1
+    }
+  },
+  "allStartsVerified": true,
+  "allControlsAndReleasesVerified": true,
+  "eligibleForIndependentConfirmation": false
+}
