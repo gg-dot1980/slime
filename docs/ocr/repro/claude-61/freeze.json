@@ -1,0 +1,24 @@
+{
+  "candidate": "claude-61",
+  "strategyValue": "claude-61",
+  "sourceCommit": "88b7f69116ab1e4f3734d3ce8263103d5a5d7e57",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "0bad26ab75107b2552abe3342d8d65601a5480fb3f5ed7f398ad0ca19fab1a56",
+  "sourceGitBlob": "794b258a72704e8916927d0db67a5a94a4bcc4c3",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "frozenAt": "2026-12-01 (Asia/Taipei)",
+  "tickMs": 100,
+  "base": "claude-60",
+  "workflow": "v2 (v2.22-only change) with NEXT-PLAN-CLAUDE.md thresholds: QHD v2.22 screen 12 >=8/12, then 20-game v2.22 confirmation >=12/20",
+  "v2.13": "code path equals claude-55 (screen 9/12, confirmation 6/12); not rerun",
+  "geometry": {
+    "qhd": "window 2560x1440, canvas 2250x1308 CSS px, DPR 1, keyboard (OCR_GEOMETRY=qhd)"
+  },
+  "mobile": "not run: NEXT-PLAN-CLAUDE.md (2026-12-01)",
+  "basis": "claude-60 screen 7/12 (1 death, 4 cutoffs); its cutoffs grew mostly from food (NPC growth 37-76 vs 75-137 in wins). claude-61 starts claude-49's lateMeal (food x0.3, wider white-dot scouting) at R 90 instead of 120",
+  "runMode": "twelve consecutive 1-game invocations of the batch runner"
+}
