@@ -1,0 +1,24 @@
+{
+  "candidate": "claude-59",
+  "strategyValue": "claude-59",
+  "sourceCommit": "b30fe0d6d03c6290dd713c400fbcafe14425ba6e",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "71549c9764f3568b28235c4b881eaccaff6d20e7b554f2a2e09b8da0cab4c4f1",
+  "sourceGitBlob": "78b846f0ec98a23868e535af98b654f7f676f92d",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "frozenAt": "2026-12-01 (Asia/Taipei)",
+  "tickMs": 100,
+  "base": "claude-58",
+  "workflow": "v2 (v2.22-only change) with NEXT-PLAN-CLAUDE.md thresholds: QHD v2.22 screen 12 >=8/12, then 20-game v2.22 confirmation >=12/20",
+  "v2.13": "code path equals claude-55 (screen 9/12, confirmation 6/12); not rerun",
+  "geometry": {
+    "qhd": "window 2560x1440, canvas 2250x1308 CSS px, DPR 1, keyboard (OCR_GEOMETRY=qhd)"
+  },
+  "mobile": "not run: NEXT-PLAN-CLAUDE.md (2026-12-01)",
+  "basis": "claude-58 screen 6/12: no deaths at R>=100; all 3 deaths at R 90-94 to chasing giants with the player 443-459 px from a wall (edge of the spawnWall zone). claude-59: isoLate from R 70, and while the previous decision was an escape the wall shrink falls back to 120",
+  "runMode": "twelve consecutive 1-game invocations of the batch runner"
+}
