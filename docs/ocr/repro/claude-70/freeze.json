@@ -1,0 +1,23 @@
+{
+  "candidate": "claude-70",
+  "strategyValue": "claude-70",
+  "sourceCommit": "1cd0c403ef941c00efe393bae8f68820ed3124d2",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "676a6f917ec92c306015ee0e2282348538517b01092bdc6e1167956b4b57a6d3",
+  "sourceGitBlob": "becdf6c6cdc9441fc7e52702c6111c1a9e4657f7",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "frozenAt": "2026-12-01 (Asia/Taipei)",
+  "tickMs": 100,
+  "base": "claude-69",
+  "workflow": "mobile-first (CLAUDE-WORKFLOW 2026-12-01): mobile cohort OCR_GEOMETRY=mobile (384x467) v2.22 screen 12 games, threshold >=6/12",
+  "v2.13": "code path equals claude-55 (screen 9/12, confirmation 6/12); not rerun",
+  "geometry": {
+    "mobile": "window 402x753 portrait, native canvas 384x467, DPR 1, touch joystick + boost (OCR_GEOMETRY=mobile)"
+  },
+  "mobile": "primary",
+  "basis": "claude-69 iPhone (402x618) 0/11: nearest edible NPC median 673 px away (2 within 1500 px) and 86% of white dots near the player were edible, yet the controller headed toward the nearest edible only 31% of the time and left 53 of 98 close approaches (gap <250 px) without eating (QHD 11 of 137): 61% of edible NPCs in view were read as clipped (QHD 17%), and clipped bodies are hard hazards and never meals. claude-70: for views <700 px, a clipped body on a white minimap dot is kept unclipped with upper=min(1.12R, max(1.2r, r+8), dot size x1.25 when readable), lower=0.85r, centred on the dot; both planners (v2.13 planGrow23, v2.22 planHunt46). Desktop paths equal claude-69"
+}
