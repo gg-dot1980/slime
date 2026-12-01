@@ -1,0 +1,23 @@
+{
+  "candidate": "claude-56",
+  "strategyValue": "claude-56",
+  "sourceCommit": "ad305c074d55098844fdfbba839ebf7c6fab840c",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "0137d47c145225dc6ee3729671735e8941d3b32d6caa9781501239bcb0f24b11",
+  "sourceGitBlob": "7dce17e8ff94fcbe676101adf9e45ca6232d8bcd",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "frozenAt": "2026-12-01 (Asia/Taipei)",
+  "tickMs": 100,
+  "base": "claude-55",
+  "workflow": "v2 (v2.22-only change) with NEXT-PLAN-CLAUDE.md thresholds: QHD v2.22 screen 12 >=8/12, then 20-game v2.22 confirmation >=12/20",
+  "v2.13": "code path equals claude-55 (screen 9/12, confirmation 6/12); not rerun",
+  "geometry": {
+    "qhd": "window 2560x1440, canvas 2250x1308 CSS px, DPR 1, keyboard (OCR_GEOMETRY=qhd)"
+  },
+  "mobile": "not run: NEXT-PLAN-CLAUDE.md (2026-12-01) says mobile is skipped under SPEC and not to invest further",
+  "basis": "claude-55 v2.22 TRACE rerun, 16 QHD games: 3 wins, 8 deaths, 5 cutoffs; deaths: 3 wall spawns on the player, 2 pinned at a wall, 2 cap-200 giants at 1.08-1.12x late, 1 open-field chase"
+}
