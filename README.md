@@ -5,7 +5,7 @@ Source snapshot of https://slime.gameson.cc, Sites release **103**, source commi
 
 ## Run
 
-Node.js 22+ is recommended. The game/Worker build needs only Node built-ins:
+Node.js 22.13+ is recommended. The game/Worker build needs only Node built-ins:
 
 ```sh
 npm run build
@@ -20,6 +20,7 @@ dependencies when schema generation is required. No production database is inclu
 ## Routes
 
 - `/`: current game v2.22; `/v2.13`, `/v2.20`, `/v2.21`, `/v2.22`: available versions.
+- `/record`: opt-in gameplay recording. `/recording-analysis`: local playback and analysis. See [recorder setup and tests](docs/RECORDER.md) and the [player data policy](PLAYER-DATA.md).
 - `/release`, `/controller.html`
 - `/ocr`: controller index; `/ocr1`, `/ocr2`, `/ocr3`: existing controllers.
 - `/ocr-test`: experimental controller test-007 wallguard, not accepted for promotion.

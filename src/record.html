@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#101820">
+<title>操作記錄｜史萊姆競技場</title>
+<style>
+:root{color-scheme:dark;--ink:#eaf5f2;--muted:#9ab1ad;--panel:#16242b;--line:#34464d;--mint:#a3f3d1;--rec:#ff5d6c}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#101820;color:var(--ink);font:13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+body{display:flex;flex-direction:column}
+.bar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:5px max(10px,env(safe-area-inset-right)) 5px max(10px,env(safe-area-inset-left));min-height:38px;border-bottom:1px solid var(--line);background:#111d22;white-space:nowrap;overflow-x:auto}
+.bar strong{font-size:13px}.bar select,.bar input,.bar button{font:inherit;color:var(--ink);background:#1b2c33;border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.bar input{width:8.5em}.bar button{cursor:pointer}.bar button:hover{border-color:var(--mint)}
+.status{display:flex;align-items:center;gap:6px;color:var(--muted);margin-left:auto}
+.dot{width:9px;height:9px;border-radius:50%;background:#56656a}.dot.on{background:var(--rec);box-shadow:0 0 0 3px #ff5d6c33;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.35}}
+.err{color:#ffb4a8}.ok{color:var(--mint)}
+.stage{position:relative;flex:1 1 auto;min-height:0}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#101820}
+.consent{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:#091115e6;padding:16px}
+.consent.hidden,[hidden]{display:none!important}
+.consent{overflow:auto}.card{max-height:100%;overflow:auto}
+.choice{display:flex;align-items:flex-start;gap:8px;cursor:pointer}.choice input{margin-top:4px}
+.dialog{width:min(540px,calc(100% - 28px));max-height:80dvh;padding:18px;background:#17272e;color:var(--ink);border:1px solid var(--line);border-radius:16px}.dialog::backdrop{background:#091115cc}
+.dialog h2{margin:0;font-size:18px}.dialog p{color:var(--muted)}.dialog header,.run-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.dialog header{justify-content:space-between}
+.dialog button{background:#22353c;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+.run-row{border-top:1px solid var(--line);padding:10px 0}.run-row span{flex:1;min-width:140px}.run-row small{display:block;color:var(--muted)}
+.card{width:min(460px,100%);background:#17272e;border:1px solid #ffffff22;border-radius:18px;padding:22px}
+.card h1{margin:0 0 8px;font-size:20px}.card p,.card li{color:#b2c6c2;line-height:1.65}.card ul{padding-left:20px;margin:8px 0}
+.card a{color:var(--mint)}.card .choice,.card details,.card #ordinaryGame{margin:12px 0;line-height:1.6}.card #ordinaryGame{display:block}.card .go{margin-top:12px;border:0;border-radius:12px;padding:11px 22px;background:var(--mint);color:#10211b;font-weight:800;font-size:14px;cursor:pointer}
+@media (max-width:640px){.hide-sm{display:none}.bar{gap:5px;flex-wrap:wrap}.bar .status{order:1;flex-basis:100%;margin-left:0}}
+</style>
+</head>
+<body>
+<header class="bar" aria-label="記錄設定">
+  <strong>操作記錄</strong>
+  <label>版本 <select id="version" aria-label="遊戲版本"><option>載入中</option></select></label>
+  <label class="hide-sm">標籤 <input id="label" maxlength="40" placeholder="測試者／批次" aria-label="記錄標籤"></label>
+  <span class="status" role="status"><i class="dot" id="dot"></i><span id="status">待命</span></span>
+  <button id="export" type="button" title="下載本次頁面已記錄的局（JSON）">匯出操作</button>
+  <button id="recordings" type="button">本頁錄影</button>
+  <button id="about" type="button">記錄設定</button>
+</header>
+<div class="stage">
+  <iframe inert id="game" title="史萊姆競技場（記錄中）" allow="accelerometer; gyroscope; magnetometer; fullscreen"></iframe>
+  <div class="consent" id="consent" role="dialog" aria-modal="true" aria-labelledby="consentTitle">
+    <div class="card">
+      <h1 id="consentTitle">選擇遊戲資料的用途</h1>
+      <p>你可以直接玩一般遊戲，或提供接下來的對局供策略研究。每次重新開啟此頁會再詢問。</p>
+      <p>這個頁面會在你玩每一局時記錄操作，並上傳到本站供遊戲平衡與策略分析：</p>
+      <ul>
+        <li>鍵盤按鍵、滑鼠／觸控位置（相對遊戲畫面比例）、螢幕搖桿與加速鍵</li>
+        <li>手機傾斜角度（使用傾斜控制時）、暫停／切換視窗</li>
+        <li>畫面上的體型、吞食、剩餘時間與結果</li>
+        <li>隨機瀏覽器代碼、瀏覽器類型、語言、畫面尺寸與觸控能力；自填標籤、對局時間及授權選項。標籤請勿填寫姓名或聯絡資料。</li>
+      </ul>
+      <p>預設僅上傳操作。勾選下方選項後，本頁接下來開始的每一局也會錄製並上傳無聲影片。影片包含競技場、遊戲數值、控制鍵及結果。暱稱欄位與排行榜不會入鏡。</p>
+      <label class="choice"><input type="checkbox" id="videoChoice">同意錄製並上傳無聲遊戲影片</label>
+      <small id="videoSupport" class="err" hidden>這個瀏覽器無法錄影，仍可記錄操作。</small>
+      <label class="choice"><input type="checkbox" id="publicChoice">我同意本站在公開 GitHub 發布我的公開名稱與完整逐局操作，供任何人閱覽、下載、重播及分析。</label>
+      <section id="publicationOptions" hidden>
+        <label for="publicName">隨紀錄公開的名稱（最多 40 字元）</label>
+        <input id="publicName" maxlength="40" autocomplete="off" spellcheck="false" aria-describedby="nameHelp">
+        <button type="button" id="suggestName">產生新暱稱</button>
+        <p id="nameHelp">建議使用只在這裡用的新暱稱。請避免真名、電話、信箱、社群帳號或在其他網站用過的名稱。同名紀錄可被串連，操作習慣也可能讓人認出你。</p>
+        <p>公開內容包括遊戲版本、每筆操作與相對開局時間、觸控或傾斜、遊戲狀態、體型、吞食、遊玩時長及結果。全球讀者可將它們和其他資料比對。站內標籤、開局日期時間、瀏覽器代碼與存取憑證不列入公開檔。</p>
+        <label class="choice"><input type="checkbox" id="publicVideoChoice" disabled>我也同意在同一 GitHub 專案公開該局的無聲遊戲影片（須先同意錄影）。</label>
+      </section>
+      <p>未勾選公開仍可參與站內研究。撤回可停止後續公開；他人已下載或另存的副本可能無法全數收回。</p>
+      <details><summary>資料處理與我的權利</summary>
+        <p id="operatorNotice">營運者資料待確認。</p>
+        <p id="retentionNotice">原始資料保存與利用地區待確認。</p>
+        <p>授權的維護人員與分析人員可為遊戲平衡及策略分析讀取原始紀錄，代管服務處理儲存與傳輸。可請求查詢、閱覽、複製、更正、停止蒐集／處理／利用或刪除，亦可撤回公開授權。本站將依法處理其控制範圍內已公開的對局。</p>
+        <p id="rightsContact">私下受理方式待確認。請勿在公開 Issue 留下個資。</p>
+        <a href="https://github.com/gg-dot1980/slime/blob/8bb293bbd08c234215835c63a7bf5a6bab8e3c4b/PLAYER-DATA.md" target="_blank" rel="noopener">閱讀本版玩家資料與公開授權政策</a> ·
+        <a href="https://github.com/gg-dot1980/slime" target="_blank" rel="noopener">查看發布對局的 GitHub 專案</a>
+      </details>
+      <button class="go" id="agree" type="button">同意記錄操作並開始</button>
+      <a id="ordinaryGame" href="/">不提供操作紀錄，直接遊玩</a>
+    </div>
+  </div>
+</div>
+<dialog class="dialog" id="runDialog" aria-labelledby="runDialogTitle">
+  <header><h2 id="runDialogTitle">本頁記錄</h2><button id="closeRuns" type="button">關閉</button></header>
+  <p>每局結束後可下載影片。請留在此頁直到上傳完成，關閉或重新整理會清除本頁的下載與重試項目。</p>
+  <div id="runList"></div>
+  <p><a href="/recording-analysis" target="_blank" rel="noopener" style="color:var(--mint)">開啟玩法分析（新分頁）</a>，匯入「匯出操作」的 JSON 與同局影片即可回看。</p>
+</dialog>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const frame = $('game'), versionSelect = $('version'), labelInput = $('label'), statusText = $('status'), dot = $('dot');
+const params = new URLSearchParams(location.search);
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} }
+};
+const randomHex = n => [...crypto.getRandomValues(new Uint8Array(n))].map(x => x.toString(16).padStart(2, '0')).join('');
+let recorderId = store.get('slimeRecorderId');
+
+labelInput.value = params.get('label') ?? store.get('slimeRecorderLabel') ?? '';
+labelInput.addEventListener('change', () => store.set('slimeRecorderLabel', labelInput.value.trim()));
+
+const RESULT_TITLES = {'成功過關！': 'clear', 'You win!': 'clear', '時間到！未達成目標': 'timeout', "Time's up!": 'timeout', '被大史萊姆吞掉了': 'eaten', 'You were eaten!': 'eaten'};
+const BUTTON_IDS = new Set(['start', 'pauseButton', 'resumeButton', 'tiltToggle', 'openLeaderboard', 'closeLeaderboard', 'refreshLeaderboard', 'boost']);
+const FLUSH_MS = 5000, SAMPLE_MS = 50, VIDEO_FPS = 20, VIDEO_LIMIT = 64 * 1024 * 1024;
+const videoTypes = ['video/mp4;codecs=avc1.42E01E', 'video/mp4;codecs=avc1', 'video/webm;codecs=vp8', 'video/webm;codecs=vp9', 'video/webm', 'video/mp4'];
+const videoSupported = typeof HTMLCanvasElement.prototype.captureStream === 'function' && typeof window.MediaRecorder === 'function';
+let videoConsent = false; // Video permission applies only to newly started runs on this page.
+const runs = [];          // every run recorded in this page view (for export)
+let run = null;           // current run
+let hooks = null;         // listeners attached to the current iframe
+const consentVersion = 'record-2026-12-01-v2';
+let consented = false;
+let consentReceipt = null;
+let frameError = '';
+
+function setStatus() {
+  const done = runs.filter(r => r.final).length;
+  const current = run || runs.at(-1);
+  const mode = (run ? Boolean(run.video) : videoConsent) ? '操作＋影片' : '僅操作';
+  let message = !consented ? '等待同意' : run ? `REC 第 ${runs.length} 局 · ${mode} · ${run.all.length} 筆`
+    : (done ? `已記錄 ${done} 局 · ` : '') + mode + ' · 開始遊戲即記錄';
+  if (frameError) message += ' · ' + frameError;
+  if (current?.error) message += ' · 操作待重試';
+  if (current?.video) message += ' · ' + current.video.status;
+  statusText.textContent = message;
+  statusText.className = frameError || current?.error || (current?.video?.error || current?.video?.uploadError) ? 'err' : '';
+  dot.classList.toggle('on', Boolean(run));
+  if ($('runDialog').open) renderRuns();
+}
+
+// ---------- iframe hooks ----------
+function gameRect(doc) {
+  const el = doc.getElementById('game');
+  const r = el ? el.getBoundingClientRect() : {left: 0, top: 0, width: doc.documentElement.clientWidth, height: doc.documentElement.clientHeight};
+  return r;
+}
+const r3 = v => Math.round(v * 1000) / 1000;
+const r2 = v => Math.round(v * 100) / 100;
+const normKey = k => k.length === 1 ? k.toLowerCase() : k;
+
+function attach() {
+  detach();
+  let win, doc;
+  try { win = frame.contentWindow; doc = frame.contentDocument; if (!doc?.getElementById('overlay')) throw Error('no game'); }
+  catch { frameError = '無法連結遊戲畫面'; setStatus(); return; }
+  frameError = '';
+  const ui = id => doc.getElementById(id);
+  const held = new Set(), pointers = new Set(), boostPointers = new Set();
+  let startGesture = [], lastVec = '', lastHud = '', lastCtl = '', lastRect = '';
+  const off = [];
+  const on = (target, type, fn, opts = {capture: true, passive: true}) => { target.addEventListener(type, fn, opts); off.push(() => target.removeEventListener(type, fn, opts)); };
+  const rel = e => { const r = gameRect(doc); return [r3((e.clientX - r.left) / Math.max(1, r.width)), r3((e.clientY - r.top) / Math.max(1, r.height))]; };
+  const targetId = e => e.target?.closest?.('[id]')?.id || '';
+  const gameKeys = new Set(['w','a','s','d','ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' ','Escape','Enter']);
+  const isInput = e => e.target?.closest?.('input, textarea, select, [contenteditable]');
+  const overlay = ui('overlay'), pause = ui('pauseScreen'), ending = ui('gameEnding');
+  const canStart = () => consented && !run && !overlay.classList.contains('hidden');
+  const eventTime = e => {
+    const now = performance.now(), at = win.performance.timeOrigin - performance.timeOrigin + e.timeStamp;
+    return Number.isFinite(at) && at >= 0 && at <= now + 5 ? Math.min(at, now) : now;
+  };
+  function recordInput(e, type, ...args) {
+    const at = eventTime(e);
+    if (run) append(run, at, type, ...args);
+    else if (canStart() && (startGesture.length || type === 'kd' || type === 'ui' || type === 'pd')) startGesture.push([at, type, ...args]);
+  }
+  function releaseControls() { held.clear(); pointers.clear(); boostPointers.clear(); }
+  on(win, 'keydown', e => {
+    if (isInput(e)) return;
+    const key = normKey(e.key);
+    if (!gameKeys.has(key)) return;
+    if (!run) { if (!canStart() || key !== 'Enter' && !(key === ' ' && targetId(e) === 'start')) return; if (!e.repeat) startGesture = []; }
+    if (!run?.paused) held.add(key);
+    recordInput(e, 'kd', key);
+  });
+  on(win, 'keyup', e => {
+    const key = normKey(e.key), wasHeld = held.delete(key);
+    if (gameKeys.has(key) && (wasHeld || !isInput(e)) && (run || startGesture.length)) recordInput(e, 'ku', key);
+  });
+  on(win, 'pointerdown', e => {
+    if (isInput(e)) return;
+    const t = targetId(e);
+    if (!run) { startGesture = []; if (!canStart() || t !== 'start') return; }
+    pointers.add(e.pointerId);
+    if (t === 'boost') boostPointers.add(e.pointerId);
+    recordInput(e, 'pd', ...rel(e), e.pointerId, e.pointerType || '', t);
+  });
+  on(win, 'pointermove', e => {
+    if (!run || isInput(e)) return;
+    // Store every movement delivered by the browser, including coalesced samples.
+    for (const sample of e.getCoalescedEvents?.() || []) {
+      if (sample.timeStamp !== e.timeStamp || sample.clientX !== e.clientX || sample.clientY !== e.clientY)
+        recordInput(sample, 'pm', ...rel(sample), e.pointerId);
+    }
+    recordInput(e, 'pm', ...rel(e), e.pointerId);
+  });
+  const up = type => e => {
+    const tracked = pointers.delete(e.pointerId);
+    boostPointers.delete(e.pointerId);
+    if ((run && !isInput(e)) || tracked || startGesture.length) recordInput(e, type, ...rel(e), e.pointerId);
+    if (!run && type === 'pc') startGesture = [];
+  };
+  on(win, 'pointerup', up('pu'));
+  on(win, 'pointercancel', up('pc'));
+  on(win, 'lostpointercapture', e => {
+    pointers.delete(e.pointerId); boostPointers.delete(e.pointerId);
+    if (run && !isInput(e)) recordInput(e, 'lostcapture', e.pointerId, targetId(e));
+  });
+  on(ui('boost'), 'pointerleave', e => {
+    if (boostPointers.delete(e.pointerId)) recordInput(e, 'leave', e.pointerId, 'boost');
+  });
+  on(win, 'click', e => {
+    const t = targetId(e);
+    if (BUTTON_IDS.has(t) && (run || t === 'start' && canStart())) recordInput(e, 'ui', t);
+  });
+  on(win, 'deviceorientation', e => {
+    if (!run || ui('tiltToggle')?.getAttribute('aria-pressed') !== 'true' || (e.beta == null && e.gamma == null)) return;
+    recordInput(e, 'or', r2(e.beta ?? 0), r2(e.gamma ?? 0));
+  });
+  on(win, 'blur', () => { releaseControls(); push('blur'); });
+  on(win, 'focus', () => push('focus'));
+  on(doc, 'visibilitychange', () => push('hid', doc.hidden ? 1 : 0));
+
+  const observer = new win.MutationObserver(() => {
+    if (run && !run.playEndedAt && ending?.classList.contains('visible')) {
+      run.playEndedAt = performance.now();
+      push('result', RESULT_TITLES[ui('endingTitle')?.textContent.trim()] || 'aborted');
+    }
+    const visible = !overlay.classList.contains('hidden');
+    if (!visible && !run) { startRun(doc, startGesture); startGesture = []; }
+    else if (visible && run) endRun(RESULT_TITLES[ui('title')?.textContent.trim()] || 'aborted');
+    if (run) {
+      const paused = pause?.classList.contains('open') ? 1 : 0;
+      if (paused !== run.paused) {
+        run.paused = paused;
+        if (paused) { run.pauseStart = performance.now(); releaseControls(); }
+        else if (run.pauseStart) { run.pausedMs += performance.now() - run.pauseStart; run.pauseStart = 0; }
+        push('pause', paused); sampleInput();
+      }
+    }
+  });
+  observer.observe(overlay, {attributes: true, attributeFilter: ['class']});
+  if (ending) observer.observe(ending, {attributes: true, attributeFilter: ['class']});
+  if (pause) observer.observe(pause, {attributes: true, attributeFilter: ['class']});
+  off.push(() => observer.disconnect());
+
+  function sampleHud(force) {
+    if (!run) return;
+    const size = Number(ui('size')?.textContent) || 0, eaten = Number(ui('eaten')?.textContent) || 0;
+    const m = /(\d+):(\d+)/.exec(ui('time')?.textContent || ''), remain = m ? Number(m[1]) * 60 + Number(m[2]) : null;
+    const key = size + '|' + eaten + '|' + remain;
+    if (key !== lastHud || force) { lastHud = key; push('h', size, eaten, remain); run.hud = {size, eaten, remain}; }
+  }
+  function sampleVector() {
+    if (!run) return;
+    let dx = (held.has('ArrowRight') || held.has('d') ? 1 : 0) - (held.has('ArrowLeft') || held.has('a') ? 1 : 0);
+    let dy = (held.has('ArrowDown') || held.has('s') ? 1 : 0) - (held.has('ArrowUp') || held.has('w') ? 1 : 0);
+    let src = dx || dy ? 'k' : '';
+    const nub = ui('nub'), joy = ui('joy');
+    const mt = /translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/.exec(nub?.style.transform || '');
+    if (mt && joy) {
+      const lim = joy.getBoundingClientRect().width * .31 || 1, jx = Number(mt[1]) / lim, jy = Number(mt[2]) / lim;
+      if (Math.abs(jx) > .001 || Math.abs(jy) > .001) { dx += jx; dy += jy; src += 'j'; }
+    }
+    const len = Math.hypot(dx, dy); if (len > 1) { dx /= len; dy /= len; }
+    const boost = held.has(' ') || boostPointers.size ? 1 : 0;
+    const key = r2(dx) + '|' + r2(dy) + '|' + boost + '|' + src;
+    if (key !== lastVec) { lastVec = key; push('v', r2(dx), r2(dy), boost, src); }
+  }
+  function sampleInput() {
+    if (!run) return;
+    sampleVector();
+    const tilt = ui('tiltToggle'), ctl = tilt ? (tilt.getAttribute('aria-pressed') === 'true' ? 'tilt' : 'joystick') + (tilt.classList.contains('active') ? '+' : '') : '';
+    if (ctl !== lastCtl) { lastCtl = ctl; push('ctl', ctl); }
+    const r = gameRect(doc), rk = Math.round(r.width) + 'x' + Math.round(r.height);
+    if (rk !== lastRect) { lastRect = rk; push('rs', Math.round(r.width), Math.round(r.height)); }
+  }
+  // Bubble listeners read the nub after the game's target listener has moved it.
+  for (const type of ['keydown','keyup','pointerdown','pointerup','pointercancel','lostpointercapture']) {
+    on(win, type, sampleVector, {capture:false, passive:true});
+  }
+  on(ui('joy'), 'pointermove', sampleVector, {capture:false, passive:true});
+  on(ui('boost'), 'pointerleave', sampleVector, {capture:false, passive:true});
+  const timer = setInterval(() => { sampleInput(); sampleHud(false); }, SAMPLE_MS);
+  off.push(() => clearInterval(timer));
+  hooks = {off, doc, reset() { lastVec = lastHud = lastCtl = lastRect = ''; }, sampleHud, sampleInput, boosting: () => held.has(' ') || boostPointers.size > 0};
+  if ($('consent').classList.contains('hidden')) { try { win.focus(); } catch {} }
+  if (overlay.classList.contains('hidden') && !run) startRun(doc);
+  setStatus();
+}
+function detach() { if (hooks) { hooks.off.forEach(fn => { try { fn(); } catch {} }); hooks = null; } }
+
+// Paint from the game canvas and a closed list of public game UI elements.
+// Layout uses the iframe's CSS pixel coordinates, including after a resize.
+function makeVideoFrame(doc, canvas, boosting) {
+  const world = doc.getElementById('world');
+  const win = doc.defaultView, ctx = canvas.getContext('2d', {alpha: false});
+  if (!world || !ctx) throw Error('無法讀取遊戲畫布');
+  const initial = world.getBoundingClientRect();
+  if (!initial.width || !initial.height) throw Error('遊戲畫布尚未顯示');
+  const scale = Math.min(win.devicePixelRatio || 1, 1280 / Math.max(initial.width, initial.height), 720 / Math.min(initial.width, initial.height));
+  canvas.width = Math.max(2, 2 * Math.round(initial.width * scale / 2));
+  canvas.height = Math.max(2, 2 * Math.round(initial.height * scale / 2));
+  const select = selector => [...doc.querySelectorAll(selector)];
+  const panels = select('.brand,.stats,.palette,.swatch,#pauseButton,#tiltToggle,#joy,#nub,#boost');
+  const labels = select('.brand,.stats,.palette,#help,.mapinfo,#pauseButton,#tiltToggle,#boost');
+  const pause = doc.getElementById('pauseScreen'), ending = doc.getElementById('gameEnding'), orientation = doc.getElementById('orientationNotice');
+  const pausePanels = select('#pauseScreen,#pauseScreen .card,#resumeButton');
+  const orientationPanels = select('#orientationNotice,#orientationNotice .rotate-card');
+  const range = doc.createRange();
+
+  function panel(el) {
+    const b = el.getBoundingClientRect();
+    if (!b.width || !b.height) return;
+    const s = win.getComputedStyle(el), border = parseFloat(s.borderTopWidth) || 0;
+    const radius = Math.min(b.width / 2, b.height / 2, s.borderTopLeftRadius.endsWith('%') ? b.width / 2 : parseFloat(s.borderTopLeftRadius) || 0);
+    ctx.beginPath(); ctx.roundRect(b.left, b.top, b.width, b.height, radius);
+    ctx.fillStyle = el.id === 'boost' && boosting() ? '#598d7a' : s.backgroundColor; ctx.fill();
+    if (border) { ctx.strokeStyle = s.borderTopColor; ctx.lineWidth = border; ctx.stroke(); }
+  }
+  function textAt(value, rect) {
+    if (rect.width > 0 && rect.height > 0) ctx.fillText(value, rect.left, rect.top + rect.height / 2, rect.width);
+  }
+  function drawText(root) {
+    if (!root?.getBoundingClientRect().width) return;
+    const walker = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode, value = node.data;
+      if (!value.trim()) continue;
+      const s = win.getComputedStyle(node.parentElement);
+      ctx.fillStyle = s.color; ctx.font = s.fontWeight + ' ' + s.fontSize + ' ' + s.fontFamily;
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      range.selectNodeContents(node);
+      const rects = range.getClientRects();
+      if (rects.length === 1) { textAt(value, rects[0]); continue; }
+      // A wrapped label can use proportional fonts and Chinese line breaking.
+      let index = 0;
+      for (const ch of value) {
+        range.setStart(node, index); index += ch.length; range.setEnd(node, index);
+        textAt(ch, range.getBoundingClientRect());
+      }
+    }
+  }
+  function resultCard(title, b) {
+    ctx.fillStyle = '#091115b8'; ctx.fillRect(b.left, b.top, b.width, b.height);
+    const fontSize = Math.max(15, Math.min(26, b.width * .055));
+    ctx.font = 'bold ' + fontSize + 'px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#c2ffe4'; ctx.fillText(title, b.left + b.width / 2, b.top + b.height / 2, b.width * .9);
+  }
+  return function paint(finalResult) {
+    const b = world.getBoundingClientRect();
+    if (!b.width || !b.height || !world.width || !world.height) return;
+    const s = Math.min(canvas.width / b.width, canvas.height / b.height);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#101820'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.setTransform(s, 0, 0, s, (canvas.width - b.width * s) / 2 - b.left * s, (canvas.height - b.height * s) / 2 - b.top * s);
+    ctx.drawImage(world, b.left, b.top, b.width, b.height);
+    panels.forEach(panel); labels.forEach(drawText);
+    if (pause?.classList.contains('open')) { pausePanels.forEach(panel); drawText(pause); }
+    if (orientation?.getBoundingClientRect().width) { orientationPanels.forEach(panel); drawText(orientation); }
+    if (ending?.classList.contains('visible')) {
+      panel(ending);
+      drawText(doc.getElementById('endingTitle')); drawText(doc.getElementById('endingHint'));
+    } else if (finalResult) {
+      const title = doc.getElementById('title')?.textContent.trim();
+      resultCard(RESULT_TITLES[title] === finalResult ? title : '本局記錄結束', b);
+    }
+  };
+}
+
+function startVideo(r, doc) {
+  const v = r.video = {status: '準備錄影', offsetMs: 0, durationMs: 0, mimeType: '', fileName: '', blob: null};
+  let stream, media, timer;
+  const parts = [];
+  function release() {
+    clearInterval(timer);
+    stream?.getTracks().forEach(track => track.stop());
+    v.stop = null;
+  }
+  try {
+    if (!videoSupported) throw Error('此瀏覽器無法錄影');
+    const canvas = document.createElement('canvas'), paint = makeVideoFrame(doc, canvas, hooks.boosting);
+    paint();
+    stream = canvas.captureStream(VIDEO_FPS);
+    for (const mimeType of videoTypes) {
+      if (MediaRecorder.isTypeSupported && !MediaRecorder.isTypeSupported(mimeType)) continue;
+      try {
+        media = new MediaRecorder(stream, {mimeType, videoBitsPerSecond: 1100000});
+        v.offsetMs = Math.max(0, Math.round(performance.now() - r.t0));
+        media.start(1000);
+        break;
+      } catch { media = null; }
+    }
+    if (!media) throw Error('瀏覽器無法編碼 MP4 或 WebM');
+    v.status = '錄影中';
+    const onError = message => {
+      v.error = message; v.status = '錄影中斷';
+      v.durationMs ||= Math.max(1, Math.round(performance.now() - r.t0) - v.offsetMs);
+      clearInterval(timer);
+      if (media.state !== 'inactive') media.stop();
+      setStatus();
+    };
+    media.ondataavailable = e => { if (e.data.size) parts.push(e.data); };
+    media.onerror = () => onError('瀏覽器錄影中斷');
+    media.onstop = () => {
+      release();
+      v.durationMs ||= Math.max(1, Math.round(performance.now() - r.t0) - v.offsetMs);
+      v.mimeType = (media.mimeType || parts[0]?.type || '').split(';')[0].toLowerCase();
+      if (parts.length && ['video/webm', 'video/mp4'].includes(v.mimeType)) {
+        v.blob = new Blob(parts, {type: v.mimeType}); parts.length = 0;
+        v.fileName = (r.id || r.localId) + (v.mimeType === 'video/mp4' ? '.mp4' : '.webm');
+        if (!r.final) v.error ||= '錄影提前結束';
+        if (v.blob.size > VIDEO_LIMIT) v.error = '影片超過 64 MiB 上限';
+        v.status = v.error ? v.error + '，可下載' : '影片等待上傳';
+        uploadVideo(r);
+      } else { v.error = '未取得影片資料'; v.status = v.error; }
+      setStatus();
+    };
+    const captureFrame = () => { try { paint(); } catch { onError('遊戲畫面錄製中斷'); } };
+    captureFrame();
+    timer = setInterval(captureFrame, 1000 / VIDEO_FPS);
+    v.stop = (result, immediate) => {
+      if (media.state === 'inactive') return;
+      clearInterval(timer);
+      try { paint(result); } catch {}
+      v.status = '正在完成影片';
+      const stop = () => {
+        if (media.state === 'inactive') return;
+        v.durationMs = Math.max(1, Math.round(performance.now() - r.t0) - v.offsetMs);
+        media.stop();
+      };
+      // Keep the already painted result on the capture stream for an encoded frame.
+      if (immediate) stop(); else setTimeout(stop, 150);
+    };
+  } catch (err) {
+    release(); v.error = err.message || '無法啟動錄影'; v.status = v.error;
+  }
+}
+
+async function uploadVideo(r) {
+  const v = r.video;
+  if (!r.uploaded || !v?.blob || v.uploading || v.uploaded || v.error) return;
+  v.uploading = true; v.status = '影片上傳中'; setStatus();
+  try {
+    const res = await fetch('/api/recordings/' + encodeURIComponent(r.id) + '/video', {
+      method: 'POST', credentials: 'same-origin', body: v.blob,
+      headers: {'Content-Type': v.mimeType, 'X-Recording-Token': r.token,
+        'X-Recording-Offset-Ms': String(v.offsetMs), 'X-Recording-Duration-Ms': String(v.durationMs)}
+    });
+    if (!res.ok) throw Error('HTTP ' + res.status);
+    v.uploaded = true; v.status = '影片已上傳';
+  } catch (err) { v.uploadError = err.message || '連線失敗'; v.status = '影片待重試'; }
+  finally { v.uploading = false; setStatus(); }
+}
+
+// ---------- runs ----------
+function append(r, at, type, ...data) {
+  const event = [Math.max(0, Math.round(at - r.t0)), type, ...data];
+  r.events.push(event); r.all.push(event);
+}
+function push(type, ...data) { if (run && consented) append(run, performance.now(), type, ...data); }
+
+function clientInfo(doc) {
+  const r = gameRect(doc);
+  return {
+    lang: navigator.language || '', vw: innerWidth, vh: innerHeight, gw: Math.round(r.width), gh: Math.round(r.height),
+    dpr: devicePixelRatio || 1, touch: navigator.maxTouchPoints > 0, coarse: matchMedia('(pointer:coarse)').matches, recorder: 'record-2'
+  };
+}
+
+function startRun(doc, gesture = []) {
+  if (!consented || run) return;
+  const version = versionSelect.value, now = performance.now(), t0 = gesture[0]?.[0] ?? now;
+  run = {
+    localId: crypto.randomUUID(), version, consent: consentReceipt, label: labelInput.value.trim(), client: clientInfo(doc),
+    startedAt: Math.round(Date.now() - (now - t0)), t0, playStart: now, events: [], all: [], queue: [], seq: 0,
+    id: null, token: null, final: null, paused: 0, pausedMs: 0, pauseStart: 0, hud: null
+  };
+  runs.push(run); hooks?.reset();
+  for (const [at, type, ...data] of gesture) append(run, at, type, ...data);
+  push('start', version);
+  hooks?.sampleInput(); hooks?.sampleHud(true);
+  if (videoConsent) startVideo(run, doc);
+  syncRun(run);
+  setStatus();
+}
+
+function endRun(result, immediate = false) {
+  if (!run) return;
+  const r = run, now = performance.now();
+  hooks?.sampleInput(); hooks?.sampleHud(true);
+  if (r.pauseStart) r.pausedMs += now - r.pauseStart;
+  const active = Math.max(0, ((r.playEndedAt ?? now) - r.playStart - r.pausedMs) / 1000);
+  push('end', result);
+  r.final = {
+    result, size: r.hud?.size ?? null, eaten: r.hud?.eaten ?? null,
+    seconds: Math.round(Math.min(300, result === 'timeout' ? 300 : active) * 100) / 100,
+    hudSeconds: r.hud?.remain != null ? 300 - r.hud.remain : null, endedAt: Date.now()
+  };
+  r.video?.stop?.(result, immediate);
+  run = null;
+  enqueue(r); syncRun(r); setStatus();
+}
+
+// Encode bounded chunks before upload. Pointer coalescing, multiple touches, or
+// a backgrounded tab can produce many events between regular flushes.
+function enqueue(r) {
+  if (!r.events.length && (!r.final || r.finalQueued)) return;
+  const encoder = new TextEncoder();
+  let items = [], bytes = 0;
+  for (const e of r.events) {
+    const n = encoder.encode(JSON.stringify(e)).length + 1;
+    if (bytes + n > 48000) { r.queue.push({seq: r.seq++, events: items}); items = []; bytes = 0; }
+    items.push(e); bytes += n;
+  }
+  r.events.length = 0;
+  const final = r.final && !r.finalQueued ? r.final : null;
+  r.queue.push({seq: r.seq++, events: items, final});
+  if (final) r.finalQueued = true;
+}
+
+async function syncRun(r, manual = false) {
+  if (r.syncing || (!manual && performance.now() < (r.retryAt || 0))) return;
+  if (r.id && !r.queue.length) return;
+  r.syncing = true;
+  try {
+    if (!r.id) {
+      const res = await fetch('/api/recordings', {method: 'POST', headers: {'Content-Type': 'application/json'}, credentials: 'same-origin',
+        body: JSON.stringify({version: r.version, label: r.label, recorder: recorderId, client: r.client, consent: r.consent})});
+      if (!res.ok) throw Error('HTTP ' + res.status);
+      const data = await res.json();
+      if (!data.id || !data.token) throw Error('缺少記錄編號');
+      r.id = data.id; r.token = data.token;
+    }
+    while (r.queue.length) {
+      const chunk = r.queue[0];
+      const res = await fetch('/api/recordings/' + encodeURIComponent(r.id) + '/chunks', {
+        method: 'POST', headers: {'Content-Type': 'application/json'}, credentials: 'same-origin', body: JSON.stringify({...chunk, token: r.token})
+      });
+      if (!res.ok) throw Error('HTTP ' + res.status);
+      r.queue.shift();
+      if (chunk.final) r.uploaded = true;
+    }
+    r.error = ''; r.retryDelay = 0; r.retryAt = 0;
+    if (!r.video?.uploadError) uploadVideo(r);
+  } catch (err) {
+    r.error = err.message || '連線失敗';
+    r.retryDelay = Math.min(60000, (r.retryDelay || 1000) * 2); r.retryAt = performance.now() + r.retryDelay;
+  } finally { r.syncing = false; setStatus(); }
+}
+
+function retryRun(r) {
+  if (r.video) r.video.uploadError = '';
+  if (r === run) enqueue(r);
+  syncRun(r, true); uploadVideo(r);
+}
+
+setInterval(() => {
+  if (run) enqueue(run);
+  for (const r of runs) if (!r.id || r.queue.length) syncRun(r);
+  setStatus();
+}, FLUSH_MS);
+addEventListener('online', () => runs.forEach(retryRun));
+function beaconAll() {
+  // Chunks are idempotent by sequence. Preserve the queue until acknowledged.
+  for (const r of runs) {
+    if (!r.id) continue;
+    for (const c of r.queue) {
+      const blob = new Blob([JSON.stringify({...c, token: r.token})], {type: 'application/json'});
+      if (!navigator.sendBeacon?.('/api/recordings/' + encodeURIComponent(r.id) + '/chunks', blob)) break;
+    }
+  }
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) { if (run) enqueue(run); beaconAll(); } });
+addEventListener('pagehide', e => {
+  if (e.persisted) { if (run) enqueue(run); }
+  else if (run) { push('pagehide'); endRun('aborted', true); }
+  beaconAll();
+});
+
+function download(blob, name) {
+  const a = document.createElement('a'), url = URL.createObjectURL(blob);
+  a.href = url; a.download = name; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+function videoInfo(v) {
+  if (!v) return null;
+  return {fileName: v.fileName || null, mimeType: v.mimeType || null, offsetMs: v.offsetMs,
+    durationMs: v.durationMs || null, bytes: v.blob?.size || 0, uploaded: Boolean(v.uploaded), error: v.error || v.uploadError || null};
+}
+function renderRuns() {
+  const list = $('runList');
+  if (!runs.length) { list.textContent = '還沒有記錄。'; return; }
+  const rows = [...runs].reverse().map((r, index) => {
+    const row = document.createElement('div'), description = document.createElement('span'), detail = document.createElement('small');
+    row.className = 'run-row'; row.dataset.run = r.localId;
+    description.textContent = '第 ' + (runs.length - index) + ' 局 · ' + r.version;
+    detail.textContent = r.all.length + ' 筆操作 · ' + (r.uploaded ? '操作已上傳' : r.error ? '操作待重試（' + r.error + '）' : r.final ? '操作待上傳' : '記錄中') +
+      ' · ' + (r.video?.status || '僅操作');
+    description.append(detail); row.append(description);
+    function button(action, label) {
+      const b = document.createElement('button'); b.type = 'button'; b.dataset.action = action; b.textContent = label; row.append(b);
+    }
+    if (r.video?.blob) button('download', '下載影片');
+    if (r.error || r.video?.uploadError) button('retry', '重試上傳');
+    return row;
+  });
+  list.replaceChildren(...rows);
+}
+$('recordings').addEventListener('click', () => { renderRuns(); $('runDialog').showModal(); });
+$('closeRuns').addEventListener('click', () => $('runDialog').close());
+$('runList').addEventListener('click', e => {
+  const b = e.target.closest('button[data-action]'), row = b?.closest('[data-run]');
+  const r = row && runs.find(r => r.localId === row.dataset.run);
+  if (!r) return;
+  if (b.dataset.action === 'download' && r.video?.blob) download(r.video.blob, r.video.fileName);
+  if (b.dataset.action === 'retry') retryRun(r);
+});
+
+// ---------- versions / iframe ----------
+function loadVersion() {
+  if (run) { push('ui', 'version', versionSelect.value); endRun('aborted'); }
+  detach();
+  const v = versionSelect.value;
+  const url = new URL(location.href); url.searchParams.set('v', v); history.replaceState(null, '', url);
+  $('ordinaryGame').href = '/' + v;
+  frame.src = '/' + v;
+}
+frame.addEventListener('load', attach);
+versionSelect.addEventListener('change', loadVersion);
+
+async function init() {
+  let versions = [];
+  try {
+    const data = await (await fetch('/api/versions', {cache: 'no-store'})).json();
+    versions = data.versions || [];
+  } catch {}
+  if (!versions.length) versions = ['v2.22', 'v2.21', 'v2.20', 'v2.13'].map((version, i) => ({version, current: i === 0}));
+  versionSelect.replaceChildren(...versions.map(v => new Option(v.version + (v.current ? '（目前）' : ''), v.version)));
+  const wanted = params.get('v');
+  versionSelect.value = versions.some(v => v.version === wanted) ? wanted : (versions.find(v => v.current) || versions[0]).version;
+  $('videoChoice').disabled = !videoSupported; $('videoSupport').hidden = videoSupported;
+  if (!consented) { frame.inert = true; $('consent').classList.remove('hidden'); }
+  loadVersion();
+  setStatus();
+}
+function updatePublicationOptions() {
+  const enabled = $('publicChoice').checked;
+  $('publicationOptions').hidden = !enabled;
+  const allowVideo = enabled && videoSupported && $('videoChoice').checked;
+  $('publicVideoChoice').disabled = !allowVideo;
+  if (!allowVideo) $('publicVideoChoice').checked = false;
+}
+$('publicChoice').addEventListener('change', updatePublicationOptions);
+$('videoChoice').addEventListener('change', updatePublicationOptions);
+$('publicName').addEventListener('input', () => $('publicName').setCustomValidity(''));
+$('suggestName').addEventListener('click', () => {
+  $('publicName').value = '史萊姆-' + randomHex(4);
+  $('publicName').setCustomValidity('');
+});
+$('agree').addEventListener('click', () => {
+  const publicRun = $('publicChoice').checked;
+  const publicName = publicRun ? $('publicName').value.trim() : '';
+  if (publicRun && (!publicName || /[\u0000-\u001f\u007f]/.test(publicName))) {
+    $('publicName').setCustomValidity('請填寫公開暱稱，或按「產生新暱稱」。');
+    $('publicName').reportValidity();
+    return;
+  }
+  videoConsent = videoSupported && $('videoChoice').checked;
+  if (!/^[a-f0-9]{32}$/.test(recorderId || '')) {
+    recorderId = randomHex(16);
+    store.set('slimeRecorderId', recorderId);
+  }
+  consentReceipt = Object.freeze({version: consentVersion, operations: true, video: videoConsent,
+    publicRun, publicName, publicVideo: publicRun && videoConsent && $('publicVideoChoice').checked,
+    acceptedAt: Date.now()});
+  frame.inert = false; consented = true; $('consent').classList.add('hidden'); setStatus();
+  try { frame.contentWindow.focus(); } catch {}
+});
+$('about').addEventListener('click', () => {
+  if (!$('consent').classList.contains('hidden')) return;
+  if (run) endRun('aborted', true);
+  consented = false;
+  frame.inert = true;
+  $('videoChoice').checked = videoConsent;
+  $('publicChoice').checked = consentReceipt?.publicRun === true;
+  $('publicName').value = consentReceipt?.publicName || '';
+  $('publicName').setCustomValidity('');
+  updatePublicationOptions();
+  $('publicVideoChoice').checked = consentReceipt?.publicVideo === true;
+  $('consent').classList.remove('hidden');
+  $('agree').focus();
+  setStatus();
+});
+$('export').addEventListener('click', () => {
+  const data = {format: 'slime-rec-1', exported: Date.now(), recorder: recorderId?.slice(0, 8) || null, runs: runs.map(r => ({
+    id: r.id || r.localId, localId: r.localId, version: r.version, consent: r.consent, label: r.label, client: r.client, started: r.startedAt,
+    result: r.final?.result ?? null, size: r.final?.size ?? r.hud?.size ?? null, eaten: r.final?.eaten ?? r.hud?.eaten ?? null,
+    seconds: r.final?.seconds ?? null, ended: r.final?.endedAt ?? null, video: videoInfo(r.video), events: r.all
+  }))};
+  download(new Blob([JSON.stringify(data)], {type: 'application/json'}),
+    `slime-recordings-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.json`);
+});
+init();
+})();
+</script>
+</body>
