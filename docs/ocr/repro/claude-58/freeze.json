@@ -1,0 +1,23 @@
+{
+  "candidate": "claude-58",
+  "strategyValue": "claude-58",
+  "sourceCommit": "92b6104b40ea9d1f193b0d26a2799a4a3f89e50e",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "dc920b312a46d3add0a768e0dd6123d3896dfcd723f28b6e41c7ac772abdcaa7",
+  "sourceGitBlob": "367ee39d814e842e9ca90d9a2d607b7e1dd43af5",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "frozenAt": "2026-12-01 (Asia/Taipei)",
+  "tickMs": 100,
+  "base": "claude-56 (not claude-57's crowd flag)",
+  "workflow": "v2 (v2.22-only change) with NEXT-PLAN-CLAUDE.md thresholds: QHD v2.22 screen 12 >=8/12, then 20-game v2.22 confirmation >=12/20",
+  "v2.13": "code path equals claude-55 (screen 9/12, confirmation 6/12); not rerun",
+  "geometry": {
+    "qhd": "window 2560x1440, canvas 2250x1308 CSS px, DPR 1, keyboard (OCR_GEOMETRY=qhd)"
+  },
+  "mobile": "not run: NEXT-PLAN-CLAUDE.md (2026-12-01)",
+  "basis": "claude-56 screen 5/12 (3 deaths while chasers converged in the open); claude-57's general crowd avoidance slowed growth (0/6). claude-58 keeps claude-56 and only re-weights meal choice at R 100-185 toward isolated prey (user's isolated-white-dot idea, desktop)"
+}
