@@ -23,7 +23,8 @@
   - 過關局成長較快，30 秒時體型 44、90 秒時 121，轉向約每秒 65°。
   - 40 秒內被吃的 15 局轉向約每秒 115°。
   - 另有 6 局到 100 秒後才被吃，最晚一局在 146 秒、體型 182 時被吃。玩家在 v2.22 後段同樣容易被吃。
-- 手機（含 iPhone 402×618）所有候選都是 0 勝；依 SPEC，手機是「跳過」，不是「通過」，不要再投入。
+- 手機（含 iPhone 402×618）到 claude-69 為止所有候選都是 0 勝。
+- **2026-12-01 更正（使用者決定）**：claude-55 以後**以手機組 384×467 為主要測試**，門檻和桌機相同（篩選 ≥6/12、確認 ≥6/12）。本文件原本寫「手機跳過、不要再投入」，導致 claude-56～69 都沒有跑手機組；這句已作廢。細節見 [CLAUDE-WORKFLOW.md](CLAUDE-WORKFLOW.md#手機組為主2026-12-01使用者決定)。
 
 ## 2. 目標與統計
 
@@ -119,7 +120,7 @@ v2.13 的 30 局沒有一局死亡，表示安全邊際過保守。可以只在 
 - **研究流程**：依 `docs/ocr/CLAUDE-WORKFLOW.md`（v2）。每個候選都要有 `docs/ocr/repro/claude-NN/` 的 README、freeze.json、exploration.json，也要更新 STRATEGIES.md、索引、`src/ocr-console-catalog.js`、`docs/ocr/results/claude-results.json`，以及 `scripts/build.mjs` 第 44～45 行的 blob 和 sha256。
 - **環境**：
   1. `npm ci && npm run build && npm run dev`（埠 4173）。
-  2. 執行 `OCR_GEOMETRY=qhd STRATEGY=claude-NN OBSERVE=1 [TRACE=1] PLAYWRIGHT_DIR=<dir> node scripts/ocr-claude-batch.mjs http://localhost:4173/ocr-gui-design/claude/ <私人路徑>.jsonl v2.13,v2.22 N LABEL`。
+  2. 執行 `OCR_GEOMETRY=mobile STRATEGY=claude-NN OBSERVE=1 [TRACE=1] PLAYWRIGHT_DIR=<dir> node scripts/ocr-claude-batch.mjs http://localhost:4173/ocr-gui-design/claude/ <私人路徑>.jsonl v2.13,v2.22 N LABEL`。
 - **正式驗收**：在 `test/ocr-test` 先凍結新的 protocol，再實跑（依 SPEC v1.2：每版 30 局、≥15、中止補跑上限 3 局）。由 Codex 從同一個 commit 核對。核對通過前不發布 /ocr4、不部署。
 - **安全**：
   - 金鑰（公鑰或私鑰）、密碼、玩家記錄原文、逐局原始批次、影片、圖片、畫面擷取都不可放 GitHub 或任何公開位置，也不可貼進對話。
