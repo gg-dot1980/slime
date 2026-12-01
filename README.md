@@ -66,5 +66,5 @@ private machine paths and production player data are excluded.
 
 All routes and public frontend assets present in the current source are included.
 Earlier deleted files, NUC-only experiment artifacts, and screenshots referenced
-by historical reports are not included. Public code does not imply a new open-source
-license grant; see `THIRD_PARTY_NOTICES.md`.
+by historical reports are not included. See the [code license and redistribution naming condition](LICENSE),
+[third-party notices](THIRD_PARTY_NOTICES.md), and [player data policy](PLAYER-DATA.md).
