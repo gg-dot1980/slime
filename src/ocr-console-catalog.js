@@ -703,7 +703,7 @@
       sourceUrl: blob("90555e0416e25fbdfc41c68454ed986dff799df2", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-60"),
       evidenceUrl: blob("ocr", "docs/ocr/repro/claude-60/exploration.json"),
-      evidence: "測試中。",
+      evidence: "QHD v2.22 篩選 7/12（死亡 1、截止 4），差 1 局未達 ≥8/12；R 70～99 沒有死亡；v2.13 沿用 claude-55。",
       strategyValue: "claude-60",
     },
     {
