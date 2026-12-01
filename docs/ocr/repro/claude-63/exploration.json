@@ -1,0 +1,101 @@
+{
+  "candidate": "claude-63",
+  "freeze": "freeze.json",
+  "stage": "v2.22 screen (stopped early)",
+  "groups": {
+    "desktop-qhd-screen": [
+      {
+        "version": "v2.22",
+        "planned": 12,
+        "started": 10,
+        "valid": 10,
+        "win150": 4,
+        "deaths": 1,
+        "cutoff150": 5,
+        "aborted": 0,
+        "unknown": 0,
+        "stoppedEarly": "after game 10 (4/10) the screen threshold (>=8/12) could no longer be reached; games 11-12 not started",
+        "sizes": [
+          200,
+          129,
+          187,
+          199,
+          191,
+          200,
+          193,
+          158,
+          191,
+          166
+        ],
+        "sizeMedian": 191.0,
+        "winSeconds": [
+          145,
+          138,
+          112,
+          142
+        ],
+        "canvas": [
+          2250,
+          1308
+        ],
+        "observer": {
+          "npcEatsMedian": 12.0,
+          "foodGainMedian": 68.1,
+          "npcGainMedian": 89.4,
+          "killerRatios": [
+            1.21
+          ],
+          "killerStates": [
+            {
+              "chase": true,
+              "hunt": false,
+              "sprint": false,
+              "inView": true,
+              "wallDist": 656
+            }
+          ]
+        },
+        "deathSeconds": [
+          149
+        ],
+        "deathR": [
+          166
+        ],
+        "sizeMedianAt": {
+          "30": 50.5,
+          "60": 75.2,
+          "90": 120.0,
+          "120": 154.6
+        },
+        "redsWithin800pxAtR100to185": {
+          "mean": 0.97,
+          "shareAtLeast3": 0.096,
+          "claude60": {
+            "mean": 0.96,
+            "shareAtLeast3": 0.114
+          }
+        },
+        "immunePhase": {
+          "reached185_5": 7,
+          "cutoffsAfterImmunity": 3,
+          "stallSeconds": [
+            48,
+            16,
+            25
+          ],
+          "endSizes": [
+            198.7,
+            190.9,
+            191.4
+          ]
+        }
+      }
+    ]
+  },
+  "notes": [
+    "TRACE=1 OBSERVE=1 for diagnosis only; the controller never reads them.",
+    "Run as consecutive 1-game invocations of the batch runner (same frozen build).",
+    "Mobile cohorts not run: NEXT-PLAN-CLAUDE.md (2026-12-01).",
+    "Per-game raw records and traces are not published."
+  ]
+}

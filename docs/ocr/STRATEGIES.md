@@ -74,10 +74,11 @@ Grow 從小地圖紅白點追避，逐步加入接觸後退路、鏡頭定位及
 
 ## Claude
 
-Claude 的迭代從食物與小地圖目標選擇，延伸到貼邊物件大小、危險記憶、碎片合併與避牆。此家族可逐版切換 Claude1 至 Claude62，控制台預設 Claude26。原生選單另有 grow-6 和 test-026 兩個比較基準。Claude22 和 Claude26、Claude27 的成對比較在兩個遊戲版本皆無過關，依協議保留 Claude22；Claude27 兩版都顯著較差。
+Claude 的迭代從食物與小地圖目標選擇，延伸到貼邊物件大小、危險記憶、碎片合併與避牆。此家族可逐版切換 Claude1 至 Claude63，控制台預設 Claude26。原生選單另有 grow-6 和 test-026 兩個比較基準。Claude22 和 Claude26、Claude27 的成對比較在兩個遊戲版本皆無過關，依協議保留 Claude22；Claude27 兩版都顯著較差。
 
 | 版本或實驗 | 策略變更或研究問題 | 控制台狀態 | 來源與證據 |
 | --- | --- | --- | --- |
+| Claude63 | claude-60＋v2.22 追獵物時對紅點群扣分、安全餘裕延伸到 R 185（使用者構想）；v2.22 前 10 局 4 勝、1 死、5 截止，達標已不可能，提前停止；發現免疫後停滯 | 可選 `claude-63` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/ce9eaa8f6563231a8bbb7de9b3659edbe3129a96/src/ocr-claude.html) · [紀錄](repro/claude-63/README.md) |
 | Claude62 | claude-60＋v2.22 體型 60 以下吃食物為主、60 以上追 NPC 為主（使用者構想）；v2.22 前 8 局 3 勝、4 死，達標已不可能，提前停止，不採用 | 可選 `claude-62` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/3e101e1843507dd2d400018995767b434796a287/src/ocr-claude.html) · [紀錄](repro/claude-62/README.md) |
 | Claude61 | claude-60＋v2.22 lateMeal 提早到 R 90；v2.22 前 6 局 0 勝（死亡 3），達標已不可能，提前停止，不採用 | 可選 `claude-61` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/88b7f69116ab1e4f3734d3ce8263103d5a5d7e57/src/ocr-claude.html) · [紀錄](repro/claude-61/README.md) |
 | Claude60 | claude-58＋v2.22 R 70～99 要求更大的安全餘裕（一般路線 >50px、離開逃跑 >90px）；v2.22 篩選 7/12，只死 1 局，差 1 局未達 ≥8/12 | 可選 `claude-60` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/90555e0416e25fbdfc41c68454ed986dff799df2/src/ocr-claude.html) · [紀錄](repro/claude-60/README.md) |
