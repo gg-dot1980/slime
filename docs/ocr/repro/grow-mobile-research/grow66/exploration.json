@@ -1,0 +1,1430 @@
+{
+  "candidateSha256": "65e1c845104b4dbdaf34f038073fbda8395a47fdd36cd5662a50e01e5df4bdd7",
+  "rounds": [
+    {
+      "slot": 4,
+      "edition": "v2.22",
+      "outcome": "deadline",
+      "gameSeconds": 151,
+      "lastSize": 85,
+      "view": {
+        "observedFrames": 971,
+        "verifiedFrames": 0,
+        "episodes": 0,
+        "firstWaitSeconds": 96.9763,
+        "rightCensored": true,
+        "observedSeconds": 96.9763,
+        "longestGapSeconds": 96.9763,
+        "verifiedFramesWithEligibleSignal": 0,
+        "verifiedFramesWithPreyTarget": 0,
+        "searchDecisions": 49,
+        "completeSearchWindows": 15,
+        "windowsWithSighting": 0
+      },
+      "searchWindows": [
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "entry",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": 0.9,
+          "cameraObserved": true,
+          "firstInsideSeconds": 1.4002000000000117,
+          "outsideAtETA": 0.8749999999999716,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        }
+      ],
+      "occlusionWindows": [],
+      "searchModes": {
+        "approach": 48,
+        "entry": 1
+      },
+      "frames": 1498,
+      "initialSize": 25,
+      "lastSampleSize": 85,
+      "secondsTo60": 52.697,
+      "sizeAfter50s": 52,
+      "preOrCrossPreyEvents": 4,
+      "preOrCrossPreyGain": 12.0,
+      "postDecisions": 971,
+      "postEligible": 6,
+      "postTargeted": 3,
+      "postSeconds": 96.9763,
+      "postPreyEvents": 0,
+      "postPreyGain": 0,
+      "postPreyGainPer10s": 0.0,
+      "ruleSelections": {
+        "preFood": 17,
+        "postFood": 12
+      }
+    },
+    {
+      "slot": 5,
+      "edition": "v2.13",
+      "outcome": "deadline",
+      "gameSeconds": 151,
+      "lastSize": 84,
+      "view": {
+        "observedFrames": 924,
+        "verifiedFrames": 3,
+        "episodes": 2,
+        "firstWaitSeconds": 11.110399999999906,
+        "rightCensored": false,
+        "observedSeconds": 92.32369999999996,
+        "longestGapSeconds": 53.614800000000045,
+        "verifiedFramesWithEligibleSignal": 3,
+        "verifiedFramesWithPreyTarget": 0,
+        "searchDecisions": 74,
+        "completeSearchWindows": 21,
+        "windowsWithSighting": 1
+      },
+      "searchWindows": [
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "entry",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": 2.2,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": 681.8505705924752,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "entry",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": 1.7000000000000002,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": 68.41666666666669,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": true,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": 513.4418310664693,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "entry",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": 1.2000000000000002,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": 51.055555555555515,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "occluded",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": 0.7000000000000001,
+          "cameraObserved": true,
+          "firstInsideSeconds": 1.7,
+          "outsideAtETA": 26.91666666666663,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "occluded",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": 0.9,
+          "cameraObserved": true,
+          "firstInsideSeconds": 2.0996999999999533,
+          "outsideAtETA": 26.91666666666663,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "occluded",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": 1.4000000000000001,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": 322.05555555555577,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        }
+      ],
+      "occlusionWindows": [
+        {
+          "mode": "occluded",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": 0.6000000000000001,
+          "cameraObserved": true,
+          "firstInsideSeconds": 0.6001999999999534,
+          "outsideAtETA": 0.0,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "occluded",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": 1.3,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": 68.41666666666669,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "occluded",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": 1.1,
+          "cameraObserved": true,
+          "firstInsideSeconds": 0.9001000000000932,
+          "outsideAtETA": 0.0,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "occluded",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": 1.4000000000000001,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": 155.22222222222217,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "occluded",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": 0.7000000000000001,
+          "cameraObserved": true,
+          "firstInsideSeconds": 1.7,
+          "outsideAtETA": 26.91666666666663,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "occluded",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": 0.9,
+          "cameraObserved": true,
+          "firstInsideSeconds": 2.0996999999999533,
+          "outsideAtETA": 26.91666666666663,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "occluded",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": 1.4000000000000001,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": 322.05555555555577,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        }
+      ],
+      "searchModes": {
+        "approach": 50,
+        "entry": 11,
+        "occluded": 13
+      },
+      "frames": 1498,
+      "initialSize": 25,
+      "lastSampleSize": 84,
+      "secondsTo60": 57.41140000000002,
+      "sizeAfter50s": 53,
+      "preOrCrossPreyEvents": 0,
+      "preOrCrossPreyGain": 0,
+      "postDecisions": 924,
+      "postEligible": 12,
+      "postTargeted": 3,
+      "postSeconds": 92.32369999999996,
+      "postPreyEvents": 0,
+      "postPreyGain": 0,
+      "postPreyGainPer10s": 0.0,
+      "ruleSelections": {
+        "preFood": 11,
+        "postFood": 17
+      }
+    },
+    {
+      "slot": 6,
+      "edition": "v2.22",
+      "outcome": "death",
+      "gameSeconds": 114,
+      "lastSize": 100,
+      "view": {
+        "observedFrames": 635,
+        "verifiedFrames": 9,
+        "episodes": 2,
+        "firstWaitSeconds": 4.499900000000023,
+        "rightCensored": false,
+        "observedSeconds": 63.40370000000007,
+        "longestGapSeconds": 41.880900000000025,
+        "verifiedFramesWithEligibleSignal": 9,
+        "verifiedFramesWithPreyTarget": 9,
+        "searchDecisions": 57,
+        "completeSearchWindows": 8,
+        "windowsWithSighting": 0
+      },
+      "searchWindows": [
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "entry",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": 1.6,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": 547.75,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "occluded",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": 1.1,
+          "cameraObserved": true,
+          "firstInsideSeconds": 1.5973000000000466,
+          "outsideAtETA": 73.5210665198909,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "entry",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": 1.8,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": 172.58333333333331,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        }
+      ],
+      "occlusionWindows": [
+        {
+          "mode": "occluded",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": 0.9,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": 311.5777502397185,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "occluded",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": 1.1,
+          "cameraObserved": true,
+          "firstInsideSeconds": 1.5973000000000466,
+          "outsideAtETA": 73.5210665198909,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        }
+      ],
+      "searchModes": {
+        "approach": 23,
+        "entry": 20,
+        "occluded": 14
+      },
+      "frames": 1138,
+      "initialSize": 25,
+      "lastSampleSize": 100,
+      "secondsTo60": 50.34979999999993,
+      "sizeAfter50s": 59,
+      "preOrCrossPreyEvents": 4,
+      "preOrCrossPreyGain": 14.2,
+      "postDecisions": 635,
+      "postEligible": 49,
+      "postTargeted": 38,
+      "postSeconds": 63.40370000000007,
+      "postPreyEvents": 4,
+      "postPreyGain": 22.7,
+      "postPreyGainPer10s": 3.5802326993535036,
+      "ruleSelections": {
+        "preFood": 8,
+        "postFood": 9
+      }
+    },
+    {
+      "slot": 7,
+      "edition": "v2.13",
+      "outcome": "deadline",
+      "gameSeconds": 151,
+      "lastSize": 85,
+      "view": {
+        "observedFrames": 563,
+        "verifiedFrames": 0,
+        "episodes": 0,
+        "firstWaitSeconds": 56.2305,
+        "rightCensored": true,
+        "observedSeconds": 56.2305,
+        "longestGapSeconds": 56.2305,
+        "verifiedFramesWithEligibleSignal": 0,
+        "verifiedFramesWithPreyTarget": 0,
+        "searchDecisions": 9,
+        "completeSearchWindows": 5,
+        "windowsWithSighting": 0
+      },
+      "searchWindows": [
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        }
+      ],
+      "occlusionWindows": [],
+      "searchModes": {
+        "approach": 6,
+        "entry": 3
+      },
+      "frames": 1499,
+      "initialSize": 25,
+      "lastSampleSize": 85,
+      "secondsTo60": 93.6036000000001,
+      "sizeAfter50s": 37,
+      "preOrCrossPreyEvents": 1,
+      "preOrCrossPreyGain": 0.9,
+      "postDecisions": 563,
+      "postEligible": 6,
+      "postTargeted": 4,
+      "postSeconds": 56.2305,
+      "postPreyEvents": 0,
+      "postPreyGain": 0,
+      "postPreyGainPer10s": 0.0,
+      "ruleSelections": {
+        "preFood": 12,
+        "postFood": 23
+      }
+    },
+    {
+      "slot": 8,
+      "edition": "v2.22",
+      "outcome": "deadline",
+      "gameSeconds": 151,
+      "lastSize": 101,
+      "view": {
+        "observedFrames": 773,
+        "verifiedFrames": 6,
+        "episodes": 1,
+        "firstWaitSeconds": 14.498,
+        "rightCensored": false,
+        "observedSeconds": 77.26390000000013,
+        "longestGapSeconds": 62.26550000000012,
+        "verifiedFramesWithEligibleSignal": 6,
+        "verifiedFramesWithPreyTarget": 6,
+        "searchDecisions": 40,
+        "completeSearchWindows": 16,
+        "windowsWithSighting": 0
+      },
+      "searchWindows": [
+        {
+          "mode": "entry",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": 1.5,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": 172.58333333333331,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "occluded",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": 0.5,
+          "cameraObserved": true,
+          "firstInsideSeconds": 0.0,
+          "outsideAtETA": 0.0,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "entry",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": 2.2,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": 194.90476190476204,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "occluded",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": 1.3,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": 16.333333333333314,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "entry",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": 2.2,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": 328.94584497088744,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "entry",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": 2.2,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": 328.83333333333337,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "entry",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": 2.2,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": 725.6276976215523,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "entry",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": 1.4000000000000001,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": 29.354166666666657,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "approach",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": null,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": null,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        }
+      ],
+      "occlusionWindows": [
+        {
+          "mode": "occluded",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": 0.5,
+          "cameraObserved": true,
+          "firstInsideSeconds": 0.0,
+          "outsideAtETA": 0.0,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        },
+        {
+          "mode": "occluded",
+          "swallows": 0,
+          "named": false,
+          "projectedSeconds": 1.3,
+          "cameraObserved": true,
+          "firstInsideSeconds": null,
+          "outsideAtETA": 16.333333333333314,
+          "nearestNamedCenterError": null,
+          "firstCompatibleNamedSeconds": null
+        }
+      ],
+      "searchModes": {
+        "entry": 18,
+        "approach": 17,
+        "occluded": 5
+      },
+      "frames": 1498,
+      "initialSize": 25,
+      "lastSampleSize": 101,
+      "secondsTo60": 72.4568999999999,
+      "sizeAfter50s": 44,
+      "preOrCrossPreyEvents": 2,
+      "preOrCrossPreyGain": 4.2,
+      "postDecisions": 773,
+      "postEligible": 12,
+      "postTargeted": 10,
+      "postSeconds": 77.26390000000013,
+      "postPreyEvents": 1,
+      "postPreyGain": 7.6,
+      "postPreyGainPer10s": 0.983641778372563,
+      "ruleSelections": {
+        "preFood": 4,
+        "postFood": 10
+      }
+    }
+  ],
+  "verifiedOutcomesByEdition": {
+    "v2.13": {
+      "starts": 2,
+      "wins": 0,
+      "deaths": 0,
+      "deadlines": 2,
+      "reached60": 2,
+      "medianSecondsTo60": 75.50750000000006,
+      "medianFinalSize": 84.5,
+      "finalSizeRange": [
+        84,
+        85
+      ],
+      "preOrCrossPreyEvents": 1,
+      "preOrCrossPreyGain": 0.9,
+      "postDecisions": 1487,
+      "postEligible": 18,
+      "postTargeted": 7,
+      "postPreyEvents": 0,
+      "postSeconds": 148.55419999999995,
+      "postPreyGain": 0,
+      "postPreyGainPer10s": 0.0,
+      "ruleSelections": {
+        "preFood": 23,
+        "postFood": 40
+      }
+    },
+    "v2.22": {
+      "starts": 3,
+      "wins": 0,
+      "deaths": 1,
+      "deadlines": 2,
+      "reached60": 3,
+      "medianSecondsTo60": 52.697,
+      "medianFinalSize": 100,
+      "finalSizeRange": [
+        85,
+        101
+      ],
+      "preOrCrossPreyEvents": 10,
+      "preOrCrossPreyGain": 30.4,
+      "postDecisions": 2379,
+      "postEligible": 67,
+      "postTargeted": 51,
+      "postPreyEvents": 5,
+      "postSeconds": 237.6439000000002,
+      "postPreyGain": 30.3,
+      "postPreyGainPer10s": 1.2750169476262583,
+      "ruleSelections": {
+        "preFood": 29,
+        "postFood": 31
+      }
+    }
+  },
+  "recovery": {
+    "reason": "Executor key changed during session recovery; original SQLite journal, captures and trace files became inaccessible.",
+    "reservationPolicy": "Slots 1 and 2 retain their observed summary outcomes. Slot 3 was next at interruption and is reserved as unknown without asserting a native start. Only slots 4 through 8 run on the replacement host. Reconstructed reservation rows do not assert native input or release verification.",
+    "prior": [
+      {
+        "slot": 1,
+        "edition": "v2.13",
+        "reportedOutcome": "deadline",
+        "lastSize": 102
+      },
+      {
+        "slot": 2,
+        "edition": "v2.22",
+        "reportedOutcome": "death",
+        "lastSize": 83
+      },
+      {
+        "slot": 3,
+        "edition": "v2.13",
+        "reportedOutcome": "unknown",
+        "lastSize": null
+      }
+    ]
+  },
+  "sightingsByEdition": {
+    "v2.13": {
+      "games": 2,
+      "observedSeconds": 148.55419999999995,
+      "observedFrames": 1487,
+      "verifiedFrames": 3,
+      "episodes": 2,
+      "searchDecisions": 83,
+      "completeSearchWindows": 26,
+      "windowsWithSighting": 1,
+      "rightCensored": 1,
+      "verifiedFramesWithEligibleSignal": 3,
+      "verifiedFramesWithPreyTarget": 0,
+      "medianLongestGapSeconds": 54.92265000000002
+    },
+    "v2.22": {
+      "games": 3,
+      "observedSeconds": 237.6439000000002,
+      "observedFrames": 2379,
+      "verifiedFrames": 15,
+      "episodes": 3,
+      "searchDecisions": 146,
+      "completeSearchWindows": 39,
+      "windowsWithSighting": 0,
+      "rightCensored": 1,
+      "verifiedFramesWithEligibleSignal": 15,
+      "verifiedFramesWithPreyTarget": 15,
+      "medianLongestGapSeconds": 62.26550000000012
+    }
+  },
+  "camerasByEdition": {
+    "v2.13": {
+      "entry": {
+        "windows": 3,
+        "named": 0,
+        "cameraObserved": 3,
+        "entered": 0,
+        "atETA": 3,
+        "insideAtETA": 0,
+        "compatibleNamed": 0,
+        "medianOutsideAtETA": 68.41666666666669,
+        "medianTimingDifferenceIfEntered": null
+      },
+      "approach": {
+        "windows": 20,
+        "named": 1,
+        "cameraObserved": 20,
+        "entered": 0,
+        "atETA": 0,
+        "insideAtETA": 0,
+        "compatibleNamed": 0,
+        "medianOutsideAtETA": null,
+        "medianTimingDifferenceIfEntered": null
+      },
+      "occluded": {
+        "windows": 3,
+        "named": 0,
+        "cameraObserved": 3,
+        "entered": 2,
+        "atETA": 3,
+        "insideAtETA": 0,
+        "compatibleNamed": 0,
+        "medianOutsideAtETA": 26.91666666666663,
+        "medianTimingDifferenceIfEntered": 1.0998499999999767
+      }
+    },
+    "v2.22": {
+      "entry": {
+        "windows": 9,
+        "named": 0,
+        "cameraObserved": 9,
+        "entered": 1,
+        "atETA": 9,
+        "insideAtETA": 0,
+        "compatibleNamed": 0,
+        "medianOutsideAtETA": 194.90476190476204,
+        "medianTimingDifferenceIfEntered": 0.5002000000000116
+      },
+      "approach": {
+        "windows": 27,
+        "named": 0,
+        "cameraObserved": 27,
+        "entered": 0,
+        "atETA": 0,
+        "insideAtETA": 0,
+        "compatibleNamed": 0,
+        "medianOutsideAtETA": null,
+        "medianTimingDifferenceIfEntered": null
+      },
+      "occluded": {
+        "windows": 3,
+        "named": 0,
+        "cameraObserved": 3,
+        "entered": 2,
+        "atETA": 3,
+        "insideAtETA": 1,
+        "compatibleNamed": 0,
+        "medianOutsideAtETA": 16.333333333333314,
+        "medianTimingDifferenceIfEntered": -0.0013499999999767587
+      }
+    }
+  },
+  "grow65Outcomes": {
+    "v2.13": {
+      "starts": 4,
+      "wins": 0,
+      "deaths": 0,
+      "deadlines": 4,
+      "reached60": 4,
+      "medianSecondsTo60": 65.70770000000297,
+      "medianFinalSize": 90.0,
+      "finalSizeRange": [
+        83,
+        98
+      ],
+      "preOrCrossPreyEvents": 8,
+      "preOrCrossPreyGain": 17.2,
+      "postDecisions": 3334,
+      "postEligible": 93,
+      "postTargeted": 76,
+      "postPreyEvents": 11,
+      "postSeconds": 333.839799999997,
+      "postPreyGain": 19.5,
+      "postPreyGainPer10s": 0.5841124994683131,
+      "ruleSelections": {
+        "preFood": 48,
+        "postFood": 114,
+        "postPrey": 2
+      }
+    },
+    "v2.22": {
+      "starts": 4,
+      "wins": 0,
+      "deaths": 0,
+      "deadlines": 4,
+      "reached60": 4,
+      "medianSecondsTo60": 75.45130000000447,
+      "medianFinalSize": 85.5,
+      "finalSizeRange": [
+        62,
+        91
+      ],
+      "preOrCrossPreyEvents": 3,
+      "preOrCrossPreyGain": 9.7,
+      "postDecisions": 3031,
+      "postEligible": 37,
+      "postTargeted": 20,
+      "postPreyEvents": 0,
+      "postSeconds": 303.784299999997,
+      "postPreyGain": 0,
+      "postPreyGainPer10s": 0.0,
+      "ruleSelections": {
+        "preFood": 39,
+        "postFood": 25
+      }
+    }
+  },
+  "grow65Sightings": {
+    "v2.13": {
+      "games": 4,
+      "observedSeconds": 333.839799999997,
+      "observedFrames": 3334,
+      "verifiedFrames": 52,
+      "episodes": 12,
+      "searchDecisions": 311,
+      "completeSearchWindows": 65,
+      "windowsWithSighting": 3,
+      "rightCensored": 0,
+      "verifiedFramesWithEligibleSignal": 52,
+      "verifiedFramesWithPreyTarget": 51,
+      "medianLongestGapSeconds": 35.09225000000745
+    },
+    "v2.22": {
+      "games": 4,
+      "observedSeconds": 303.784299999997,
+      "observedFrames": 3031,
+      "verifiedFrames": 0,
+      "episodes": 0,
+      "searchDecisions": 133,
+      "completeSearchWindows": 49,
+      "windowsWithSighting": 0,
+      "rightCensored": 4,
+      "verifiedFramesWithEligibleSignal": 0,
+      "verifiedFramesWithPreyTarget": 0,
+      "medianLongestGapSeconds": 74.94525
+    }
+  },
+  "calibration": {
+    "source": "Pre-reset console output from calibrate.py on Grow65; edition totals retained, original per-slot output unavailable.",
+    "editions": {
+      "v2.13": {
+        "valid": 3318,
+        "inCamera": 0,
+        "namedFrames": 52,
+        "namedWithWhiteInCamera": 0,
+        "losses": 21,
+        "entryWithin1s": 0,
+        "medianGreenExtentBySlot": [
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ]
+      },
+      "v2.22": {
+        "valid": 3031,
+        "inCamera": 0,
+        "namedFrames": 0,
+        "namedWithWhiteInCamera": 0,
+        "losses": 6,
+        "entryWithin1s": 0,
+        "medianGreenExtentBySlot": [
+          [
+            6,
+            6
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ]
+      }
+    }
+  },
+  "historicalReplay": {
+    "v2.13": {
+      "frames": 1489,
+      "changedVs65": 4,
+      "under60": 764,
+      "eligible": 39,
+      "escaping": 2,
+      "protectedChanges": 0,
+      "occluded": 4,
+      "armedFrames": 76,
+      "search": 93,
+      "approach": 60,
+      "moving": 5,
+      "neighbors": 4
+    },
+    "v2.22": {
+      "frames": 1490,
+      "changedVs65": 3,
+      "under60": 670,
+      "eligible": 53,
+      "escaping": 47,
+      "protectedChanges": 0,
+      "occluded": 3,
+      "armedFrames": 68,
+      "search": 23,
+      "approach": 9,
+      "moving": 0,
+      "neighbors": 0
+    }
+  },
+  "qualifiesForConfirmation": false
+}
