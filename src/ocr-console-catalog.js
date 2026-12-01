@@ -703,7 +703,7 @@
       sourceUrl: blob("4c9b689234d6e2086ac830561e04e66606b7bfcc", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-69"),
       evidenceUrl: blob("ocr", "docs/ocr/repro/claude-69/exploration.json"),
-      evidence: "測試中。",
+      evidence: "使用者要求的 QHD v2.22 5 局探索：4 勝、0 死、1 截止；轉向中位 81°/s；免疫後 0～3.8 秒收尾；v2.13 沿用 claude-55。",
       strategyValue: "claude-69",
     },
     {

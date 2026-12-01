@@ -1,0 +1,82 @@
+{
+  "candidate": "claude-69",
+  "freeze": "freeze.json",
+  "stage": "user-requested 5-game v2.22 exploration",
+  "groups": {
+    "desktop-qhd-explore5": [
+      {
+        "version": "v2.22",
+        "planned": 5,
+        "started": 5,
+        "valid": 5,
+        "win150": 4,
+        "deaths": 0,
+        "cutoff150": 1,
+        "aborted": 0,
+        "unknown": 0,
+        "sizes": [
+          200,
+          170,
+          190,
+          177,
+          193
+        ],
+        "sizeMedian": 190,
+        "winSeconds": [
+          122,
+          138,
+          141,
+          106
+        ],
+        "canvas": [
+          2250,
+          1308
+        ],
+        "observer": {
+          "npcEatsMedian": 15,
+          "foodGainMedian": 66.7,
+          "npcGainMedian": 108.3,
+          "killerRatios": []
+        },
+        "turnRateDegPerS": [
+          69,
+          96,
+          81,
+          85,
+          79
+        ],
+        "turnRateNote": "5 Hz true positions, samples slower than 60 px/s skipped; claude-68 median 104",
+        "immunePhase": {
+          "reached185_5": 4,
+          "secondsFromImmunityToEnd": [
+            3.8,
+            3.7,
+            0.0,
+            2.1
+          ]
+        },
+        "sizeAt": {
+          "90": [
+            134,
+            83,
+            138,
+            98,
+            123
+          ],
+          "120": [
+            188,
+            126,
+            144,
+            119,
+            200
+          ]
+        }
+      }
+    ]
+  },
+  "notes": [
+    "TRACE=1 OBSERVE=1 for diagnosis only; the controller never reads them.",
+    "Run as consecutive 1-game invocations of the batch runner (same frozen build).",
+    "Per-game raw records and traces are not published."
+  ]
+}
