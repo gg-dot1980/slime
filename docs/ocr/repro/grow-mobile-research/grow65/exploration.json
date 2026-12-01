@@ -1,0 +1,1011 @@
+{
+  "candidateSha256": "7555d62963ee7b4e532ca559453d6ff689ea63443aff7085ce3076378f148af5",
+  "outcomesByEdition": {
+    "v2.13": {
+      "starts": 4,
+      "wins": 0,
+      "deaths": 0,
+      "deadlines": 4,
+      "reached60": 4,
+      "medianSecondsTo60": 65.70770000000297,
+      "medianFinalSize": 90.0,
+      "finalSizeRange": [
+        83,
+        98
+      ],
+      "preOrCrossPreyEvents": 8,
+      "preOrCrossPreyGain": 17.2,
+      "postDecisions": 3334,
+      "postEligible": 93,
+      "postTargeted": 76,
+      "postPreyEvents": 11,
+      "postSeconds": 333.839799999997,
+      "postPreyGain": 19.5,
+      "postPreyGainPer10s": 0.5841124994683131,
+      "ruleSelections": {
+        "preFood": 48,
+        "postFood": 114,
+        "postPrey": 2
+      }
+    },
+    "v2.22": {
+      "starts": 4,
+      "wins": 0,
+      "deaths": 0,
+      "deadlines": 4,
+      "reached60": 4,
+      "medianSecondsTo60": 75.45130000000447,
+      "medianFinalSize": 85.5,
+      "finalSizeRange": [
+        62,
+        91
+      ],
+      "preOrCrossPreyEvents": 3,
+      "preOrCrossPreyGain": 9.7,
+      "postDecisions": 3031,
+      "postEligible": 37,
+      "postTargeted": 20,
+      "postPreyEvents": 0,
+      "postSeconds": 303.784299999997,
+      "postPreyGain": 0,
+      "postPreyGainPer10s": 0.0,
+      "ruleSelections": {
+        "preFood": 39,
+        "postFood": 25
+      }
+    }
+  },
+  "sightingsByEdition": {
+    "v2.13": {
+      "games": 4,
+      "observedSeconds": 333.839799999997,
+      "observedFrames": 3334,
+      "verifiedFrames": 52,
+      "episodes": 12,
+      "searchDecisions": 311,
+      "completeSearchWindows": 65,
+      "windowsWithSighting": 3,
+      "rightCensored": 0,
+      "verifiedFramesWithEligibleSignal": 52,
+      "verifiedFramesWithPreyTarget": 51,
+      "medianLongestGapSeconds": 35.09225000000745
+    },
+    "v2.22": {
+      "games": 4,
+      "observedSeconds": 303.784299999997,
+      "observedFrames": 3031,
+      "verifiedFrames": 0,
+      "episodes": 0,
+      "searchDecisions": 133,
+      "completeSearchWindows": 49,
+      "windowsWithSighting": 0,
+      "rightCensored": 4,
+      "verifiedFramesWithEligibleSignal": 0,
+      "verifiedFramesWithPreyTarget": 0,
+      "medianLongestGapSeconds": 74.94525
+    }
+  },
+  "grow64OutcomesByEdition": {
+    "v2.13": {
+      "starts": 4,
+      "wins": 0,
+      "deaths": 1,
+      "deadlines": 3,
+      "reached60": 4,
+      "medianSecondsTo60": 85.56680000000446,
+      "medianFinalSize": 90.0,
+      "finalSizeRange": [
+        81,
+        113
+      ],
+      "preOrCrossPreyEvents": 8,
+      "preOrCrossPreyGain": 17.0,
+      "postDecisions": 2477,
+      "postEligible": 100,
+      "postTargeted": 73,
+      "postPreyEvents": 12,
+      "postSeconds": 252.08040000000597,
+      "postPreyGain": 31.8,
+      "postPreyGainPer10s": 1.2615022826050437,
+      "ruleSelections": {
+        "preFood": 36,
+        "postFood": 59,
+        "postPrey": 2
+      }
+    },
+    "v2.22": {
+      "starts": 4,
+      "wins": 0,
+      "deaths": 1,
+      "deadlines": 3,
+      "reached60": 4,
+      "medianSecondsTo60": 80.60284999999405,
+      "medianFinalSize": 85.0,
+      "finalSizeRange": [
+        73,
+        94
+      ],
+      "preOrCrossPreyEvents": 12,
+      "preOrCrossPreyGain": 38.7,
+      "postDecisions": 2493,
+      "postEligible": 69,
+      "postTargeted": 45,
+      "postPreyEvents": 1,
+      "postSeconds": 249.75269999998807,
+      "postPreyGain": 2,
+      "postPreyGainPer10s": 0.0800792143588476,
+      "ruleSelections": {
+        "preFood": 47,
+        "postPrey": 1,
+        "postFood": 33
+      }
+    }
+  },
+  "grow64SightingsByEdition": {
+    "v2.13": {
+      "games": 4,
+      "observedSeconds": 252.080400000006,
+      "observedFrames": 2477,
+      "verifiedFrames": 46,
+      "episodes": 12,
+      "searchDecisions": 129,
+      "completeSearchWindows": 25,
+      "windowsWithSighting": 2,
+      "rightCensored": 1,
+      "verifiedFramesWithEligibleSignal": 46,
+      "verifiedFramesWithPreyTarget": 42,
+      "medianLongestGapSeconds": 33.428700000002976
+    },
+    "v2.22": {
+      "games": 4,
+      "observedSeconds": 249.75269999998807,
+      "observedFrames": 2493,
+      "verifiedFrames": 7,
+      "episodes": 1,
+      "searchDecisions": 20,
+      "completeSearchWindows": 9,
+      "windowsWithSighting": 0,
+      "rightCensored": 3,
+      "verifiedFramesWithEligibleSignal": 7,
+      "verifiedFramesWithPreyTarget": 7,
+      "medianLongestGapSeconds": 56.131450000002985
+    }
+  },
+  "searchCounts": {
+    "v2.13": {
+      "approach": 183,
+      "entry": 128,
+      "moving": 7,
+      "neighbors": 31,
+      "likelySmall": 222
+    },
+    "v2.22": {
+      "approach": 74,
+      "entry": 59,
+      "moving": 11,
+      "neighbors": 3,
+      "likelySmall": 82
+    }
+  },
+  "rounds": [
+    {
+      "windowGroups": {
+        "approach": {
+          "windows": 10,
+          "hits": 1
+        },
+        "entry": {
+          "windows": 10,
+          "hits": 1
+        },
+        "moving": {
+          "windows": 0,
+          "hits": 0
+        },
+        "untracked": {
+          "windows": 20,
+          "hits": 2
+        },
+        "neighbors": {
+          "windows": 1,
+          "hits": 0
+        },
+        "isolated": {
+          "windows": 19,
+          "hits": 2
+        }
+      },
+      "slot": 1,
+      "edition": "v2.13",
+      "outcome": "deadline",
+      "gameSeconds": 151,
+      "lastSize": 98,
+      "view": {
+        "observedFrames": 885,
+        "verifiedFrames": 20,
+        "episodes": 5,
+        "firstWaitSeconds": 6.91559999999404,
+        "rightCensored": false,
+        "observedSeconds": 88.61140000000596,
+        "longestGapSeconds": 30.64380000001192,
+        "verifiedFramesWithEligibleSignal": 20,
+        "verifiedFramesWithPreyTarget": 19,
+        "searchDecisions": 91,
+        "completeSearchWindows": 20,
+        "windowsWithSighting": 2
+      },
+      "searchCounts": {
+        "approach": 43,
+        "entry": 48,
+        "moving": 4,
+        "neighbors": 6,
+        "likelySmall": 80
+      },
+      "frames": 1501,
+      "initialSize": 25,
+      "lastSampleSize": 98,
+      "secondsTo60": 61.70770000000298,
+      "sizeAfter50s": 49,
+      "preOrCrossPreyEvents": 1,
+      "preOrCrossPreyGain": 3.2,
+      "postDecisions": 885,
+      "postEligible": 36,
+      "postTargeted": 30,
+      "postSeconds": 88.61140000000596,
+      "postPreyEvents": 5,
+      "postPreyGain": 7.8,
+      "postPreyGainPer10s": 0.8802479139252372,
+      "ruleSelections": {
+        "preFood": 13,
+        "postFood": 26
+      }
+    },
+    {
+      "windowGroups": {
+        "approach": {
+          "windows": 14,
+          "hits": 0
+        },
+        "entry": {
+          "windows": 5,
+          "hits": 0
+        },
+        "moving": {
+          "windows": 0,
+          "hits": 0
+        },
+        "untracked": {
+          "windows": 19,
+          "hits": 0
+        },
+        "neighbors": {
+          "windows": 1,
+          "hits": 0
+        },
+        "isolated": {
+          "windows": 18,
+          "hits": 0
+        }
+      },
+      "slot": 2,
+      "edition": "v2.22",
+      "outcome": "deadline",
+      "gameSeconds": 151,
+      "lastSize": 91,
+      "view": {
+        "observedFrames": 959,
+        "verifiedFrames": 0,
+        "episodes": 0,
+        "firstWaitSeconds": 96.12860000000894,
+        "rightCensored": true,
+        "observedSeconds": 96.12860000000894,
+        "longestGapSeconds": 96.12860000000894,
+        "verifiedFramesWithEligibleSignal": 0,
+        "verifiedFramesWithPreyTarget": 0,
+        "searchDecisions": 47,
+        "completeSearchWindows": 19,
+        "windowsWithSighting": 0
+      },
+      "searchCounts": {
+        "approach": 31,
+        "entry": 16,
+        "moving": 3,
+        "neighbors": 1,
+        "likelySmall": 19
+      },
+      "frames": 1501,
+      "initialSize": 25,
+      "lastSampleSize": 91,
+      "secondsTo60": 54.304,
+      "sizeAfter50s": 51,
+      "preOrCrossPreyEvents": 1,
+      "preOrCrossPreyGain": 2.3,
+      "postDecisions": 959,
+      "postEligible": 7,
+      "postTargeted": 2,
+      "postSeconds": 96.12860000000894,
+      "postPreyEvents": 0,
+      "postPreyGain": 0,
+      "postPreyGainPer10s": 0.0,
+      "ruleSelections": {
+        "preFood": 8,
+        "postFood": 10
+      }
+    },
+    {
+      "windowGroups": {
+        "approach": {
+          "windows": 9,
+          "hits": 0
+        },
+        "entry": {
+          "windows": 4,
+          "hits": 0
+        },
+        "moving": {
+          "windows": 0,
+          "hits": 0
+        },
+        "untracked": {
+          "windows": 13,
+          "hits": 0
+        },
+        "neighbors": {
+          "windows": 0,
+          "hits": 0
+        },
+        "isolated": {
+          "windows": 13,
+          "hits": 0
+        }
+      },
+      "slot": 3,
+      "edition": "v2.13",
+      "outcome": "deadline",
+      "gameSeconds": 151,
+      "lastSize": 87,
+      "view": {
+        "observedFrames": 886,
+        "verifiedFrames": 11,
+        "episodes": 3,
+        "firstWaitSeconds": 8.79979999999702,
+        "rightCensored": false,
+        "observedSeconds": 88.56429999999702,
+        "longestGapSeconds": 39.54070000000298,
+        "verifiedFramesWithEligibleSignal": 11,
+        "verifiedFramesWithPreyTarget": 11,
+        "searchDecisions": 53,
+        "completeSearchWindows": 13,
+        "windowsWithSighting": 0
+      },
+      "searchCounts": {
+        "approach": 38,
+        "entry": 15,
+        "moving": 0,
+        "neighbors": 2,
+        "likelySmall": 35
+      },
+      "frames": 1500,
+      "initialSize": 25,
+      "lastSampleSize": 87,
+      "secondsTo60": 61.739,
+      "sizeAfter50s": 54,
+      "preOrCrossPreyEvents": 0,
+      "preOrCrossPreyGain": 0,
+      "postDecisions": 886,
+      "postEligible": 21,
+      "postTargeted": 17,
+      "postSeconds": 88.56429999999702,
+      "postPreyEvents": 3,
+      "postPreyGain": 8.0,
+      "postPreyGainPer10s": 0.9032985074121592,
+      "ruleSelections": {
+        "preFood": 5,
+        "postFood": 17,
+        "postPrey": 2
+      }
+    },
+    {
+      "windowGroups": {
+        "approach": {
+          "windows": 6,
+          "hits": 0
+        },
+        "entry": {
+          "windows": 4,
+          "hits": 0
+        },
+        "moving": {
+          "windows": 1,
+          "hits": 0
+        },
+        "untracked": {
+          "windows": 9,
+          "hits": 0
+        },
+        "neighbors": {
+          "windows": 0,
+          "hits": 0
+        },
+        "isolated": {
+          "windows": 10,
+          "hits": 0
+        }
+      },
+      "slot": 4,
+      "edition": "v2.22",
+      "outcome": "deadline",
+      "gameSeconds": 151,
+      "lastSize": 89,
+      "view": {
+        "observedFrames": 632,
+        "verifiedFrames": 0,
+        "episodes": 0,
+        "firstWaitSeconds": 63.47320000000298,
+        "rightCensored": true,
+        "observedSeconds": 63.47320000000298,
+        "longestGapSeconds": 63.47320000000298,
+        "verifiedFramesWithEligibleSignal": 0,
+        "verifiedFramesWithPreyTarget": 0,
+        "searchDecisions": 28,
+        "completeSearchWindows": 10,
+        "windowsWithSighting": 0
+      },
+      "searchCounts": {
+        "approach": 16,
+        "entry": 12,
+        "moving": 3,
+        "neighbors": 0,
+        "likelySmall": 28
+      },
+      "frames": 1502,
+      "initialSize": 25,
+      "lastSampleSize": 89,
+      "secondsTo60": 87.2385,
+      "sizeAfter50s": 38,
+      "preOrCrossPreyEvents": 2,
+      "preOrCrossPreyGain": 7.4,
+      "postDecisions": 632,
+      "postEligible": 26,
+      "postTargeted": 17,
+      "postSeconds": 63.47320000000298,
+      "postPreyEvents": 0,
+      "postPreyGain": 0,
+      "postPreyGainPer10s": 0.0,
+      "ruleSelections": {
+        "preFood": 9,
+        "postFood": 10
+      }
+    },
+    {
+      "windowGroups": {
+        "approach": {
+          "windows": 8,
+          "hits": 0
+        },
+        "entry": {
+          "windows": 9,
+          "hits": 0
+        },
+        "moving": {
+          "windows": 1,
+          "hits": 0
+        },
+        "untracked": {
+          "windows": 16,
+          "hits": 0
+        },
+        "neighbors": {
+          "windows": 1,
+          "hits": 0
+        },
+        "isolated": {
+          "windows": 16,
+          "hits": 0
+        }
+      },
+      "slot": 5,
+      "edition": "v2.13",
+      "outcome": "deadline",
+      "gameSeconds": 151,
+      "lastSize": 83,
+      "view": {
+        "observedFrames": 805,
+        "verifiedFrames": 4,
+        "episodes": 1,
+        "firstWaitSeconds": 18.29229999999702,
+        "rightCensored": false,
+        "observedSeconds": 80.87329999999702,
+        "longestGapSeconds": 62.28190000000596,
+        "verifiedFramesWithEligibleSignal": 4,
+        "verifiedFramesWithPreyTarget": 4,
+        "searchDecisions": 114,
+        "completeSearchWindows": 17,
+        "windowsWithSighting": 0
+      },
+      "searchCounts": {
+        "approach": 57,
+        "entry": 57,
+        "moving": 3,
+        "neighbors": 16,
+        "likelySmall": 77
+      },
+      "frames": 1500,
+      "initialSize": 25,
+      "lastSampleSize": 83,
+      "secondsTo60": 69.67640000000596,
+      "sizeAfter50s": 54,
+      "preOrCrossPreyEvents": 3,
+      "preOrCrossPreyGain": 8.1,
+      "postDecisions": 805,
+      "postEligible": 11,
+      "postTargeted": 7,
+      "postSeconds": 80.87329999999702,
+      "postPreyEvents": 1,
+      "postPreyGain": 1.2,
+      "postPreyGainPer10s": 0.14838024415969725,
+      "ruleSelections": {
+        "preFood": 8,
+        "postFood": 57
+      }
+    },
+    {
+      "windowGroups": {
+        "approach": {
+          "windows": 2,
+          "hits": 0
+        },
+        "entry": {
+          "windows": 6,
+          "hits": 0
+        },
+        "moving": {
+          "windows": 0,
+          "hits": 0
+        },
+        "untracked": {
+          "windows": 8,
+          "hits": 0
+        },
+        "neighbors": {
+          "windows": 0,
+          "hits": 0
+        },
+        "isolated": {
+          "windows": 8,
+          "hits": 0
+        }
+      },
+      "slot": 6,
+      "edition": "v2.22",
+      "outcome": "deadline",
+      "gameSeconds": 151,
+      "lastSize": 62,
+      "view": {
+        "observedFrames": 577,
+        "verifiedFrames": 0,
+        "episodes": 0,
+        "firstWaitSeconds": 57.76519999998808,
+        "rightCensored": true,
+        "observedSeconds": 57.76519999998808,
+        "longestGapSeconds": 57.76519999998808,
+        "verifiedFramesWithEligibleSignal": 0,
+        "verifiedFramesWithPreyTarget": 0,
+        "searchDecisions": 17,
+        "completeSearchWindows": 8,
+        "windowsWithSighting": 0
+      },
+      "searchCounts": {
+        "approach": 4,
+        "entry": 13,
+        "moving": 0,
+        "neighbors": 2,
+        "likelySmall": 0
+      },
+      "frames": 1497,
+      "initialSize": 25,
+      "lastSampleSize": 62,
+      "secondsTo60": 92.50740000000596,
+      "sizeAfter50s": 53,
+      "preOrCrossPreyEvents": 0,
+      "preOrCrossPreyGain": 0,
+      "postDecisions": 577,
+      "postEligible": 2,
+      "postTargeted": 0,
+      "postSeconds": 57.76519999998808,
+      "postPreyEvents": 0,
+      "postPreyGain": 0,
+      "postPreyGainPer10s": 0.0,
+      "ruleSelections": {
+        "preFood": 17
+      }
+    },
+    {
+      "windowGroups": {
+        "approach": {
+          "windows": 11,
+          "hits": 0
+        },
+        "entry": {
+          "windows": 4,
+          "hits": 1
+        },
+        "moving": {
+          "windows": 0,
+          "hits": 0
+        },
+        "untracked": {
+          "windows": 15,
+          "hits": 1
+        },
+        "neighbors": {
+          "windows": 1,
+          "hits": 0
+        },
+        "isolated": {
+          "windows": 14,
+          "hits": 1
+        }
+      },
+      "slot": 7,
+      "edition": "v2.13",
+      "outcome": "deadline",
+      "gameSeconds": 151,
+      "lastSize": 93,
+      "view": {
+        "observedFrames": 758,
+        "verifiedFrames": 17,
+        "episodes": 3,
+        "firstWaitSeconds": 28.735,
+        "rightCensored": false,
+        "observedSeconds": 75.79079999999702,
+        "longestGapSeconds": 28.735,
+        "verifiedFramesWithEligibleSignal": 17,
+        "verifiedFramesWithPreyTarget": 17,
+        "searchDecisions": 53,
+        "completeSearchWindows": 15,
+        "windowsWithSighting": 1
+      },
+      "searchCounts": {
+        "approach": 45,
+        "entry": 8,
+        "moving": 0,
+        "neighbors": 7,
+        "likelySmall": 30
+      },
+      "frames": 1499,
+      "initialSize": 25,
+      "lastSampleSize": 93,
+      "secondsTo60": 74.36959999999404,
+      "sizeAfter50s": 55,
+      "preOrCrossPreyEvents": 4,
+      "preOrCrossPreyGain": 5.9,
+      "postDecisions": 758,
+      "postEligible": 25,
+      "postTargeted": 22,
+      "postSeconds": 75.79079999999702,
+      "postPreyEvents": 2,
+      "postPreyGain": 2.5,
+      "postPreyGainPer10s": 0.32985533864269784,
+      "ruleSelections": {
+        "preFood": 22,
+        "postFood": 14
+      }
+    },
+    {
+      "windowGroups": {
+        "approach": {
+          "windows": 9,
+          "hits": 0
+        },
+        "entry": {
+          "windows": 3,
+          "hits": 0
+        },
+        "moving": {
+          "windows": 1,
+          "hits": 0
+        },
+        "untracked": {
+          "windows": 11,
+          "hits": 0
+        },
+        "neighbors": {
+          "windows": 0,
+          "hits": 0
+        },
+        "isolated": {
+          "windows": 12,
+          "hits": 0
+        }
+      },
+      "slot": 8,
+      "edition": "v2.22",
+      "outcome": "deadline",
+      "gameSeconds": 151,
+      "lastSize": 82,
+      "view": {
+        "observedFrames": 863,
+        "verifiedFrames": 0,
+        "episodes": 0,
+        "firstWaitSeconds": 86.41729999999701,
+        "rightCensored": true,
+        "observedSeconds": 86.41729999999701,
+        "longestGapSeconds": 86.41729999999701,
+        "verifiedFramesWithEligibleSignal": 0,
+        "verifiedFramesWithPreyTarget": 0,
+        "searchDecisions": 41,
+        "completeSearchWindows": 12,
+        "windowsWithSighting": 0
+      },
+      "searchCounts": {
+        "approach": 23,
+        "entry": 18,
+        "moving": 5,
+        "neighbors": 0,
+        "likelySmall": 35
+      },
+      "frames": 1499,
+      "initialSize": 25,
+      "lastSampleSize": 82,
+      "secondsTo60": 63.66410000000894,
+      "sizeAfter50s": 57,
+      "preOrCrossPreyEvents": 0,
+      "preOrCrossPreyGain": 0,
+      "postDecisions": 863,
+      "postEligible": 2,
+      "postTargeted": 1,
+      "postSeconds": 86.41729999999701,
+      "postPreyEvents": 0,
+      "postPreyGain": 0,
+      "postPreyGainPer10s": 0.0,
+      "ruleSelections": {
+        "preFood": 5,
+        "postFood": 5
+      }
+    }
+  ],
+  "positionPrediction": {
+    "grow64": {
+      "rounds": [
+        {
+          "slot": 1,
+          "edition": "v2.13",
+          "tracked": 6,
+          "followed": 4,
+          "sameVisibleCenter": 1,
+          "improved": 0,
+          "tied": 0,
+          "stationaryMedianError": 22.719160910872873,
+          "movingMedianError": 98.79085065027616,
+          "medianPairedReduction": -60.994286783481044
+        },
+        {
+          "slot": 2,
+          "edition": "v2.22",
+          "tracked": 6,
+          "followed": 5,
+          "sameVisibleCenter": 4,
+          "improved": 0,
+          "tied": 0,
+          "stationaryMedianError": 0,
+          "movingMedianError": 65.06354257688825,
+          "medianPairedReduction": -65.06354257688825
+        },
+        {
+          "slot": 3,
+          "edition": "v2.13",
+          "tracked": 8,
+          "followed": 3,
+          "sameVisibleCenter": 1,
+          "improved": 0,
+          "tied": 0,
+          "stationaryMedianError": 18.414239093399676,
+          "movingMedianError": 59.715037230276934,
+          "medianPairedReduction": -41.30079813687726
+        },
+        {
+          "slot": 4,
+          "edition": "v2.22",
+          "tracked": 1,
+          "followed": 1,
+          "sameVisibleCenter": 1,
+          "improved": 0,
+          "tied": 0,
+          "stationaryMedianError": 0,
+          "movingMedianError": 78.209868806175,
+          "medianPairedReduction": -78.209868806175
+        },
+        {
+          "slot": 5,
+          "edition": "v2.13",
+          "tracked": 24,
+          "followed": 17,
+          "sameVisibleCenter": 10,
+          "improved": 0,
+          "tied": 0,
+          "stationaryMedianError": 0,
+          "movingMedianError": 63.45309057638089,
+          "medianPairedReduction": -60.25899951555279
+        },
+        {
+          "slot": 6,
+          "edition": "v2.22",
+          "tracked": 18,
+          "followed": 15,
+          "sameVisibleCenter": 2,
+          "improved": 7,
+          "tied": 0,
+          "stationaryMedianError": 46.58474953124563,
+          "movingMedianError": 58.26445399114684,
+          "medianPairedReduction": -11.910990266587717
+        },
+        {
+          "slot": 7,
+          "edition": "v2.13",
+          "tracked": 4,
+          "followed": 4,
+          "sameVisibleCenter": 1,
+          "improved": 0,
+          "tied": 0,
+          "stationaryMedianError": 31.68647170028551,
+          "movingMedianError": 91.38077303201595,
+          "medianPairedReduction": -54.52869175764117
+        },
+        {
+          "slot": 8,
+          "edition": "v2.22",
+          "tracked": 2,
+          "followed": 2,
+          "sameVisibleCenter": 0,
+          "improved": 1,
+          "tied": 0,
+          "stationaryMedianError": 41.39162785262825,
+          "movingMedianError": 45.89727771341376,
+          "medianPairedReduction": -4.50564986078551
+        }
+      ],
+      "total": {
+        "tracked": 69,
+        "followed": 51,
+        "improved": 8,
+        "tied": 0,
+        "sameVisibleCenter": 20
+      }
+    },
+    "grow65": {
+      "rounds": [
+        {
+          "slot": 1,
+          "edition": "v2.13",
+          "tracked": 20,
+          "followed": 17,
+          "sameVisibleCenter": 5,
+          "improved": 3,
+          "tied": 0,
+          "stationaryMedianError": 24.552318791199347,
+          "movingMedianError": 55.585498073401425,
+          "medianPairedReduction": -27.192833192111188
+        },
+        {
+          "slot": 2,
+          "edition": "v2.22",
+          "tracked": 22,
+          "followed": 20,
+          "sameVisibleCenter": 8,
+          "improved": 2,
+          "tied": 0,
+          "stationaryMedianError": 21.82828034107457,
+          "movingMedianError": 58.39799093606425,
+          "medianPairedReduction": -31.53922271445556
+        },
+        {
+          "slot": 3,
+          "edition": "v2.13",
+          "tracked": 5,
+          "followed": 4,
+          "sameVisibleCenter": 2,
+          "improved": 0,
+          "tied": 0,
+          "stationaryMedianError": 10.604310129270214,
+          "movingMedianError": 81.79692003525838,
+          "medianPairedReduction": -62.13054853338059
+        },
+        {
+          "slot": 4,
+          "edition": "v2.22",
+          "tracked": 18,
+          "followed": 18,
+          "sameVisibleCenter": 4,
+          "improved": 5,
+          "tied": 0,
+          "stationaryMedianError": 39.433271172151805,
+          "movingMedianError": 62.479617618332725,
+          "medianPairedReduction": -26.254032640671717
+        },
+        {
+          "slot": 5,
+          "edition": "v2.13",
+          "tracked": 10,
+          "followed": 8,
+          "sameVisibleCenter": 2,
+          "improved": 2,
+          "tied": 0,
+          "stationaryMedianError": 34.29126468563782,
+          "movingMedianError": 65.92345850845669,
+          "medianPairedReduction": -28.799134085101855
+        },
+        {
+          "slot": 6,
+          "edition": "v2.22",
+          "tracked": 0,
+          "followed": 0,
+          "sameVisibleCenter": 0,
+          "improved": 0,
+          "tied": 0,
+          "stationaryMedianError": null,
+          "movingMedianError": null,
+          "medianPairedReduction": null
+        },
+        {
+          "slot": 7,
+          "edition": "v2.13",
+          "tracked": 15,
+          "followed": 15,
+          "sameVisibleCenter": 12,
+          "improved": 0,
+          "tied": 0,
+          "stationaryMedianError": 0,
+          "movingMedianError": 65.37482260710424,
+          "medianPairedReduction": -65.21172298745569
+        },
+        {
+          "slot": 8,
+          "edition": "v2.22",
+          "tracked": 17,
+          "followed": 15,
+          "sameVisibleCenter": 11,
+          "improved": 1,
+          "tied": 0,
+          "stationaryMedianError": 0,
+          "movingMedianError": 73.74310486095247,
+          "medianPairedReduction": -73.74310486095247
+        }
+      ],
+      "total": {
+        "tracked": 107,
+        "followed": 97,
+        "improved": 13,
+        "tied": 0,
+        "sameVisibleCenter": 44
+      }
+    }
+  },
+  "historicalReplay": {
+    "v2.13": {
+      "frames": 1489,
+      "changedVs64": 60,
+      "under60": 764,
+      "eligible": 39,
+      "escaping": 2,
+      "protectedChanges": 0,
+      "search": 89,
+      "approach": 60,
+      "moving": 5,
+      "neighbors": 4
+    },
+    "v2.22": {
+      "frames": 1490,
+      "changedVs64": 9,
+      "under60": 670,
+      "eligible": 53,
+      "escaping": 47,
+      "protectedChanges": 0,
+      "search": 20,
+      "approach": 9,
+      "moving": 0,
+      "neighbors": 0
+    }
+  },
+  "qualifiesForConfirmation": false
+}
