@@ -6,17 +6,17 @@ parent=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(parent/'grow64'))
 from measure import read,sightings,by_edition,sample_metrics,summarize
 
-def windows(samples,points):
+def windows(samples,points,swallows,mode=None):
     out=[];end=-math.inf
     for i,s in enumerate(samples):
         q=s.get('search');start=s['at']
-        if not q or start<=end or start+2200>samples[-1]['at']:continue
+        if not q or (mode and q['mode']!=mode) or start<=end or start+2200>samples[-1]['at']:continue
         end=start+2200
         subsequent=[(j,a) for j,a in enumerate(samples[i:i+45],i) if start<a['at']<=end]
         # Production decisions are about 100 ms apart; detect a truncated slice.
         if len(samples)>i+45:assert samples[i+45]['at']>end
         coord=s.get('waypoint')
-        row=dict(mode=q['mode'],named=any(j in points for j,a in subsequent),projectedSeconds=q.get('entry'),
+        row=dict(mode=q['mode'],swallows=sum(start<e['at']<=end for e in swallows),named=any(j in points for j,a in subsequent),projectedSeconds=q.get('entry'),
                  cameraObserved=False,firstInsideSeconds=None,outsideAtETA=None,
                  nearestNamedCenterError=None,firstCompatibleNamedSeconds=None)
         series=[(i,s),*subsequent]
@@ -83,10 +83,10 @@ def collect(root):
         assert set(review['exclude'])<={h['id'] for h in hits['hits']}
         indices={h['i'] for h in hits['hits'] if h['id'] not in review['exclude']}
         points={i:[h for h in hits['hits'] if h['i']==i and h['id'] not in review['exclude']] for i in indices}
-        sm=trace['samples'];v=sightings(sm,indices);ww=windows(sm,points)
+        sm=trace['samples'];v=sightings(sm,indices);ww=windows(sm,points,trace['swallows'])
         assert hits['frames']==v['observedFrames'] and len(ww)==v['completeSearchWindows'] and sum(w['named'] for w in ww)==v['windowsWithSighting']
         rows.append(dict(slot=i,edition=editions[i],outcome=d['outcome'],gameSeconds=d['gameSeconds'],lastSize=d['lastVisible']['size'],
-                    view=v,searchWindows=ww,searchModes=dict(Counter(s['search']['mode'] for s in sm if s['search'])),**sample_metrics(trace)))
+                    view=v,searchWindows=ww,occlusionWindows=windows(sm,points,trace['swallows'],'occluded'),searchModes=dict(Counter(s['search']['mode'] for s in sm if s['search'])),**sample_metrics(trace)))
     assert sorted([r['slot'] for r in rows]+list(reserved))==list(range(1,9))
     base=read(parent/'grow65/exploration.json')
     eds=['v2.13','v2.22'];stats={e:summarize([r for r in rows if r['edition']==e]) for e in eds}
