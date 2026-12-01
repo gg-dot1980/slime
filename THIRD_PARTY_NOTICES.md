@@ -3,8 +3,7 @@
 The source snapshot contains inline HTML/CSS/JavaScript, canvas/SVG rendering,
 Worker code and migration/test code. No downloaded third-party image/font bundles
 or vendored dependencies are included. The inspected current source has no
-external CDN runtime assets. This review does not establish authorship of every
-line or grant a new license for the application; no license has been invented.
+external CDN runtime assets. The [project license](LICENSE) covers code the project's rights holders are entitled to license.
 
 Dependency declarations/lockfile retain upstream package metadata. Drizzle ORM,
 Drizzle Kit and their transitive dependencies retain their respective licenses.
