@@ -1,0 +1,453 @@
+{
+  "format": "ocr-perception-metrics-1",
+  "tool": "scripts/replay/perception-metrics.mjs",
+  "games": 6,
+  "samples": 2937,
+  "groups": {
+    "384x467": {
+      "<40": {
+        "samples": 478,
+        "onScreenPrey": {
+          "n": 9,
+          "detected": 0.556,
+          "clippedOfDetected": 0.6,
+          "redOfDetected": 0,
+          "usableAsMeal": 0.111,
+          "sizeReadOverTrue": [
+            1,
+            1.09,
+            1.19
+          ]
+        },
+        "onScreenLethal": {
+          "n": 73,
+          "detected": 0.616,
+          "flaggedOfDetected": 1
+        },
+        "offScreenPrey": {
+          "n": 2108,
+          "whiteDotsRecall": 0.412,
+          "growMarkersWhiteRecall": 0.04,
+          "within1000": 438,
+          "whiteDotsRecallWithin1000": 0.349,
+          "sizeReadOfFound": 0.054,
+          "sizeReadOverTrue": [
+            3.06,
+            3.44,
+            3.87
+          ]
+        },
+        "offScreenLethal": {
+          "n": 5923,
+          "redRecall": 0.479,
+          "shownAsWhiteOnly": 0.005
+        },
+        "whiteDotsOffView": {
+          "n": 1954,
+          "matched": 0.545,
+          "edibleOfMatched": 0.908,
+          "lethalOfMatched": 0.029
+        }
+      },
+      "40-80": {
+        "samples": 1347,
+        "onScreenPrey": {
+          "n": 122,
+          "detected": 0.861,
+          "clippedOfDetected": 0.895,
+          "redOfDetected": 0,
+          "usableAsMeal": 0.09,
+          "sizeReadOverTrue": [
+            0.53,
+            0.91,
+            1.1
+          ]
+        },
+        "onScreenLethal": {
+          "n": 245,
+          "detected": 0.624,
+          "flaggedOfDetected": 1
+        },
+        "offScreenPrey": {
+          "n": 4938,
+          "whiteDotsRecall": 0.665,
+          "growMarkersWhiteRecall": 0.111,
+          "within1000": 1512,
+          "whiteDotsRecallWithin1000": 0.657,
+          "sizeReadOfFound": 0.202,
+          "sizeReadOverTrue": [
+            0.95,
+            1.22,
+            1.86
+          ]
+        },
+        "offScreenLethal": {
+          "n": 13707,
+          "redRecall": 0.474,
+          "shownAsWhiteOnly": 0.01
+        },
+        "whiteDotsOffView": {
+          "n": 8945,
+          "matched": 0.483,
+          "edibleOfMatched": 0.854,
+          "lethalOfMatched": 0.044
+        }
+      },
+      "80-130": {
+        "samples": 164,
+        "onScreenPrey": {
+          "n": 38,
+          "detected": 0.895,
+          "clippedOfDetected": 0.912,
+          "redOfDetected": 0.088,
+          "usableAsMeal": 0.079,
+          "sizeReadOverTrue": [
+            0.42,
+            0.78,
+            0.98
+          ]
+        },
+        "onScreenLethal": {
+          "n": 73,
+          "detected": 0.603,
+          "flaggedOfDetected": 1
+        },
+        "offScreenPrey": {
+          "n": 797,
+          "whiteDotsRecall": 0.577,
+          "growMarkersWhiteRecall": 0.272,
+          "within1000": 293,
+          "whiteDotsRecallWithin1000": 0.44,
+          "sizeReadOfFound": 0.491,
+          "sizeReadOverTrue": [
+            0.92,
+            0.96,
+            1.24
+          ]
+        },
+        "offScreenLethal": {
+          "n": 1634,
+          "redRecall": 0.28,
+          "shownAsWhiteOnly": 0.001
+        },
+        "whiteDotsOffView": {
+          "n": 1548,
+          "matched": 0.356,
+          "edibleOfMatched": 0.933,
+          "lethalOfMatched": 0.016
+        }
+      },
+      "all": {
+        "samples": 1989,
+        "onScreenPrey": {
+          "n": 169,
+          "detected": 0.852,
+          "clippedOfDetected": 0.889,
+          "redOfDetected": 0.021,
+          "usableAsMeal": 0.089,
+          "sizeReadOverTrue": [
+            0.51,
+            0.91,
+            1.1
+          ]
+        },
+        "onScreenLethal": {
+          "n": 391,
+          "detected": 0.619,
+          "flaggedOfDetected": 1
+        },
+        "offScreenPrey": {
+          "n": 7843,
+          "whiteDotsRecall": 0.588,
+          "growMarkersWhiteRecall": 0.108,
+          "within1000": 2243,
+          "whiteDotsRecallWithin1000": 0.569,
+          "sizeReadOfFound": 0.203,
+          "sizeReadOverTrue": [
+            0.94,
+            1.09,
+            2.14
+          ]
+        },
+        "offScreenLethal": {
+          "n": 21264,
+          "redRecall": 0.461,
+          "shownAsWhiteOnly": 0.008
+        },
+        "whiteDotsOffView": {
+          "n": 12447,
+          "matched": 0.477,
+          "edibleOfMatched": 0.871,
+          "lethalOfMatched": 0.039
+        }
+      }
+    },
+    "2250x1308": {
+      "<40": {
+        "samples": 170,
+        "onScreenPrey": {
+          "n": 281,
+          "detected": 0.868,
+          "clippedOfDetected": 0.045,
+          "redOfDetected": 0,
+          "usableAsMeal": 0.751,
+          "sizeReadOverTrue": [
+            0.91,
+            1,
+            1.19
+          ]
+        },
+        "onScreenLethal": {
+          "n": 695,
+          "detected": 0.957,
+          "flaggedOfDetected": 1
+        },
+        "offScreenPrey": {
+          "n": 852,
+          "whiteDotsRecall": 0.616,
+          "growMarkersWhiteRecall": 0,
+          "within1000": 68,
+          "whiteDotsRecallWithin1000": 0.485,
+          "sizeReadOfFound": 0.084,
+          "sizeReadOverTrue": [
+            2.6,
+            3.05,
+            3.87
+          ]
+        },
+        "offScreenLethal": {
+          "n": 2223,
+          "redRecall": 0.397,
+          "shownAsWhiteOnly": 0.009
+        },
+        "whiteDotsOffView": {
+          "n": 744,
+          "matched": 0.876,
+          "edibleOfMatched": 0.957,
+          "lethalOfMatched": 0.043
+        }
+      },
+      "40-80": {
+        "samples": 259,
+        "onScreenPrey": {
+          "n": 258,
+          "detected": 0.977,
+          "clippedOfDetected": 0.056,
+          "redOfDetected": 0,
+          "usableAsMeal": 0.857,
+          "sizeReadOverTrue": [
+            0.95,
+            0.97,
+            1
+          ]
+        },
+        "onScreenLethal": {
+          "n": 479,
+          "detected": 0.914,
+          "flaggedOfDetected": 1
+        },
+        "offScreenPrey": {
+          "n": 531,
+          "whiteDotsRecall": 0.778,
+          "growMarkersWhiteRecall": 0.004,
+          "within1000": 32,
+          "whiteDotsRecallWithin1000": 0.719,
+          "sizeReadOfFound": 0.298,
+          "sizeReadOverTrue": [
+            0.96,
+            1.77,
+            2.3
+          ]
+        },
+        "offScreenLethal": {
+          "n": 1582,
+          "redRecall": 0.688,
+          "shownAsWhiteOnly": 0.016
+        },
+        "whiteDotsOffView": {
+          "n": 1706,
+          "matched": 0.341,
+          "edibleOfMatched": 0.823,
+          "lethalOfMatched": 0.065
+        }
+      },
+      "80-130": {
+        "samples": 376,
+        "onScreenPrey": {
+          "n": 463,
+          "detected": 0.97,
+          "clippedOfDetected": 0.185,
+          "redOfDetected": 0.022,
+          "usableAsMeal": 0.767,
+          "sizeReadOverTrue": [
+            0.96,
+            0.98,
+            0.99
+          ]
+        },
+        "onScreenLethal": {
+          "n": 1189,
+          "detected": 0.95,
+          "flaggedOfDetected": 0.995
+        },
+        "offScreenPrey": {
+          "n": 574,
+          "whiteDotsRecall": 0.61,
+          "growMarkersWhiteRecall": 0.242,
+          "within1000": 39,
+          "whiteDotsRecallWithin1000": 0.513,
+          "sizeReadOfFound": 0.834,
+          "sizeReadOverTrue": [
+            0.75,
+            0.91,
+            0.99
+          ]
+        },
+        "offScreenLethal": {
+          "n": 2476,
+          "redRecall": 0.617,
+          "shownAsWhiteOnly": 0.032
+        },
+        "whiteDotsOffView": {
+          "n": 3756,
+          "matched": 0.182,
+          "edibleOfMatched": 0.671,
+          "lethalOfMatched": 0.174
+        }
+      },
+      "130-185": {
+        "samples": 111,
+        "onScreenPrey": {
+          "n": 162,
+          "detected": 0.914,
+          "clippedOfDetected": 0.236,
+          "redOfDetected": 0.007,
+          "usableAsMeal": 0.698,
+          "sizeReadOverTrue": [
+            0.89,
+            0.98,
+            1.09
+          ]
+        },
+        "onScreenLethal": {
+          "n": 29,
+          "detected": 1,
+          "flaggedOfDetected": 1
+        },
+        "offScreenPrey": {
+          "n": 426,
+          "whiteDotsRecall": 0.958,
+          "growMarkersWhiteRecall": 0.451,
+          "within1000": 15,
+          "whiteDotsRecallWithin1000": 1,
+          "sizeReadOfFound": 0.657,
+          "sizeReadOverTrue": [
+            0.92,
+            0.96,
+            1
+          ]
+        },
+        "offScreenLethal": {
+          "n": 170,
+          "redRecall": 0.841,
+          "shownAsWhiteOnly": 0.006
+        },
+        "whiteDotsOffView": {
+          "n": 1334,
+          "matched": 0.428,
+          "edibleOfMatched": 0.981,
+          "lethalOfMatched": 0.004
+        }
+      },
+      "immune": {
+        "samples": 32,
+        "onScreenPrey": {
+          "n": 3,
+          "detected": 1,
+          "clippedOfDetected": 1,
+          "redOfDetected": 0,
+          "usableAsMeal": 0,
+          "sizeReadOverTrue": [
+            0.79,
+            0.96,
+            0.99
+          ]
+        },
+        "onScreenLethal": {
+          "n": 0,
+          "detected": null,
+          "flaggedOfDetected": null
+        },
+        "offScreenPrey": {
+          "n": 40,
+          "whiteDotsRecall": 0.45,
+          "growMarkersWhiteRecall": 0.475,
+          "within1000": 0,
+          "whiteDotsRecallWithin1000": null,
+          "sizeReadOfFound": 1,
+          "sizeReadOverTrue": [
+            0.94,
+            0.98,
+            1.04
+          ]
+        },
+        "offScreenLethal": {
+          "n": 0,
+          "redRecall": null,
+          "shownAsWhiteOnly": null
+        },
+        "whiteDotsOffView": {
+          "n": 582,
+          "matched": 0.16,
+          "edibleOfMatched": 0.333,
+          "lethalOfMatched": 0
+        }
+      },
+      "all": {
+        "samples": 948,
+        "onScreenPrey": {
+          "n": 1167,
+          "detected": 0.939,
+          "clippedOfDetected": 0.133,
+          "redOfDetected": 0.01,
+          "usableAsMeal": 0.771,
+          "sizeReadOverTrue": [
+            0.94,
+            0.98,
+            1.09
+          ]
+        },
+        "onScreenLethal": {
+          "n": 2392,
+          "detected": 0.946,
+          "flaggedOfDetected": 0.997
+        },
+        "offScreenPrey": {
+          "n": 2423,
+          "whiteDotsRecall": 0.707,
+          "growMarkersWhiteRecall": 0.145,
+          "within1000": 154,
+          "whiteDotsRecallWithin1000": 0.591,
+          "sizeReadOfFound": 0.435,
+          "sizeReadOverTrue": [
+            0.83,
+            0.96,
+            2.07
+          ]
+        },
+        "offScreenLethal": {
+          "n": 6451,
+          "redRecall": 0.564,
+          "shownAsWhiteOnly": 0.019
+        },
+        "whiteDotsOffView": {
+          "n": 8122,
+          "matched": 0.318,
+          "edibleOfMatched": 0.834,
+          "lethalOfMatched": 0.072
+        }
+      }
+    }
+  },
+  "source": "claude-69 (frozen 4c9b689), v2.22, OBSERVE=1 PMETRIC=1: mobile cohort 384x467 4 games (outcomes 89 cutoff, 87 death, 64 cutoff, 88 cutoff), QHD 2250x1308 2 games (1 win, 1 cutoff). Diagnostic games, not counted toward any screen."
+}

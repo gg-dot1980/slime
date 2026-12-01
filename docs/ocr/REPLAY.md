@@ -111,6 +111,55 @@ node scripts/replay/validate-recordings.mjs <私人>/recordings.json --out summa
 - **吃 NPC 的節奏**：第一隻中位在第 9 秒，之後每隻間隔中位 5 秒（四分位 3～8 秒）。
 - **各體型區間每局吃幾隻**：<40 3.2 隻、40～80 6.2 隻、80～130 5.6 隻、130+ 3.8 隻。
 
+## 4. 辨識評比：控制器看到的 vs 遊戲真實狀態
+
+`PMETRIC=1`（需搭配 `OBSERVE=1`）：每 3 次決策取樣一次，每局最多 900 筆。每筆包含：
+- 3000px 內所有 NPC 的真實位置和大小。
+- 控制器讀到的畫面內 NPC：位置、大小、是否截斷、是否紅色。
+- 控制器讀到的小地圖點（`whiteDots`、`growMarkers`），換算成世界座標。
+
+只有數字，控制器讀不到。用 `scripts/replay/perception-metrics.mjs` 計分，只輸出彙總。
+
+```sh
+OCR_GEOMETRY=mobile STRATEGY=claude-69 OBSERVE=1 PMETRIC=1 node scripts/ocr-claude-batch.mjs <url> <私人>.jsonl v2.22 4 LABEL
+node scripts/replay/perception-metrics.mjs <私人>.jsonl --out summary.json
+```
+
+**判定方式**：
+
+| 項目 | 判定 |
+|---|---|
+| 可吃 | 真實 r×1.08 ≤ R |
+| 致命 | 真實 r ≥ 1.08R |
+| 偵測到 | 控制器讀到的物體中心，離真實中心在 max(60px, r) 內 |
+| 可當獵物 | 偵測到，沒有截斷、不是紅色，而且讀到的大小 ×1.07×1.08 ≤ R（控制器「可靠讀值 +7%」的上界規則） |
+| 小地圖點對應 | 離真實位置在 max(150px, 1.5 個小地圖像素) 內 |
+
+### claude-69 的結果（v2.22，[perception-claude69.json](results/perception-claude69.json)）
+
+手機組 4 局、QHD 2 局，只用來診斷，不計入任何篩選。
+
+| 項目 | 手機 384×467 | QHD 2250×1308 |
+|---|---|---|
+| 畫面內可吃 NPC：偵測到 | 85% | 94% |
+| 　其中被判成截斷 | **89%** | 13% |
+| 　**可當獵物** | **9%** | 77% |
+| 　讀到的大小 ÷ 真實（10%／中位／90%） | 0.51／0.91／1.10 | 0.94／0.98／1.09 |
+| 畫面內致命 NPC：偵測到 | **62%** | 95% |
+| 　偵測到的有標成威脅 | 100% | 99.7% |
+| 畫面外可吃 NPC（2500px 內）：`whiteDots` 找到 | 59% | 71% |
+| 　1000px 內 | 57% | 59% |
+| 　`growMarkers` 白點找到 | 11% | 15% |
+| 　找到的有讀出大小 | 20% | 44% |
+| 畫面外致命 NPC：小地圖紅點找到 | 46% | 56% |
+| 畫面外 `whiteDots` 對得上真實 NPC | 48% | 32% |
+| 　對得上的之中可吃 | 87% | 83% |
+
+**判讀（手機）**：
+1. **最大的問題是截斷**：畫面內的可吃 NPC 多半有一部分在畫面外，89% 被判成截斷，所以只有 9% 能當獵物。不過讀到的大小中位 0.91，並不差；問題出在截斷的物體一律被當成威脅。
+2. **畫面內的致命 NPC 有 38% 沒偵測到**：手機上大型 NPC 常常比畫面還大，中心在畫面外。它們沒造成更多死亡，可能是因為逃跑同時參考了小地圖紅點。
+3. **畫面外的白點找到約六成，但大多讀不出大小**。R<40 時讀得出的，讀值約是真實的 3.4 倍，因為點已經畫到最小。`growMarkers` 幾乎找不到白點。
+
 ## 3. 存放規則
 
 - 上傳 GitHub：工具程式、本文、兩份彙總 JSON（[replay-determinism.json](results/replay-determinism.json)、[hud-calibration.json](results/hud-calibration.json)）。
