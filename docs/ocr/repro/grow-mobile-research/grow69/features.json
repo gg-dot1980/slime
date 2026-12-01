@@ -1,0 +1,30 @@
+{
+  "v2.13": {
+    "postFrames": 3046,
+    "eligibleFrames": 105,
+    "twoEligibleFrames": 5,
+    "postSwallows": 8,
+    "priorPreyTarget": 8,
+    "priorEligible": 8,
+    "pairForecastEpisodes": 2,
+    "edgeEpisodes": 4,
+    "edgeFollowedByToast": 2,
+    "biteFrames": 7,
+    "biteDuringEscape": 0,
+    "afterEscapeFrames": 0
+  },
+  "v2.22": {
+    "postFrames": 2121,
+    "eligibleFrames": 26,
+    "twoEligibleFrames": 0,
+    "postSwallows": 1,
+    "priorPreyTarget": 1,
+    "priorEligible": 1,
+    "pairForecastEpisodes": 0,
+    "edgeEpisodes": 0,
+    "edgeFollowedByToast": 0,
+    "biteFrames": 1,
+    "biteDuringEscape": 0,
+    "afterEscapeFrames": 0
+  }
+}
