@@ -25,6 +25,16 @@ def inspect(rows):
         if any(not c['red'] and math.dist(point,(c['x']*10400/m['width'],c['y']*7200/m['height']))<=155 for c in m.get('growMarkers') or []):continue
         counts['disappearances']+=1
         last_selected=now
+        reached = []
+        for r in rows[idx+1:]:
+            dt = (r['capturedAt']['end']-now)/1000
+            if dt>1.2: break
+            if not reliable(r): continue
+            m=r['map']
+            ox=m['player']['x']*10400/m['width']; oy=m['player']['y']*7200/m['height']
+            reached.append(math.dist(point,(ox,oy)))
+        if reached and min(reached)<=200:
+            counts['oldPositionWithin200']+=1
         # Score reappearance independently of seeing a body in the main viewport.
         for r in rows[idx+2:]:
             dt=(r['capturedAt']['end']-now)/1000
