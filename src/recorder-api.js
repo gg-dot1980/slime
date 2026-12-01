@@ -47,11 +47,16 @@ const recText = (value, max) => String(value ?? '').replace(/[\u0000-\u001f\u007
 const recNum = (value, min, max) => Number.isFinite(value) && value >= min && value <= max ? value : null;
 
 function recConsent(raw, receivedAt) {
-  if (raw?.version !== 'record-2026-12-01-v1' || raw.operations !== true ||
-      typeof raw.video !== 'boolean' || typeof raw.publicAggregate !== 'boolean' ||
+  if (raw?.version !== 'record-2026-12-01-v2' || raw.operations !== true ||
+      typeof raw.video !== 'boolean' || typeof raw.publicRun !== 'boolean' ||
+      typeof raw.publicVideo !== 'boolean' || typeof raw.publicName !== 'string' ||
       !Number.isSafeInteger(raw.acceptedAt) || raw.acceptedAt <= 0) return null;
-  return {version: raw.version, operations: true, video: raw.video,
-    publicAggregate: raw.publicAggregate, acceptedAt: raw.acceptedAt, receivedAt};
+
+  const publicName = recText(raw.publicName, 40);
+  if (publicName !== raw.publicName || Boolean(publicName) !== raw.publicRun ||
+      (raw.publicVideo && !(raw.publicRun && raw.video))) return null;
+  return {version: raw.version, operations: true, video: raw.video, publicRun: raw.publicRun,
+    publicName, publicVideo: raw.publicVideo, acceptedAt: raw.acceptedAt, receivedAt};
 }
 
 function recClient(raw, request, consent) {

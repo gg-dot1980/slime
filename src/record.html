@@ -59,14 +59,22 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;b
       <p>預設僅上傳操作。勾選下方選項後，本頁接下來開始的每一局也會錄製並上傳無聲影片。影片包含競技場、遊戲數值、控制鍵及結果。暱稱欄位與排行榜不會入鏡。</p>
       <label class="choice"><input type="checkbox" id="videoChoice">同意錄製並上傳無聲遊戲影片</label>
       <small id="videoSupport" class="err" hidden>這個瀏覽器無法錄影，仍可記錄操作。</small>
-      <label class="choice"><input type="checkbox" id="publicChoice">我另外同意將我的操作納入多位玩家的匿名統計，在公開 GitHub 發布過關率、操作頻率或策略比較。</label>
-      <p>任何地區的人都能閱覽、下載公開統計。未勾選仍可參與站內研究。公開範圍僅限無法合理回推個人的彙總；逐局資料、時間、代碼、標籤及影片均不列入。</p>
+      <label class="choice"><input type="checkbox" id="publicChoice">我同意本站在公開 GitHub 發布我的公開名稱與完整逐局操作，供任何人閱覽、下載、重播及分析。</label>
+      <section id="publicationOptions" hidden>
+        <label for="publicName">隨紀錄公開的名稱（最多 40 字元）</label>
+        <input id="publicName" maxlength="40" autocomplete="off" spellcheck="false" aria-describedby="nameHelp">
+        <button type="button" id="suggestName">產生新暱稱</button>
+        <p id="nameHelp">建議使用只在這裡用的新暱稱。請避免真名、電話、信箱、社群帳號或在其他網站用過的名稱。同名紀錄可被串連，操作習慣也可能讓人認出你。</p>
+        <p>公開內容包括遊戲版本、每筆操作與相對開局時間、觸控或傾斜、遊戲狀態、體型、吞食、遊玩時長及結果。全球讀者可將它們和其他資料比對。站內標籤、開局日期時間、瀏覽器代碼與存取憑證不列入公開檔。</p>
+        <label class="choice"><input type="checkbox" id="publicVideoChoice" disabled>我也同意在同一 GitHub 專案公開該局的無聲遊戲影片（須先同意錄影）。</label>
+      </section>
+      <p>未勾選公開仍可參與站內研究。撤回可停止後續公開；他人已下載或另存的副本可能無法全數收回。</p>
       <details><summary>資料處理與我的權利</summary>
         <p id="operatorNotice">營運者資料待確認。</p>
         <p id="retentionNotice">原始資料保存與利用地區待確認。</p>
-        <p>授權的維護人員與分析人員可為遊戲平衡及策略分析讀取原始紀錄，代管服務處理儲存與傳輸。可請求查詢、閱覽、複製、更正、停止蒐集／處理／利用或刪除，亦可撤回對日後統計的授權。已公開且無從回推個人的統計，無法逐人抽回。</p>
+        <p>授權的維護人員與分析人員可為遊戲平衡及策略分析讀取原始紀錄，代管服務處理儲存與傳輸。可請求查詢、閱覽、複製、更正、停止蒐集／處理／利用或刪除，亦可撤回公開授權。本站將依法處理其控制範圍內已公開的對局。</p>
         <p id="rightsContact">私下受理方式待確認。請勿在公開 Issue 留下個資。</p>
-        <a href="https://github.com/gg-dot1980/slime" target="_blank" rel="noopener">查看發布統計的 GitHub 專案</a>
+        <a href="https://github.com/gg-dot1980/slime" target="_blank" rel="noopener">查看發布對局的 GitHub 專案</a>
       </details>
       <button class="go" id="agree" type="button">同意記錄操作並開始</button>
       <a id="ordinaryGame" href="/">不提供操作紀錄，直接遊玩</a>
@@ -104,7 +112,7 @@ let videoConsent = false; // Video permission applies only to newly started runs
 const runs = [];          // every run recorded in this page view (for export)
 let run = null;           // current run
 let hooks = null;         // listeners attached to the current iframe
-const consentVersion = 'record-2026-12-01-v1';
+const consentVersion = 'record-2026-12-01-v2';
 let consented = false;
 let consentReceipt = null;
 let frameError = '';
@@ -639,14 +647,36 @@ async function init() {
   loadVersion();
   setStatus();
 }
+function updatePublicationOptions() {
+  const enabled = $('publicChoice').checked;
+  $('publicationOptions').hidden = !enabled;
+  const allowVideo = enabled && videoSupported && $('videoChoice').checked;
+  $('publicVideoChoice').disabled = !allowVideo;
+  if (!allowVideo) $('publicVideoChoice').checked = false;
+}
+$('publicChoice').addEventListener('change', updatePublicationOptions);
+$('videoChoice').addEventListener('change', updatePublicationOptions);
+$('publicName').addEventListener('input', () => $('publicName').setCustomValidity(''));
+$('suggestName').addEventListener('click', () => {
+  $('publicName').value = '史萊姆-' + randomHex(4);
+  $('publicName').setCustomValidity('');
+});
 $('agree').addEventListener('click', () => {
+  const publicRun = $('publicChoice').checked;
+  const publicName = publicRun ? $('publicName').value.trim() : '';
+  if (publicRun && (!publicName || /[\u0000-\u001f\u007f]/.test(publicName))) {
+    $('publicName').setCustomValidity('請填寫公開暱稱，或按「產生新暱稱」。');
+    $('publicName').reportValidity();
+    return;
+  }
   videoConsent = videoSupported && $('videoChoice').checked;
   if (!/^[a-f0-9]{32}$/.test(recorderId || '')) {
     recorderId = randomHex(16);
     store.set('slimeRecorderId', recorderId);
   }
   consentReceipt = Object.freeze({version: consentVersion, operations: true, video: videoConsent,
-    publicAggregate: $('publicChoice').checked, acceptedAt: Date.now()});
+    publicRun, publicName, publicVideo: publicRun && videoConsent && $('publicVideoChoice').checked,
+    acceptedAt: Date.now()});
   frame.inert = false; consented = true; $('consent').classList.add('hidden'); setStatus();
   try { frame.contentWindow.focus(); } catch {}
 });
@@ -656,7 +686,11 @@ $('about').addEventListener('click', () => {
   consented = false;
   frame.inert = true;
   $('videoChoice').checked = videoConsent;
-  $('publicChoice').checked = consentReceipt?.publicAggregate === true;
+  $('publicChoice').checked = consentReceipt?.publicRun === true;
+  $('publicName').value = consentReceipt?.publicName || '';
+  $('publicName').setCustomValidity('');
+  updatePublicationOptions();
+  $('publicVideoChoice').checked = consentReceipt?.publicVideo === true;
   $('consent').classList.remove('hidden');
   $('agree').focus();
   setStatus();

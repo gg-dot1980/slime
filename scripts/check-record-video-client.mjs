@@ -128,7 +128,7 @@ async function legacyRun() {
   assert.equal(r.id, records[0].id);
   assert.deepEqual(r.consent, records[0].consent);
   assert.equal(r.result, 'aborted');
-  assert.equal(r.consent.publicAggregate, false);
+  assert.equal(r.consent.publicRun, false);
   assert.equal(r.consent.video, false);
   assert.equal(r.version, 'v2.22');
   assert.ok(types.includes('kd') && types.includes('ku'));
@@ -141,7 +141,14 @@ async function videoRun() {
   const {page, game, records, videoAttempts, service, errors, context} = await fixture({portrait: true});
   assert.equal(await page.locator('#videoChoice').isChecked(), false);
   await page.locator('#publicChoice').check();
+  await page.locator('#agree').click();
+  assert.equal(await page.locator('#consent').isVisible(), true);
+  assert.equal(records.length, 0);
+  assert.equal(await page.locator('#publicVideoChoice').isDisabled(), true);
+  await page.locator('#suggestName').click();
+  const chosenName = await page.locator('#publicName').inputValue();
   await page.locator('#videoChoice').check();
+  assert.equal(await page.locator('#publicVideoChoice').isChecked(), false);
   await page.locator('#agree').click();
   service.acceptVideo = false;
   await game.locator('#start').click();
@@ -231,7 +238,9 @@ async function videoRun() {
   assert.ok(exported[1].events.some(e => e[1] === 'kd' && e[2] === 'Enter'), 'keyboard start is retained');
   assert.ok(!exported[1].events.some(e => e[1] === 'pd' && e.includes('boost')), 'inputs stay with their own round');
   assert.deepEqual(errors, []);
-  assert.equal(records[0].consent.publicAggregate, true);
+  assert.equal(records[0].consent.publicRun, true);
+  assert.equal(records[0].consent.publicName, chosenName);
+  assert.equal(records[0].consent.publicVideo, false);
   assert.equal(records[0].consent.video, true);
   console.log('Decoded silent ' + stream.codec_name + ' ' + stream.width + '×' + stream.height + ' with ' + events.length + ' synchronized events');
   await context.close();
