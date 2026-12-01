@@ -72,3 +72,7 @@ python3 run-phase.py preflight --candidate ocr-grow63.html --sha256 "$pin" --gam
 python3 run-phase.py run --candidate ocr-grow63.html --sha256 "$pin" --game-root "$GAME_SRC" --chromium "$BROWSER_BIN" --state-dir "$STATE_DIR"
 python3 control.py --game-root "$GAME_SRC" --chromium "$BROWSER_BIN" --output "$CONTROL_DIR"
 ```
+
+## 後續搜尋與吞食診斷
+
+[八局逐段分析、兩局影像核對與外框過濾回放](encounters/README.md)。原八局 60 段可食訊號中，48 段僅一幀。7 次後續吞食都出現在多幀段。新增畫面同時觀察到輪廓誤判和真正的單幀獵物；保留 Grow63。
