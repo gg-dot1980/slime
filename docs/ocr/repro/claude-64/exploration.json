@@ -1,7 +1,7 @@
 {
   "candidate": "claude-64",
   "freeze": "freeze.json",
-  "stage": "v2.22 screen (stopped early)",
+  "stage": "v2.22 screen (stopped early) + 20-game v2.22 confirmation run at the user's request",
   "groups": {
     "desktop-qhd-screen": [
       {
@@ -86,6 +86,157 @@
           "cutoffsAfterImmunity": 1,
           "cutoffAfterImmunityEndSize": 200,
           "note": "the one post-immunity cutoff reached immunity at 141.5 s and size 200 at about 151 s"
+        }
+      }
+    ],
+    "desktop-qhd-confirmation20": [
+      {
+        "version": "v2.22",
+        "planned": 20,
+        "started": 21,
+        "valid": 20,
+        "win150": 7,
+        "deaths": 7,
+        "cutoff150": 6,
+        "aborted": 1,
+        "unknown": 0,
+        "abortNote": "the first launch was interrupted when the user stopped the tool call mid-game (infra-error); not counted, one replacement game run (SPEC v1.2 allows up to 3)",
+        "sizes": [
+          200,
+          195,
+          200,
+          159,
+          188,
+          189,
+          103,
+          166,
+          192,
+          200,
+          162,
+          190,
+          181,
+          153,
+          170,
+          183,
+          157,
+          172,
+          192,
+          191
+        ],
+        "sizeMedian": 185.5,
+        "winSeconds": [
+          149,
+          132,
+          106,
+          128,
+          131,
+          123,
+          140
+        ],
+        "canvas": [
+          2250,
+          1308
+        ],
+        "observer": {
+          "npcEatsMedian": 13.0,
+          "foodGainMedian": 65.4,
+          "npcGainMedian": 92.4,
+          "killerRatios": [
+            1.26,
+            1.94,
+            1.2,
+            1.23,
+            1.18,
+            1.09,
+            1.16
+          ],
+          "killerStates": [
+            {
+              "chase": true,
+              "hunt": false,
+              "sprint": false,
+              "inView": true,
+              "wallDist": 858
+            },
+            {
+              "chase": true,
+              "hunt": false,
+              "sprint": false,
+              "inView": true,
+              "wallDist": 441
+            },
+            {
+              "chase": true,
+              "hunt": false,
+              "sprint": true,
+              "inView": true,
+              "wallDist": 474
+            },
+            {
+              "chase": false,
+              "hunt": true,
+              "sprint": false,
+              "inView": true,
+              "wallDist": 403
+            },
+            {
+              "chase": true,
+              "hunt": false,
+              "sprint": false,
+              "inView": true,
+              "wallDist": 392
+            },
+            {
+              "chase": true,
+              "hunt": false,
+              "sprint": false,
+              "inView": true,
+              "wallDist": 2990
+            },
+            {
+              "chase": true,
+              "hunt": false,
+              "sprint": false,
+              "inView": true,
+              "wallDist": 411
+            }
+          ]
+        },
+        "deathSeconds": [
+          116,
+          92,
+          126,
+          145,
+          147,
+          148,
+          135
+        ],
+        "deathR": [
+          158,
+          103,
+          166,
+          162,
+          170,
+          183,
+          172
+        ],
+        "sizeMedianAt": {
+          "30": 49.5,
+          "60": 78.8,
+          "90": 116.2,
+          "120": 160.5
+        },
+        "immunePhase": {
+          "reached185_5": 11,
+          "wins": 7,
+          "cutoffsAfterImmunity": 4,
+          "secondsFromImmunityToEndInCutoffs": [
+            38.1,
+            34.4,
+            20.4,
+            7.3
+          ],
+          "note": "in the long post-immunity cutoffs the player moved only ~120-170 px/s over the last 15 s (path 1851-2551 px, net 570-947 px), among 5-25 NPCs within 1500 px, and ate almost nothing: food there is depleted by NPCs and most NPCs are uneatable cap-200 giants"
         }
       }
     ]

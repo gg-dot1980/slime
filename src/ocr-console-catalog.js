@@ -703,7 +703,7 @@
       sourceUrl: blob("5cb23eddbd43705a22aafbc5104282902a8e09b7", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-64"),
       evidenceUrl: blob("ocr", "docs/ocr/repro/claude-64/exploration.json"),
-      evidence: "QHD v2.22 前 8 局 3 勝（死亡 2、截止 3），達標已不可能，提前停止；免疫後 3～10 秒內過關（停滯已修好）；v2.13 沿用 claude-55。",
+      evidence: "QHD v2.22 篩選前 8 局 3 勝（提前停止）；20 局確認 7/20（35%，死亡 7、截止 6），未達 ≥12/20；v2.13 沿用 claude-55。",
       strategyValue: "claude-64",
     },
     {
