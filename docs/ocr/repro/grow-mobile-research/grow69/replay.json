@@ -1,0 +1,86 @@
+{
+  "7-v2.13": {
+    "edge": {
+      "directionDifferences": [
+        1451,
+        1452,
+        1453,
+        1454,
+        1455,
+        1456,
+        1457
+      ],
+      "eligibleDifferences": [
+        1451,
+        1452,
+        1453,
+        1454,
+        1455
+      ],
+      "on": [
+        1451,
+        1452,
+        1453,
+        1454,
+        1455
+      ],
+      "off": []
+    },
+    "after": {
+      "directionDifferences": [],
+      "eligibleDifferences": [],
+      "on": [],
+      "off": []
+    },
+    "pair": {
+      "directionDifferences": [],
+      "eligibleDifferences": []
+    }
+  },
+  "6-v2.22": {
+    "edge": {
+      "directionDifferences": [],
+      "eligibleDifferences": [],
+      "on": [],
+      "off": []
+    },
+    "after": {
+      "directionDifferences": [],
+      "eligibleDifferences": [],
+      "on": [
+        1370,
+        1371,
+        1372,
+        1373
+      ],
+      "off": []
+    },
+    "pair": {
+      "directionDifferences": [],
+      "eligibleDifferences": []
+    }
+  },
+  "8-v2.22": {
+    "edge": {
+      "directionDifferences": [],
+      "eligibleDifferences": [],
+      "on": [],
+      "off": []
+    },
+    "after": {
+      "directionDifferences": [],
+      "eligibleDifferences": [],
+      "on": [
+        1191,
+        1192,
+        1193,
+        1194
+      ],
+      "off": []
+    },
+    "pair": {
+      "directionDifferences": [],
+      "eligibleDifferences": []
+    }
+  }
+}
