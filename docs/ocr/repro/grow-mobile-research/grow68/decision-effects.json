@@ -1,0 +1,112 @@
+{
+  "rounds": [
+    {
+      "slot": 1,
+      "edition": "v2.13",
+      "markedFrames": 0,
+      "reproduced": 0,
+      "loweredEligible": 0,
+      "changedHeading": 0,
+      "changedTarget": 0,
+      "parentTargetWasMarked": 0,
+      "changedEscapeMode": 0
+    },
+    {
+      "slot": 2,
+      "edition": "v2.22",
+      "markedFrames": 0,
+      "reproduced": 0,
+      "loweredEligible": 0,
+      "changedHeading": 0,
+      "changedTarget": 0,
+      "parentTargetWasMarked": 0,
+      "changedEscapeMode": 0
+    },
+    {
+      "slot": 3,
+      "edition": "v2.13",
+      "markedFrames": 0,
+      "reproduced": 0,
+      "loweredEligible": 0,
+      "changedHeading": 0,
+      "changedTarget": 0,
+      "parentTargetWasMarked": 0,
+      "changedEscapeMode": 0
+    },
+    {
+      "slot": 4,
+      "edition": "v2.22",
+      "markedFrames": 0,
+      "reproduced": 0,
+      "loweredEligible": 0,
+      "changedHeading": 0,
+      "changedTarget": 0,
+      "parentTargetWasMarked": 0,
+      "changedEscapeMode": 0
+    },
+    {
+      "slot": 5,
+      "edition": "v2.13",
+      "markedFrames": 0,
+      "reproduced": 0,
+      "loweredEligible": 0,
+      "changedHeading": 0,
+      "changedTarget": 0,
+      "parentTargetWasMarked": 0,
+      "changedEscapeMode": 0
+    },
+    {
+      "slot": 6,
+      "edition": "v2.22",
+      "markedFrames": 0,
+      "reproduced": 0,
+      "loweredEligible": 0,
+      "changedHeading": 0,
+      "changedTarget": 0,
+      "parentTargetWasMarked": 0,
+      "changedEscapeMode": 0
+    },
+    {
+      "slot": 7,
+      "edition": "v2.13",
+      "markedFrames": 3,
+      "reproduced": 3,
+      "loweredEligible": 2,
+      "changedHeading": 0,
+      "changedTarget": 2,
+      "parentTargetWasMarked": 2,
+      "changedEscapeMode": 0
+    },
+    {
+      "slot": 8,
+      "edition": "v2.22",
+      "markedFrames": 0,
+      "reproduced": 0,
+      "loweredEligible": 0,
+      "changedHeading": 0,
+      "changedTarget": 0,
+      "parentTargetWasMarked": 0,
+      "changedEscapeMode": 0
+    }
+  ],
+  "editions": {
+    "v2.13": {
+      "markedFrames": 3,
+      "reproduced": 3,
+      "loweredEligible": 2,
+      "changedHeading": 0,
+      "changedTarget": 2,
+      "parentTargetWasMarked": 2,
+      "changedEscapeMode": 0
+    },
+    "v2.22": {
+      "markedFrames": 0,
+      "reproduced": 0,
+      "loweredEligible": 0,
+      "changedHeading": 0,
+      "changedTarget": 0,
+      "parentTargetWasMarked": 0,
+      "changedEscapeMode": 0
+    }
+  }
+}
