@@ -1,0 +1,79 @@
+{
+  "candidate": "claude-59",
+  "freeze": "freeze.json",
+  "stage": "v2.22 screen (stopped early)",
+  "groups": {
+    "desktop-qhd-screen": [
+      {
+        "version": "v2.22",
+        "planned": 12,
+        "started": 6,
+        "valid": 6,
+        "win150": 0,
+        "deaths": 2,
+        "cutoff150": 4,
+        "aborted": 0,
+        "unknown": 0,
+        "stoppedEarly": "after game 6 (0/6) the screen threshold (>=8/12) could no longer be reached (at most 6/12); games 7-12 not started",
+        "sizes": [
+          188,
+          144,
+          85,
+          151,
+          162,
+          162
+        ],
+        "sizeMedian": 156.5,
+        "winSeconds": [],
+        "canvas": [
+          2250,
+          1308
+        ],
+        "observer": {
+          "npcEatsMedian": 10.5,
+          "foodGainMedian": 62.6,
+          "npcGainMedian": 60.4,
+          "killerRatios": [
+            2.02,
+            1.23
+          ],
+          "killerStates": [
+            {
+              "chase": false,
+              "hunt": true,
+              "sprint": false,
+              "inView": true,
+              "wallDist": 280
+            },
+            {
+              "chase": true,
+              "hunt": false,
+              "sprint": false,
+              "inView": true,
+              "wallDist": 258
+            }
+          ]
+        },
+        "deathSeconds": [
+          101,
+          112
+        ],
+        "deathR": [
+          85,
+          162
+        ],
+        "sizeMedianAt": {
+          "30": 52.9,
+          "60": 70.8,
+          "90": 95.5,
+          "120": 133.0
+        }
+      }
+    ]
+  },
+  "notes": [
+    "TRACE=1 OBSERVE=1 for diagnosis only; the controller never reads them.",
+    "Mobile cohorts not run: NEXT-PLAN-CLAUDE.md (2026-12-01).",
+    "Per-game raw records and traces are not published."
+  ]
+}
