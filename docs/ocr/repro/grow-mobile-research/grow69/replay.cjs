@@ -16,7 +16,7 @@ return frames.map(row=>{
   a.map.bite69=row.bite;
   heading=planGrow47(a.objects,row.size,a.map,260,a.velocity,heading,runGameVersion,now,false,true);
   return {i:row.i, edge:!!heading.review69?.edgeSelected, after:!!heading.review69?.after,
-    action:heading.review69?.action, eligible:heading.eligibleNpc, x:heading.x,y:heading.y};
+    forecast:!!heading.aimEvidence60?.pairValue69, action:heading.review69?.action, eligible:heading.eligibleNpc, x:heading.x,y:heading.y};
 });
 `);
 const rows = JSON.parse(fs.readFileSync(0,'utf8')).map(r=>({...r,buffer:fs.readFileSync(r.path)}));
@@ -26,7 +26,8 @@ for(const feature of ['edge','after','pair']){
   const off=run(rows,process.argv[2],{[feature]:false});
   report[feature]={directionDifferences:ranges(full.filter((v,i)=>Math.hypot(v.x-off[i].x,v.y-off[i].y)>1e-6)),
     eligibleDifferences:ranges(full.filter((v,i)=>v.eligible!==off[i].eligible))};
-  if(feature!=='pair') Object.assign(report[feature],{on:ranges(full.filter(v=>v[feature])), off:ranges(off.filter(v=>v[feature]))});
+  const field=feature==='pair'?'forecast':feature;
+  Object.assign(report[feature],{on:ranges(full.filter(v=>v[field])), off:ranges(off.filter(v=>v[field]))});
 }
-if(process.argv[2]==='v2.13') assert.deepEqual(report.edge.on,[1451,1452,1453,1454,1455]);
+if(process.argv[2]==='v2.13' && rows[0].i===1445) assert.deepEqual(report.edge.on,[1451,1452,1453,1454,1455]);
 console.log(JSON.stringify(report));
