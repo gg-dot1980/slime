@@ -1,0 +1,514 @@
+{
+  "candidateSha256": "b77d4b1573012dbed185568f02e25094f882e047424752c30d432339915d3ae7",
+  "rounds": [
+    {
+      "slot": 1,
+      "edition": "v2.13",
+      "outcome": "death",
+      "gameSeconds": 142,
+      "lastSize": 81,
+      "view": {
+        "observedFrames": 500,
+        "verifiedFrames": 25,
+        "episodes": 5,
+        "firstWaitSeconds": 1.6945,
+        "rightCensored": false,
+        "observedSeconds": 50.059700000002984,
+        "longestGapSeconds": 25.088599999994038,
+        "verifiedFramesWithEligibleSignal": 25,
+        "verifiedFramesWithPreyTarget": 21,
+        "searchDecisions": 32,
+        "completeSearchWindows": 7,
+        "windowsWithSighting": 2
+      },
+      "frames": 1419,
+      "initialSize": 25,
+      "lastSampleSize": 81,
+      "secondsTo60": 92.60120000000298,
+      "sizeAfter50s": 37,
+      "preOrCrossPreyEvents": 1,
+      "preOrCrossPreyGain": 2.1,
+      "postDecisions": 500,
+      "postEligible": 40,
+      "postTargeted": 29,
+      "postSeconds": 50.059700000002984,
+      "postPreyEvents": 4,
+      "postPreyGain": 9.2,
+      "postPreyGainPer10s": 1.8378056600418005,
+      "ruleSelections": {
+        "preFood": 9,
+        "postFood": 8,
+        "postPrey": 2
+      }
+    },
+    {
+      "slot": 2,
+      "edition": "v2.22",
+      "outcome": "deadline",
+      "gameSeconds": 151,
+      "lastSize": 88,
+      "view": {
+        "observedFrames": 639,
+        "verifiedFrames": 7,
+        "episodes": 1,
+        "firstWaitSeconds": 1.5990999999940396,
+        "rightCensored": false,
+        "observedSeconds": 64.073,
+        "longestGapSeconds": 61.873700000002984,
+        "verifiedFramesWithEligibleSignal": 7,
+        "verifiedFramesWithPreyTarget": 7,
+        "searchDecisions": 1,
+        "completeSearchWindows": 1,
+        "windowsWithSighting": 0
+      },
+      "frames": 1497,
+      "initialSize": 25,
+      "lastSampleSize": 88,
+      "secondsTo60": 85.96479999999703,
+      "sizeAfter50s": 48,
+      "preOrCrossPreyEvents": 3,
+      "preOrCrossPreyGain": 13.7,
+      "postDecisions": 639,
+      "postEligible": 16,
+      "postTargeted": 12,
+      "postSeconds": 64.073,
+      "postPreyEvents": 1,
+      "postPreyGain": 2,
+      "postPreyGainPer10s": 0.31214396079471857,
+      "ruleSelections": {
+        "preFood": 13,
+        "postPrey": 1,
+        "postFood": 2
+      }
+    },
+    {
+      "slot": 3,
+      "edition": "v2.13",
+      "outcome": "deadline",
+      "gameSeconds": 151,
+      "lastSize": 92,
+      "view": {
+        "observedFrames": 716,
+        "verifiedFrames": 0,
+        "episodes": 0,
+        "firstWaitSeconds": 71.5905,
+        "rightCensored": true,
+        "observedSeconds": 71.5905,
+        "longestGapSeconds": 71.5905,
+        "verifiedFramesWithEligibleSignal": 0,
+        "verifiedFramesWithPreyTarget": 0,
+        "searchDecisions": 72,
+        "completeSearchWindows": 11,
+        "windowsWithSighting": 0
+      },
+      "frames": 1497,
+      "initialSize": 25,
+      "lastSampleSize": 92,
+      "secondsTo60": 78.53240000000596,
+      "sizeAfter50s": 42,
+      "preOrCrossPreyEvents": 2,
+      "preOrCrossPreyGain": 2.9,
+      "postDecisions": 716,
+      "postEligible": 6,
+      "postTargeted": 3,
+      "postSeconds": 71.5905,
+      "postPreyEvents": 0,
+      "postPreyGain": 0,
+      "postPreyGainPer10s": 0.0,
+      "ruleSelections": {
+        "preFood": 16,
+        "postFood": 21
+      }
+    },
+    {
+      "slot": 4,
+      "edition": "v2.22",
+      "outcome": "death",
+      "gameSeconds": 125,
+      "lastSize": 73,
+      "view": {
+        "observedFrames": 503,
+        "verifiedFrames": 0,
+        "episodes": 0,
+        "firstWaitSeconds": 50.38920000000298,
+        "rightCensored": true,
+        "observedSeconds": 50.38920000000298,
+        "longestGapSeconds": 50.38920000000298,
+        "verifiedFramesWithEligibleSignal": 0,
+        "verifiedFramesWithPreyTarget": 0,
+        "searchDecisions": 6,
+        "completeSearchWindows": 4,
+        "windowsWithSighting": 0
+      },
+      "frames": 1254,
+      "initialSize": 25,
+      "lastSampleSize": 73,
+      "secondsTo60": 75.24089999999106,
+      "sizeAfter50s": 42,
+      "preOrCrossPreyEvents": 3,
+      "preOrCrossPreyGain": 7.8,
+      "postDecisions": 503,
+      "postEligible": 5,
+      "postTargeted": 4,
+      "postSeconds": 50.38920000000298,
+      "postPreyEvents": 0,
+      "postPreyGain": 0,
+      "postPreyGainPer10s": 0.0,
+      "ruleSelections": {
+        "preFood": 10,
+        "postFood": 21
+      }
+    },
+    {
+      "slot": 5,
+      "edition": "v2.13",
+      "outcome": "deadline",
+      "gameSeconds": 151,
+      "lastSize": 113,
+      "view": {
+        "observedFrames": 827,
+        "verifiedFrames": 17,
+        "episodes": 6,
+        "firstWaitSeconds": 19.4565,
+        "rightCensored": false,
+        "observedSeconds": 86.51539999999106,
+        "longestGapSeconds": 26.54109999999404,
+        "verifiedFramesWithEligibleSignal": 17,
+        "verifiedFramesWithPreyTarget": 17,
+        "searchDecisions": 14,
+        "completeSearchWindows": 4,
+        "windowsWithSighting": 0
+      },
+      "frames": 1503,
+      "initialSize": 25,
+      "lastSampleSize": 113,
+      "secondsTo60": 68.70770000000299,
+      "sizeAfter50s": 47,
+      "preOrCrossPreyEvents": 1,
+      "preOrCrossPreyGain": 5.6,
+      "postDecisions": 827,
+      "postEligible": 39,
+      "postTargeted": 31,
+      "postSeconds": 86.51539999999106,
+      "postPreyEvents": 7,
+      "postPreyGain": 21.0,
+      "postPreyGainPer10s": 2.427313518749514,
+      "ruleSelections": {
+        "preFood": 4,
+        "postFood": 24
+      }
+    },
+    {
+      "slot": 6,
+      "edition": "v2.22",
+      "outcome": "deadline",
+      "gameSeconds": 151,
+      "lastSize": 94,
+      "view": {
+        "observedFrames": 974,
+        "verifiedFrames": 0,
+        "episodes": 0,
+        "firstWaitSeconds": 97.63809999999404,
+        "rightCensored": true,
+        "observedSeconds": 97.63809999999404,
+        "longestGapSeconds": 97.63809999999404,
+        "verifiedFramesWithEligibleSignal": 0,
+        "verifiedFramesWithPreyTarget": 0,
+        "searchDecisions": 13,
+        "completeSearchWindows": 4,
+        "windowsWithSighting": 0
+      },
+      "frames": 1497,
+      "initialSize": 25,
+      "lastSampleSize": 94,
+      "secondsTo60": 52.5565,
+      "sizeAfter50s": 57,
+      "preOrCrossPreyEvents": 5,
+      "preOrCrossPreyGain": 13.8,
+      "postDecisions": 974,
+      "postEligible": 24,
+      "postTargeted": 20,
+      "postSeconds": 97.63809999999404,
+      "postPreyEvents": 0,
+      "postPreyGain": 0,
+      "postPreyGainPer10s": 0.0,
+      "ruleSelections": {
+        "preFood": 17,
+        "postFood": 6
+      }
+    },
+    {
+      "slot": 7,
+      "edition": "v2.13",
+      "outcome": "deadline",
+      "gameSeconds": 151,
+      "lastSize": 88,
+      "view": {
+        "observedFrames": 434,
+        "verifiedFrames": 4,
+        "episodes": 1,
+        "firstWaitSeconds": 3.2985,
+        "rightCensored": false,
+        "observedSeconds": 43.91480000001192,
+        "longestGapSeconds": 40.31630000001192,
+        "verifiedFramesWithEligibleSignal": 4,
+        "verifiedFramesWithPreyTarget": 4,
+        "searchDecisions": 11,
+        "completeSearchWindows": 3,
+        "windowsWithSighting": 0
+      },
+      "frames": 1500,
+      "initialSize": 25,
+      "lastSampleSize": 88,
+      "secondsTo60": 107.847,
+      "sizeAfter50s": 48,
+      "preOrCrossPreyEvents": 4,
+      "preOrCrossPreyGain": 6.4,
+      "postDecisions": 434,
+      "postEligible": 15,
+      "postTargeted": 10,
+      "postSeconds": 43.91480000001192,
+      "postPreyEvents": 1,
+      "postPreyGain": 1.6,
+      "postPreyGainPer10s": 0.36434186196898666,
+      "ruleSelections": {
+        "preFood": 7,
+        "postFood": 6
+      }
+    },
+    {
+      "slot": 8,
+      "edition": "v2.22",
+      "outcome": "deadline",
+      "gameSeconds": 151,
+      "lastSize": 82,
+      "view": {
+        "observedFrames": 377,
+        "verifiedFrames": 0,
+        "episodes": 0,
+        "firstWaitSeconds": 37.65239999999106,
+        "rightCensored": true,
+        "observedSeconds": 37.65239999999106,
+        "longestGapSeconds": 37.65239999999106,
+        "verifiedFramesWithEligibleSignal": 0,
+        "verifiedFramesWithPreyTarget": 0,
+        "searchDecisions": 0,
+        "completeSearchWindows": 0,
+        "windowsWithSighting": 0
+      },
+      "frames": 1497,
+      "initialSize": 25,
+      "lastSampleSize": 82,
+      "secondsTo60": 112.28990000000596,
+      "sizeAfter50s": 48,
+      "preOrCrossPreyEvents": 1,
+      "preOrCrossPreyGain": 3.4,
+      "postDecisions": 377,
+      "postEligible": 24,
+      "postTargeted": 9,
+      "postSeconds": 37.65239999999106,
+      "postPreyEvents": 0,
+      "postPreyGain": 0,
+      "postPreyGainPer10s": 0.0,
+      "ruleSelections": {
+        "preFood": 7,
+        "postFood": 4
+      }
+    }
+  ],
+  "outcomesByEdition": {
+    "v2.13": {
+      "starts": 4,
+      "wins": 0,
+      "deaths": 1,
+      "deadlines": 3,
+      "reached60": 4,
+      "medianSecondsTo60": 85.56680000000446,
+      "medianFinalSize": 90.0,
+      "finalSizeRange": [
+        81,
+        113
+      ],
+      "preOrCrossPreyEvents": 8,
+      "preOrCrossPreyGain": 17.0,
+      "postDecisions": 2477,
+      "postEligible": 100,
+      "postTargeted": 73,
+      "postPreyEvents": 12,
+      "postSeconds": 252.08040000000597,
+      "postPreyGain": 31.8,
+      "postPreyGainPer10s": 1.2615022826050437,
+      "ruleSelections": {
+        "preFood": 36,
+        "postFood": 59,
+        "postPrey": 2
+      }
+    },
+    "v2.22": {
+      "starts": 4,
+      "wins": 0,
+      "deaths": 1,
+      "deadlines": 3,
+      "reached60": 4,
+      "medianSecondsTo60": 80.60284999999405,
+      "medianFinalSize": 85.0,
+      "finalSizeRange": [
+        73,
+        94
+      ],
+      "preOrCrossPreyEvents": 12,
+      "preOrCrossPreyGain": 38.7,
+      "postDecisions": 2493,
+      "postEligible": 69,
+      "postTargeted": 45,
+      "postPreyEvents": 1,
+      "postSeconds": 249.75269999998807,
+      "postPreyGain": 2,
+      "postPreyGainPer10s": 0.0800792143588476,
+      "ruleSelections": {
+        "preFood": 47,
+        "postPrey": 1,
+        "postFood": 33
+      }
+    }
+  },
+  "sightingsByEdition": {
+    "v2.13": {
+      "games": 4,
+      "observedSeconds": 252.080400000006,
+      "observedFrames": 2477,
+      "verifiedFrames": 46,
+      "episodes": 12,
+      "searchDecisions": 129,
+      "completeSearchWindows": 25,
+      "windowsWithSighting": 2,
+      "rightCensored": 1,
+      "verifiedFramesWithEligibleSignal": 46,
+      "verifiedFramesWithPreyTarget": 42,
+      "medianLongestGapSeconds": 33.428700000002976
+    },
+    "v2.22": {
+      "games": 4,
+      "observedSeconds": 249.75269999998807,
+      "observedFrames": 2493,
+      "verifiedFrames": 7,
+      "episodes": 1,
+      "searchDecisions": 20,
+      "completeSearchWindows": 9,
+      "windowsWithSighting": 0,
+      "rightCensored": 3,
+      "verifiedFramesWithEligibleSignal": 7,
+      "verifiedFramesWithPreyTarget": 7,
+      "medianLongestGapSeconds": 56.131450000002985
+    }
+  },
+  "grow63OutcomesByEdition": {
+    "v2.13": {
+      "starts": 4,
+      "wins": 0,
+      "deaths": 0,
+      "deadlines": 4,
+      "reached60": 4,
+      "medianSecondsTo60": 79.27645000000298,
+      "medianFinalSize": 89.0,
+      "finalSizeRange": [
+        83,
+        92
+      ],
+      "preOrCrossPreyEvents": 3,
+      "preOrCrossPreyGain": 6.9,
+      "postDecisions": 2840,
+      "postEligible": 56,
+      "postTargeted": 43,
+      "postPreyEvents": 5,
+      "postSeconds": 284.72839999999104,
+      "postPreyGain": 4.3,
+      "postPreyGainPer10s": 0.15102111345408942,
+      "ruleSelections": {
+        "preFood": 67,
+        "postFood": 79
+      }
+    },
+    "v2.22": {
+      "starts": 4,
+      "wins": 0,
+      "deaths": 0,
+      "deadlines": 4,
+      "reached60": 4,
+      "medianSecondsTo60": 66.45885000000149,
+      "medianFinalSize": 83.0,
+      "finalSizeRange": [
+        71,
+        100
+      ],
+      "preOrCrossPreyEvents": 11,
+      "preOrCrossPreyGain": 32.9,
+      "postDecisions": 3347,
+      "postEligible": 46,
+      "postTargeted": 31,
+      "postPreyEvents": 2,
+      "postSeconds": 335.53710000000893,
+      "postPreyGain": 13.4,
+      "postPreyGainPer10s": 0.3993597131285823,
+      "ruleSelections": {
+        "preFood": 35,
+        "postFood": 22
+      }
+    }
+  },
+  "grow63ArchivedDiagnostic": [
+    {
+      "edition": "v2.13",
+      "view": {
+        "observedFrames": 725,
+        "verifiedFrames": 7,
+        "episodes": 1,
+        "firstWaitSeconds": 33.24859999999404,
+        "rightCensored": false,
+        "observedSeconds": 72.4655,
+        "longestGapSeconds": 38.61260000000894,
+        "verifiedFramesWithEligibleSignal": 7,
+        "verifiedFramesWithPreyTarget": 6,
+        "searchDecisions": 0,
+        "completeSearchWindows": 0,
+        "windowsWithSighting": 0
+      }
+    },
+    {
+      "edition": "v2.22",
+      "view": {
+        "observedFrames": 820,
+        "verifiedFrames": 7,
+        "episodes": 3,
+        "firstWaitSeconds": 22.2565,
+        "rightCensored": false,
+        "observedSeconds": 82.6265,
+        "longestGapSeconds": 50.07170000000298,
+        "verifiedFramesWithEligibleSignal": 7,
+        "verifiedFramesWithPreyTarget": 7,
+        "searchDecisions": 0,
+        "completeSearchWindows": 0,
+        "windowsWithSighting": 0
+      }
+    }
+  ],
+  "replay": {
+    "v2.13": {
+      "frames": 1489,
+      "under60": 764,
+      "eligibleFrames": 39,
+      "escapeFrames": 2,
+      "turned": 33,
+      "fromNoEntry": 20
+    },
+    "v2.22": {
+      "frames": 1490,
+      "under60": 670,
+      "eligibleFrames": 53,
+      "escapeFrames": 47,
+      "turned": 11,
+      "fromNoEntry": 9
+    }
+  },
+  "qualifiesForConfirmation": false
+}
