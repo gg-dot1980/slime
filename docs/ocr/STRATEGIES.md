@@ -78,6 +78,7 @@ Claude 的迭代從食物與小地圖目標選擇，延伸到貼邊物件大小�
 
 | 版本或實驗 | 策略變更或研究問題 | 控制台狀態 | 來源與證據 |
 | --- | --- | --- | --- |
+| Claude72 | claude-69＋手機小視野記住看過的 NPC（v2.22，畫面寬 <700px；被切到的物件沿用記憶大小，不再一律當威脅）；手機 384×467 v2.22 5 局探索 0 勝（1 死、4 截止），終場中位 100、最大 156 | 可選 `claude-72` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/ec575e9646c1a15a14b02002c0cc430f1ee9dc44/src/ocr-claude.html) · [紀錄](repro/claude-72/README.md) |
 | Claude70 | claude-69＋手機小視野：貼邊 NPC 對到小地圖白點就不當威脅（兩個版本）；手機組 v2.22 2 局都截止，2 局後放棄 | 可選 `claude-70` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/1cd0c403ef941c00efe393bae8f68820ed3124d2/src/ocr-claude.html) · [紀錄](repro/claude-70/README.md) |
 | Claude69 | claude-68＋桌機鎖定目標、方向遲滯、完整免疫後收尾（finish＋inspect）；桌機 v2.22 合計 8/16（5 局探索 4/5＋11 局 4/11），死亡 4；iPhone 402×618 v2.22 0/11；轉向中位約 80°/s | 可選 `claude-69` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/4c9b689234d6e2086ac830561e04e66606b7bfcc/src/ocr-claude.html) · [紀錄](repro/claude-69/README.md) |
 | Claude68 | claude-64＋v2.22 沒有硬威脅在 600px 內時拿掉軟性避讓、成長優先並維持方向（使用者構想）；5 局探索 2 勝、0 死、3 截止；轉向沒有明顯減少 | 可選 `claude-68` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/048e21895c098c94c982758e218d3de9e2c7d36a/src/ocr-claude.html) · [紀錄](repro/claude-68/README.md) |

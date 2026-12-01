@@ -1,0 +1,146 @@
+{
+  "candidate": "claude-72",
+  "freeze": "freeze.json",
+  "stage": "user-requested 5-game mobile v2.22 exploration",
+  "groups": {
+    "mobile-384x467-explore5": [
+      {
+        "version": "v2.22",
+        "planned": 5,
+        "started": 5,
+        "valid": 5,
+        "win150": 0,
+        "deaths": 1,
+        "cutoff150": 4,
+        "aborted": 0,
+        "unknown": 0,
+        "sizes": [
+          101,
+          81,
+          100,
+          83,
+          156
+        ],
+        "sizeMedian": 100,
+        "winSeconds": [],
+        "canvas": [
+          384,
+          467
+        ],
+        "observer": {
+          "npcEatsMedian": 5,
+          "npcEats": [
+            7,
+            2,
+            5,
+            1,
+            8
+          ],
+          "foodGainMedian": 49.3,
+          "npcGainMedian": 28.0,
+          "npcGain": [
+            34.3,
+            6.3,
+            28.0,
+            6.0,
+            57.7
+          ],
+          "foodGain": [
+            40.9,
+            49.3,
+            47.4,
+            51.8,
+            72.5
+          ],
+          "killerRatios": [
+            1.8
+          ]
+        },
+        "turnRateDegPerS": [
+          56,
+          35,
+          34,
+          58,
+          34
+        ],
+        "sizeAt": {
+          "30": [
+            38,
+            47,
+            33,
+            40,
+            41
+          ],
+          "60": [
+            48,
+            56,
+            41,
+            56,
+            55
+          ],
+          "90": [
+            58,
+            64,
+            49,
+            75,
+            83
+          ],
+          "120": [
+            77,
+            79,
+            75,
+            83,
+            122
+          ]
+        },
+        "deathSeconds": [
+          120
+        ]
+      }
+    ]
+  },
+  "comparison": {
+    "claude-69-mobile-diagnosis": {
+      "note": "2 games, same 384x467 cohort, TRACE, run before claude-72 (not published per game)",
+      "sizes": [
+        82,
+        87
+      ],
+      "npcEats": [
+        1,
+        3
+      ],
+      "npcGain": [
+        1.5,
+        11.2
+      ],
+      "turnRateDegPerS": [
+        49,
+        61
+      ],
+      "sizeAt": {
+        "30": [
+          37,
+          45
+        ],
+        "60": [
+          47,
+          59
+        ],
+        "90": [
+          62,
+          76
+        ],
+        "120": [
+          79,
+          84
+        ]
+      }
+    }
+  },
+  "notes": [
+    "OBSERVE=1 TRACE=1 for diagnosis only; the controller never reads them.",
+    "One 5-game invocation of the batch runner on the frozen build.",
+    "Per-game raw records and traces are not published."
+  ]
+}

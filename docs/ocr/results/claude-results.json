@@ -7,8 +7,8 @@
   },
   "scope": "Claude 1–55 的公開 OCR 控制器分批彙總、8 個成對比較，以及另列的測試工具與觀察器彙總。每組結果屬於一個批次與一個遊戲版本。 檔案的範圍為 claude-*、phase* 及直接使用 Claude 決策的 hybrid-1；R 系列與其他前代計畫另行記錄。",
   "inventory": {
-    "naturalBatches": 73,
-    "naturalStrategyVersionGroups": 226,
+    "naturalBatches": 74,
+    "naturalStrategyVersionGroups": 227,
     "controllerDiagnosticGroups": 2,
     "proxyBatches": 15,
     "proxyGroups": 157,
@@ -4488,6 +4488,32 @@
               "deaths": 0,
               "sizeMedian": 80.5,
               "npcEatsMedian": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "claude-72-exploration",
+      "condition": "natural_v222_explore5_mobile_384x467",
+      "sourceId": "claude-72/exploration.json",
+      "conditionsSourceId": "claude-72/freeze.json",
+      "reportSourceId": "claude-72/README.md",
+      "groups": [
+        {
+          "group": "mobile-384x467-explore5",
+          "strategy": "claude-72",
+          "byVersion": [
+            {
+              "version": "v2.22",
+              "games": 5,
+              "valid": 5,
+              "excluded": 0,
+              "publishedWin150": 0,
+              "confirmedGameTimeWin150": 0,
+              "deaths": 1,
+              "sizeMedian": 100,
+              "npcEatsMedian": 5
             }
           ]
         }
