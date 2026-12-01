@@ -1,0 +1,24 @@
+{
+  "candidate": "claude-68",
+  "strategyValue": "claude-68",
+  "sourceCommit": "048e21895c098c94c982758e218d3de9e2c7d36a",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "f83c3251b988983f5e795183c85317e196076feb6acc13580e997e5a7d9aa088",
+  "sourceGitBlob": "c55381150458e8569ec5bd833be92fd6aafbb17c",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "frozenAt": "2026-12-01 (Asia/Taipei)",
+  "tickMs": 100,
+  "base": "claude-64 (not claude-65..67)",
+  "workflow": "user-requested 5-game QHD v2.22 exploration (2026-12-01), not a workflow screen",
+  "v2.13": "code path equals claude-55 (screen 9/12, confirmation 6/12); not rerun",
+  "geometry": {
+    "qhd": "window 2560x1440, canvas 2250x1308 CSS px, DPR 1, keyboard (OCR_GEOMETRY=qhd)"
+  },
+  "mobile": "not run: NEXT-PLAN-CLAUDE.md (2026-12-01)",
+  "basis": "user's idea: a player reacts far slower than the script; plan turns only when avoidance is needed, otherwise growth first. Claude turn rate (5 Hz true positions): wins 92 deg/s, deaths 105, cutoffs 103. claude-68: when no hard hazard is within 600 px of contact and not escaping, the path score drops risk/standoff/minimap-cone/cluster terms and adds a keep-heading bonus 0.8*max(0,cos); hard clearance filter and escape unchanged",
+  "runMode": "consecutive 1-game invocations of the batch runner"
+}
