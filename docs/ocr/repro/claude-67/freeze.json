@@ -1,0 +1,24 @@
+{
+  "candidate": "claude-67",
+  "strategyValue": "claude-67",
+  "sourceCommit": "59c9e6c8e04253f0013f0824df9bb696fb9b2128",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "1de71a19bbb9b0e9be0875e00c78f69aee785207a4d1c560418c0915c8026a33",
+  "sourceGitBlob": "68f0d69e5a7ba33109d6575a142ac14dfb321fae",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "frozenAt": "2026-12-01 (Asia/Taipei)",
+  "tickMs": 100,
+  "base": "claude-66",
+  "workflow": "v2 (v2.22-only change) with NEXT-PLAN-CLAUDE.md thresholds: QHD v2.22 screen 12 >=8/12, then 20-game v2.22 confirmation >=12/20",
+  "v2.13": "code path equals claude-55 (screen 9/12, confirmation 6/12); not rerun",
+  "geometry": {
+    "qhd": "window 2560x1440, canvas 2250x1308 CSS px, DPR 1, keyboard (OCR_GEOMETRY=qhd)"
+  },
+  "mobile": "not run: NEXT-PLAN-CLAUDE.md (2026-12-01)",
+  "basis": "claude-64's 20-game confirmation died 7/20, 6 of them at R 158-183 while encircled; claude-63 (claude-60's midGap extended to R 185) died 1/10 but lost 3 of its 5 cutoffs to the immune stall that claude-66 mostly fixes. claude-67 = claude-66 + midGap to R 185 (no cluster path cost)",
+  "runMode": "consecutive 1-game invocations of the batch runner"
+}
