@@ -1,0 +1,24 @@
+{
+  "candidate": "claude-69",
+  "strategyValue": "claude-69",
+  "sourceCommit": "4c9b689234d6e2086ac830561e04e66606b7bfcc",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "c8a5eadb9812d86fc34b473dcf8af1c8353b76c666eb3ed35a0779b86ca58efa",
+  "sourceGitBlob": "bbc5ca377b4faea781853826ce89aa262468f6be",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "frozenAt": "2026-12-01 (Asia/Taipei)",
+  "tickMs": 100,
+  "base": "claude-68",
+  "workflow": "user-requested 5-game QHD v2.22 exploration (2026-12-01), not a workflow screen",
+  "v2.13": "code path equals claude-55 (screen 9/12, confirmation 6/12); not rerun",
+  "geometry": {
+    "qhd": "window 2560x1440, canvas 2250x1308 CSS px, DPR 1, keyboard (OCR_GEOMETRY=qhd)"
+  },
+  "mobile": "not run: NEXT-PLAN-CLAUDE.md (2026-12-01)",
+  "basis": "claude-68 still turned ~104 deg/s: turns come from target switching and 0.1 s replanning, not soft avoidance. User asked for the first option (commit to targets) with the finish on. claude-69 = claude-68 + C38.commit (claude-51's target lock x3 for up to 5 s on desktop; direction hysteresis: keep the best safe path with cos>0.92 to the current heading unless the top path scores >=0.6 more; not in escape) + claude-66's C38.inspect (finish and inspect both on)",
+  "runMode": "consecutive 1-game invocations of the batch runner"
+}
