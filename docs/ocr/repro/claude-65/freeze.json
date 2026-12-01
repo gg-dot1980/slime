@@ -1,0 +1,24 @@
+{
+  "candidate": "claude-65",
+  "strategyValue": "claude-65",
+  "sourceCommit": "0428dc6a5a1be2f071d4bae3f8ec67d9d6e84536",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "53aff88be93e4542cbf5ef1d55c2318b975d683e0671164f476f760cb279c8f8",
+  "sourceGitBlob": "de68e2b6b92080d5a42922fa5f50e9fefd3ad067",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "frozenAt": "2026-12-01 (Asia/Taipei)",
+  "tickMs": 100,
+  "base": "claude-64",
+  "workflow": "v2 (v2.22-only change) with NEXT-PLAN-CLAUDE.md thresholds: QHD v2.22 screen 12 >=8/12, then 20-game v2.22 confirmation >=12/20",
+  "v2.13": "code path equals claude-55 (screen 9/12, confirmation 6/12); not rerun",
+  "geometry": {
+    "qhd": "window 2560x1440, canvas 2250x1308 CSS px, DPR 1, keyboard (OCR_GEOMETRY=qhd)"
+  },
+  "mobile": "not run: NEXT-PLAN-CLAUDE.md (2026-12-01)",
+  "basis": "claude-64 20-game confirmation 7/20: 4 post-immunity cutoffs stalled 7-38 s inside NPC crowds with depleted food. claude-65: once immune with <8 visible foods, a roam goal 1500 px toward the emptiest of 8 directions (minimap dots within 2500 px in a +-45 deg cone; walls <1500 px count as 6), utility 1.2",
+  "runMode": "consecutive 1-game invocations of the batch runner"
+}
