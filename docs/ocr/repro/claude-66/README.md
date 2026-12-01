@@ -2,6 +2,8 @@
 
 2026-12-01（台灣時間）。分支 `ocr`。凍結來源見 [freeze.json](freeze.json)，彙總見 [exploration.json](exploration.json)。以 [claude-64](../claude-64/README.md) 為基礎，不含 [claude-65](../claude-65/README.md) 的 `roam`。只改 v2.22 的免疫後階段。這不是正式驗收。
 
+> **更正（2026-12-01）**：claude-64 的 `C38.finish` 只在 `runStrategy` 是 claude-64、65 時開啟，claude-66、67 的凍結來源沒有加入。所以 claude-66、67 實際沒有 claude-64 的兩項免疫後設定：食物價值不打折、跳過已到最大的小地圖白點偵察。claude-66 的 `inspect` 自己處理了白點清單，但這兩項不在其中。下文「以 claude-64 為基礎」應理解為：claude-64 的免疫前規則，加上各自的免疫後規則，沒有 `finish`。
+
 **結論：QHD v2.22 前 8 局 3 勝、1 死、4 截止。此時已經不可能達到 ≥8/12，所以第 9～12 局沒有開。**
 - 5 局到達免疫，其中 4 局在 1～8 秒內結束（過關，或在 150 秒前後免疫）。
 - 仍有 1 局在免疫後停滯 47 秒。

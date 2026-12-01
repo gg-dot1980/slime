@@ -703,7 +703,7 @@
       sourceUrl: blob("048e21895c098c94c982758e218d3de9e2c7d36a", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-68"),
       evidenceUrl: blob("ocr", "docs/ocr/repro/claude-68/exploration.json"),
-      evidence: "測試中。",
+      evidence: "使用者要求的 QHD v2.22 5 局探索：2 勝、0 死、3 截止；轉向中位 104°/s，沒有明顯減少；v2.13 沿用 claude-55。",
       strategyValue: "claude-68",
     },
     {
