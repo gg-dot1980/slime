@@ -1,0 +1,84 @@
+{
+  "originalGames": {
+    "v2.13": {
+      "path": "src/game-v2.13.html",
+      "gitBlob": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+      "sha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+    },
+    "v2.22": {
+      "path": "src/game.html",
+      "gitBlob": "30af12f7608da91514711ecdbc01b57654ab2eab",
+      "sha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+    }
+  },
+  "lane": "mobile-joystick-research",
+  "requestGeometry": {
+    "viewport": [
+      402,
+      753
+    ],
+    "canvas": [
+      384,
+      467
+    ],
+    "dpr": 1,
+    "touchPoints": 2
+  },
+  "strategyOption": "grow-23",
+  "plannerOutputStrategies": {
+    "v2.13": "grow-23",
+    "v2.22": "grow-55"
+  },
+  "formalProtocol": {
+    "explorationSlotsPerEdition": 4,
+    "explorationWinsPerEditionForConfirmation": 2,
+    "confirmationSlotsPerEdition": 12,
+    "confirmationWinsPerEdition": 6,
+    "gameSeconds": 150,
+    "targetSize": 200
+  },
+  "deploymentEligible": false,
+  "contract": {
+    "schema": 1,
+    "browser": "151.0.7922.34",
+    "browserSha256": "e11fc9ce65c96313476f7ee9844b6fb6a9220fb048693cfe9eee00acf4170a9f",
+    "playwright": "1.62.0",
+    "viewport": {
+      "width": 402,
+      "height": 753
+    },
+    "canvas": [
+      384,
+      467
+    ],
+    "dpr": 1,
+    "touchPoints": 2,
+    "strategy": "grow-23",
+    "sizeTarget": 200,
+    "deadlineGameSeconds": 150,
+    "sourceBlobs": {
+      "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+      "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+    },
+    "sourceSha256": {
+      "v2.13": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97",
+      "v2.22": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+    },
+    "runnerSha256": {
+      "run.py": "e9054e224c0f4637432f8309286f1f343f5d24edc47a93bb87fd5a1f68af81eb",
+      "mobile_ledger.py": "ba28c06ab30116c36182b728a95ab97f1cc9dae9635abb5ab8d1cf1020309bda",
+      "touch.py": "47519893da7d6a835cfa553f85299a76704c453b3ba8cd6da8ea969ea67d0be4",
+      "touch-bridge.js": "6292c4b576b2c0a4fc98755c9a593e12aac43921813fe6b68767cb2f29db11b6"
+    }
+  },
+  "seed": null,
+  "candidate": "grow62",
+  "parent": "grow61",
+  "parentSha256": "5648de3a7b646750bed3cb586d87f655daa1de83c589d90d9d96c80654ac080e",
+  "candidateSha256": "d635576b4e0a92361b619e4c24137799eacc3c8529e87bc3d4d84254ac730edc",
+  "candidatePath": "docs/ocr/repro/grow-mobile-research/grow62/ocr-grow62.html",
+  "builder": "build.py",
+  "runner": "run-scout.py",
+  "runnerEntrySha256": "bfe55485bb8ce2151adddde7d6b680ab03234ce0058de86f34fc25b9803239ff",
+  "change": "Bounded 800 ms continuity for a uniquely visible strong scout when the parent would switch between two map-only targets. Check edible NPCs, escape/recovery, food, gain, clearance, walls and risk before applying."
+}
