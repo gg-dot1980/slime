@@ -81,8 +81,16 @@ const observer=()=>{if(window.__obs)return 'already';if(typeof window.__dbg!=='f
 const killerOf=()=>{const {player,slimes,cam,vw,vh,W,H}=window.__dbg(),R=player.r;let best=null;for(const s of slimes){if(s.r<R*1.08)continue;const d=Math.hypot(s.x-player.x,s.y-player.y),q=d/((R+s.r)*.72);if(!best||q<best.q)best={q:Math.round(q*100)/100,ratio:Math.round(s.r/R*100)/100,sprint:s.boostRemaining>0,chase:!!s.target?.chase,hunt:!!s.target?.hunt,inView:s.x+s.r>cam.x&&s.x-s.r<cam.x+vw&&s.y+s.r>cam.y&&s.y-s.r<cam.y+vh,vx:Math.round(s.vx),vy:Math.round(s.vy),wallDist:Math.round(Math.min(player.x,player.y,W-player.x,H-player.y)-R)};}return best;};
 const gameFrame=async page=>(await page.$('#game'))?.contentFrame();
 // OBSERVE only: inject a read-only state getter into each bundled game's IIFE, in the served response (repo files unchanged).
-if(process.env.OBSERVE)await ctx.route(u=>u.href.startsWith(url),async route=>{const res=await route.fetch(),body=await res.text();
- const anchor="(()=>{'use strict';",hooked=body.split(anchor).join(anchor+"window.__dbg=()=>({player,slimes,foods,elapsed,cam,vw,vh,W,H});");
+// SEED=<base> (local testing only, approved 2026-12-01): seeded Math.random inside the game frame plus a per-frame
+// input/state log, so each game can be replayed exactly with scripts/replay/replay-game.mjs. Game i uses seed base+i.
+// Logs go to REPLAY_DIR (a private folder; never commit them). See docs/ocr/REPLAY.md.
+const SEED=process.env.SEED?Number(process.env.SEED)>>>0:null,REPLAY_DIR=process.env.REPLAY_DIR||null;
+const {patchGameBody}=SEED!==null?await import('./replay/seed-hook.mjs'):{};
+if(SEED!==null&&!REPLAY_DIR)throw Error('SEED needs REPLAY_DIR (private folder for replay logs)');
+if(SEED!==null)await ctx.addInitScript(()=>{if(window===window.top)window.__rpMode='rec';});
+if(process.env.OBSERVE||SEED!==null)await ctx.route(u=>u.href.startsWith(url),async route=>{const res=await route.fetch(),body=await res.text();
+ const anchor="(()=>{'use strict';";let hooked=process.env.OBSERVE?body.split(anchor).join(anchor+"window.__dbg=()=>({player,slimes,foods,elapsed,cam,vw,vh,W,H});"):body;
+ if(SEED!==null)hooked=patchGameBody(hooked);
  await route.fulfill({response:res,body:hooked});});
 let index=0;
 for(const [version,strategyChoice] of order){
@@ -96,6 +104,7 @@ for(const [version,strategyChoice] of order){
   row.strategy=await page.$eval('#strategy',s=>s.value);
   row.geometry=process.env.OCR_GEOMETRY||'standard';row.canvas=await applyGeometry(page);
   if(MOBILE){row.canvas=await (await gameFrame(page)).evaluate(()=>{const c=document.querySelector('canvas').getBoundingClientRect();return [Math.round(c.width),Math.round(c.height)];});row.__touch=await touchAdapter(page);}
+  if(SEED!==null){row.seed=(SEED+index)>>>0;await page.evaluate(sd=>{window.__rpSeed=sd;},row.seed);}
   await page.click('#go');
   if(MOBILE)await page.evaluate(()=>document.getElementById('game').scrollIntoView({block:'end'}));
   let observed=false;
@@ -111,7 +120,7 @@ for(const [version,strategyChoice] of order){
    if(s.runs.length){const text=s.runs.at(-1);row.resultText=text;const m=s.desc.match(/(?:遊玩時間|Play time)\s*(\d+):(\d+)/);row.gameSeconds=m?Number(m[1])*60+Number(m[2]):null;
     row.outcome=/成功過關|You win/.test(s.title)?(row.gameSeconds!==null&&row.gameSeconds<=150?'win<=150':'win>150'):/吞掉|eaten/i.test(s.title)?'death':/時間到|Time/.test(s.title)?'timeout300':'unknown';
     const sz=s.desc.match(/最終體型\s*(\d+)/);row.size=sz?Number(sz[1]):s.size;row.lastDecisions=await page.evaluate(()=>window.ocrClaudeRing||[]);row.percep=await page.evaluate(()=>window.ocrClaudePercep||[]);row.agree=await page.evaluate(()=>window.ocrClaudeAgree||null);if(observed){const f=await gameFrame(page);row.obs=await f.evaluate(()=>{clearInterval(window.__obsTimer);return window.__obs;});if(row.outcome==='death')row.obs.killer=await f.evaluate(killerOf);}break;}
-   if(elapsed!==null&&elapsed>150){row.outcome='cutoff150';row.gameSeconds=elapsed;row.size=s.size;row.percep=await page.evaluate(()=>window.ocrClaudePercep||[]);row.agree=await page.evaluate(()=>window.ocrClaudeAgree||null);if(observed){const f=await gameFrame(page);row.obs=await f.evaluate(()=>{clearInterval(window.__obsTimer);return window.__obs;});}await page.click('#stop');break;}
+   if(elapsed!==null&&elapsed>150){row.outcome='cutoff150';row.gameSeconds=elapsed;row.size=s.size;row.percep=await page.evaluate(()=>window.ocrClaudePercep||[]);row.agree=await page.evaluate(()=>window.ocrClaudeAgree||null);if(observed){const f=await gameFrame(page);row.obs=await f.evaluate(()=>{clearInterval(window.__obsTimer);return window.__obs;});}if(SEED!==null){try{const f=await gameFrame(page);await f.evaluate(()=>{if(window.__rp)window.__rp.stopAt=window.__rp.i;});}catch(e){}}await page.click('#stop');break;}
    // Only real stops: 「本次決策逾時已丟棄，釋放按鍵後重讀新畫面」(claude-37+) is recoverable and the controller keeps playing.
    if(/暫停|已停止/.test(s.status)&&!/重讀新畫面/.test(s.status)&&!s.runs.length&&Date.now()-started>5000){row.outcome='controller-stop';row.status=s.status;row.gameSeconds=elapsed;row.size=s.size;break;}
    // controller exception: tick catch calls stop(false) and puts e.message in #status; the game then stops advancing.
@@ -122,6 +131,11 @@ for(const [version,strategyChoice] of order){
  if(row.__touch){row.touch=await row.__touch.stop();delete row.__touch;}
  // TRACE=1 (with OBSERVE=1): 5 Hz true positions of player and NPCs within 3000 px, split at the minimap's red threshold 1.12R.
  if(process.env.TRACE){try{const f=await gameFrame(page);if(f)row.trace=await f.evaluate(()=>{clearInterval(window.__traceT);return window.__trace||null});}catch(e){row.traceError=String(e).slice(0,120);}}
+ if(SEED!==null){try{const f=await gameFrame(page);const log=await f.evaluate(()=>{const R=window.__rp;return R?{seed:R.seed,head:R.head,stopAt:R.stopAt??null,frames:R.frames,dig:R.dig}:null;});
+   if(log){const {writeFile,mkdir}=await import('node:fs/promises');await mkdir(REPLAY_DIR,{recursive:true,mode:0o700});
+    const meta={format:'slime-replay-1',label,index,version,strategy:row.strategy,geometry:row.geometry,canvas:row.canvas,outcome:row.outcome,gameSeconds:row.gameSeconds,size:row.size};
+    const file=REPLAY_DIR+'/'+label+'-'+String(index).padStart(3,'0')+'.json';await writeFile(file,JSON.stringify({...meta,...log}),{mode:0o600});
+    row.replay={seed:log.seed,frames:log.frames.length,file:file.split('/').pop()};}else row.replay={error:'no hook'};}catch(e){row.replay={error:String(e).slice(0,160)};}}
  row.wallSeconds=Math.round((Date.now()-started)/1000);delete row.__lastLeft;delete row.__lastMove;
  await appendFile(out,JSON.stringify(row)+'\n');console.log(index,version,row.strategy,row.outcome,row.gameSeconds,row.size);
  await page.close();

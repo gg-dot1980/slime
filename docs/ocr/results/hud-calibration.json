@@ -1,0 +1,46 @@
+{
+ "format": "slime-hud-calibration-1",
+ "games": 17,
+ "exactReplays": 17,
+ "check1IssuesOnCleanData": 0,
+ "trueNpcMeals": 104,
+ "detectedPct": 81.7,
+ "detectedPctByPreyRatio": {
+  "0-0.3": {
+   "meals": 15,
+   "pct": 6.7
+  },
+  "0.3-0.5": {
+   "meals": 15,
+   "pct": 80
+  },
+  "0.5-0.7": {
+   "meals": 37,
+   "pct": 100
+  },
+  "0.7-1": {
+   "meals": 35,
+   "pct": 100
+  }
+ },
+ "inferredSteps": 85,
+ "falsePositiveSteps": 0,
+ "multiSteps": 0,
+ "singleMealSteps": 85,
+ "truthInsideBoundsPct": 100,
+ "ratioBoundWidth_p10_50_90": [
+  0.18,
+  0.24,
+  0.4
+ ],
+ "midOverTrue_p10_50_90": [
+  0.92,
+  1.02,
+  1.12
+ ],
+ "naiveOverTrue_p10_50_90": [
+  0.79,
+  0.89,
+  0.95
+ ]
+}

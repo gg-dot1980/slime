@@ -1,8 +1,8 @@
 # OCR 策略與實驗索引
 
-本索引整理 199 筆版本、實驗與研究紀錄。從「控制台狀態」可查出哪些策略能在該家族的原生選單切換，哪些會隨家族載入。「歷史資料」可查閱原始碼、修訂或驗證紀錄。證據中的局數、截止時間及畫面尺寸屬於各自的實驗批次。
+本索引整理 200 筆版本、實驗與研究紀錄。從「控制台狀態」可查出哪些策略能在該家族的原生選單切換，哪些會隨家族載入。「歷史資料」可查閱原始碼、修訂或驗證紀錄。證據中的局數、截止時間及畫面尺寸屬於各自的實驗批次。
 
-[OCR1、OCR2、OCR3](#ocr1ocr2ocr3)（5） · [Grow](#grow)（49） · [Claude](#claude)（55） · [測試版修訂](#測試版修訂)（43） · [研究輪次](#研究輪次)（44） · [診斷工具與回放](#診斷工具與回放)（3）
+[OCR1、OCR2、OCR3](#ocr1ocr2ocr3)（5） · [Grow](#grow)（49） · [Claude](#claude)（55） · [測試版修訂](#測試版修訂)（43） · [研究輪次](#研究輪次)（44） · [診斷工具與回放](#診斷工具與回放)（4）
 
 ## OCR1、OCR2、OCR3
 
@@ -257,10 +257,11 @@ Claude 的迭代從食物與小地圖目標選擇，延伸到貼邊物件大小�
 
 ## 診斷工具與回放
 
-這三個實驗分別檢查威脅接近、跨幀輪廓及輸入時序。報告使用既有影像或合成檢查，三項均未增加實戰局數。
+前三個實驗分別檢查威脅接近、跨幀輪廓及輸入時序，使用既有影像或合成檢查，未增加實戰局數。seed-replay-1 是固定種子回放與玩家記錄檢查工具，驗證用的 17 局不計入勝率。
 
 | 版本或實驗 | 策略變更或研究問題 | 控制台狀態 | 來源與證據 |
 | --- | --- | --- | --- |
 | visible-approach-1 | 回放大型 NPC 接近時的畫布，24 張圖中有 8 筆篩選命中，當中 5 筆身分不確定。 | 歷史資料 | [重現目錄](https://github.com/gg-dot1980/slime/tree/46b8aa3f8207ed03bc89c84c6ed896a23bcd5601/docs/ocr/repro/visible-approach-1) · [版本與驗證紀錄](https://github.com/gg-dot1980/slime/blob/46b8aa3f8207ed03bc89c84c6ed896a23bcd5601/docs/ocr/repro/visible-approach-1/README.md) |
 | contour-path-1 | 用 12 張固定圖核對 43 次輪廓配對，檢查逼近警示能否連續三幀出現。 | 歷史資料 | [重現目錄](https://github.com/gg-dot1980/slime/tree/46b8aa3f8207ed03bc89c84c6ed896a23bcd5601/docs/ocr/repro/contour-path-1) · [版本與驗證紀錄](https://github.com/gg-dot1980/slime/blob/46b8aa3f8207ed03bc89c84c6ed896a23bcd5601/docs/ocr/repro/contour-path-1/README.md) |
 | timing-2 | 分別量測擷取畫面、完成決策與派送按鍵的時刻。通過 5 項合成檢查。 | 歷史資料 | [重現目錄](https://github.com/gg-dot1980/slime/tree/46b8aa3f8207ed03bc89c84c6ed896a23bcd5601/docs/ocr/repro/timing-2) · [版本與驗證紀錄](https://github.com/gg-dot1980/slime/blob/46b8aa3f8207ed03bc89c84c6ed896a23bcd5601/docs/ocr/repro/timing-2/README.md) |
+| seed-replay-1 | 本機固定種子回放：17 局（手機、iPhone、QHD；v2.22、v2.13）102,749 幀逐幀一致。玩家記錄的完整性檢查，以及從 HUD 推算吞食的 NPC 大小（校準 104 次吞食：0 誤判、上下限 100% 涵蓋）。 | 本機工具 | [說明](REPLAY.md) · [回放結果](results/replay-determinism.json) · [校準結果](results/hud-calibration.json) · [程式](../../scripts/replay/) |

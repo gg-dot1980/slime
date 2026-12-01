@@ -1,0 +1,167 @@
+{
+ "format": "slime-replay-determinism-1",
+ "date": "2026-12-01 (Asia/Taipei)",
+ "strategy": "claude-55",
+ "tools": [
+  "scripts/replay/seed-hook.mjs",
+  "scripts/ocr-claude-batch.mjs (SEED, REPLAY_DIR)",
+  "scripts/replay/replay-game.mjs"
+ ],
+ "criterion": "after every update() the 14-number state digest (elapsed, player x/y/r/vx/vy, NPC and food counts, sums of NPC x/y/r and food x/y, running) must be bit-identical to the live run, for every logged frame",
+ "excluded": "1 log recorded before the pause flag was added to the frame record (detqhd-001, 2026-12-01 21:25); it diverged 2 frames before its end, at the cutoff stop",
+ "games": 17,
+ "exact": 17,
+ "frames": 102749,
+ "byGeometry": {
+  "iphone": {
+   "games": 3,
+   "exact": 3
+  },
+  "mobile": {
+   "games": 7,
+   "exact": 7
+  },
+  "qhd": {
+   "games": 7,
+   "exact": 7
+  }
+ },
+ "rows": [
+  {
+   "version": "v2.22",
+   "geometry": "iphone",
+   "seed": 8001,
+   "liveOutcome": "cutoff150",
+   "frames": 8772,
+   "exact": true
+  },
+  {
+   "version": "v2.22",
+   "geometry": "iphone",
+   "seed": 8002,
+   "liveOutcome": "death",
+   "frames": 2841,
+   "exact": true
+  },
+  {
+   "version": "v2.22",
+   "geometry": "mobile",
+   "seed": 7001,
+   "liveOutcome": "cutoff150",
+   "frames": 8945,
+   "exact": true
+  },
+  {
+   "version": "v2.22",
+   "geometry": "mobile",
+   "seed": 7002,
+   "liveOutcome": "cutoff150",
+   "frames": 8897,
+   "exact": true
+  },
+  {
+   "version": "v2.22",
+   "geometry": "mobile",
+   "seed": 7003,
+   "liveOutcome": "death",
+   "frames": 5695,
+   "exact": true
+  },
+  {
+   "version": "v2.22",
+   "geometry": "mobile",
+   "seed": 7004,
+   "liveOutcome": "death",
+   "frames": 4064,
+   "exact": true
+  },
+  {
+   "version": "v2.22",
+   "geometry": "qhd",
+   "seed": 9001,
+   "liveOutcome": "win<=150",
+   "frames": 5699,
+   "exact": true
+  },
+  {
+   "version": "v2.13",
+   "geometry": "qhd",
+   "seed": 9002,
+   "liveOutcome": "win<=150",
+   "frames": 5516,
+   "exact": true
+  },
+  {
+   "version": "v2.22",
+   "geometry": "mobile",
+   "seed": 2001,
+   "liveOutcome": "cutoff150",
+   "frames": 8547,
+   "exact": true
+  },
+  {
+   "version": "v2.13",
+   "geometry": "qhd",
+   "seed": 1002,
+   "liveOutcome": "win<=150",
+   "frames": 6872,
+   "exact": true
+  },
+  {
+   "version": "v2.22",
+   "geometry": "qhd",
+   "seed": 3001,
+   "liveOutcome": "cutoff150",
+   "frames": 6548,
+   "exact": true
+  },
+  {
+   "version": "v2.22",
+   "geometry": "qhd",
+   "seed": 3002,
+   "liveOutcome": "death",
+   "frames": 5522,
+   "exact": true
+  },
+  {
+   "version": "v2.22",
+   "geometry": "iphone",
+   "seed": 5001,
+   "liveOutcome": "cutoff150",
+   "frames": 7745,
+   "exact": true
+  },
+  {
+   "version": "v2.22",
+   "geometry": "mobile",
+   "seed": 4001,
+   "liveOutcome": "death",
+   "frames": 6622,
+   "exact": true
+  },
+  {
+   "version": "v2.13",
+   "geometry": "mobile",
+   "seed": 4002,
+   "liveOutcome": "controller-stop",
+   "frames": 177,
+   "exact": true
+  },
+  {
+   "version": "v2.22",
+   "geometry": "qhd",
+   "seed": 6001,
+   "liveOutcome": "controller-stop",
+   "frames": 3130,
+   "exact": true
+  },
+  {
+   "version": "v2.13",
+   "geometry": "qhd",
+   "seed": 6002,
+   "liveOutcome": "cutoff150",
+   "frames": 7157,
+   "exact": true
+  }
+ ]
+}
