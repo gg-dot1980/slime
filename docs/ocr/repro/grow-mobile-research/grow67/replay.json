@@ -1,0 +1,56 @@
+{
+  "touching_food": {
+    "frames": 13,
+    "parentEligible": 13,
+    "candidateEligible": 0,
+    "pairFrames": 13,
+    "changedEligibility": 13,
+    "changedNamedCount": 0,
+    "changedEscape": 0
+  },
+  "swallow_6_554": {
+    "frames": 8,
+    "parentEligible": 7,
+    "candidateEligible": 7,
+    "pairFrames": 0,
+    "changedEligibility": 0,
+    "changedNamedCount": 0,
+    "changedEscape": 0
+  },
+  "swallow_6_976": {
+    "frames": 8,
+    "parentEligible": 5,
+    "candidateEligible": 5,
+    "pairFrames": 0,
+    "changedEligibility": 0,
+    "changedNamedCount": 0,
+    "changedEscape": 0
+  },
+  "swallow_6_1033": {
+    "frames": 8,
+    "parentEligible": 1,
+    "candidateEligible": 1,
+    "pairFrames": 0,
+    "changedEligibility": 0,
+    "changedNamedCount": 0,
+    "changedEscape": 0
+  },
+  "swallow_6_1064": {
+    "frames": 8,
+    "parentEligible": 8,
+    "candidateEligible": 8,
+    "pairFrames": 0,
+    "changedEligibility": 0,
+    "changedNamedCount": 0,
+    "changedEscape": 0
+  },
+  "swallow_8_876": {
+    "frames": 8,
+    "parentEligible": 7,
+    "candidateEligible": 7,
+    "pairFrames": 0,
+    "changedEligibility": 0,
+    "changedNamedCount": 0,
+    "changedEscape": 0
+  }
+}
