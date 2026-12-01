@@ -1,0 +1,24 @@
+{
+  "candidate": "claude-81",
+  "strategyValue": "claude-81",
+  "sourceCommit": "e9b4c592bdb6411877e4b7d784bac9806dfcc9f6",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "67cd5c3ff2bd6db5526ca76ba5e805bb27f9e409b9c5a19cf9682a96e2e71109",
+  "sourceGitBlob": "74d8e5f857f630dec011d24b5b51b19f887af9af",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "frozenAt": "2026-12-01 (Asia/Taipei)",
+  "tickMs": 100,
+  "base": "claude-71 (not the parallel claude-72 memo)",
+  "workflow": "mobile-first (CLAUDE-WORKFLOW 2026-12-01): mobile cohort OCR_GEOMETRY=mobile (384x467) v2.22 screen 12 games, threshold >=6/12",
+  "v2.13": "code path equals claude-55 (screen 9/12, confirmation 6/12); not rerun",
+  "geometry": {
+    "mobile": "window 402x753 portrait, native canvas 384x467, DPR 1, touch joystick + boost (OCR_GEOMETRY=mobile)"
+  },
+  "mobile": "primary",
+  "basis": "probe of claude-71 on the 384x467 cohort: whiteDots found 1-6 white dots per frame but most had rEst null (radius <=1.32 px, i.e. every NPC with r <= ~50), so off-view white targets still did not appear until HUD ~70. claude-81 (v2.22, view <700 px): a null-size white dot whose blend mass gives radius <=1.32 px is taken as r=min(48, 0.8*HUD)",
+  "numbering": "claude-72 was taken by a parallel conversation at the same time; this line continues as claude-81+"
+}
