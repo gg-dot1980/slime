@@ -69,12 +69,12 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;b
         <label class="choice"><input type="checkbox" id="publicVideoChoice" disabled>我也同意在同一 GitHub 專案公開該局的無聲遊戲影片（須先同意錄影）。</label>
       </section>
       <p>未勾選公開仍可參與站內研究。撤回可停止後續公開；他人已下載或另存的副本可能無法全數收回。</p>
-      <details><summary>資料處理與我的權利</summary>
-        <p id="operatorNotice">營運者資料待確認。</p>
-        <p id="retentionNotice">原始資料保存與利用地區待確認。</p>
+      <details open><summary>資料處理與我的權利</summary>
+        <p id="operatorNotice">營運者為 gg.dot1980@gmail.com，於台灣（Taiwan）處理玩家紀錄。</p>
+        <p id="retentionNotice">原始操作、上傳的影片與逐局授權紀錄，在遊戲平衡與策略研究仍有必要時永久保存（不設固定到期日）。目的消失或依法應刪除、停止處理或利用時，將依法辦理。經你選擇公開的 GitHub 內容可供全球閱覽。</p>
         <p>授權的維護人員與分析人員可為遊戲平衡及策略分析讀取原始紀錄，代管服務處理儲存與傳輸。可請求查詢、閱覽、複製、更正、停止蒐集／處理／利用或刪除，亦可撤回公開授權。本站將依法處理其控制範圍內已公開的對局。</p>
-        <p id="rightsContact">私下受理方式待確認。請勿在公開 Issue 留下個資。</p>
-        <a href="https://github.com/gg-dot1980/slime/blob/8bb293bbd08c234215835c63a7bf5a6bab8e3c4b/PLAYER-DATA.md" target="_blank" rel="noopener">閱讀本版玩家資料與公開授權政策</a> ·
+        <p id="rightsContact">如要行使上述權利，請私下寄信至 <a href="mailto:gg.dot1980@gmail.com">gg.dot1980@gmail.com</a>。請勿在公開 Issue 留下個資。</p>
+        <a href="https://github.com/gg-dot1980/slime/blob/8d437daf64d080cb715db33e4303065a75308ad3/PLAYER-DATA.md" target="_blank" rel="noopener">閱讀本版玩家資料與公開授權政策</a> ·
         <a href="https://github.com/gg-dot1980/slime" target="_blank" rel="noopener">查看發布對局的 GitHub 專案</a>
       </details>
       <button class="go" id="agree" type="button">同意記錄操作並開始</button>
@@ -113,7 +113,7 @@ let videoConsent = false; // Video permission applies only to newly started runs
 const runs = [];          // every run recorded in this page view (for export)
 let run = null;           // current run
 let hooks = null;         // listeners attached to the current iframe
-const consentVersion = 'record-2026-12-01-v2';
+const consentVersion = 'record-2026-12-01-v3';
 let consented = false;
 let consentReceipt = null;
 let frameError = '';
