@@ -1,0 +1,85 @@
+{
+  "originalGames": {
+    "v2.13": {
+      "path": "src/game-v2.13.html",
+      "gitBlob": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+      "sha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+    },
+    "v2.22": {
+      "path": "src/game.html",
+      "gitBlob": "30af12f7608da91514711ecdbc01b57654ab2eab",
+      "sha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+    }
+  },
+  "lane": "mobile-joystick-research",
+  "requestGeometry": {
+    "viewport": [
+      402,
+      753
+    ],
+    "canvas": [
+      384,
+      467
+    ],
+    "dpr": 1,
+    "touchPoints": 2
+  },
+  "strategyOption": "grow-23",
+  "plannerOutputStrategies": {
+    "v2.13": "grow-23",
+    "v2.22": "grow-55"
+  },
+  "formalProtocol": {
+    "explorationSlotsPerEdition": 4,
+    "explorationWinsPerEditionForConfirmation": 2,
+    "confirmationSlotsPerEdition": 12,
+    "confirmationWinsPerEdition": 6,
+    "gameSeconds": 150,
+    "targetSize": 200
+  },
+  "deploymentEligible": false,
+  "contract": {
+    "schema": 1,
+    "browser": "151.0.7922.34",
+    "browserSha256": "e11fc9ce65c96313476f7ee9844b6fb6a9220fb048693cfe9eee00acf4170a9f",
+    "playwright": "1.62.0",
+    "viewport": {
+      "width": 402,
+      "height": 753
+    },
+    "canvas": [
+      384,
+      467
+    ],
+    "dpr": 1,
+    "touchPoints": 2,
+    "strategy": "grow-23",
+    "sizeTarget": 200,
+    "deadlineGameSeconds": 150,
+    "sourceBlobs": {
+      "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+      "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+    },
+    "sourceSha256": {
+      "v2.13": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97",
+      "v2.22": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+    },
+    "runnerSha256": {
+      "run.py": "e9054e224c0f4637432f8309286f1f343f5d24edc47a93bb87fd5a1f68af81eb",
+      "mobile_ledger.py": "ba28c06ab30116c36182b728a95ab97f1cc9dae9635abb5ab8d1cf1020309bda",
+      "touch.py": "47519893da7d6a835cfa553f85299a76704c453b3ba8cd6da8ea969ea67d0be4",
+      "touch-bridge.js": "6292c4b576b2c0a4fc98755c9a593e12aac43921813fe6b68767cb2f29db11b6"
+    }
+  },
+  "seed": null,
+  "candidate": "grow65",
+  "parent": "grow64",
+  "parentSha256": "b77d4b1573012dbed185568f02e25094f882e047424752c30d432339915d3ae7",
+  "candidateSha256": "7555d62963ee7b4e532ca559453d6ff689ea63443aff7085ce3076378f148af5",
+  "candidatePath": "docs/ocr/repro/grow-mobile-research/grow65/ocr-grow65.html",
+  "builder": "build.py",
+  "runner": "../grow64/run-view.py",
+  "runnerEntrySha256": "56d50477316f0408307f28e47cb4132f9b79b21667a331a7e8b75865053848a4",
+  "change": "After HUD 60 rank visible minimap regions using distance, nearby opportunities, size bounds and red pressure. Estimate mutually matched white dot velocity using three observations over 0.42\u20130.85 s and project for at most 0.8 s. Select safe approach or earlier predicted viewport entry using original guarded paths.",
+  "measurement": "Unseeded mobile 4+4. Same observer, sampled frames, manual named-body review and 2.2 s nonoverlapping search windows as Grow64. Compare actual prey gain per 10 observed seconds, sightings per window, final outcomes. Track search mode and moving targets separately."
+}
