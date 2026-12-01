@@ -1,0 +1,99 @@
+{
+  "candidate": "claude-64",
+  "freeze": "freeze.json",
+  "stage": "v2.22 screen (stopped early)",
+  "groups": {
+    "desktop-qhd-screen": [
+      {
+        "version": "v2.22",
+        "planned": 12,
+        "started": 8,
+        "valid": 8,
+        "win150": 3,
+        "deaths": 2,
+        "cutoff150": 3,
+        "aborted": 0,
+        "unknown": 0,
+        "stoppedEarly": "after game 8 (3/8) the screen threshold (>=8/12) could no longer be reached; games 9-12 not started",
+        "infraNote": "the cloud environment restarted between games 6 and 7 (local server refused 2 launches before any game started); server restarted on the same frozen build (sha256 checked)",
+        "sizes": [
+          200,
+          193,
+          101,
+          200,
+          200,
+          185,
+          147,
+          167
+        ],
+        "sizeMedian": 189.0,
+        "winSeconds": [
+          123,
+          119,
+          119
+        ],
+        "canvas": [
+          2250,
+          1308
+        ],
+        "observer": {
+          "npcEatsMedian": 12.5,
+          "foodGainMedian": 70.2,
+          "npcGainMedian": 84.7,
+          "killerRatios": [
+            1.98,
+            1.36
+          ],
+          "killerStates": [
+            {
+              "chase": true,
+              "hunt": false,
+              "sprint": false,
+              "inView": true,
+              "wallDist": 780
+            },
+            {
+              "chase": true,
+              "hunt": false,
+              "sprint": false,
+              "inView": true,
+              "wallDist": 696
+            }
+          ]
+        },
+        "deathSeconds": [
+          88,
+          114
+        ],
+        "deathR": [
+          101,
+          147
+        ],
+        "sizeMedianAt": {
+          "30": 52.3,
+          "60": 78.0,
+          "90": 123.9,
+          "120": 146.5
+        },
+        "immunePhase": {
+          "reached185_5": 4,
+          "secondsFromImmunityToEnd": [
+            3.1,
+            4.2,
+            9.6,
+            9.4
+          ],
+          "cutoffsAfterImmunity": 1,
+          "cutoffAfterImmunityEndSize": 200,
+          "note": "the one post-immunity cutoff reached immunity at 141.5 s and size 200 at about 151 s"
+        }
+      }
+    ]
+  },
+  "notes": [
+    "TRACE=1 OBSERVE=1 for diagnosis only; the controller never reads them.",
+    "Run as consecutive 1-game invocations of the batch runner (same frozen build).",
+    "Mobile cohorts not run: NEXT-PLAN-CLAUDE.md (2026-12-01).",
+    "Per-game raw records and traces are not published."
+  ]
+}
