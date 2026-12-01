@@ -703,7 +703,7 @@
       sourceUrl: blob("6aefef2e271f5fe721f52daa4bd532e8e4ebe7e9", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-82"),
       evidenceUrl: blob("ocr", "docs/ocr/repro/claude-82/exploration.json"),
-      evidence: "測試中。",
+      evidence: "手機組 384×467 v2.22 2 局截止（58、55）；食物大減，比 claude-81 差。",
       strategyValue: "claude-82",
     },
     {
@@ -717,7 +717,7 @@
       sourceUrl: blob("e9b4c592bdb6411877e4b7d784bac9806dfcc9f6", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-81"),
       evidenceUrl: blob("ocr", "docs/ocr/repro/claude-81/exploration.json"),
-      evidence: "測試中。",
+      evidence: "手機組 384×467 v2.22 2 局截止（78、81）；NPC 吃得較多，但食物變少，2 局後停止。",
       strategyValue: "claude-81",
     },
     {
@@ -745,7 +745,7 @@
       sourceUrl: blob("d8cc0f9651dd872735f20fed97f37ef2fdf7a387", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-71"),
       evidenceUrl: blob("ocr", "docs/ocr/repro/claude-71/exploration.json"),
-      evidence: "測試中。",
+      evidence: "手機組 384×467 v2.22 2 局截止（83、73），規則幾乎沒作用，2 局後停止。",
       strategyValue: "claude-71",
     },
     {
