@@ -8,6 +8,21 @@ parent=Path(__file__).resolve().parents[1]/'grow64'
 sys.path.insert(0,str(parent))
 from measure import read, sightings, by_edition, sample_metrics, summarize
 
+def window_groups(samples, indices):
+    """Classify each complete window by its opening search decision."""
+    groups = {k:dict(windows=0,hits=0) for k in ('approach','entry','moving','untracked','neighbors','isolated')}
+    end = float('-inf')
+    hits = [samples[i]['at'] for i in indices]
+    for s in samples:
+        q=s.get('search')
+        if not q or s['at']<=end or s['at']+2200>samples[-1]['at']: continue
+        end=s['at']+2200
+        hit=any(s['at']<t<=end for t in hits)
+        for k in (q['mode'], 'moving' if q['moving'] else 'untracked', 'neighbors' if q['neighbors'] else 'isolated'):
+            groups[k]['windows']+=1
+            groups[k]['hits']+=int(hit)
+    return groups
+
 def aggregate(folder):
     from_db,=(folder/'batch').glob('*.sqlite3')
     with sqlite3.connect(from_db.resolve().as_uri()+'?mode=ro',uri=True) as db:
@@ -35,7 +50,10 @@ def aggregate(folder):
                     moving=sum(q['moving'] for q in searches),neighbors=sum(q['neighbors']>0 for q in searches),
                     likelySmall=sum(q['likelySmall'] for q in searches))
         assert counts['approach']+counts['entry']==view['searchDecisions']
-        rows.append(dict(slot=i,edition=ed,outcome=d['outcome'],gameSeconds=d['gameSeconds'],lastSize=d['lastVisible']['size'],
+        groups=window_groups(samples,indices)
+        assert sum(groups[k]['windows'] for k in ('approach','entry'))==view['completeSearchWindows']
+        assert sum(groups[k]['hits'] for k in ('approach','entry'))==view['windowsWithSighting']
+        rows.append(dict(windowGroups=groups,slot=i,edition=ed,outcome=d['outcome'],gameSeconds=d['gameSeconds'],lastSize=d['lastVisible']['size'],
                          view=view,searchCounts=counts,**sample_metrics(trace)))
     assert sorted(r['slot'] for r in rows)==list(range(1,9))
     baseline=read(parent/'exploration.json')
