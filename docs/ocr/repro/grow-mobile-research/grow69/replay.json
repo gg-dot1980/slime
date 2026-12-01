@@ -34,7 +34,9 @@
     },
     "pair": {
       "directionDifferences": [],
-      "eligibleDifferences": []
+      "eligibleDifferences": [],
+      "on": [],
+      "off": []
     }
   },
   "6-v2.22": {
@@ -57,7 +59,11 @@
     },
     "pair": {
       "directionDifferences": [],
-      "eligibleDifferences": []
+      "eligibleDifferences": [],
+      "on": [
+        1369
+      ],
+      "off": []
     }
   },
   "8-v2.22": {
@@ -80,7 +86,9 @@
     },
     "pair": {
       "directionDifferences": [],
-      "eligibleDifferences": []
+      "eligibleDifferences": [],
+      "on": [],
+      "off": []
     }
   }
 }
