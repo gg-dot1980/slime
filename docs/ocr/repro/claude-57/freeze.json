@@ -1,0 +1,23 @@
+{
+  "candidate": "claude-57",
+  "strategyValue": "claude-57",
+  "sourceCommit": "7ea28be176a8587f6f705beffb502a636e17052e",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "5734189e28825ce7257eb5db90f8459687c3e27366af0b45fe5549fc9618893b",
+  "sourceGitBlob": "ff8f60833ff2bcba0be970d5c662fdfe3ee28a19",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "frozenAt": "2026-12-01 (Asia/Taipei)",
+  "tickMs": 100,
+  "base": "claude-56",
+  "workflow": "v2 (v2.22-only change) with NEXT-PLAN-CLAUDE.md thresholds: QHD v2.22 screen 12 >=8/12, then 20-game v2.22 confirmation >=12/20",
+  "v2.13": "code path equals claude-55 (screen 9/12, confirmation 6/12); not rerun",
+  "geometry": {
+    "qhd": "window 2560x1440, canvas 2250x1308 CSS px, DPR 1, keyboard (OCR_GEOMETRY=qhd)"
+  },
+  "mobile": "not run: NEXT-PLAN-CLAUDE.md (2026-12-01)",
+  "basis": "claude-56 v2.22 screen 5/12: 3 deaths, all in the open while escaping 8-15 threats; no wall or cap-200 deaths"
+}
