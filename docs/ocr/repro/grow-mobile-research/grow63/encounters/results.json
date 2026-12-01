@@ -1,0 +1,255 @@
+{
+  "parent": "Grow63",
+  "candidateSha256": "935dc6b482a4b80745aef1fb97497cf0f0b1989487a5edcee0b5d15e18bfbf96",
+  "gapMs": 500,
+  "toastLookbackMs": 500,
+  "explorationAnalysis": {
+    "v2.13": {
+      "games": 4,
+      "below60": 0,
+      "firstObservedGames": 4,
+      "seconds": {
+        "food": 89.76620000003273,
+        "none": 20.20749999991063,
+        "scout": 166.45070000006172,
+        "eligible": 5.61259999999404,
+        "escape": 2.6913999999910594
+      },
+      "firstWaitMedian": 8.64985000000149,
+      "firstByGame": [
+        9.29920000000298,
+        9.59920000000298,
+        5.2,
+        8.0005
+      ],
+      "longestGapPerGame": [
+        29.99629999999702,
+        23.401300000011922,
+        25.71560000000894,
+        23.433
+      ],
+      "episodes": 27,
+      "once": 20,
+      "medianEpisodeSpan": 0.0,
+      "selected": 16,
+      "withSwallow": 5,
+      "singletonSelected": 10,
+      "singletonWithSwallow": 0,
+      "selectedThenSwallow": 5,
+      "swallows": 5,
+      "unmatched": 0,
+      "incompleteFollowup": 0
+    },
+    "v2.22": {
+      "games": 4,
+      "below60": 0,
+      "firstObservedGames": 4,
+      "seconds": {
+        "scout": 116.66439999988656,
+        "food": 88.95200000007429,
+        "eligible": 4.650599999994039,
+        "none": 90.3290000000147,
+        "escape": 34.94110000003879
+      },
+      "firstWaitMedian": 1.0481999999955296,
+      "firstByGame": [
+        1.6977999999970197,
+        0.39859999999403956,
+        0.0,
+        10.359900000005961
+      ],
+      "longestGapPerGame": [
+        21.77010000000894,
+        19.71679999999702,
+        28.30129999999702,
+        23.99029999999702
+      ],
+      "episodes": 33,
+      "once": 28,
+      "medianEpisodeSpan": 0.0,
+      "selected": 20,
+      "withSwallow": 2,
+      "singletonSelected": 15,
+      "singletonWithSwallow": 0,
+      "selectedThenSwallow": 2,
+      "swallows": 2,
+      "unmatched": 0,
+      "incompleteFollowup": 0
+    }
+  },
+  "diagnosticStarts": {
+    "v2.13": {
+      "encounters": {
+        "games": 1,
+        "below60": 0,
+        "firstObservedGames": 1,
+        "seconds": {
+          "food": 14.201899999991058,
+          "scout": 46.56200000002983,
+          "none": 10.698099999979144,
+          "eligible": 0.8045,
+          "escape": 0.199
+        },
+        "firstWaitMedian": 33.24859999999404,
+        "firstByGame": [
+          33.24859999999404
+        ],
+        "longestGapPerGame": [
+          33.24859999999404
+        ],
+        "episodes": 2,
+        "once": 1,
+        "medianEpisodeSpan": 0.3021499999985099,
+        "selected": 1,
+        "withSwallow": 1,
+        "singletonSelected": 0,
+        "singletonWithSwallow": 0,
+        "selectedThenSwallow": 1,
+        "swallows": 1,
+        "unmatched": 0,
+        "incompleteFollowup": 0
+      },
+      "finalSize": 80,
+      "gameSeconds": 150,
+      "originalScreenFrames": 725,
+      "screenHits": 7,
+      "screenHitsMarkedEdible": 7,
+      "screenHitsSelected": 6,
+      "representativeFrameVisuals": {
+        "1099": "named",
+        "1351": "food-rim"
+      }
+    },
+    "v2.22": {
+      "encounters": {
+        "games": 1,
+        "below60": 0,
+        "firstObservedGames": 1,
+        "seconds": {
+          "none": 18.246699999943374,
+          "food": 27.88969999997322,
+          "scout": 30.63160000008352,
+          "escape": 3.76470000000298,
+          "eligible": 2.09379999999702
+        },
+        "firstWaitMedian": 22.2565,
+        "firstByGame": [
+          22.2565
+        ],
+        "longestGapPerGame": [
+          22.2565
+        ],
+        "episodes": 9,
+        "once": 5,
+        "medianEpisodeSpan": 0.0,
+        "selected": 7,
+        "withSwallow": 2,
+        "singletonSelected": 3,
+        "singletonWithSwallow": 0,
+        "selectedThenSwallow": 2,
+        "swallows": 2,
+        "unmatched": 0,
+        "incompleteFollowup": 0
+      },
+      "finalSize": 98,
+      "gameSeconds": 150,
+      "originalScreenFrames": 820,
+      "screenHits": 7,
+      "screenHitsMarkedEdible": 7,
+      "screenHitsSelected": 7,
+      "representativeFrameVisuals": {
+        "894": "named",
+        "985": "named",
+        "1116": "food-rim",
+        "1256": "food-rim",
+        "1358": "food-rim",
+        "1397": "food-rim",
+        "1409": "two-foods",
+        "1434": "food-rim",
+        "1481": "named"
+      }
+    }
+  },
+  "gapSensitivity": {
+    "250": {
+      "v2.13": {
+        "episodes": 27,
+        "selected": 16,
+        "withSwallow": 5
+      },
+      "v2.22": {
+        "episodes": 35,
+        "selected": 21,
+        "withSwallow": 2
+      }
+    },
+    "500": {
+      "v2.13": {
+        "episodes": 27,
+        "selected": 16,
+        "withSwallow": 5
+      },
+      "v2.22": {
+        "episodes": 33,
+        "selected": 20,
+        "withSwallow": 2
+      }
+    },
+    "1000": {
+      "v2.13": {
+        "episodes": 24,
+        "selected": 14,
+        "withSwallow": 5
+      },
+      "v2.22": {
+        "episodes": 30,
+        "selected": 18,
+        "withSwallow": 2
+      }
+    }
+  },
+  "filterShadow": {
+    "grow61-213": {
+      "frames": 2,
+      "chosen": 0,
+      "headingChanges": 1,
+      "guardedHeadingChanges": 0,
+      "biggestClearanceDrop": 0
+    },
+    "grow61-222": {
+      "frames": 2,
+      "chosen": 2,
+      "headingChanges": 1,
+      "guardedHeadingChanges": 0,
+      "biggestClearanceDrop": -147.28245224716977
+    },
+    "grow60-222": {
+      "frames": 0,
+      "chosen": 0,
+      "headingChanges": 0,
+      "guardedHeadingChanges": 0,
+      "biggestClearanceDrop": 0
+    },
+    "extra61-222": {
+      "frames": 3,
+      "chosen": 0,
+      "headingChanges": 0,
+      "guardedHeadingChanges": 0,
+      "biggestClearanceDrop": 0
+    },
+    "v2.13": {
+      "frames": 1,
+      "chosen": 0,
+      "headingChanges": 1,
+      "guardedHeadingChanges": 1,
+      "biggestClearanceDrop": 0
+    },
+    "v2.22": {
+      "frames": 1,
+      "chosen": 0,
+      "headingChanges": 0,
+      "guardedHeadingChanges": 0,
+      "biggestClearanceDrop": 0
+    }
+  }
+}
