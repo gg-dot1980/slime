@@ -703,7 +703,7 @@
       sourceUrl: blob("3e101e1843507dd2d400018995767b434796a287", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-62"),
       evidenceUrl: blob("ocr", "docs/ocr/repro/claude-62/exploration.json"),
-      evidence: "測試中。",
+      evidence: "QHD v2.22 前 8 局 3 勝（死亡 4、截止 1），達標已不可能，提前停止；v2.13 沿用 claude-55。",
       strategyValue: "claude-62",
     },
     {
