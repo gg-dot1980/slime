@@ -1,0 +1,16 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const candidate=path.join(__dirname,'ocr-grow64.html');
+const html=fs.readFileSync(candidate,'utf8');
+const start=html.indexOf('function insideSearchView64(');
+const end=html.indexOf('function planGrow47(',start);
+const inside=Function(html.slice(start,end)+'\nreturn insideSearchView64;')();
+assert(inside(-132,35,20,70));
+assert(!inside(175,20,22,70));
+assert(!inside(0,0,20,70));
+assert(!inside(120,-120,20,70));
+assert(!inside(80,220,20,70));
+const inherited=fs.readFileSync(path.join(__dirname,'../grow63/test-phase.cjs'),'utf8').replaceAll('ocr-grow63.html','ocr-grow64.html');
+vm.runInNewContext(inherited,{require,__dirname,console});
+console.log('Verified camera edges, player and minimap occlusion, and inherited phase/escape cases.');
