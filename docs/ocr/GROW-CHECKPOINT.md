@@ -43,7 +43,8 @@
 | Grow61 手機研究候選 | Grow60 固定回放重現 1,488/1,488 筆。21 對急轉沒有維持舊方向且保留全部原安全指標的案例。Grow61 在 v2.22 體型 40–74 時，若原撤退路線即將進入預測碰撞，優先選擇符合原淨空、牆界且保有全程間隙的既有路線。實際改選 2 個凍結畫面。v2.13 為回歸對照。[來源與流程](repro/grow-mobile-research/grow61/README.md) · [凍結](repro/grow-mobile-research/grow61/freeze.json) · [驗證](repro/grow-mobile-research/grow61/validation.json)。 |
 | Grow61 手機探索 | v2.13、v2.22 各 0/4，各 1 死亡、3 截止，終場體型中位數 81、77.5。8/8 有效，控制與釋放完整。v2.22 改選 3 次，集中在 1 場死亡局。[已封帳結果](repro/grow-mobile-research/grow61/exploration.json)。 |
 | Grow61 成長停滯診斷 | 各版診斷 1 開始、1 完成，150 秒截止體型 84／87；最慢 30 秒 +6／+1，兩段均無吞食提示。保留各自自然局分母。[完整結果](repro/grow-mobile-research/grow61/growth-diagnostic.md)。 |
-| 唯一下一步 | 用 Grow61 兩局保留畫面，核對吞食前與空搜尋時的新入畫面積及同區重掃，按體型、牆距與威脅對照，並與 Grow59 已做的搜尋覆蓋研究比對。 |
+| Grow61 搜尋覆蓋 | 雙版停滯段的重掃面積占 45.7%／45.2%。v2.13 的 4 個持續追白點重掃時點，原方向以外沒有同時維持安全、收益、同目標接近且增加預測新面積的方案。吞食前與空搜尋僅配成 1 對。[回放與位移測量](repro/grow-mobile-research/grow61/search-coverage.md)。 |
+| 唯一下一步 | 在凍結規劃器比較原移速與只使用過去畫面的地板格線速度，查對可食身體的首步改向、預測接觸及逃生淨空；檢查格線失配回退，獨立畫面驗證後才決定是否凍結候選。 |
 | 手機診斷依據 | Grow55 手機 8/8 截止，體型 86–116。另取 v2.13 一局 55 秒診斷，後段體型 37 時有 245/336 次決策無目標。在同局 32 張畫面重現原決策，Grow56 有 4 張從無目標改為偵察，保留 7 次食物、3 次被原策略判為 NPC 的目標與 4 次強白點選擇（3 次 NPC 分類中有 2 次是玩家輪廓）；這些數字是畫面次數。v2.22 的離線結果使用同一批 v2.13 畫面。參見[回放彙總](repro/grow-mobile-research/grow56/public-validation.json)。 |
 
 來源：[Grow55 自然結果](repro/grow-55-public/results/README.md) · [Grow55 彙總](repro/grow-55-public/results/aggregates.json) · [Grow55 回放摘要](repro/grow-55-public/validation/replay-summary.json) · [Grow55 說明](repro/grow-55-public/README.md) · [Grow55 凍結條件](repro/grow-55-public/freeze.json) · [Grow51 手機與自然結果](repro/grow-51-public/results/README.md) · [精簡續跑流程](GROW-WORKFLOW.md)。
