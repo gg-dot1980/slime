@@ -703,7 +703,7 @@
       sourceUrl: blob("7893502dfdd515f2865af959164e25fe1fc71274", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-83"),
       evidenceUrl: blob("ocr", "docs/ocr/repro/claude-83/exploration.json"),
-      evidence: "測試中。",
+      evidence: "手機組 384×467 v2.22 2 局（1 死、1 截止，53、69）；食物仍低，2 局後停止。",
       strategyValue: "claude-83",
     },
     {
