@@ -27,11 +27,11 @@ try {
   const data = {version: 'v2.22', recorder: '0'.repeat(32), label: 'fixture'};
   assert.equal((await json(url, data, 'http://other.invalid')).status, 403);
   assert.equal((await json(url, data)).status, 400);
-  data.consent = {version: 'record-2026-12-01-v2', operations: true,
+  data.consent = {version: 'record-2026-12-01-v3', operations: true,
     publicRun: false, publicName: '', publicVideo: false, video: false, acceptedAt: Date.now()};
   for (const invalid of [{publicRun: 'true'}, {publicRun: true}, {publicName: 'sample'},
     {publicVideo: true}, {publicRun: true, publicName: 'sample', publicVideo: true},
-    {version: 'record-2026-12-01-v1', publicAggregate: true}]) {
+    {version: 'record-2026-12-01-v2'}, {version: 'record-2026-12-01-v1', publicAggregate: true}]) {
     assert.equal((await json(url, {...data, consent: {...data.consent, ...invalid}})).status, 400);
   }
   const published = {...data.consent, publicRun: true, publicName: 'sample', publicVideo: true, video: true};
