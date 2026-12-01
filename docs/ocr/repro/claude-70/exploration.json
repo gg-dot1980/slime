@@ -1,0 +1,47 @@
+{
+  "candidate": "claude-70",
+  "freeze": "freeze.json",
+  "stage": "mobile v2.22 screen (abandoned after 2 games)",
+  "groups": {
+    "mobile-384x467": [
+      {
+        "version": "v2.22",
+        "planned": 12,
+        "started": 2,
+        "valid": 2,
+        "win150": 0,
+        "deaths": 0,
+        "cutoff150": 2,
+        "aborted": 0,
+        "unknown": 0,
+        "sizes": [
+          95,
+          66
+        ],
+        "canvas": [
+          384,
+          467
+        ],
+        "stoppedEarly": "stopped after 2 games: still left 9 of 12 close approaches to edible NPCs without eating and headed toward the nearest edible NPC no more than at random (cos median -0.02); a second cause was found (no off-view white targets while HUD < 53, see claude-71)",
+        "observer": {
+          "npcEats": [
+            2,
+            1
+          ],
+          "npcGain": [
+            2.8,
+            2.6
+          ],
+          "foodGain": [
+            66.6,
+            37.9
+          ]
+        }
+      }
+    ]
+  },
+  "notes": [
+    "TRACE=1 OBSERVE=1 for diagnosis only.",
+    "Per-game raw records are not published."
+  ]
+}

@@ -703,7 +703,7 @@
       sourceUrl: blob("1cd0c403ef941c00efe393bae8f68820ed3124d2", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-70"),
       evidenceUrl: blob("ocr", "docs/ocr/repro/claude-70/exploration.json"),
-      evidence: "測試中。",
+      evidence: "手機組 384×467 v2.22 2 局都截止（95、66），2 局後放棄；問題延續到 claude-71。",
       strategyValue: "claude-70",
     },
     {
