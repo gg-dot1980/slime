@@ -41,7 +41,8 @@
 | Claude 正式部署比對 | 已核對 Claude-55 凍結與部署的策略及原版遊戲雜湊。384×467 原版同源手機搖桿批次已封帳，8/8 有效，逐局帳本與成績私存。上游帶診斷注入的批次另作對照。 |
 | Grow60 放開加速回放 | 精確重現 1,488/1,488 筆。12 張近身畫面中原速 9/12、前 0.6 秒降速 8/12 有合格接觸路線；原速無路線的 3 張中 0/3 恢復。大型輪廓切入的 6 張中 0/6 取得保留原安全與普通食物收益的路線。假說封存。[回放彙總](repro/grow-mobile-research/grow60/boost-release-replay.md)。 |
 | Grow61 手機研究候選 | Grow60 固定回放重現 1,488/1,488 筆。21 對急轉沒有維持舊方向且保留全部原安全指標的案例。Grow61 在 v2.22 體型 40–74 時，若原撤退路線即將進入預測碰撞，優先選擇符合原淨空、牆界且保有全程間隙的既有路線。實際改選 2 個凍結畫面。v2.13 為回歸對照。[來源與流程](repro/grow-mobile-research/grow61/README.md) · [凍結](repro/grow-mobile-research/grow61/freeze.json) · [驗證](repro/grow-mobile-research/grow61/validation.json)。 |
-| 唯一下一步 | 凍結 Grow61 手機雙版各 4 局探索，保留各版結果及新策略實際改選次數。 |
+| Grow61 手機探索 | v2.13、v2.22 各 0/4，各 1 死亡、3 截止，終場體型中位數 81、77.5。8/8 有效，控制與釋放完整。v2.22 改選 3 次，集中在 1 場死亡局。[已封帳結果](repro/grow-mobile-research/grow61/exploration.json)。 |
+| 唯一下一步 | 針對截止局量測成長停滯區間，從固定可見診斷對照「獵物入畫、確認可食、實際吞食」各階段；找出可改善的階段後再建立新候選。 |
 | 手機診斷依據 | Grow55 手機 8/8 截止，體型 86–116。另取 v2.13 一局 55 秒診斷，後段體型 37 時有 245/336 次決策無目標。在同局 32 張畫面重現原決策，Grow56 有 4 張從無目標改為偵察，保留 7 次食物、3 次被原策略判為 NPC 的目標與 4 次強白點選擇（3 次 NPC 分類中有 2 次是玩家輪廓）；這些數字是畫面次數。v2.22 的離線結果使用同一批 v2.13 畫面。參見[回放彙總](repro/grow-mobile-research/grow56/public-validation.json)。 |
 
 來源：[Grow55 自然結果](repro/grow-55-public/results/README.md) · [Grow55 彙總](repro/grow-55-public/results/aggregates.json) · [Grow55 回放摘要](repro/grow-55-public/validation/replay-summary.json) · [Grow55 說明](repro/grow-55-public/README.md) · [Grow55 凍結條件](repro/grow-55-public/freeze.json) · [Grow51 手機與自然結果](repro/grow-51-public/results/README.md) · [精簡續跑流程](GROW-WORKFLOW.md)。
