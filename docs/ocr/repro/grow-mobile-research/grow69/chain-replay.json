@@ -1,0 +1,31 @@
+{
+  "3-v2.13": {
+    "edge": {
+      "directionDifferences": [],
+      "eligibleDifferences": [],
+      "on": [],
+      "off": []
+    },
+    "after": {
+      "directionDifferences": [],
+      "eligibleDifferences": [],
+      "on": [
+        1245,
+        1246,
+        1247,
+        1248
+      ],
+      "off": []
+    },
+    "pair": {
+      "directionDifferences": [],
+      "eligibleDifferences": [],
+      "on": [
+        1242,
+        1243,
+        1244
+      ],
+      "off": []
+    }
+  }
+}
