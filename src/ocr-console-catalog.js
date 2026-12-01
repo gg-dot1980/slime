@@ -703,7 +703,7 @@
       sourceUrl: blob("ad305c074d55098844fdfbba839ebf7c6fab840c", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-56"),
       evidenceUrl: blob("ocr", "docs/ocr/repro/claude-56/exploration.json"),
-      evidence: "測試中。",
+      evidence: "QHD v2.22 篩選 5/12（死亡 3、截止 4），未達 ≥8/12；牆邊生成與體型 200 誤判的死因消失；v2.13 沿用 claude-55。",
       strategyValue: "claude-56",
     },
     {

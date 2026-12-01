@@ -1,0 +1,229 @@
+{
+  "candidate": "claude-56",
+  "freeze": "freeze.json",
+  "stage": "diagnostic TRACE rerun of claude-55 v2.22 + claude-56 v2.22 screen",
+  "groups": {
+    "claude-55-trace-diagnostic-qhd": [
+      {
+        "version": "v2.22",
+        "planned": 16,
+        "started": 16,
+        "valid": 16,
+        "win150": 3,
+        "deaths": 8,
+        "cutoff150": 5,
+        "aborted": 0,
+        "unknown": 0,
+        "sizes": [
+          128,
+          200,
+          189,
+          141,
+          175,
+          141,
+          200,
+          97,
+          64,
+          80,
+          185,
+          185,
+          111,
+          179,
+          158,
+          195
+        ],
+        "sizeMedian": 166.5,
+        "winSeconds": [
+          110,
+          137,
+          121
+        ],
+        "canvas": [
+          2250,
+          1308
+        ],
+        "observer": {
+          "npcEatsMedian": 9.5,
+          "foodGainMedian": 59.4,
+          "npcGainMedian": 68.4,
+          "killerRatios": [
+            1.42,
+            2.06,
+            3.15,
+            2.46,
+            1.08,
+            1.81,
+            1.12,
+            1.27
+          ],
+          "killerStates": [
+            {
+              "chase": false,
+              "hunt": false,
+              "sprint": false,
+              "inView": true,
+              "wallDist": 212
+            },
+            {
+              "chase": true,
+              "hunt": false,
+              "sprint": false,
+              "inView": true,
+              "wallDist": 224
+            },
+            {
+              "chase": false,
+              "hunt": true,
+              "sprint": false,
+              "inView": true,
+              "wallDist": 243
+            },
+            {
+              "chase": true,
+              "hunt": false,
+              "sprint": false,
+              "inView": true,
+              "wallDist": 607
+            },
+            {
+              "chase": true,
+              "hunt": false,
+              "sprint": false,
+              "inView": true,
+              "wallDist": 1937
+            },
+            {
+              "chase": false,
+              "hunt": false,
+              "sprint": false,
+              "inView": true,
+              "wallDist": 222
+            },
+            {
+              "chase": false,
+              "hunt": false,
+              "sprint": true,
+              "inView": true,
+              "wallDist": 840
+            },
+            {
+              "chase": false,
+              "hunt": false,
+              "sprint": false,
+              "inView": true,
+              "wallDist": 223
+            }
+          ]
+        },
+        "deathSeconds": [
+          98,
+          88,
+          85,
+          73,
+          141,
+          70,
+          132,
+          146
+        ],
+        "deathCauses": [
+          "wall-spawn (v=0, appeared 187 px, wall 212)",
+          "pinned at wall while escaping (wall 224)",
+          "pinned at wall while escaping (wall 244)",
+          "open-field chaser 2.47x while intercepting (clearance 34-76)",
+          "cap-200 giant 1.08x at R 184.7, soft hazard",
+          "wall-spawn (v=0, appeared 198 px, wall 222)",
+          "cap-200 giant 1.12x at R 179, soft hazard",
+          "wall-spawn (v=0, appeared 214 px, wall 223)"
+        ]
+      }
+    ],
+    "desktop-qhd-screen": [
+      {
+        "version": "v2.22",
+        "planned": 12,
+        "started": 12,
+        "valid": 12,
+        "win150": 5,
+        "deaths": 3,
+        "cutoff150": 4,
+        "aborted": 0,
+        "unknown": 0,
+        "sizes": [
+          152,
+          87,
+          195,
+          166,
+          135,
+          200,
+          173,
+          200,
+          187,
+          178,
+          169,
+          158
+        ],
+        "sizeMedian": 171.0,
+        "winSeconds": [
+          134,
+          135,
+          117,
+          139,
+          123
+        ],
+        "canvas": [
+          2250,
+          1308
+        ],
+        "observer": {
+          "npcEatsMedian": 12.0,
+          "foodGainMedian": 66.9,
+          "npcGainMedian": 84.9,
+          "killerRatios": [
+            2.3,
+            1.48,
+            1.27
+          ],
+          "killerStates": [
+            {
+              "chase": true,
+              "hunt": false,
+              "sprint": false,
+              "inView": true,
+              "wallDist": 781
+            },
+            {
+              "chase": false,
+              "hunt": true,
+              "sprint": false,
+              "inView": true,
+              "wallDist": 470
+            },
+            {
+              "chase": true,
+              "hunt": false,
+              "sprint": false,
+              "inView": true,
+              "wallDist": 779
+            }
+          ]
+        },
+        "deathSeconds": [
+          101,
+          121,
+          132
+        ],
+        "deathCauses": [
+          "encircled in the open, 8-9 threats, escaping",
+          "encircled in the open, 12-15 threats, escaping",
+          "encircled in the open, 10-12 threats, escaping"
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "TRACE=1 OBSERVE=1: test-side 5 Hz true positions and killer state for diagnosis only; the controller never reads them.",
+    "The claude-55 rerun is a diagnostic batch (same frozen claude-55 source, 8550dca build), not a new claude-55 sample for acceptance.",
+    "Mobile cohorts not run: NEXT-PLAN-CLAUDE.md (2026-12-01).",
+    "Per-game raw records, traces and the private paths are not published."
+  ]
+}

@@ -7,8 +7,8 @@
   },
   "scope": "Claude 1–55 的公開 OCR 控制器分批彙總、8 個成對比較，以及另列的測試工具與觀察器彙總。每組結果屬於一個批次與一個遊戲版本。 檔案的範圍為 claude-*、phase* 及直接使用 Claude 決策的 hybrid-1；R 系列與其他前代計畫另行記錄。",
   "inventory": {
-    "naturalBatches": 58,
-    "naturalStrategyVersionGroups": 207,
+    "naturalBatches": 59,
+    "naturalStrategyVersionGroups": 209,
     "controllerDiagnosticGroups": 2,
     "proxyBatches": 15,
     "proxyGroups": 157,
@@ -4034,6 +4034,49 @@
           ]
         }
       ]
+    },
+    {
+      "batch": "claude-56-exploration",
+      "condition": "natural_v222_screen_qhd_with_claude55_trace_diagnostic",
+      "sourceId": "claude-56/exploration.json",
+      "conditionsSourceId": "claude-56/freeze.json",
+      "reportSourceId": "claude-56/README.md",
+      "groups": [
+        {
+          "group": "desktop-qhd-diagnostic-trace",
+          "strategy": "claude-55",
+          "byVersion": [
+            {
+              "version": "v2.22",
+              "games": 16,
+              "valid": 16,
+              "excluded": 0,
+              "publishedWin150": 3,
+              "confirmedGameTimeWin150": 3,
+              "deaths": 8,
+              "sizeMedian": 166.5,
+              "npcEatsMedian": 9.5
+            }
+          ]
+        },
+        {
+          "group": "desktop-qhd-screen",
+          "strategy": "claude-56",
+          "byVersion": [
+            {
+              "version": "v2.22",
+              "games": 12,
+              "valid": 12,
+              "excluded": 0,
+              "publishedWin150": 5,
+              "confirmedGameTimeWin150": 5,
+              "deaths": 3,
+              "sizeMedian": 171.0,
+              "npcEatsMedian": 12.0
+            }
+          ]
+        }
+      ]
     }
   ],
   "diagnosticController": [
@@ -7109,6 +7152,18 @@
     },
     "claude-55/README.md": {
       "path": "docs/ocr/repro/claude-55/README.md",
+      "branch": "ocr"
+    },
+    "claude-56/exploration.json": {
+      "path": "docs/ocr/repro/claude-56/exploration.json",
+      "branch": "ocr"
+    },
+    "claude-56/freeze.json": {
+      "path": "docs/ocr/repro/claude-56/freeze.json",
+      "branch": "ocr"
+    },
+    "claude-56/README.md": {
+      "path": "docs/ocr/repro/claude-56/README.md",
       "branch": "ocr"
     }
   }
