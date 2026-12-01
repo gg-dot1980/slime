@@ -1,0 +1,44 @@
+{
+  "synthetic": {
+    "passed": 13
+  },
+  "replay": {
+    "traceSha256": "8ae47f290fb168b28fb253be9c30fcf59f510ce3e0756a4cb4460083b0ae8af7",
+    "frames": 1488,
+    "exactParent": 1488,
+    "escapeFrames": 92,
+    "adjacentEscapePairs": 86,
+    "turnsAtLeast90": 21,
+    "changed": [
+      {
+        "immediateGap": [
+          -52.471901277311204,
+          48.34596309009389
+        ],
+        "minimumGap": [
+          -91.63933713325639,
+          21.792064672256913
+        ],
+        "endGap": [
+          325.8431240564156,
+          203.2484316799733
+        ]
+      },
+      {
+        "immediateGap": [
+          -31.50943814284905,
+          16.845666878047098
+        ],
+        "minimumGap": [
+          -50.62050124728103,
+          16.845666878047098
+        ],
+        "endGap": [
+          395.6724886771606,
+          199.77621714643425
+        ]
+      }
+    ],
+    "observedScope": "Fixed observations and parent decision history from one v2.22 diagnostic game"
+  }
+}
