@@ -76,3 +76,5 @@ python3 control.py --game-root "$GAME_SRC" --chromium "$BROWSER_BIN" --output "$
 ## 後續搜尋與吞食診斷
 
 [八局逐段分析、兩局影像核對與外框過濾回放](encounters/README.md)。原八局 60 段可食訊號中，48 段僅一幀。7 次後續吞食都出現在多幀段。新增畫面同時觀察到輪廓誤判和真正的單幀獵物；保留 Grow63。
+
+[Grow64 搜尋路線與八局實測](../grow64/README.md)記錄改向後具名獵物出現的時間，以及兩個遊戲版本的吞食收益。
