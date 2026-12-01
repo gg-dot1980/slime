@@ -1,5 +1,7 @@
 # OCR Grow 接續檢查點
 
+**2026-12-02（台灣）Grow69 手機八局已完成。** v2.13、v2.22 各 0/4，終場體型中位數分別為 93.5、85.5。第 3 局實際連吃前連續三幀命中雙目標預測，同畫面關閉連吃後方向相同。控制器與凍結檔均已齊全，00:00 排程快照當時只含控制器，下輪重查。 [逐局報告](repro/grow-mobile-research/grow69/README.md) · [自然探索](repro/grow-mobile-research/grow69/exploration.json)。
+
 **2026-12-01（台灣）Grow68 手機八局已完成。** v2.13 與 v2.22 均為 0/4 勝，終場體型中位數分別 93.5、102。新局 5,299 幀中三幀辨出四個自身輪廓物件。同輸入回放有兩幀更換原假目標，輸出方向均相同。下一步驗證已確認可食的具名獵物移到側邊後的短時追蹤，第 7 局有五個仍可看到標籤的裁切反例。20:00 整點排程已完成 Sites v247 部署，並從 `/ocr-grow` 與 `/ocr-all` 啟動 Grow68、確認產生決策。[逐局報告](repro/grow-mobile-research/grow68/README.md) · [自然探索](repro/grow-mobile-research/grow68/exploration.json) · [遭遇診斷](repro/grow-mobile-research/grow68/encounters.json)。
 
 **2026-12-01（台灣）Grow67 手機研究版已完成固定八局探索。** v2.13 及 v2.22 均為 0/4 勝，終場體型中位數分別為 92.5、79。舊局成對食物誤判從 13/13 幀降至 0/13，五次真實吞食前的 40 幀保持相同可食數。新局確認兩段成對食物。下一步核對自身輪廓被辨為高收益獵物的六段畫面。測試版已按整點部署格式交付。[報告](repro/grow-mobile-research/grow67/README.md) · [凍結條件](repro/grow-mobile-research/grow67/freeze.json) · [探索結果](repro/grow-mobile-research/grow67/exploration.json)。
@@ -15,7 +17,7 @@
 | 研究分支 | `feat/grow-evaluation-20261125` |
 | 已核對來源提交 | Grow55 策略來源 `f471ad478cea50a27119c97f68bf83b405dc53f5`，HTML Git blob `03b4cd98ce1b581d62efaa602a71d909ba91b2cb`。 |
 | 候選／凍結來源 | Grow55（父版 Grow54），HTML SHA-256 `089f8b8e1dad3b1a7696c5b941d3783154c1b680c2f53eeaf3c114024b4327a4`；凍結提交 `75c2d3ebb4b768116c571cee3a1ac69f69bbb5a3`。[凍結條件](repro/grow-55-public/freeze.json)。 |
-| 手機研究候選 | Grow68 排除自身輪廓假獵物，控制器 SHA-256 `c59db34486d7f02bacedbfe196f8711f6ae09c56ef83b7b5108a6796980262a4`。[凍結條件](repro/grow-mobile-research/grow68/freeze.json) · [自然探索](repro/grow-mobile-research/grow68/exploration.json)。 |
+| 手機研究候選 | Grow69 手機搖桿，已合併連吃選路、側邊追蹤及吞食後重評。[凍結條件](repro/grow-mobile-research/grow69/freeze.json) · [逐局報告](repro/grow-mobile-research/grow69/README.md) · [自然探索](repro/grow-mobile-research/grow69/exploration.json)。 |
 | 桌機環境 | QHD，視窗 2560×1440、原畫布 2250×1308、DPR 1；不混用其他幾何。 |
 | 模擬手機搖桿 | Grow55 最新部署策略已完成固定 4+4：v2.13 0/4（4 截止）；v2.22 0/4（4 截止）；8/8 有效、0 中止、0 未知。外窗 402×753、畫布 384×467、DPR 1；手機組不混入桌機驗收。 |
 | 離線固定回歸 | Grow55 回放 1,077 個快照，1,076 個精確重現基準路徑／模式；兩個 Grow54 死亡尾端共 8 個合格決策、6 個改路，6/6 均改善立即間隙，沒有降低預測收益或新增牆邊卡住；相反例未觸發。僅供開發，不算自然局。 |
@@ -52,7 +54,7 @@
 | Grow61 手機探索 | v2.13、v2.22 各 0/4，各 1 死亡、3 截止，終場體型中位數 81、77.5。8/8 有效，控制與釋放完整。v2.22 改選 3 次，集中在 1 場死亡局。[已封帳結果](repro/grow-mobile-research/grow61/exploration.json)。 |
 | Grow61 成長停滯診斷 | 各版診斷 1 開始、1 完成，150 秒截止體型 84／87；最慢 30 秒 +6／+1，兩段均無吞食提示。保留各自自然局分母。[完整結果](repro/grow-mobile-research/grow61/growth-diagnostic.md)。 |
 | Grow61 搜尋覆蓋 | 雙版停滯段的重掃面積占 45.7%／45.2%。v2.13 的 4 個持續追白點重掃時點，原方向以外沒有同時維持安全、收益、同目標接近且增加預測新面積的方案。吞食前與空搜尋僅配成 1 對。[回放與位移測量](repro/grow-mobile-research/grow61/search-coverage.md)。 |
-| 唯一下一步 | 用 Grow68 v2.13 第 7 局從完整身體轉為左側裁切的五幀，驗證能否靠前一幀體型上界、顏色及相對運動延續同一目標。另核對第 6 局成功吞食、第 8 局逃生中吞食及紅色威脅。 |
+| 唯一下一步 | 比對高收益吞食與錯過的相似遭遇，量測獵物第一次入鏡、確認可食到接觸的時間，再調整進場方向。 |
 | 手機診斷依據 | Grow55 手機 8/8 截止，體型 86–116。另取 v2.13 一局 55 秒診斷，後段體型 37 時有 245/336 次決策無目標。在同局 32 張畫面重現原決策，Grow56 有 4 張從無目標改為偵察，保留 7 次食物、3 次被原策略判為 NPC 的目標與 4 次強白點選擇（3 次 NPC 分類中有 2 次是玩家輪廓）；這些數字是畫面次數。v2.22 的離線結果使用同一批 v2.13 畫面。參見[回放彙總](repro/grow-mobile-research/grow56/public-validation.json)。 |
 
 來源：[Grow55 自然結果](repro/grow-55-public/results/README.md) · [Grow55 彙總](repro/grow-55-public/results/aggregates.json) · [Grow55 回放摘要](repro/grow-55-public/validation/replay-summary.json) · [Grow55 說明](repro/grow-55-public/README.md) · [Grow55 凍結條件](repro/grow-55-public/freeze.json) · [Grow51 手機與自然結果](repro/grow-51-public/results/README.md) · [精簡續跑流程](GROW-WORKFLOW.md)。
