@@ -1,0 +1,45 @@
+{
+  "candidate": "grow72",
+  "parent": "grow71",
+  "parentSha256": "7e16809a3342919f10ce2b9d6b7c79448421cd8254f1c1ed5f7fd0a9dafc3553",
+  "candidatePath": "docs/ocr/repro/grow-mobile-research/grow72/ocr-grow72.html",
+  "candidateSha256": "fb2dc27b5e65e660eb150575966969725ab296aba2c1624ddbd2ffaca077ec53",
+  "lane": "mobile-joystick-research",
+  "supportedGameVersions": [
+    "v2.22"
+  ],
+  "strategyOption": "grow-23",
+  "originalGames": {
+    "v2.22": {
+      "path": "src/game.html",
+      "gitBlob": "30af12f7608da91514711ecdbc01b57654ab2eab",
+      "sha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+    }
+  },
+  "midgameSource": {
+    "path": "docs/ocr/repro/grow-mobile-research/grow72/lane.js",
+    "sha256": "79bfcbd8d80b0ebccd3a3de3e3370cf22ebc8693e3646a6c9db505ca06fcbdc3"
+  },
+  "change": "Mobile vision, short observation passes and low-yield lane relocation at displayed sizes 150 through 185.",
+  "requestGeometry": {
+    "canvas": [
+      384,
+      467
+    ]
+  },
+  "localEvaluation": {
+    "startingSize": 25,
+    "gameSeconds": 300,
+    "goalSize": 200,
+    "simulationHz": 60,
+    "decisionHz": 10,
+    "validation": {
+      "openings": 24,
+      "reached150": 10,
+      "referenceClears": 6,
+      "candidateClears": 8
+    },
+    "formal150SecondAcceptance": "not evaluated"
+  },
+  "deploymentEligible": false
+}
