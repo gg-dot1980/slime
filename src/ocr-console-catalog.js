@@ -703,7 +703,7 @@
       sourceUrl: blob("a934a83ce01eec9006e63fd311951ad0fed4b72b", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-89"),
       evidenceUrl: blob("ocr", "docs/ocr/repro/claude-89/exploration.json"),
-      evidence: "測試中。",
+      evidence: "手機組 384×467 v2.22 0/12（6 死、6 截止）；60 秒體型中位 62（claude-88 52），每局吃 NPC 中位 13 隻；4 局死於大體型時誤吃截斷的略大 NPC。",
       strategyValue: "claude-89",
     },
     {
