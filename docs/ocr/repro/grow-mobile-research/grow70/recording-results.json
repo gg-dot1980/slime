@@ -1,0 +1,39 @@
+{
+  "edition": "v2.22",
+  "phoneCss": [
+    402,
+    618
+  ],
+  "phoneDpr": 3,
+  "replayCanvas": [
+    503,
+    773
+  ],
+  "scoreTimeMsBeforeHudIncrement": 200,
+  "candidateSha256": "0cf8710c129faa7cd698d6e2a0b896c2c33d4041f535f86a281e87dc943ac386",
+  "parentSha256": "dd6f7bea778388959678c5242f0b02307f866ea1b63d8d7baecb439f527bc28d",
+  "original": {
+    "events": 13,
+    "parentMatches": 12,
+    "candidateMatches": 12,
+    "parentEdible": 10,
+    "candidateEdible": 11,
+    "gained": 1,
+    "lost": 0
+  },
+  "additionalEvents": {
+    "events": 12,
+    "parentMatches": 12,
+    "candidateMatches": 12,
+    "parentEdible": 7,
+    "candidateEdible": 9,
+    "gained": 2,
+    "lost": 0
+  },
+  "deathWindows": {
+    "events": 10,
+    "frames": 30,
+    "framesWithAnyNewEdiblePosition": 0,
+    "framesWithAnyChangedEdibleSet": 0
+  }
+}
