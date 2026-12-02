@@ -703,7 +703,7 @@
       sourceUrl: blob("59e8965529ddcb725dbb6525a16abbf45af0ba5f", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-95"),
       evidenceUrl: blob("ocr", "docs/ocr/repro/claude-95/exploration.json"),
-      evidence: "測試中。",
+      evidence: "決定性分支 40 種子：90 秒體型比 claude-94 少 7.5 ± 2.9；紅點旁的獵物追到畫面上卻不敢吃。",
       strategyValue: "claude-95",
     },
     {

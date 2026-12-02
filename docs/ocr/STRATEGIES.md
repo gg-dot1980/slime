@@ -78,6 +78,7 @@ Claude 的迭代從食物與小地圖目標選擇，延伸到貼邊物件大小�
 
 | 版本或實驗 | 策略變更或研究問題 | 控制台狀態 | 來源與證據 |
 | --- | --- | --- | --- |
+| Claude95 | claude-94＋紅點 2 像素外的白點也追、大 NPC 依碰到時間計危險；決定性分支 40 種子：90 秒 −7.5 ± 2.9（比 claude-94 差），追到畫面卻不敢吃的目標 78→130 | 可選 `claude-95` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/59e8965529ddcb725dbb6525a16abbf45af0ba5f/src/ocr-claude.html) · [紀錄](repro/claude-95/README.md) |
 | Claude94 | claude-93＋小地圖相連白點拆開；決定性分支 40 種子：和 claude-93 相同（−1.3 ± 1.4），讀到率 59%→60%；沒讀到的白點大多貼著紅點 | 可選 `claude-94` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/1164b8824662510744c220ea989d7445c19279c5/src/ocr-claude.html) · [紀錄](repro/claude-94/README.md) |
 | Claude93 | claude-92＋鎖定目標不中途換、白點消失預測 1.5 秒、畫面上只接手讀起來較小的身體；決定性分支：前 20 種子 90 秒體型 +10.2 ± 5.0，但再 20 種子沒重現，合計 40 種子 +3.7 ± 3.8（誤差內） | 可選 `claude-93` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/76fcbe681fe724d95912e6d347b54f275099c385/src/ocr-claude.html) · [紀錄](repro/claude-93/README.md) |
 | Claude92 | claude-91＋新白點追蹤：畫面框外 1.5 個小地圖像素內不信（取代 450px），依抵達時間挑目標、估速度提前瞄準、框旁用預測接手；決定性分支：90 秒體型 −0.1 ± 4.8，吃到比例 84% 但看到的獵物變少 | 可選 `claude-92` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/133a86cf910e83875fa17d6ef6d03ffec26dc30b/src/ocr-claude.html) · [紀錄](repro/claude-92/README.md) |
