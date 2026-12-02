@@ -1,0 +1,24 @@
+{
+  "candidate": "claude-90",
+  "strategyValue": "claude-90",
+  "sourceCommit": "8b2a003aa0f018fc0ac8077e4959649635240bba",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "eac53e715e83958bd7490b876ef5844cad437c772ec8d98334496bcdff28545a",
+  "sourceGitBlob": "e6d18f176346eeb3b0961b84fcf05821b0a44103",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "frozenAt": "2026-12-02 (Asia/Taipei)",
+  "tickMs": 100,
+  "base": "claude-89",
+  "workflow": "mobile-first: mobile cohort 384x467 v2.22 screen 12 (>=6/12), run with OBSERVE=1 PMETRIC=1 so perception metrics come from the same games",
+  "v2.13": "code path equals claude-55 (screen 9/12, confirmation 6/12); not rerun",
+  "geometry": {
+    "mobile": "window 402x753 portrait, native canvas 384x467, DPR 1, touch joystick + boost (OCR_GEOMETRY=mobile)"
+  },
+  "mobile": "primary",
+  "basis": "claude-89 mobile screen 0/12 with 6 deaths; 4 deaths at R 123-179 to NPCs only 1.08-1.12x larger that were read clipped at 50-75% of true size and accepted by clipArc. Pooled claude-86/88/89 mobile PMETRIC samples from R 100: clipArc-accepted reads 60 prey vs 28 lethal, no read/fit size threshold separates them.",
+  "change": "C38.bigSafe (v2.22, view width <700 px): clipArc acceptance off when the player's low size is >=100; minimap white dots whose size read hits the 114 cap are treated as size 200 (never hunt targets). Otherwise claude-89."
+}
