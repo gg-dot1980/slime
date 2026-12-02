@@ -703,7 +703,7 @@
       sourceUrl: blob("445cd2cd1b9e83b40ed3e8e5b6efbbc7a505fb95", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-85"),
       evidenceUrl: blob("ocr", "docs/ocr/repro/claude-85/exploration.json"),
-      evidence: "測試中。",
+      evidence: "手機組 384×467 v2.22 2 局截止（98、105）；穩定檢查分不出獵物和大型 NPC 的一角，停止。",
       strategyValue: "claude-85",
     },
     {

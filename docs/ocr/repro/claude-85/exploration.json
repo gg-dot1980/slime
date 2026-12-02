@@ -1,0 +1,68 @@
+{
+  "candidate": "claude-85",
+  "freeze": "freeze.json",
+  "stage": "mobile 384x467 v2.22 screen (stopped after 2 games)",
+  "groups": {
+    "mobile-384x467": [
+      {
+        "version": "v2.22",
+        "planned": 12,
+        "started": 2,
+        "valid": 2,
+        "win150": 0,
+        "deaths": 0,
+        "cutoff150": 2,
+        "aborted": 0,
+        "unknown": 0,
+        "sizes": [
+          98,
+          105
+        ],
+        "canvas": [
+          384,
+          467
+        ],
+        "stoppedEarly": "stopped after 2 games: the stability filter did not separate prey from giant slivers (offline check below)",
+        "observer": {
+          "npcEats": [
+            5,
+            3
+          ],
+          "npcGain": [
+            18.5,
+            16.5
+          ],
+          "foodGain": [
+            54.6,
+            63.5
+          ]
+        },
+        "sliverCheck": {
+          "attribution": "a clipped read is assigned to the smallest true NPC whose circle contains the read centre (max(r,25) px)",
+          "claude69plus84": {
+            "sizeRuleClippedReads": 519,
+            "prey": 234,
+            "lethalSliver": 209,
+            "noTrueNpc": 51
+          },
+          "claude85": {
+            "sizeRuleClippedReads": 103,
+            "prey": 43,
+            "lethalSliver": 42,
+            "noTrueNpc": 11,
+            "stableAccepted": 23,
+            "stableAcceptedPrey": 13,
+            "stableAcceptedLethal": 9
+          },
+          "otherFeaturesPooled": {
+            "note": "prey vs lethal slivers among size-rule clipped reads (claude-69/84/85 mobile): edge distance / read r 0.15/0.36/0.83 vs 0.19/0.49/0.77; read r / R 0.39/0.59/0.76 vs 0.38/0.60/0.76; minimap red marker within 350 px 0% vs 0%; whiteDots within 120 px 4% vs 2% (within ~200 px of the player everything sits inside the player's own minimap dot)"
+          }
+        }
+      }
+    ]
+  },
+  "notes": [
+    "OBSERVE=1 PMETRIC=1: test-side only.",
+    "Per-game raw records are not published."
+  ]
+}
