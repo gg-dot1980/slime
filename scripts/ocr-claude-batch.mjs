@@ -74,7 +74,7 @@ await ctx.addInitScript(()=>{const ring=[];window.ocrClaudeRing=ring;window.ocrT
  if(typeof dbg==='function'&&window.__PM){const M=(window.ocrPM??=[]);window.__pmc=(window.__pmc||0)+1;const mp=r.map;if(window.__pmc%3===0&&M.length<900&&mp&&mp.player&&mp.width){const g=dbg(),pl=g.player,sx=10400/mp.width,sy=7200/mp.height,w=m=>[Math.round((m.x-mp.player.x)*sx),Math.round((m.y-mp.player.y)*sy)];
   M.push({t:Math.round(g.elapsed*10)/10,R:Math.round(pl.r*10)/10,hud:r.hud,vw:Math.round(g.vw),vh:Math.round(g.vh),mw:mp.width,pr:mp.pixelRatio||1,
    tru:g.slimes.filter(q=>Math.hypot(q.x-pl.x,q.y-pl.y)<3000).map(q=>[Math.round(q.x-pl.x),Math.round(q.y-pl.y),Math.round(q.r)]),
-   det:npcs.filter(x=>!x.mapOnly&&!x.mapWhite33).map(x=>[Math.round(x.x),Math.round(x.y),Math.round(x.r),x.clipped?1:0,x.isRed?1:0,x.stable85===true?1:x.stable85===false?0:-1]),
+   det:npcs.filter(x=>!x.mapOnly&&!x.mapWhite33).map(x=>[Math.round(x.x),Math.round(x.y),Math.round(x.r),x.clipped?1:0,x.isRed?1:0,x.stable85===true?1:x.stable85===false?0:-1,...(x.fit?[Math.round(x.fit.x),Math.round(x.fit.y),Math.round(x.fit.r)]:[0,0,0])]),
    wd:(mp.claudeWhites||[]).map(m=>[...w(m),Number.isFinite(m.rEst)?Math.round(m.rEst):null,Number.isFinite(m.mass)?Math.round(m.mass*10)/10:null]),
    gm:(mp.growMarkers||[]).filter(m=>Number.isFinite(m.x)).map(m=>[...w(m),m.red===true?1:m.red===false?0:-1,Number.isFinite(m.area)?Math.round(m.area*10)/10:null])});}}
  if(typeof dbg==='function'){const P=(window.ocrClaudePercep??=[]);window.__pc=(window.__pc||0)+1;if(window.__pc%10===0&&P.length<160){const g=dbg(),pl=g.player,inView=q=>q.x+q.r>g.cam.x&&q.x-q.r<g.cam.x+g.vw&&q.y+q.r>g.cam.y&&q.y-q.r<g.cam.y+g.vh;
