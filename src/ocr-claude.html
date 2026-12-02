@@ -1906,7 +1906,7 @@ function tick(runId){if(!active||runId!==epoch)return;const begin=performance.no
    if(tg){const U=100+Math.hypot(tg.vx||0,tg.vy||0)*Math.min(2,(now-tg.seen)/1000);
     const body=objs.filter(o=>o.npc&&!o.mapOnly&&!o.mapWhite33&&!o.isRed&&!o.mapRed&&o.r>0&&(!f93||o.r<hud*.9)&&Math.hypot(o.x-tg.x,o.y-tg.y)<U+o.r).sort((a,b)=>Math.hypot(a.x-tg.x,a.y-tg.y)-Math.hypot(b.x-tg.x,b.y-tg.y))[0];
     if(body){if(body.clipped&&body.r<hud*.9)body.hunt92=true;tg.x=body.x;tg.y=body.y;tg.onScreen=now;tg.bodyClipped=!!body.clipped;tg.bodyR=body.r;}else if(f93&&tg.onScreen&&now-tg.onScreen>500&&out(tg)<0)tg=null;
-    const dd=Math.hypot(tg.x,tg.y);if(tg.best==null||dd<tg.best-40){tg.best=dd;tg.tBest=now;}else if(now-tg.tBest>2500)tg=null;}}
+    if(tg){const dd=Math.hypot(tg.x,tg.y);if(tg.best==null||dd<tg.best-40){tg.best=dd;tg.tBest=now;}else if(now-tg.tBest>2500)tg=null;}}}
   const best=W.sort((a,b)=>score(a)-score(b))[0];
   if(best&&(!tg||(!f93&&out(tg)>=edge&&!tg.onScreen&&score(best)<score(tg)-1)))tg={x:best.x,y:best.y,mx:best.x,my:best.y,est:best.est,seen:now,vx:0,vy:0};
   T.t=tg;objs=objs.filter(o=>!o.mapWhite33);
