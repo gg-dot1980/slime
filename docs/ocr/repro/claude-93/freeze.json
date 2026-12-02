@@ -1,0 +1,24 @@
+{
+  "candidate": "claude-93",
+  "strategyValue": "claude-93",
+  "sourceCommit": "f397f4e5ee98857b4753ac4dac02a436577af282",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "823da14d837c70ae639a373de75a7f9e41535ccaae4ef8cb7220c1b11a91995c",
+  "sourceGitBlob": "854f1773523cb9c765eea64f6993cc5228b1e3b7",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "frozenAt": "2026-12-02 (Asia/Taipei)",
+  "tickMs": 100,
+  "base": "claude-92",
+  "workflow": "mobile-first: mobile cohort 384x467 v2.22 screen 12 (>=6/12), run with OBSERVE=1 PMETRIC=1 so perception metrics come from the same games",
+  "v2.13": "code path equals claude-55 (screen 9/12, confirmation 6/12); not rerun",
+  "geometry": {
+    "mobile": "window 402x753 portrait, native canvas 384x467, DPR 1, touch joystick + boost (OCR_GEOMETRY=mobile)"
+  },
+  "mobile": "primary",
+  "basis": "claude-92 diagnostics (DET, 6 games, 0-90 s): 170 target episodes, median 2.1 s, 42% reached the screen; 36 ended by switching while the old dot was visible, 38 by losing the dot outside the edge band; of 50 on-screen endings without a meal, 21 had matched a lethal or same-size body and put a meal object on it. DET branch vs claude-91 (20 seeds, 20-90 s): no size difference, prey conversion 72% -> 84% but prey seen 152 -> 129.",
+  "change": "C38.hunt93: no switching while a target is tracked; a missing dot is carried 1.5 s (was 0.7) with a match radius growing 120 px/s; only on-screen bodies read below 0.9x the player are matched; an unclipped matched body gets no hunt object (normal reading decides), a clipped one gets it at its read size; a target lost inside the view box for 0.5 s is dropped. Otherwise claude-92."
+}
