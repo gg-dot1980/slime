@@ -1,0 +1,25 @@
+{
+  "candidate": "claude-89",
+  "strategyValue": "claude-89",
+  "sourceCommit": "a934a83ce01eec9006e63fd311951ad0fed4b72b",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "c5a8c5765fbda086e98fdb9d1203b86d8629d3eaea6108a1c9e8dc58533a61b9",
+  "sourceGitBlob": "fa2fc218ebaa6b8deed7bc681531f1bb36544c3c",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "frozenAt": "2026-12-02T10:20:00+08:00",
+  "tickMs": 100,
+  "base": "claude-88",
+  "workflow": "mobile-first: mobile cohort 384x467 v2.22 screen 12 (>=6/12), run with OBSERVE=1 PMETRIC=1 so perception metrics come from the same games",
+  "v2.13": "code path equals claude-55 (screen 9/12, confirmation 6/12); not rerun",
+  "geometry": {
+    "mobile": "window 402x753 portrait, native canvas 384x467, DPR 1, touch joystick + boost (OCR_GEOMETRY=mobile)"
+  },
+  "mobile": "primary",
+  "basis": "claude-88 mobile screen 0/12 (3 deaths): NPC eats median 11 (claude-86 6) but food gain median 33 (claude-86 43) and size at 30/60/90/120 s 40/52/72/85 (claude-86 43/56/75/89; players 41/72/119/162). Chasing off-course dots early costs food.",
+  "sourceBlob": "64c4a3a95c92652cde775e3952db0b01182aa516",
+  "change": "C38.huntGate (v2.22, view width <700 px): below HUD 70 a white-dot hunt target is used only when it lies within 40 deg of the current heading, unless 3 or fewer food pieces are on screen. Otherwise claude-88."
+}
