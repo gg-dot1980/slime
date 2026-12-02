@@ -221,6 +221,10 @@ DET=1 SEED=10000 REPLAY_DIR=<私人資料夾> OCR_GEOMETRY=mobile STRATEGY=claud
 - 玩家過關局 30→60 秒長約 31；這裡 30 秒只長 13～18，大約一半。換目標規則補不了這個差距。
 - **獵物遇到得太少**：0～80 秒內，有 ≥0.3R 的可吃 NPC 在 400px 內的時間只有 16%；它進到 300px 內之後，5 秒內吃到的比例是 54%（claude-86）和 60%（claude-88）。平均每 16 秒才遇到一次，玩家約每 5 秒吃一隻。
 
+### 規劃器分類記錄（`PMETRIC=1`）
+
+每個取樣多記一欄 `cls`：規劃器對畫面上每個身體的分類（吃、硬危險、軟危險、中性）和原因（截斷、紅色、成長推估、被擋、記憶、截斷規則接受）。只改送出的頁面，repo 的控制器檔案不變。第一次使用見 [claude-91](repro/claude-91/README.md)：claude-86 畫面上 28% 的獵物因為被截斷而當成硬危險。
+
 ## 3. 存放規則
 
 - 上傳 GitHub：工具程式、本文、彙總 JSON（[replay-determinism.json](results/replay-determinism.json)、[hud-calibration.json](results/hud-calibration.json)、[det-branch.json](results/det-branch.json)）。

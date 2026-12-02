@@ -703,7 +703,7 @@
       sourceUrl: blob("b7e59ce4240ea6b4c50cd98b4c3583737a984d81", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-91"),
       evidenceUrl: blob("ocr", "docs/ocr/repro/claude-91/exploration.json"),
-      evidence: "測試中。",
+      evidence: "決定性分支（20 種子，20→90 秒）：90 秒體型配對差 +6.8 ± 3.9，死亡 0 比 1（claude-90）；尚未實戰篩選。",
       strategyValue: "claude-91",
     },
     {

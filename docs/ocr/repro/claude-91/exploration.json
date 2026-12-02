@@ -1,0 +1,90 @@
+{
+  "candidate": "claude-91",
+  "freeze": "freeze.json",
+  "stage": "DET=1 branch comparison (not a live screen): 20 seeds 40001-40020, mobile 384x467 v2.22, prefix claude-90 to 20 s, then claude-90 or claude-91 to 90 s",
+  "plannerClassOfOnScreenPrey": {
+    "claude-86 (12 seeds, 0-90 s)": {
+      "n": 227,
+      "meal": 0.5,
+      "hazard": 0.28,
+      "missed": 0.19,
+      "neutral": 0.04,
+      "hazardReason": {
+        "clipped": 62,
+        "soft": 1
+      }
+    },
+    "claude-90 branch (20-90 s)": {
+      "n": 622,
+      "meal": 0.47,
+      "hardHazard": 0.33,
+      "softHazard": 0.0,
+      "missed": 0.17
+    },
+    "claude-91 branch (20-90 s)": {
+      "n": 595,
+      "meal": 0.54,
+      "hardHazard": 0.14,
+      "softHazard": 0.11,
+      "missed": 0.18
+    }
+  },
+  "plannerClassOfOnScreenLethal": {
+    "claude-90 branch": {
+      "n": 1196,
+      "hardHazard": 0.61,
+      "missed": 0.37,
+      "meal": 0.01
+    },
+    "claude-91 branch": {
+      "n": 1057,
+      "hardHazard": 0.5,
+      "softHazard": 0.13,
+      "missed": 0.35,
+      "meal": 0.01
+    }
+  },
+  "clippedNonRedHazardReadsBelowPlayer": {
+    "lethal": 109,
+    "prey": 62,
+    "tie": 17,
+    "noNpc": 42,
+    "source": "claude-86 12 seeds"
+  },
+  "branch": {
+    "seeds": 20,
+    "prefixIdentical": true,
+    "deaths": {
+      "claude-90": 1,
+      "claude-91": 0
+    },
+    "sizeMedianAt50": {
+      "claude-90": 50.4,
+      "claude-91": 49.0
+    },
+    "sizeMedianAt90": {
+      "claude-90": 73.1,
+      "claude-91": 75.2
+    },
+    "pairedSizeDiffAt90": {
+      "n": 19,
+      "mean": 6.81,
+      "se": 3.85,
+      "better": 13
+    },
+    "pairedSizeDiffAt50": {
+      "n": 20,
+      "mean": -0.17,
+      "se": 1.38,
+      "better": 7
+    },
+    "npcEatsMedian": {
+      "claude-90": 7.0,
+      "claude-91": 8.5
+    }
+  },
+  "notes": [
+    "Idealized timing (DET=1).",
+    "Per-game data private."
+  ]
+}
