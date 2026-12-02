@@ -2,8 +2,8 @@
 // Installed as an init script in every frame. The top window owns one clock; same-origin child frames (the game
 // iframe) delegate their timers, rAF, performance.now and Date.now to it, so the controller (top) and the game (child)
 // see one timeline and their callbacks run in a fixed order (due time, then registration order).
-// Modes: auto (before the run starts; a real 16 ms pump advances virtual time for timers only, so pages load but the game
-// draws and simulates no frames, whatever the load time) and manual
+// Modes: auto (before the run starts; a real 16 ms pump advances virtual time, but the game frame's
+// animation frames wait (pages load; the game draws and simulates no frames, whatever the load time) and manual
 // (the batch runner advances time with window.__vc.run(ms)). Never read by the controller or the game.
 (() => {
   const W = window;
@@ -21,19 +21,19 @@
       now: () => t,
       dateNow: () => epoch + Math.floor(t),
       timeout(fn, ms, args, every) { return push({at: t + Math.max(0, Number(ms) || 0), fn, args, every: every ? Math.max(1, Number(ms) || 0) : 0}); },
-      raf(fn) { return push({at: nextFrame, fn, raf: true}); },
+      raf(fn, child) { return push({at: nextFrame, fn, raf: true, child: !!child}); },
       clear(id) { const i = q.findIndex(e => e.seq === id); if (i >= 0) q.splice(i, 1); },
       // Run every callback due within ms, in time order; one rAF batch per 1/60 s frame.
       run(ms) {
         const end = t + ms;
         for (;;) {
           let best = -1;
-          for (let i = 0; i < q.length; i++) if (q[i].at <= end && !(auto && q[i].raf) && (best < 0 || q[i].at < q[best].at || (q[i].at === q[best].at && q[i].seq < q[best].seq))) best = i;
+          for (let i = 0; i < q.length; i++) if (q[i].at <= end && !(auto && q[i].child) && (best < 0 || q[i].at < q[best].at || (q[i].at === q[best].at && q[i].seq < q[best].seq))) best = i;
           if (best < 0) break;
           const e = q[best];
           t = Math.max(t, e.at);
           if (e.raf) {
-            const batch = q.filter(x => x.raf && x.at <= t);
+            const batch = q.filter(x => x.raf && x.at <= t && !(auto && x.child));
             for (const x of batch) q.splice(q.indexOf(x), 1);
             k = Math.floor((t - base) / FR + 1e-9) + 1; nextFrame = base + k * FR;
             for (const x of batch) { try { x.fn(t); } catch (err) { console.error(err); } }
@@ -59,7 +59,7 @@
   W.setTimeout = (fn, ms, ...args) => vc().timeout(fn, ms, args, false);
   W.setInterval = (fn, ms, ...args) => vc().timeout(fn, ms, args, true);
   W.clearTimeout = W.clearInterval = id => vc().clear(id);
-  W.requestAnimationFrame = fn => vc().raf(fn);
+  W.requestAnimationFrame = fn => vc().raf(fn, W !== top);
   W.cancelAnimationFrame = id => vc().clear(id);
   performance.now = () => vc().now();
   Date.now = () => vc().dateNow();

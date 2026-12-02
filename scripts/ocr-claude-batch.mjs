@@ -116,7 +116,7 @@ for(const [version,strategyChoice] of order){
  try{
   await page.goto(url);
   await page.selectOption('#gameChoice','/'+version);
-  await page.waitForFunction(v=>document.getElementById('gameVersion').textContent.includes(v)&&!document.getElementById('go').disabled,version,{timeout:30000});
+  await page.waitForFunction(v=>document.getElementById('gameVersion').textContent.includes(v)&&!document.getElementById('go').disabled,version,{timeout:DET?120000:30000});
   if(strategyChoice)await page.selectOption('#strategy',strategyChoice);
   row.strategy=await page.$eval('#strategy',s=>s.value);
   row.geometry=process.env.OCR_GEOMETRY||'standard';row.canvas=await applyGeometry(page);

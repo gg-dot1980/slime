@@ -54,5 +54,93 @@
   "notes": [
     "Idealized timing: controller compute takes no game time; keys go straight to the game (no touch bridge).",
     "Per-game data and replay logs are private."
-  ]
+  ],
+  "branch20seeds": {
+    "seeds": "20001-20020",
+    "prefixStrategy": "claude-86",
+    "window": 30,
+    "infraRetries": 17,
+    "byBranchAt": {
+      "20": {
+        "seeds": 20,
+        "prefixIdentical": true,
+        "branches": {
+          "claude-86": {
+            "deaths": 0,
+            "gainMedian": 18.2,
+            "gainMean": 16.7
+          },
+          "claude-88": {
+            "deaths": 0,
+            "gainMedian": 16.6,
+            "gainMean": 17.5,
+            "pairedMinusClaude86": {
+              "n": 20,
+              "mean": 0.78,
+              "se": 1.79,
+              "better": 12
+            }
+          },
+          "claude-90": {
+            "deaths": 0,
+            "gainMedian": 18.4,
+            "gainMean": 17.7,
+            "pairedMinusClaude86": {
+              "n": 20,
+              "mean": 0.97,
+              "se": 1.51,
+              "better": 12
+            }
+          }
+        }
+      },
+      "50": {
+        "seeds": 20,
+        "prefixIdentical": true,
+        "branches": {
+          "claude-86": {
+            "deaths": 0,
+            "gainMedian": 12.0,
+            "gainMean": 13.1
+          },
+          "claude-88": {
+            "deaths": 2,
+            "gainMedian": 16.1,
+            "gainMean": 16.7,
+            "pairedMinusClaude86": {
+              "n": 18,
+              "mean": 2.52,
+              "se": 2.84,
+              "better": 11
+            }
+          },
+          "claude-90": {
+            "deaths": 2,
+            "gainMedian": 17.9,
+            "gainMean": 17.6,
+            "pairedMinusClaude86": {
+              "n": 18,
+              "mean": 3.4,
+              "se": 2.6,
+              "better": 10
+            }
+          }
+        }
+      }
+    }
+  },
+  "preyEncounters": {
+    "source": "branch-at-50 runs, game time 0-80 s, prefix claude-86",
+    "definition": "edible NPC with r >= 0.3R whose edge is within 300 px of the player's edge; eaten = an NPC meal within 5 s",
+    "claude-86": {
+      "episodes": 104,
+      "eatenWithin5s": 0.54
+    },
+    "claude-88": {
+      "episodes": 136,
+      "eatenWithin5s": 0.6
+    },
+    "shareOfTimePreyWithin400px": 0.16,
+    "shareOfTimePreyWithin800px": 0.51
+  }
 }
