@@ -47,7 +47,7 @@ def smoke(binary, game_root, full=False):
                     status=page.evaluate(run.SNAPSHOT)
                     assert status['css']==snap['css'] and status['canvas']==snap['canvas']
                     assert status['startGate']=={'accepted':1,'blocked':0}
-                    outcome,elapsed=run.classify(status)
+                    outcome,elapsed=run.classify(status) or (None,None)
                     if outcome: break
                     if status['ending']: adapter.release()
                     else:
