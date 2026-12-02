@@ -1,0 +1,18 @@
+{
+  "candidate": "grow73",
+  "parent": "grow72",
+  "strategy": "finish",
+  "supportedGameVersions": [
+    "v2.22"
+  ],
+  "strategyOption": "grow-23",
+  "candidatePath": "docs/ocr/repro/grow-mobile-research/grow73/ocr-grow73.html",
+  "candidateSha256": "fa9f97171ce15b7f8633684d972cd193e2e6906c6e675cfd8ebd3f0b61fd5268",
+  "deploymentEligible": true,
+  "localEvaluation": {
+    "bestClearSeconds": 132.95,
+    "startingSize": 25,
+    "goalSize": 200,
+    "gameSeconds": 300
+  }
+}
