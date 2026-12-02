@@ -115,7 +115,7 @@
       "markedRuns": 0,
       "markedObjects": 0,
       "edgeFits71": 8,
-      "maskTargets70": 8
+      "edgeTargets71": 8
     },
     {
       "slot": 2,
@@ -151,7 +151,7 @@
       "markedRuns": 0,
       "markedObjects": 0,
       "edgeFits71": 0,
-      "maskTargets70": 0
+      "edgeTargets71": 0
     },
     {
       "slot": 3,
@@ -187,7 +187,7 @@
       "markedRuns": 0,
       "markedObjects": 0,
       "edgeFits71": 1,
-      "maskTargets70": 1
+      "edgeTargets71": 1
     },
     {
       "slot": 4,
@@ -223,7 +223,7 @@
       "markedRuns": 0,
       "markedObjects": 0,
       "edgeFits71": 5,
-      "maskTargets70": 5
+      "edgeTargets71": 5
     },
     {
       "slot": 5,
@@ -260,7 +260,7 @@
       "markedRuns": 0,
       "markedObjects": 0,
       "edgeFits71": 7,
-      "maskTargets70": 7
+      "edgeTargets71": 7
     },
     {
       "slot": 6,
@@ -296,7 +296,7 @@
       "markedRuns": 0,
       "markedObjects": 0,
       "edgeFits71": 0,
-      "maskTargets70": 0
+      "edgeTargets71": 0
     },
     {
       "slot": 7,
@@ -331,7 +331,7 @@
       "markedRuns": 0,
       "markedObjects": 0,
       "edgeFits71": 0,
-      "maskTargets70": 0
+      "edgeTargets71": 0
     },
     {
       "slot": 8,
@@ -367,7 +367,7 @@
       "markedRuns": 0,
       "markedObjects": 0,
       "edgeFits71": 3,
-      "maskTargets70": 3
+      "edgeTargets71": 3
     }
   ],
   "qualifiesForConfirmation": false
