@@ -81,6 +81,7 @@ await ctx.addInitScript(()=>{const ring=[];window.ocrClaudeRing=ring;window.ocrT
    tru:g.slimes.filter(q=>Math.hypot(q.x-pl.x,q.y-pl.y)<3000).map(q=>[Math.round(q.x-pl.x),Math.round(q.y-pl.y),Math.round(q.r)]),
    det:npcs.filter(x=>!x.mapOnly&&!x.mapWhite33).map(x=>[Math.round(x.x),Math.round(x.y),Math.round(x.r),x.clipped?1:0,x.isRed?1:0,x.stable85===true?1:x.stable85===false?0:-1,...(x.fit?[Math.round(x.fit.x),Math.round(x.fit.y),Math.round(x.fit.r)]:[0,0,0])]),
    wd:(mp.claudeWhites||[]).map(m=>[...w(m),Number.isFinite(m.rEst)?Math.round(m.rEst):null,Number.isFinite(m.mass)?Math.round(m.mass*10)/10:null]),
+   cls:window.__cls46||null,
    gm:(mp.growMarkers||[]).filter(m=>Number.isFinite(m.x)).map(m=>[...w(m),m.red===true?1:m.red===false?0:-1,Number.isFinite(m.area)?Math.round(m.area*10)/10:null])});}}
  if(typeof dbg==='function'){const P=(window.ocrClaudePercep??=[]);window.__pc=(window.__pc||0)+1;if(window.__pc%10===0&&P.length<160){const g=dbg(),pl=g.player,inView=q=>q.x+q.r>g.cam.x&&q.x-q.r<g.cam.x+g.vw&&q.y+q.r>g.cam.y&&q.y-q.r<g.cam.y+g.vh;
   P.push({t:Math.round(g.elapsed*10)/10,R:Math.round(pl.r*10)/10,hud:r.hud,vw:Math.round(g.vw),vh:Math.round(g.vh),det:npcs.map(x=>[Math.round(x.x),Math.round(x.y),Math.round(x.r),x.clipped?1:0,x.isRed?1:0,...(x.seg?[Math.round(x.seg.x),Math.round(x.seg.y),Math.round(x.seg.r)]:[0,0,0]),Math.round(x.vx||0),Math.round(x.vy||0),...(x.fit?[Math.round(x.fit.x),Math.round(x.fit.y),Math.round(x.fit.r)]:[0,0,0])]),pv:[Math.round(pl.vx),Math.round(pl.vy)],ctlV:[Math.round(r.velocity?.x??r.analysis?.velocity?.x??0),Math.round(r.velocity?.y??r.analysis?.velocity?.y??0)],foods:(r.objects||[]).filter(x=>!x.npc).map(x=>[Math.round(x.x),Math.round(x.y),Math.round(x.r)]).slice(0,60),tru:g.slimes.filter(inView).map(q=>[Math.round(q.x-pl.x),Math.round(q.y-pl.y),Math.round(q.r),Math.round(q.vx),Math.round(q.vy)])});}}};});
@@ -106,6 +107,11 @@ if(SEED!==null)await ctx.addInitScript(()=>{if(window===window.top)window.__rpMo
 if(process.env.OBSERVE||SEED!==null)await ctx.route(u=>u.href.startsWith(url),async route=>{const res=await route.fetch(),body=await res.text();
  const anchor="(()=>{'use strict';";let hooked=process.env.OBSERVE?body.split(anchor).join(anchor+"window.__dbg=()=>({player,slimes,foods,elapsed,cam,vw,vh,W,H});"):body;
  if(SEED!==null)hooked=patchGameBody(hooked);
+ // PMETRIC=1: record how the planner classed each on-screen body (served page only; repo file unchanged).
+ // Per body [x, y, r, upper, class, bits]: class 1 meal, 2 hard hazard, 3 soft hazard, 0 neutral;
+ // bits 1 clipped, 2 red (screen or minimap), 4 pair-growth upper, 8 blocked, 16 memory, 32 clip rule accepted.
+ if(process.env.PMETRIC){const anchor="  for (const o of reds) if (!o.matched) hazards.push({...o, hard: true,";const parts=hooked.split(anchor);if(parts.length!==3)throw Error('class hook anchor');
+  hooked=parts.join("  if(window.__PM)window.__cls46=bodies.map(o=>{const red=o.isRed||o.mapRed,hz=hazards.find(h=>h.x===o.x&&h.y===o.y&&h.r===o.r);return [Math.round(o.x),Math.round(o.y),Math.round(o.r),Math.round(o.upper),o.edible?1:hz?(hz.hard?2:3):0,(o.clipped?1:0)|(red?2:0)|(finite(o.pairGrowthUpper)?4:0)|(o.blocked?8:0)|(o.memo70?16:0)|(o.clipWhite70?32:0)];});\n"+anchor);}
  // BRANCH_AT (DET only): expose a setter for the controller's strategy variable in the served page (repo file unchanged).
  if(DET&&process.env.BRANCH_AT){const decl="let runCount=0,runStrategy='grow-6',runGameVersion=null,loadedVersion=null,loadGeneration=0;";if(hooked.split(decl).length!==2)throw Error('branch hook anchor');hooked=hooked.replace(decl,decl+'window.__setStrategy=s=>{runStrategy=s;};');}
  await route.fulfill({response:res,body:hooked});});
