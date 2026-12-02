@@ -1,0 +1,23 @@
+{
+  "candidate": "claude-87",
+  "strategyValue": "claude-87",
+  "sourceCommit": "ead0e710e0e812c57fc4db956ef4f3c80366a3f2",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "5eef6c61ffae0f6e65332813e8299268fb2c00d08731ed93c941c44493ddcddf",
+  "sourceGitBlob": "fb10581e6fca75fe4a10fb0e956c67f984e47b03",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "frozenAt": "2026-12-01 (Asia/Taipei)",
+  "tickMs": 100,
+  "base": "claude-86",
+  "workflow": "mobile-first: mobile cohort 384x467 v2.22 screen 12 (>=6/12), run with OBSERVE=1 PMETRIC=1 so perception metrics come from the same games",
+  "v2.13": "code path equals claude-55 (screen 9/12, confirmation 6/12); not rerun",
+  "geometry": {
+    "mobile": "window 402x753 portrait, native canvas 384x467, DPR 1, touch joystick + boost (OCR_GEOMETRY=mobile)"
+  },
+  "mobile": "primary",
+  "basis": "user's design (2026-12-02): with many white dots, score by nearest and smallest; a white dot vanishing near the green (player) dot is expected, so remember it and search for it on the main screen with a search timeout. claude-87 (v2.22, view <700 px): one target = lowest d + 4*r_est among white dots 150-1600 px away (unknown size = min(48, 0.8*HUD); readable sizes must be <= 0.9*HUD); kept in player-relative coordinates shifted by the player's motion, re-matched to a dot within 160 px; lost within 320 px of the player -> searched for 1.5 s, lost farther out -> dropped after 0.6 s; replaced only by a target scoring below 0.6x; other claude-33 white goals removed"
+}
