@@ -1,0 +1,24 @@
+{
+  "candidate": "claude-96",
+  "strategyValue": "claude-96",
+  "sourceCommit": "f855e443186900bf0cb8a97b5972062e594a57c8",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "4833504c8ce96df712cca090aa0767eeca1daa2b4c0dd2f8410c7f1afcf4a78f",
+  "sourceGitBlob": "a05891605b4f2f3cdea7f479716c26a01254b352",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "frozenAt": "2026-12-02 (Asia/Taipei)",
+  "tickMs": 100,
+  "base": "claude-95",
+  "workflow": "mobile-first: mobile cohort 384x467 v2.22 screen 12 (>=6/12), run with OBSERVE=1 PMETRIC=1 so perception metrics come from the same games",
+  "v2.13": "code path equals claude-55 (screen 9/12, confirmation 6/12); not rerun",
+  "geometry": {
+    "mobile": "window 402x753 portrait, native canvas 384x467, DPR 1, touch joystick + boost (OCR_GEOMETRY=mobile)"
+  },
+  "mobile": "primary",
+  "basis": "claude-95 DET branch (40 seeds): hunt targets beside big NPCs reached the screen but 130 were not eaten (claude-94: 78); food gain fell 22.6 -> 18.4; size at 90 s -7.5 +/- 2.9 vs claude-94 with fewer deaths (1 vs 2).",
+  "change": "C38.bold96 (v2.22, view width <700 px, planHunt46): outside an escape, when an on-screen NPC meal can be intercepted within 2 s, path scores drop the soft avoidance terms (risk, standoff, minimap cone, red cluster) as in claude-68's calm mode, and that meal's corridor pressure is x0.3. The hard 1.6 s clearance filter, the pursuit model of chasers and the escape mode are unchanged. Otherwise claude-95."
+}
