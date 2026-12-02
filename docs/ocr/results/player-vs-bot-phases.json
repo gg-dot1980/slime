@@ -1,0 +1,134 @@
+{
+  "format": "ocr-player-vs-bot-1",
+  "date": "2026-12-02",
+  "version": "v2.22",
+  "players": {
+    "source": "private player recordings (iPhone, game view 402x618), clear games only, aggregates only",
+    "games": 14,
+    "sizeMedianAt": {
+      "10": 29.5,
+      "20": 35,
+      "30": 41,
+      "45": 54,
+      "60": 70.5,
+      "90": 117,
+      "120": 159.5
+    },
+    "byPhase": {
+      "0-30": {
+        "sizeGain": 16,
+        "eatenCounter": 19.5,
+        "jumpsAtLeast2": 3,
+        "gainInJumps": 10
+      },
+      "30-60": {
+        "sizeGain": 25.5,
+        "eatenCounter": 18.5,
+        "jumpsAtLeast2": 4,
+        "gainInJumps": 20
+      },
+      "60-90": {
+        "sizeGain": 37.5,
+        "eatenCounter": 21.5,
+        "jumpsAtLeast2": 5,
+        "gainInJumps": 27.5
+      }
+    },
+    "boostTimeShare": 0.99,
+    "simulatedPath5s": {
+      "netOverPath": {
+        "0-30": 0.72,
+        "30-60": 0.8,
+        "60-90": 0.83
+      },
+      "netOverBoostedMax": {
+        "0-30": 0.52,
+        "30-60": 0.61,
+        "60-90": 0.73
+      }
+    },
+    "note": "HUD size is an integer; a jump of >=2 between HUD updates is counted as an NPC meal (approximate). Path is simulated from the recorded input with the game's velocity rule, ignoring walls."
+  },
+  "bot": {
+    "strategy": "claude-94 (DET=1, mobile 384x467; 0-20 s claude-91 for the 40 branch seeds)",
+    "games": 40,
+    "sizeMedianAt": {
+      "10": 29.8,
+      "20": 35.5,
+      "30": 41.2,
+      "45": 50.5,
+      "60": 60.2,
+      "90": 81.8
+    },
+    "byPhase": {
+      "0-30": {
+        "sizeGain": 16.2,
+        "npcMeals": 3,
+        "npcGain": 7.7,
+        "preyOverR": 0.6,
+        "foodGain": 7.4
+      },
+      "30-60": {
+        "sizeGain": 20.2,
+        "npcMeals": 3,
+        "npcGain": 11.5,
+        "preyOverR": 0.63,
+        "foodGain": 6.8
+      },
+      "60-90": {
+        "sizeGain": 19.2,
+        "npcMeals": 2,
+        "npcGain": 10.7,
+        "preyOverR": 0.65,
+        "foodGain": 7.0
+      }
+    },
+    "boostFrameShare": 1.0,
+    "simulatedPath5s": {
+      "netOverPath": {
+        "0-30": 0.75,
+        "30-60": 0.7,
+        "60-90": 0.69
+      },
+      "netOverBoostedMax": {
+        "0-30": 0.6,
+        "30-60": 0.57,
+        "60-90": 0.57
+      }
+    },
+    "inputTurningDegPerSec": {
+      "players": [
+        103,
+        65,
+        59
+      ],
+      "claude-94": [
+        227,
+        211,
+        214
+      ],
+      "note": "bot keys are 8 directions, so alternating neighbours shows as turning; compare the simulated path instead"
+    }
+  },
+  "viewSize": {
+    "strategy": "claude-94 full games 0-90 s, DET, seeds 50001-50020",
+    "mobile384x467": {
+      "deaths": 1,
+      "sizeMedianAt90": 83.5,
+      "meanAt90DeathAsZero": 76.3,
+      "preySeenOnScreen": 217
+    },
+    "iphone402x618": {
+      "deaths": 0,
+      "sizeMedianAt90": 86.2,
+      "meanAt90DeathAsZero": 91.0,
+      "preySeenOnScreen": 253
+    },
+    "sameSeedDiffAt90": {
+      "n": 19,
+      "mean": 10.6,
+      "se": 6.3,
+      "better": 11
+    }
+  }
+}
