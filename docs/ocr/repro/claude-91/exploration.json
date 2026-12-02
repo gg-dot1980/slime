@@ -86,5 +86,73 @@
   "notes": [
     "Idealized timing (DET=1).",
     "Per-game data private."
-  ]
+  ],
+  "preyConversion": {
+    "definition": "true NPC with 0.3R <= r and R >= 1.08r that appears on screen (tracked across 0.3 s samples); eaten = an observer NPC meal matched one-to-one to the track's end",
+    "window": "20-90 s, 20 seeds, DET branch",
+    "claude-90": {
+      "preySeen": 143,
+      "eaten": 102,
+      "rate": 0.71,
+      "byFirstClass": {
+        "meal": [
+          65,
+          0.85
+        ],
+        "hardHazard": [
+          39,
+          0.54
+        ],
+        "missed": [
+          34,
+          0.71
+        ],
+        "neutral": [
+          4,
+          0.5
+        ]
+      },
+      "hardNeverMeal": [
+        13,
+        0.15
+      ]
+    },
+    "claude-91": {
+      "preySeen": 154,
+      "eaten": 123,
+      "rate": 0.8,
+      "byFirstClass": {
+        "meal": [
+          79,
+          0.81
+        ],
+        "softHazard": [
+          25,
+          0.92
+        ],
+        "hardHazard": [
+          12,
+          0.5
+        ],
+        "missed": [
+          34,
+          0.79
+        ],
+        "neutral": [
+          4,
+          0.75
+        ]
+      },
+      "hardNeverMeal": [
+        2,
+        0.0
+      ]
+    },
+    "claude-86 0-90 s, 12 seeds": {
+      "preySeen": 56,
+      "eaten": 30,
+      "rate": 0.54
+    },
+    "note": "Pairs are [count, eaten share]. Screenshots of the examples are private."
+  }
 }
