@@ -1,0 +1,30 @@
+{
+  "v2.13": {
+    "css": [
+      402,
+      618
+    ],
+    "buffer": [
+      503,
+      773
+    ],
+    "dpr": 3,
+    "frames": 4,
+    "joystickDown": 1,
+    "release": true
+  },
+  "v2.22": {
+    "css": [
+      402,
+      618
+    ],
+    "buffer": [
+      503,
+      773
+    ],
+    "dpr": 3,
+    "frames": 5,
+    "joystickDown": 1,
+    "release": true
+  }
+}
