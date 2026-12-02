@@ -1,0 +1,147 @@
+[
+  {
+    "slot": 1,
+    "firstFrame": 986,
+    "consecutiveFrames": 5,
+    "size": 69,
+    "completeWindow": true,
+    "toastDelayGain": [
+      [
+        944,
+        6
+      ]
+    ],
+    "nextDecision": "prey",
+    "escapeWithin400ms": false
+  },
+  {
+    "slot": 1,
+    "firstFrame": 1310,
+    "consecutiveFrames": 3,
+    "size": 85,
+    "completeWindow": true,
+    "toastDelayGain": [],
+    "nextDecision": "prey",
+    "escapeWithin400ms": true
+  },
+  {
+    "slot": 3,
+    "firstFrame": 1312,
+    "consecutiveFrames": 1,
+    "size": 111,
+    "completeWindow": true,
+    "toastDelayGain": [
+      [
+        82,
+        7.1
+      ]
+    ],
+    "nextDecision": "scout",
+    "escapeWithin400ms": false
+  },
+  {
+    "slot": 4,
+    "firstFrame": 582,
+    "consecutiveFrames": 3,
+    "size": 61,
+    "completeWindow": true,
+    "toastDelayGain": [
+      [
+        682,
+        3.8
+      ]
+    ],
+    "nextDecision": "prey",
+    "escapeWithin400ms": false
+  },
+  {
+    "slot": 4,
+    "firstFrame": 779,
+    "consecutiveFrames": 2,
+    "size": 67,
+    "completeWindow": true,
+    "toastDelayGain": [],
+    "nextDecision": "prey",
+    "escapeWithin400ms": true
+  },
+  {
+    "slot": 5,
+    "firstFrame": 1341,
+    "consecutiveFrames": 2,
+    "size": 92,
+    "completeWindow": true,
+    "toastDelayGain": [
+      [
+        396,
+        7.8
+      ]
+    ],
+    "nextDecision": "prey",
+    "escapeWithin400ms": false
+  },
+  {
+    "slot": 5,
+    "firstFrame": 1399,
+    "consecutiveFrames": 4,
+    "size": 102,
+    "completeWindow": true,
+    "toastDelayGain": [
+      [
+        481,
+        9.6
+      ]
+    ],
+    "nextDecision": "prey",
+    "escapeWithin400ms": false
+  },
+  {
+    "slot": 5,
+    "firstFrame": 1459,
+    "consecutiveFrames": 1,
+    "size": 113,
+    "completeWindow": true,
+    "toastDelayGain": [
+      [
+        399,
+        2
+      ]
+    ],
+    "nextDecision": "prey",
+    "escapeWithin400ms": false
+  },
+  {
+    "slot": 8,
+    "firstFrame": 1345,
+    "consecutiveFrames": 1,
+    "size": 105,
+    "completeWindow": true,
+    "toastDelayGain": [],
+    "nextDecision": "scout",
+    "escapeWithin400ms": false
+  },
+  {
+    "slot": 8,
+    "firstFrame": 1425,
+    "consecutiveFrames": 1,
+    "size": 106,
+    "completeWindow": true,
+    "toastDelayGain": [
+      [
+        694,
+        1.9
+      ]
+    ],
+    "nextDecision": "prey",
+    "escapeWithin400ms": false
+  },
+  {
+    "slot": 8,
+    "firstFrame": 1497,
+    "consecutiveFrames": 1,
+    "size": 111,
+    "completeWindow": false,
+    "toastDelayGain": [],
+    "nextDecision": null,
+    "escapeWithin400ms": false
+  }
+]
