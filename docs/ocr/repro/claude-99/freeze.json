@@ -1,0 +1,24 @@
+{
+  "candidate": "claude-99",
+  "strategyValue": "claude-99",
+  "sourceCommit": "e11cb2e0ca10ab86c658aef1e79f95571016ea6f",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "7cde74b52e1cccac56212186cc0771e014a380f8c37e451cc98481618a093224",
+  "sourceGitBlob": "6cd8c6c8e0f9588a272c124108b3e0a9cf71b304",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "frozenAt": "2026-12-02 (Asia/Taipei)",
+  "tickMs": 100,
+  "base": "claude-94",
+  "workflow": "mobile-first: mobile cohort 384x467 v2.22 screen 12 (>=6/12), run with OBSERVE=1 PMETRIC=1 so perception metrics come from the same games",
+  "v2.13": "code path equals claude-55 (screen 9/12, confirmation 6/12); not rerun",
+  "geometry": {
+    "mobile": "window 402x753 portrait, native canvas 384x467, DPR 1, touch joystick + boost (OCR_GEOMETRY=mobile)"
+  },
+  "mobile": "primary",
+  "basis": "claude-98 (continuous joystick) did not straighten the path: 5 s net/path 0.67 vs claude-94 0.66, players 0.80-0.83; the bends come from replanning between targets and nearby food. The user earlier proposed turning only when needed.",
+  "change": "C38.cruise99 (v2.22, view width <700 px, planHunt46): outside an escape the planner holds a cruise heading: toward the white-dot hunt target (hunt92) if any, else the previous heading for up to 4 s, else the 16-direction +-35 deg cone (400-2500 px) with the most minimap white dots minus 1.5x reds (walls within 1200 px -6). Goals more than 35 deg off the heading keep 15% of their utility unless reachable within 0.8 s; every path gets +0.6 x the alignment of its first leg with the heading. Otherwise claude-94."
+}
