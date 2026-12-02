@@ -1,0 +1,24 @@
+{
+  "candidate": "claude-92",
+  "strategyValue": "claude-92",
+  "sourceCommit": "133a86cf910e83875fa17d6ef6d03ffec26dc30b",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "23cfea977ec5621ca5cabe12fc2c262804262e3344515d465bb82631d112ed53",
+  "sourceGitBlob": "a240fcf48a73aa8bf3fc5b9c6b563dabafa035df",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "frozenAt": "2026-12-02 (Asia/Taipei)",
+  "tickMs": 100,
+  "base": "claude-91",
+  "workflow": "mobile-first: mobile cohort 384x467 v2.22 screen 12 (>=6/12), run with OBSERVE=1 PMETRIC=1 so perception metrics come from the same games",
+  "v2.13": "code path equals claude-55 (screen 9/12, confirmation 6/12); not rerun",
+  "geometry": {
+    "mobile": "window 402x753 portrait, native canvas 384x467, DPR 1, touch joystick + boost (OCR_GEOMETRY=mobile)"
+  },
+  "mobile": "primary",
+  "basis": "DET mobile data (claude-90, 20 seeds): white dots 450-1600 px median position error 53 px (p90 98), 4.1% lethal; trust by distance outside the view box: +1 minimap px 52% real, from +1.5 px 84-100%. Game rules: smaller NPCs do not flee (drift 20-70, feeding 30-100 px/s); player speed max(92, 260-0.65(R-25)). claude-91: 154 prey seen on screen in 20-90 s over 20 seeds, 80% eaten; the limit is how many prey come into view.",
+  "change": "C38.hunt92 (v2.22, view width <700 px) replaces the claude-87..91 white-dot hunt: white dots within 1.5 minimap px outside the view box are not trusted (instead of a fixed 450 px); targets 0.3-0.9x the player (unknown-size dots only up to HUD 120) are ranked by estimated time to reach the view edge minus a size bonus; the target's world velocity is tracked from minimap motion and the aim leads it; inside the untrusted band the target is carried by prediction for the expected entry time + 0.9 s; a non-red on-screen body at the predicted spot becomes the target, and a clipped one under 0.9x the player is neutral instead of a hazard. Otherwise claude-91."
+}
