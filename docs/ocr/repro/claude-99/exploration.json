@@ -1,0 +1,79 @@
+{
+  "candidate": "claude-99",
+  "freeze": "freeze.json",
+  "stage": "DET=1 full games 0-90 s (not a live screen), iPhone view 402x618, seeds 50001-50040, vs claude-94",
+  "result": {
+    "games": 40,
+    "deaths": {
+      "claude-94": 1,
+      "claude-99": 2
+    },
+    "sizeMedianAt": {
+      "claude-94": {
+        "30": 41.7,
+        "60": 59.7,
+        "90": 84.2
+      },
+      "claude-99": {
+        "30": 41.3,
+        "60": 57.8,
+        "90": 81.9
+      }
+    },
+    "meanAt90DeathAsZero": {
+      "claude-94": 86.2,
+      "claude-99": 80.2
+    },
+    "sameSeedDiff": {
+      "at30": {
+        "n": 40,
+        "mean": -1.6,
+        "se": 0.9
+      },
+      "at60": {
+        "n": 38,
+        "mean": -2.5,
+        "se": 3.0
+      },
+      "at90": {
+        "n": 37,
+        "mean": -3.2,
+        "se": 4.9,
+        "better": 15
+      }
+    },
+    "netOverPath5s30to90": {
+      "claude-94": 0.66,
+      "claude-99": 0.67
+    },
+    "foodGainMedianPer30s": {
+      "claude-94": [
+        8.6,
+        7.8,
+        8.3
+      ],
+      "claude-99": [
+        6.4,
+        7.1,
+        6.5
+      ]
+    },
+    "npcMealsMedianPer30s": {
+      "claude-94": [
+        3.5,
+        2,
+        3
+      ],
+      "claude-99": [
+        4,
+        3,
+        3
+      ]
+    }
+  },
+  "conclusion": "The cruise heading at these weights did not straighten the path (0.67 vs 0.66) and growth did not change; food fell slightly, NPC meals rose slightly.",
+  "notes": [
+    "Idealized timing (DET=1).",
+    "Per-game data private."
+  ]
+}

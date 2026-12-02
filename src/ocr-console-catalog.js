@@ -703,7 +703,7 @@
       sourceUrl: blob("e11cb2e0ca10ab86c658aef1e79f95571016ea6f", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-99"),
       evidenceUrl: blob("ocr", "docs/ocr/repro/claude-99/exploration.json"),
-      evidence: "測試中。",
+      evidence: "決定性測試（iPhone，40 種子）：90 秒同種子差 −3.2 ± 4.9，路線沒變直；沒有改善。",
       strategyValue: "claude-99",
     },
     {
