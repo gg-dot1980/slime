@@ -1,0 +1,24 @@
+{
+  "candidate": "claude-97",
+  "strategyValue": "claude-97",
+  "sourceCommit": "4347db7f2dd80e568d957199c708c4442e5a69f4",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "b8d945d46e25b4d4d27b992f35639c29834b93a5c77bca7ec9b393ee64a467e0",
+  "sourceGitBlob": "2b20231d8706e4a5e77e169c3a01c78c96c5aa68",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "frozenAt": "2026-12-02 (Asia/Taipei)",
+  "tickMs": 100,
+  "base": "claude-96",
+  "workflow": "mobile-first: mobile cohort 384x467 v2.22 screen 12 (>=6/12), run with OBSERVE=1 PMETRIC=1 so perception metrics come from the same games",
+  "v2.13": "code path equals claude-55 (screen 9/12, confirmation 6/12); not rerun",
+  "geometry": {
+    "mobile": "window 402x753 portrait, native canvas 384x467, DPR 1, touch joystick + boost (OCR_GEOMETRY=mobile)"
+  },
+  "mobile": "primary",
+  "basis": "claude-96 DET branch (40 seeds): of on-screen hunt targets that were not eaten, truth at the target spot was lethal for 54, same-size for 17, prey for 34; 20 times the planner classed a meal (the hunt object) on a lethal body; median edge gap from target to the nearest bigger NPC -170 px. claude-96 vs claude-94 at 90 s: -7.8 +/- 3.2.",
+  "change": "C38.guard97 (v2.22): when the white-dot hunt target is on or near the screen (on screen, or inside the untrusted edge band), and a red body, a body read at >=0.9x the player, or a clipped body read at >=0.6x covers the target spot (within its radius + 60 px), no meal object is pushed for the target; if that lasts 0.6 s the target is dropped. Otherwise claude-96."
+}
