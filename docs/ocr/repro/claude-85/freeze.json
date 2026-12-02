@@ -1,0 +1,23 @@
+{
+  "candidate": "claude-85",
+  "strategyValue": "claude-85",
+  "sourceCommit": "445cd2cd1b9e83b40ed3e8e5b6efbbc7a505fb95",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "8eaaa81cc9d40ba2f3ba232e30d562bd2ab1eaceefb8471a246d62d0f81a7416",
+  "sourceGitBlob": "5b28131876e2b977975cce06c82ac57abd0307f8",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "frozenAt": "2026-12-01 (Asia/Taipei)",
+  "tickMs": 100,
+  "base": "claude-84",
+  "workflow": "mobile-first: mobile cohort 384x467 v2.22 screen 12 (>=6/12), run with OBSERVE=1 PMETRIC=1 so perception metrics come from the same games",
+  "v2.13": "code path equals claude-55 (screen 9/12, confirmation 6/12); not rerun",
+  "geometry": {
+    "mobile": "window 402x753 portrait, native canvas 384x467, DPR 1, touch joystick + boost (OCR_GEOMETRY=mobile)"
+  },
+  "mobile": "primary",
+  "basis": "claude-84 mobile 0/6 with 4 deaths: about half of the clipped reads accepted by clipFit were slivers of giants entering the view. claude-85: a clipped read counts for clipFit only if, 0.2-0.5 s earlier (shifted by the player's motion, within max(50 px, 0.5r)), a clipped read had a radius within max(4 px, 15%)"
+}
