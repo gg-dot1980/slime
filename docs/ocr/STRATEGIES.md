@@ -78,6 +78,7 @@ Claude 的迭代從食物與小地圖目標選擇，延伸到貼邊物件大小�
 
 | 版本或實驗 | 策略變更或研究問題 | 控制台狀態 | 來源與證據 |
 | --- | --- | --- | --- |
+| Claude90 | claude-89＋手機：體型 100 起截斷 NPC 不吃、白點大小上限當巨大；手機組 v2.22 0/12、3 死，大體型誤吃的死亡消失；60 秒體型中位 52，顯示 claude-89 的前段加速是雜訊 | 可選 `claude-90` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/8b2a003aa0f018fc0ac8077e4959649635240bba/src/ocr-claude.html) · [紀錄](repro/claude-90/README.md) |
 | Claude89 | claude-88＋手機：體型 70 前只追順路的白點（食物少時例外）；手機組 v2.22 0/12、6 死；60 秒體型中位 62（claude-88 52），每局吃 NPC 13 隻，但 4 局死於體型 ≥120 時把截斷的、略大的 NPC 當獵物 | 可選 `claude-89` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/a934a83ce01eec9006e63fd311951ad0fed4b72b/src/ocr-claude.html) · [紀錄](repro/claude-89/README.md) |
 | Claude88 | claude-87＋手機：450px 內的白點不當目標（約一半是玩家點旁的假點），目標 2 秒沒接近就換；手機組 v2.22 0/12、3 死，每局吃 NPC 中位 11 隻（claude-86 6 隻），但食物少了，各時間點體型沒有變快 | 可選 `claude-88` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/4cc94f0f89170b54cb2d75d796f077a688e6ee65/src/ocr-claude.html) · [紀錄](repro/claude-88/README.md) |
 | Claude87 | claude-86＋使用者設計的手機獵捕：只追最近最小的白點，記憶位置並在畫面上搜尋；2 局（65 截止、61 死亡），常追到玩家點旁的假白點，食物大減，停止 | 可選 `claude-87` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/ead0e710e0e812c57fc4db956ef4f3c80366a3f2/src/ocr-claude.html) · [紀錄](repro/claude-87/README.md) |

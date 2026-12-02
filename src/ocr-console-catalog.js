@@ -703,7 +703,7 @@
       sourceUrl: blob("8b2a003aa0f018fc0ac8077e4959649635240bba", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-90"),
       evidenceUrl: blob("ocr", "docs/ocr/repro/claude-90/exploration.json"),
-      evidence: "測試中。",
+      evidence: "手機組 384×467 v2.22 0/12（3 死、9 截止）；大體型誤吃略大 NPC 的死亡消失；終場體型中位 96，每局吃 NPC 中位 10 隻。",
       strategyValue: "claude-90",
     },
     {

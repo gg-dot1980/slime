@@ -1,0 +1,129 @@
+{
+  "candidate": "claude-90",
+  "freeze": "freeze.json",
+  "stage": "mobile 384x467 v2.22 screen 12 (run to completion)",
+  "groups": {
+    "mobile-384x467": [
+      {
+        "version": "v2.22",
+        "planned": 12,
+        "started": 12,
+        "valid": 12,
+        "win150": 0,
+        "deaths": 3,
+        "cutoff150": 9,
+        "aborted": 0,
+        "unknown": 0,
+        "sizes": [
+          109,
+          80,
+          96,
+          96,
+          131,
+          59,
+          82,
+          89,
+          110,
+          99,
+          94,
+          159
+        ],
+        "sizeMedian": 96.0,
+        "canvas": [
+          384,
+          467
+        ],
+        "deathSeconds": [
+          94,
+          116,
+          135
+        ],
+        "deathSizes": [
+          80,
+          59,
+          89
+        ],
+        "observer": {
+          "npcEats": [
+            8,
+            10,
+            13,
+            11,
+            15,
+            5,
+            7,
+            9,
+            10,
+            12,
+            10,
+            13
+          ],
+          "npcEatsMedian": 10.0,
+          "npcGainMedian": 42.6,
+          "foodGainMedian": 30.0,
+          "killerRatios": [
+            2.5,
+            3.37,
+            2.25
+          ]
+        },
+        "sizeMedianAt": {
+          "30": 40.8,
+          "60": 51.8,
+          "90": 68.3,
+          "120": 87.3
+        },
+        "perception": {
+          "onScreenPrey": {
+            "n": 832,
+            "detected": 0.869,
+            "clippedOfDetected": 0.656,
+            "redOfDetected": 0.029,
+            "usableAsMeal": 0.285,
+            "usableUnderClipFit": 0.712,
+            "sizeReadOverTrue": [
+              0.67,
+              0.98,
+              1.11
+            ]
+          },
+          "onScreenLethal": {
+            "n": 2171,
+            "detected": 0.658,
+            "flaggedOfDetected": 1,
+            "acceptedAsMealUnderClipFit": 0.338
+          },
+          "offScreenPrey": {
+            "n": 19293,
+            "whiteDotsRecall": 0.546,
+            "growMarkersWhiteRecall": 0.174,
+            "within1000": 5360,
+            "whiteDotsRecallWithin1000": 0.551,
+            "sizeReadOfFound": 0.341,
+            "sizeReadOverTrue": [
+              0.93,
+              0.99,
+              2.67
+            ]
+          },
+          "offScreenLethal": {
+            "n": 70223,
+            "redRecall": 0.422,
+            "shownAsWhiteOnly": 0.008
+          },
+          "whiteDotsOffView": {
+            "n": 32691,
+            "matched": 0.424,
+            "edibleOfMatched": 0.849,
+            "lethalOfMatched": 0.053
+          }
+        }
+      }
+    ]
+  },
+  "notes": [
+    "OBSERVE=1 PMETRIC=1: test-side only.",
+    "Run as 12 consecutive 1-game invocations on the same frozen build.",
+    "Per-game raw records are not published."
+  ]
+}

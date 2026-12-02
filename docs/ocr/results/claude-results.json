@@ -4778,6 +4778,32 @@
           ]
         }
       ]
+    },
+    {
+      "batch": "claude-90-exploration",
+      "condition": "natural_v222_mobile_screen",
+      "sourceId": "claude-90/exploration.json",
+      "conditionsSourceId": "claude-90/freeze.json",
+      "reportSourceId": "claude-90/README.md",
+      "groups": [
+        {
+          "group": "mobile-384x467",
+          "strategy": "claude-90",
+          "byVersion": [
+            {
+              "version": "v2.22",
+              "games": 12,
+              "valid": 12,
+              "excluded": 0,
+              "publishedWin150": 0,
+              "confirmedGameTimeWin150": 0,
+              "deaths": 3,
+              "sizeMedian": 96.0,
+              "npcEatsMedian": 10.0
+            }
+          ]
+        }
+      ]
     }
   ],
   "diagnosticController": [
@@ -8153,6 +8179,18 @@
     },
     "claude-89/README.md": {
       "path": "docs/ocr/repro/claude-89/README.md",
+      "branch": "ocr"
+    },
+    "claude-90/exploration.json": {
+      "path": "docs/ocr/repro/claude-90/exploration.json",
+      "branch": "ocr"
+    },
+    "claude-90/freeze.json": {
+      "path": "docs/ocr/repro/claude-90/freeze.json",
+      "branch": "ocr"
+    },
+    "claude-90/README.md": {
+      "path": "docs/ocr/repro/claude-90/README.md",
       "branch": "ocr"
     }
   }
