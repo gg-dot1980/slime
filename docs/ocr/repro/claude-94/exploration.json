@@ -1,0 +1,39 @@
+{
+  "candidate": "claude-94",
+  "freeze": "freeze.json",
+  "stage": "DET=1 branch (not a live screen): seeds 40001-40040, prefix claude-91 to 20 s, to 90 s",
+  "branch": {
+    "seeds": 40,
+    "deaths": {
+      "claude-91": 4,
+      "claude-93": 3,
+      "claude-94": 2
+    },
+    "sizeMedianAt90": {
+      "claude-91": 75.7,
+      "claude-93": 82.4,
+      "claude-94": 81.8
+    },
+    "pairedMinusClaude91At90": {
+      "n": 34,
+      "mean": 2.54,
+      "se": 3.61,
+      "better": 21
+    },
+    "pairedMinusClaude93At90": {
+      "n": 37,
+      "mean": -1.27,
+      "se": 1.4,
+      "better": 3
+    }
+  },
+  "offScreenPreyWhiteDotRecall": {
+    "claude-93": 0.59,
+    "claude-94": 0.6
+  },
+  "missedDotInspection": "Minimap crops with truth (private): unreported prey dots were mostly touching or next to red dots (dropped by the 5-map-px red filter or blended into the red blob) or on the minimap border; splitting touching white dots rarely triggers.",
+  "notes": [
+    "Idealized timing (DET=1).",
+    "Per-game data and images private."
+  ]
+}

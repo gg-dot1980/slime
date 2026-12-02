@@ -46,5 +46,54 @@
     "The first claude-93 freeze threw on a null target in every game and was replaced before any result (see freeze.json supersededFreeze).",
     "Idealized timing (DET=1).",
     "Per-game data private."
-  ]
+  ],
+  "confirmation": {
+    "seeds": "40021-40040 (same prefix claude-91 to 20 s, to 90 s)",
+    "deaths": {
+      "claude-91": 4,
+      "claude-93": 2
+    },
+    "pairedSizeDiffAt90": {
+      "n": 14,
+      "mean": -5.14,
+      "se": 5.02,
+      "better": 5
+    },
+    "pooled40": {
+      "deaths": {
+        "claude-91": 4,
+        "claude-93": 3
+      },
+      "sizeMedianAt90": {
+        "claude-91": 75.7,
+        "claude-93": 82.4
+      },
+      "pairedSizeDiffAt90": {
+        "n": 33,
+        "mean": 3.72,
+        "se": 3.78,
+        "better": 19
+      },
+      "pairedSizeDiffAt50": {
+        "n": 33,
+        "mean": 1.38,
+        "se": 1.39,
+        "better": 19
+      },
+      "npcMealsMean20to90": {
+        "claude-91": 5.75,
+        "claude-93": 6.33
+      }
+    },
+    "targetEpisodes40": {
+      "perGame": 13.1,
+      "medianSeconds": 3.3,
+      "endings": {
+        "eatenDuring": 218,
+        "dotLost": 179,
+        "onScreenNotEaten": 72,
+        "droppedWhileVisible": 55
+      }
+    }
+  }
 }
