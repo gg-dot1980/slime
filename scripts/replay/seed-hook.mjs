@@ -36,7 +36,7 @@ window.__rpPre=()=>{const R=__RP;if(!R||!R.on||R.mode!=='play'||!running)return;
  keys.clear();for(const k of f[1]?f[1].split(','):[])keys.add(k);joyVec={x:f[2],y:f[3]};boosting=!!f[4];tiltEnabled=!!f[5];tiltVec={x:f[6],y:f[7]};};
 window.__rpF=(t,ph)=>{const R=__RP;if(!R||!R.on)return;
  if(ph===0){if(!running)return;R.cur=true;
-  if(R.i===0)R.head={vw,vh,dpr,frameSkip,W,H};
+  if(R.i===0){let vc=null;try{vc=window.parent.__vc;}catch(e){}if(vc&&!vc.auto)frameSkip=0;R.head={vw,vh,dpr,frameSkip,W,H};}
   if(R.mode==='rec'){R.frames.push([t,[...keys].join(','),joyVec.x,joyVec.y,boosting?1:0,tiltEnabled?1:0,tiltVec.x,tiltVec.y,paused?1:0]);}
   else if(!R.frames[R.i])R.div=R.div||{frame:R.i,why:'log ended'};
   return;}

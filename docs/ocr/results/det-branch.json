@@ -1,0 +1,58 @@
+{
+  "format": "ocr-det-branch-1",
+  "date": "2026-12-02",
+  "geometry": "mobile 384x467",
+  "version": "v2.22",
+  "tools": [
+    "scripts/replay/vclock.js",
+    "scripts/ocr-claude-batch.mjs DET=1 BRANCH_AT BRANCH_TO CUTOFF"
+  ],
+  "determinism": {
+    "strategy": "claude-90",
+    "runs": 3,
+    "gameSeconds": 150,
+    "frames": 18118,
+    "identicalInputsAndDigests": true
+  },
+  "branch": {
+    "seeds": 12,
+    "prefixStrategy": "claude-86",
+    "branchAt": 20,
+    "until": 50,
+    "prefixIdenticalAllSeeds": true,
+    "infraRetries": 2,
+    "branches": {
+      "claude-86": {
+        "gainMedian": 17.6,
+        "gainMean": 18.4,
+        "deaths": 0
+      },
+      "claude-88": {
+        "gainMedian": 21.9,
+        "gainMean": 19.9,
+        "deaths": 0,
+        "pairedMinusClaude86": {
+          "min": -10.5,
+          "median": 1.4,
+          "max": 15.3,
+          "better": 6
+        }
+      },
+      "claude-90": {
+        "gainMedian": 16.5,
+        "gainMean": 17.1,
+        "deaths": 0,
+        "pairedMinusClaude86": {
+          "min": -10.1,
+          "median": -2.0,
+          "max": 7.1,
+          "better": 5
+        }
+      }
+    }
+  },
+  "notes": [
+    "Idealized timing: controller compute takes no game time; keys go straight to the game (no touch bridge).",
+    "Per-game data and replay logs are private."
+  ]
+}

@@ -28,7 +28,12 @@ const applyGeometry=async page=>{if(IPHONE){await page.evaluate(()=>{const g=doc
  const f=await (await page.$('#game')).contentFrame();return f.evaluate(()=>{const c=document.querySelector('canvas').getBoundingClientRect();return [Math.round(c.width),Math.round(c.height)];});};
 const ctx=await browser.newContext({viewport:VIEWPORT,deviceScaleFactor:1,hasTouch:MOBILE});
 const {fileURLToPath}=await import('node:url');
-if(MOBILE)await ctx.addInitScript({path:fileURLToPath(new URL('./ocr-claude-touch-bridge.js',import.meta.url))});
+// DET=1 (local testing, 2026-12-02): one shared virtual clock for the controller page and the game frame
+// (scripts/replay/vclock.js); the runner advances game time itself, so a run depends only on seed + strategy.
+// The touch bridge is skipped: the controller's key events reach the game directly (same 8 directions + boost).
+const DET=!!process.env.DET;
+if(DET)await ctx.addInitScript({path:fileURLToPath(new URL('./replay/vclock.js',import.meta.url))});
+if(MOBILE&&!DET)await ctx.addInitScript({path:fileURLToPath(new URL('./ocr-claude-touch-bridge.js',import.meta.url))});
 const TOUCH_GEOMETRY=([x,y])=>{const frame=document.querySelector('#game'),win=frame?.contentWindow,doc=frame?.contentDocument;
  if(!doc||!win.__growTouchBridge)throw Error('Touch bridge missing from #game');const r=frame.getBoundingClientRect(),left=r.left+frame.clientLeft,top=r.top+frame.clientTop;
  const point=(id,dx,dy)=>{const el=doc.getElementById(id),b=el.getBoundingClientRect(),dist=Math.hypot(dx,dy)||1,rad=Math.min(b.width,b.height)*.36,px=b.left+b.width/2+dx/dist*rad,py=b.top+b.height/2+dy/dist*rad;
@@ -101,6 +106,8 @@ if(SEED!==null)await ctx.addInitScript(()=>{if(window===window.top)window.__rpMo
 if(process.env.OBSERVE||SEED!==null)await ctx.route(u=>u.href.startsWith(url),async route=>{const res=await route.fetch(),body=await res.text();
  const anchor="(()=>{'use strict';";let hooked=process.env.OBSERVE?body.split(anchor).join(anchor+"window.__dbg=()=>({player,slimes,foods,elapsed,cam,vw,vh,W,H});"):body;
  if(SEED!==null)hooked=patchGameBody(hooked);
+ // BRANCH_AT (DET only): expose a setter for the controller's strategy variable in the served page (repo file unchanged).
+ if(DET&&process.env.BRANCH_AT){const decl="let runCount=0,runStrategy='grow-6',runGameVersion=null,loadedVersion=null,loadGeneration=0;";if(hooked.split(decl).length!==2)throw Error('branch hook anchor');hooked=hooked.replace(decl,decl+'window.__setStrategy=s=>{runStrategy=s;};');}
  await route.fulfill({response:res,body:hooked});});
 let index=0;
 for(const [version,strategyChoice] of order){
@@ -113,24 +120,32 @@ for(const [version,strategyChoice] of order){
   if(strategyChoice)await page.selectOption('#strategy',strategyChoice);
   row.strategy=await page.$eval('#strategy',s=>s.value);
   row.geometry=process.env.OCR_GEOMETRY||'standard';row.canvas=await applyGeometry(page);
-  if(MOBILE){row.canvas=await (await gameFrame(page)).evaluate(()=>{const c=document.querySelector('canvas').getBoundingClientRect();return [Math.round(c.width),Math.round(c.height)];});row.__touch=await touchAdapter(page);}
-  if(SEED!==null){row.seed=(SEED+index)>>>0;await page.evaluate(sd=>{window.__rpSeed=sd;},row.seed);}
-  await page.click('#go');
+  if(MOBILE){row.canvas=await (await gameFrame(page)).evaluate(()=>{const c=document.querySelector('canvas').getBoundingClientRect();return [Math.round(c.width),Math.round(c.height)];});if(!DET)row.__touch=await touchAdapter(page);}
+  if(SEED!==null){row.seed=(SEED+(DET&&strategies.length>1?Math.ceil(index/strategies.length):index))>>>0;await page.evaluate(sd=>{window.__rpSeed=sd;},row.seed);}
+  // DET: freeze virtual time and start in the same synchronous step, so the game's first frame always lines up the same way.
+  if(DET)await page.evaluate(h=>{window.__vc.manual();window.__DETHASH=h;document.getElementById('go').onclick();},!!process.env.DETHASH);
+  else await page.click('#go');
   if(MOBILE)await page.evaluate(()=>document.getElementById('game').scrollIntoView({block:'end'}));
   let observed=false;
   for(;;){
-   await page.waitForTimeout(1000);
+   // DETHASH=1: canvas checksum every 0.1 s (determinism checks).
+   // BRANCH_AT=<game s> BRANCH_TO=<strategy> (DET only): switch the running controller's strategy at that game time.
+   // The prefix before the switch is identical for every branch of the same seed, so branches differ only by strategy.
+   if(DET){const h=await page.evaluate(async br=>{const rt=window.__vc.real.setTimeout,out=[];for(let i=0;i<60;i++){window.__vc.run(1000/60);await new Promise(r=>rt(r,0));
+     if(br.at&&!window.__branched){const g=document.getElementById('game').contentWindow;if(g.__dbg&&g.__dbg().elapsed>=br.at){window.__branched=g.__dbg().elapsed;window.__setStrategy(br.to);}}
+     if(window.__DETHASH&&i%6===0){const c=document.getElementById('game').contentDocument.querySelector('canvas'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let x=0;for(let j=0;j<d.length;j+=7)x=(x*31+d[j])|0;out.push(x);}}return out;},{at:Number(process.env.BRANCH_AT)||0,to:process.env.BRANCH_TO||null});
+     if(process.env.DETHASH)(row.dh=row.dh||[]).push(...h);}else await page.waitForTimeout(1000);
    if(process.env.OBSERVE&&!observed){try{const f=await gameFrame(page);if(f&&await f.evaluate(()=>typeof window.__dbg==='function'&&window.__dbg().elapsed>0)){row.observer=await f.evaluate(observer);observed=true;if(process.env.TRACE)await f.evaluate(()=>{window.__trace=[];window.__traceT=setInterval(()=>{try{const g=window.__dbg(),p=g.player;if(!g.elapsed)return;const R=p.r,red=[],white=[];for(const q of g.slimes){if(Math.hypot(q.x-p.x,q.y-p.y)>3000)continue;(q.r>R*1.12?red:white).push([Math.round(q.x),Math.round(q.y),Math.round(q.r)])}window.__trace.push([Math.round(g.elapsed*100)/100,Math.round(p.x),Math.round(p.y),Math.round(R*10)/10,red,white])}catch(e){}},200)});}}catch(e){row.observerError=String(e).slice(0,200);}}
    const s=await page.evaluate(()=>{const d=document.getElementById('game').contentDocument,t=(d.getElementById('time')?.textContent||'').match(/(\d+):(\d+)/);
     const rgb=(/RGB\s*(\d+)\s*·\s*(\d+)\s*·\s*(\d+)/.exec(d.getElementById('mix')?.textContent||'')||[]).slice(1).map(Number),cs=rgb.length===3?.72+(.2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2])/255*.58:null;
     return {cs,left:t?Number(t[1])*60+Number(t[2]):null,size:Number(d.getElementById('size')?.textContent)||null,runs:[...document.querySelectorAll('#runs li')].map(l=>l.textContent),status:document.getElementById('status').textContent,action:document.getElementById('action').textContent,title:d.getElementById('title')?.textContent||'',desc:d.getElementById('description')?.textContent||''};});
    const elapsed=s.left===null?null:300-s.left;
    if(elapsed!==null&&(!row.samples.length||elapsed-row.samples.at(-1)[0]>=10))row.samples.push([elapsed,s.size,s.cs===null?null:Math.round(s.cs*1000)/1000]);
-   row.lastAction=s.action;
+   row.lastAction=s.action;if(DET&&process.env.BRANCH_AT&&!row.branch){const b=await page.evaluate(()=>window.__branched?[window.__branched,null]:null);if(b)row.branch={at:b[0],to:process.env.BRANCH_TO,now:b[1],sizeAt:s.size};}
    if(s.runs.length){const text=s.runs.at(-1);row.resultText=text;const m=s.desc.match(/(?:遊玩時間|Play time)\s*(\d+):(\d+)/);row.gameSeconds=m?Number(m[1])*60+Number(m[2]):null;
     row.outcome=/成功過關|You win/.test(s.title)?(row.gameSeconds!==null&&row.gameSeconds<=150?'win<=150':'win>150'):/吞掉|eaten/i.test(s.title)?'death':/時間到|Time/.test(s.title)?'timeout300':'unknown';
     const sz=s.desc.match(/最終體型\s*(\d+)/);row.size=sz?Number(sz[1]):s.size;row.lastDecisions=await page.evaluate(()=>window.ocrClaudeRing||[]);row.percep=await page.evaluate(()=>window.ocrClaudePercep||[]);if(process.env.PMETRIC)row.pm=await page.evaluate(()=>window.ocrPM||[]);row.agree=await page.evaluate(()=>window.ocrClaudeAgree||null);if(observed){const f=await gameFrame(page);row.obs=await f.evaluate(()=>{clearInterval(window.__obsTimer);return window.__obs;});if(row.outcome==='death')row.obs.killer=await f.evaluate(killerOf);}break;}
-   if(elapsed!==null&&elapsed>150){row.outcome='cutoff150';row.gameSeconds=elapsed;row.size=s.size;row.percep=await page.evaluate(()=>window.ocrClaudePercep||[]);if(process.env.PMETRIC)row.pm=await page.evaluate(()=>window.ocrPM||[]);row.agree=await page.evaluate(()=>window.ocrClaudeAgree||null);if(observed){const f=await gameFrame(page);row.obs=await f.evaluate(()=>{clearInterval(window.__obsTimer);return window.__obs;});}if(SEED!==null){try{const f=await gameFrame(page);await f.evaluate(()=>{if(window.__rp)window.__rp.stopAt=window.__rp.i;});}catch(e){}}await page.click('#stop');break;}
+   if(elapsed!==null&&elapsed>(Number(process.env.CUTOFF)||150)){row.outcome='cutoff150';row.gameSeconds=elapsed;row.size=s.size;row.percep=await page.evaluate(()=>window.ocrClaudePercep||[]);if(process.env.PMETRIC)row.pm=await page.evaluate(()=>window.ocrPM||[]);row.agree=await page.evaluate(()=>window.ocrClaudeAgree||null);if(observed){const f=await gameFrame(page);row.obs=await f.evaluate(()=>{clearInterval(window.__obsTimer);return window.__obs;});}if(SEED!==null){try{const f=await gameFrame(page);await f.evaluate(()=>{if(window.__rp)window.__rp.stopAt=window.__rp.i;});}catch(e){}}await page.click('#stop');break;}
    // Only real stops: 「本次決策逾時已丟棄，釋放按鍵後重讀新畫面」(claude-37+) is recoverable and the controller keeps playing.
    if(/暫停|已停止/.test(s.status)&&!/重讀新畫面/.test(s.status)&&!s.runs.length&&Date.now()-started>5000){row.outcome='controller-stop';row.status=s.status;row.gameSeconds=elapsed;row.size=s.size;break;}
    // controller exception: tick catch calls stop(false) and puts e.message in #status; the game then stops advancing.

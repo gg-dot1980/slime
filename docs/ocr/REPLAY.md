@@ -160,7 +160,51 @@ node scripts/replay/perception-metrics.mjs <私人>.jsonl --out summary.json
 2. **畫面內的致命 NPC 有 38% 沒偵測到**：手機上大型 NPC 常常比畫面還大，中心在畫面外。它們沒造成更多死亡，可能是因為逃跑同時參考了小地圖紅點。
 3. **畫面外的白點找到約六成，但大多讀不出大小**。R<40 時讀得出的，讀值約是真實的 3.4 倍，因為點已經畫到最小。`growMarkers` 幾乎找不到白點。
 
+## 5. 決定性實戰與分支重跑（DET=1，2026-12-02）
+
+固定種子之後，遊戲本身可以重現，但控制器和遊戲各自用真實時間計時（計算耗時、觸控延遲、CPU 負載），所以同一個種子跑兩次，控制器第一個決策之後就會分岔。`DET=1` 讓整局只取決於「種子＋策略」。
+
+### 作法
+
+- `scripts/replay/vclock.js`：控制器頁和遊戲 iframe 共用一個虛擬時鐘：`setTimeout`、`setInterval`、`requestAnimationFrame`、`performance.now`、`Date.now`。
+  - 回呼依「到期時間、登記順序」執行；遊戲每 1/60 秒一幀。
+  - 開局前只推進計時器、不跑遊戲畫格，所以載入快慢不影響開局狀態。
+  - 開局時虛擬時間固定在 100 秒，第一幀的繪圖奇偶也固定（`seed-hook.mjs`）。
+- `scripts/ocr-claude-batch.mjs` 加上 `DET=1`：
+  - 開局與切換手動時鐘在同一步完成；之後由執行器每次推進 1 秒遊戲時間。
+  - 不用觸控橋：控制器送出的 8 方向＋加速按鍵直接進遊戲。
+  - 控制器計算不耗遊戲時間，所以這是「理想時序」，和實戰（計算約 40ms、觸控延遲）不同；用來比較策略，不取代實戰篩選。
+  - 和 CPU 負載無關，可以同時跑多個批次。一局 150 秒約 70 秒。
+- `STRATEGIES=a,b` 搭配 `DET=1`：同一組的策略用同一個種子。
+- `BRANCH_AT=<秒> BRANCH_TO=<策略>`（需 `OBSERVE=1`）：前段用 `STRATEGY` 跑，遊戲時間到達時換成另一個策略。只在送出的頁面上加一個設定策略的函式，repo 檔案不變。
+- `CUTOFF=<秒>`：提早截止（預設 150）。
+
+```sh
+DET=1 SEED=10000 REPLAY_DIR=<私人資料夾> OCR_GEOMETRY=mobile STRATEGY=claude-86 \
+  BRANCH_AT=20 BRANCH_TO=claude-90 CUTOFF=50 OBSERVE=1 PMETRIC=1 \
+  node scripts/ocr-claude-batch.mjs <url> <私人>.jsonl v2.22 12 LABEL
+```
+
+### 驗證（[det-branch.json](results/det-branch.json)）
+
+- 同一種子、同一策略，手機組 150 秒跑 3 次：每一幀的輸入和狀態摘要完全一致（18,118 幀）。
+- 分支：12 個種子 × 3 個分支，切換前的狀態全部一致；切換後第一個決策（0.1 秒內）才開始分岔。
+
+### 第一個比較：20 秒時接手，看 30 秒內的成長
+
+前 20 秒都用 claude-86，20 秒時分成 claude-86、claude-88、claude-90 三支，比較 20→50 秒的體型增加（手機組 v2.22，12 個種子）：
+
+| 分支 | 增加中位 | 平均 | 比 claude-86 多的種子 |
+|---|---|---|---|
+| claude-86（不追白點） | 17.6 | 18.4 | — |
+| claude-88（追白點） | 21.9 | 19.9 | 6／12 |
+| claude-90（體型 70 前只追順路白點） | 16.5 | 17.1 | 5／12 |
+
+- 3 支都沒有死亡。
+- 同一個起點，換策略後 30 秒的差距在 −10～+15 之間，正負各半。**前段追白點沒有穩定的好處**。
+- 同一狀態出發仍有這麼大的差異，是因為遊戲對小差異很敏感（NPC 會對玩家位置反應）。要分辨 2～3 的平均差，需要更多起點（多個種子 × 多個時間點）。
+
 ## 3. 存放規則
 
-- 上傳 GitHub：工具程式、本文、兩份彙總 JSON（[replay-determinism.json](results/replay-determinism.json)、[hud-calibration.json](results/hud-calibration.json)）。
+- 上傳 GitHub：工具程式、本文、彙總 JSON（[replay-determinism.json](results/replay-determinism.json)、[hud-calibration.json](results/hud-calibration.json)、[det-branch.json](results/det-branch.json)）。
 - 只留私人資料夾：回放檔（每局輸入與狀態）、HUD 校準的逐局資料、玩家記錄原檔、`--detail` 輸出、金鑰。
