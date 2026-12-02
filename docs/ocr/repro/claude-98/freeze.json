@@ -1,0 +1,24 @@
+{
+  "candidate": "claude-98",
+  "strategyValue": "claude-98",
+  "sourceCommit": "0df2c34e6e6576da8e33fd3a0e96762794fa5717",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "ee429b5168edcf1621577925d6d9f128a61ac057a960ef94f991b7e3d01f884b",
+  "sourceGitBlob": "9800ae297150fe2dcb1eca1adba446052e7bb415",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "frozenAt": "2026-12-02 (Asia/Taipei)",
+  "tickMs": 100,
+  "base": "claude-94",
+  "workflow": "mobile-first: mobile cohort 384x467 v2.22 screen 12 (>=6/12), run with OBSERVE=1 PMETRIC=1 so perception metrics come from the same games",
+  "v2.13": "code path equals claude-55 (screen 9/12, confirmation 6/12); not rerun",
+  "geometry": {
+    "mobile": "window 402x753 portrait, native canvas 384x467, DPR 1, touch joystick + boost (OCR_GEOMETRY=mobile)"
+  },
+  "mobile": "primary",
+  "basis": "Player recordings (14 clear games): simulated 5 s net/path 0.80-0.83 at 30-90 s vs claude-94 0.69-0.70 with 8 octants; players eat 4-5 NPCs per 30 s after 30 s vs claude-94 2-3. Main test view is now iPhone 402x618 (the player benchmark view).",
+  "change": "C38.analog98 (v2.22, view width <700 px): the controller steers the game's on-screen joystick with a continuous direction (pointer events on #joy) instead of 8 arrow-key octants. Outside an escape it aims at the chosen target's 1 s lead point when that lies within 35 deg of the chosen octant, otherwise at the octant smoothed 50/50 with the previous aim; an escape uses the octant unchanged. Boost stays on the space key. Otherwise claude-94. Note: the live touch bridge (scripts/ocr-claude-touch-bridge.js) only maps keys, so this candidate is evaluated with DET=1 until the bridge carries the joystick direction."
+}
