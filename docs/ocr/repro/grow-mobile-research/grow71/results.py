@@ -13,5 +13,5 @@ if __name__=='__main__':
         path=root/'trace'/f"{r['slot']}-{r['edition']}.json"
         ss=json.loads(path.read_text())['samples']
         r['edgeFits71']=sum(s['edgeFits71'] for s in ss)
-        r['maskTargets70']=sum(s['edgeTarget71'] for s in ss)
+        r['edgeTargets71']=sum(s['edgeTarget71'] for s in ss)
     print(json.dumps(data,indent=2,allow_nan=False))
