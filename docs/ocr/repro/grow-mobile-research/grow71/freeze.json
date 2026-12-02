@@ -1,0 +1,87 @@
+{
+  "originalGames": {
+    "v2.13": {
+      "path": "src/game-v2.13.html",
+      "gitBlob": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+      "sha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+    },
+    "v2.22": {
+      "path": "src/game.html",
+      "gitBlob": "30af12f7608da91514711ecdbc01b57654ab2eab",
+      "sha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+    }
+  },
+  "lane": "mobile-joystick-research",
+  "requestGeometry": {
+    "viewport": [
+      402,
+      753
+    ],
+    "canvas": [
+      384,
+      467
+    ],
+    "dpr": 1,
+    "touchPoints": 2
+  },
+  "strategyOption": "grow-23",
+  "plannerOutputStrategies": {
+    "v2.13": "grow-23",
+    "v2.22": "grow-55"
+  },
+  "formalProtocol": {
+    "explorationSlotsPerEdition": 4,
+    "explorationWinsPerEditionForConfirmation": 2,
+    "confirmationSlotsPerEdition": 12,
+    "confirmationWinsPerEdition": 6,
+    "gameSeconds": 150,
+    "targetSize": 200
+  },
+  "deploymentEligible": false,
+  "contract": {
+    "schema": 1,
+    "browser": "151.0.7922.34",
+    "browserSha256": "e11fc9ce65c96313476f7ee9844b6fb6a9220fb048693cfe9eee00acf4170a9f",
+    "playwright": "1.62.0",
+    "viewport": {
+      "width": 402,
+      "height": 753
+    },
+    "canvas": [
+      384,
+      467
+    ],
+    "dpr": 1,
+    "touchPoints": 2,
+    "strategy": "grow-23",
+    "sizeTarget": 200,
+    "deadlineGameSeconds": 150,
+    "sourceBlobs": {
+      "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+      "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+    },
+    "sourceSha256": {
+      "v2.13": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97",
+      "v2.22": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+    },
+    "runnerSha256": {
+      "run.py": "e9054e224c0f4637432f8309286f1f343f5d24edc47a93bb87fd5a1f68af81eb",
+      "mobile_ledger.py": "ba28c06ab30116c36182b728a95ab97f1cc9dae9635abb5ab8d1cf1020309bda",
+      "touch.py": "47519893da7d6a835cfa553f85299a76704c453b3ba8cd6da8ea969ea67d0be4",
+      "touch-bridge.js": "6292c4b576b2c0a4fc98755c9a593e12aac43921813fe6b68767cb2f29db11b6"
+    }
+  },
+  "seed": null,
+  "candidate": "grow71",
+  "parent": "grow70",
+  "parentSha256": "0cf8710c129faa7cd698d6e2a0b896c2c33d4041f535f86a281e87dc943ac386",
+  "candidateSha256": "7e16809a3342919f10ce2b9d6b7c79448421cd8254f1c1ed5f7fd0a9dafc3553",
+  "candidatePath": "docs/ocr/repro/grow-mobile-research/grow71/ocr-grow71.html",
+  "builder": "build.py",
+  "runner": "run.py",
+  "runnerEntrySha256": "20797c5381e73c7065058f443937893aba974cc8bc5249abf53f4cd176e83c24",
+  "change": "Estimate first-entry prey at one viewport edge using verified highlight geometry.",
+  "measurement": "Alternating v2.13 and v2.22 4+4 all features enabled. Separate frozen-frame ablations from natural outcomes.",
+  "parentObserverPath": "docs/ocr/repro/grow-mobile-research/grow69/run.py",
+  "parentObserverSha256": "4b69258e9b499fc76731de06eed0bd8633d31a8a276c0f5d0a4771ac847504b2"
+}
