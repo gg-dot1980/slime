@@ -1,0 +1,163 @@
+{
+  "timeline": {
+    "70": [
+      {
+        "case": 1,
+        "firstEdibleMsBeforeHud": 600,
+        "firstSelectedMsBeforeHud": 600
+      },
+      {
+        "case": 2,
+        "firstEdibleMsBeforeHud": null,
+        "firstSelectedMsBeforeHud": null
+      },
+      {
+        "case": 3,
+        "firstEdibleMsBeforeHud": 400,
+        "firstSelectedMsBeforeHud": 400
+      },
+      {
+        "case": 4,
+        "firstEdibleMsBeforeHud": 900,
+        "firstSelectedMsBeforeHud": 500
+      },
+      {
+        "case": 5,
+        "firstEdibleMsBeforeHud": 600,
+        "firstSelectedMsBeforeHud": 600
+      }
+    ],
+    "71": [
+      {
+        "case": 1,
+        "firstEdibleMsBeforeHud": 600,
+        "firstSelectedMsBeforeHud": 600
+      },
+      {
+        "case": 2,
+        "firstEdibleMsBeforeHud": null,
+        "firstSelectedMsBeforeHud": null
+      },
+      {
+        "case": 3,
+        "firstEdibleMsBeforeHud": 400,
+        "firstSelectedMsBeforeHud": 400
+      },
+      {
+        "case": 4,
+        "firstEdibleMsBeforeHud": 900,
+        "firstSelectedMsBeforeHud": 500
+      },
+      {
+        "case": 5,
+        "firstEdibleMsBeforeHud": 700,
+        "firstSelectedMsBeforeHud": 700
+      }
+    ]
+  },
+  "previousGames": [
+    {
+      "slot": 1,
+      "postFrames": 694,
+      "candidateHits": 4,
+      "gainAtLeast5": 0,
+      "replayFrames": 17,
+      "newFitFrames": 2,
+      "moreEdible": 2,
+      "newTargetFrames": 2,
+      "headingChanged": 2
+    },
+    {
+      "slot": 2,
+      "postFrames": 658,
+      "candidateHits": 3,
+      "gainAtLeast5": 1,
+      "replayFrames": 21,
+      "newFitFrames": 1,
+      "moreEdible": 1,
+      "newTargetFrames": 0,
+      "headingChanged": 0
+    },
+    {
+      "slot": 3,
+      "postFrames": 1145,
+      "candidateHits": 9,
+      "gainAtLeast5": 9,
+      "replayFrames": 61,
+      "newFitFrames": 0,
+      "moreEdible": 0,
+      "newTargetFrames": 0,
+      "headingChanged": 0
+    },
+    {
+      "slot": 4,
+      "postFrames": 779,
+      "candidateHits": 7,
+      "gainAtLeast5": 4,
+      "replayFrames": 33,
+      "newFitFrames": 5,
+      "moreEdible": 5,
+      "newTargetFrames": 5,
+      "headingChanged": 5
+    },
+    {
+      "slot": 5,
+      "postFrames": 226,
+      "candidateHits": 1,
+      "gainAtLeast5": 0,
+      "replayFrames": 14,
+      "newFitFrames": 0,
+      "moreEdible": 0,
+      "newTargetFrames": 0,
+      "headingChanged": 0
+    },
+    {
+      "slot": 6,
+      "postFrames": 678,
+      "candidateHits": 6,
+      "gainAtLeast5": 6,
+      "replayFrames": 45,
+      "newFitFrames": 4,
+      "moreEdible": 4,
+      "newTargetFrames": 4,
+      "headingChanged": 4
+    },
+    {
+      "slot": 7,
+      "postFrames": 702,
+      "candidateHits": 0,
+      "gainAtLeast5": 0,
+      "replayFrames": 0,
+      "newFitFrames": 0,
+      "moreEdible": 0,
+      "newTargetFrames": 0,
+      "headingChanged": 0
+    },
+    {
+      "slot": 8,
+      "postFrames": 870,
+      "candidateHits": 11,
+      "gainAtLeast5": 11,
+      "replayFrames": 50,
+      "newFitFrames": 1,
+      "moreEdible": 1,
+      "newTargetFrames": 1,
+      "headingChanged": 1
+    }
+  ],
+  "playerPositive": {
+    "audit69": [
+      11,
+      11
+    ],
+    "holdout": [
+      9,
+      9
+    ]
+  },
+  "deathControls": {
+    "events": 10,
+    "frames": 100,
+    "changedEdibleSets": 0
+  }
+}
