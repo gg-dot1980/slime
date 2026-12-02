@@ -1,0 +1,42 @@
+{
+  "384": {
+    "edible": {
+      "frames": 48,
+      "accepted": 30,
+      "unsafe": 0,
+      "maxAbsRadiusError": 1.25675425293241
+    },
+    "corner": {
+      "frames": 36,
+      "accepted": 2,
+      "unsafe": 0,
+      "maxAbsRadiusError": 1.1651047016541654
+    },
+    "notEdible": {
+      "frames": 96,
+      "accepted": 0,
+      "unsafe": 0,
+      "maxAbsRadiusError": 0
+    }
+  },
+  "402": {
+    "edible": {
+      "frames": 48,
+      "accepted": 28,
+      "unsafe": 0,
+      "maxAbsRadiusError": 0.9160791202926006
+    },
+    "corner": {
+      "frames": 36,
+      "accepted": 2,
+      "unsafe": 0,
+      "maxAbsRadiusError": 0.938113258178241
+    },
+    "notEdible": {
+      "frames": 96,
+      "accepted": 0,
+      "unsafe": 0,
+      "maxAbsRadiusError": 0
+    }
+  }
+}
