@@ -1,0 +1,42 @@
+{
+  "v2.13": {
+    "css": [
+      402,
+      618
+    ],
+    "buffer": [
+      503,
+      773
+    ],
+    "dpr": 3,
+    "frames": 1498,
+    "joystickDown": 1,
+    "release": true,
+    "outcome": "deadline",
+    "elapsedGameSeconds": 151,
+    "finalSize": 95,
+    "mask": 1,
+    "target": 1,
+    "post60": 686
+  },
+  "v2.22": {
+    "css": [
+      402,
+      618
+    ],
+    "buffer": [
+      503,
+      773
+    ],
+    "dpr": 3,
+    "frames": 1499,
+    "joystickDown": 1,
+    "release": true,
+    "outcome": "deadline",
+    "elapsedGameSeconds": 151,
+    "finalSize": 94,
+    "mask": 2,
+    "target": 1,
+    "post60": 513
+  }
+}
