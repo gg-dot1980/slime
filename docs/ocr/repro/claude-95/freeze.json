@@ -1,0 +1,24 @@
+{
+  "candidate": "claude-95",
+  "strategyValue": "claude-95",
+  "sourceCommit": "59e8965529ddcb725dbb6525a16abbf45af0ba5f",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "adbec98af39645db44c67501f209a405c1f4759fea650f9f242478e464216a00",
+  "sourceGitBlob": "71f8bc7784d7c4c8830a6be42eabc995a5cab8f9",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "frozenAt": "2026-12-02 (Asia/Taipei)",
+  "tickMs": 100,
+  "base": "claude-94",
+  "workflow": "mobile-first: mobile cohort 384x467 v2.22 screen 12 (>=6/12), run with OBSERVE=1 PMETRIC=1 so perception metrics come from the same games",
+  "v2.13": "code path equals claude-55 (screen 9/12, confirmation 6/12); not rerun",
+  "geometry": {
+    "mobile": "window 402x753 portrait, native canvas 384x467, DPR 1, touch joystick + boost (OCR_GEOMETRY=mobile)"
+  },
+  "mobile": "primary",
+  "basis": "Game rules: an NPC chasing the player moves at 0.48x its base speed (about 30-110 px/s); the player boosts above 200 px/s (player recordings: boost 99% of the time). claude-94 minimap crops with truth: unreported prey dots were mostly beside red dots, removed by the 5-map-px red filter or blended into the red blob.",
+  "change": "C38.near95 (v2.22, view width <700 px): minimap white dots are dropped only within 2 map px of a red dot or threat (was 5, about 520 world px on mobile); the isoLate meal factor (R >= 100) counts a bigger NPC only if its edge can reach the meal within about 1.5 s at max(|v|, 110) px/s plus 120 px, and calls it close only within 120 px of contact (was any hard hazard within 800 px, close within 350). Otherwise claude-94."
+}
