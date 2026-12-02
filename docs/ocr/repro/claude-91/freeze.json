@@ -1,0 +1,24 @@
+{
+  "candidate": "claude-91",
+  "strategyValue": "claude-91",
+  "sourceCommit": "b7e59ce4240ea6b4c50cd98b4c3583737a984d81",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "fe1c7a279bde072ed2f1e6dff84e6b299a1f5f8fdc0b551c5b3229a7b1d6b97e",
+  "sourceGitBlob": "f08f7bc3ab6cafdb17d7f6192ffb4111a70ffc69",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "frozenAt": "2026-12-02 (Asia/Taipei)",
+  "tickMs": 100,
+  "base": "claude-90",
+  "workflow": "mobile-first: mobile cohort 384x467 v2.22 screen 12 (>=6/12), run with OBSERVE=1 PMETRIC=1 so perception metrics come from the same games",
+  "v2.13": "code path equals claude-55 (screen 9/12, confirmation 6/12); not rerun",
+  "geometry": {
+    "mobile": "window 402x753 portrait, native canvas 384x467, DPR 1, touch joystick + boost (OCR_GEOMETRY=mobile)"
+  },
+  "mobile": "primary",
+  "basis": "Planner class records (claude-86, DET=1, 12 seeds, 0-90 s, mobile): on-screen true prey were classed meal 50%, hard hazard 28% (all through clipping), missed 19%. Clipped non-red hazard reads below 1.0x the player: 109 lethal vs 62 prey samples, so not dropped, only softened.",
+  "change": "C38.softClip (v2.22, view width <700 px, planHunt46): a clipped, non-red body that is not accepted as a meal and reads smaller than 0.9x the player's low size is a soft hazard (weight .5, 10 px buffer) instead of a hard hazard (veto, 22 px buffer). Otherwise claude-90."
+}
