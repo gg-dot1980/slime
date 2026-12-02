@@ -1,0 +1,54 @@
+{
+  "candidate": "claude-96",
+  "freeze": "freeze.json",
+  "stage": "DET=1 branch (not a live screen): seeds 40001-40040, prefix claude-91 to 20 s, to 90 s",
+  "branch": {
+    "seeds": 40,
+    "deaths": {
+      "claude-94": 2,
+      "claude-95": 1,
+      "claude-96": 2
+    },
+    "sizeMedianAt90": {
+      "claude-94": 81.8,
+      "claude-95": 72.8,
+      "claude-96": 75.2
+    },
+    "meanSizeAt90DeathAsZero": {
+      "claude-94": 77.8,
+      "claude-95": 72.6,
+      "claude-96": 70.9
+    },
+    "pairedMinusClaude94At90": {
+      "n": 36,
+      "mean": -7.76,
+      "se": 3.24,
+      "better": 14
+    },
+    "pairedMinusClaude95At90": {
+      "n": 37,
+      "mean": 0.93,
+      "se": 2.31,
+      "better": 20
+    },
+    "foodGainMean": {
+      "claude-94": 22.6,
+      "claude-96": 17.9
+    }
+  },
+  "onScreenNotEaten": {
+    "count": 136,
+    "truthAtTargetSpot": {
+      "lethal": 54,
+      "tie": 17,
+      "prey": 34,
+      "none": 20
+    },
+    "plannerMealOnLethalBody": 20,
+    "medianEdgeGapToNearestBiggerNpc": -170
+  },
+  "notes": [
+    "Idealized timing (DET=1).",
+    "Per-game data private."
+  ]
+}

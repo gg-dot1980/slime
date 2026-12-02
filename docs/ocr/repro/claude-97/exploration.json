@@ -1,0 +1,52 @@
+{
+  "candidate": "claude-97",
+  "freeze": "freeze.json",
+  "stage": "DET=1 branch (not a live screen): seeds 40001-40040, prefix claude-91 to 20 s, to 90 s",
+  "branch": {
+    "seeds": 40,
+    "deaths": {
+      "claude-94": 2,
+      "claude-96": 2,
+      "claude-97": 2
+    },
+    "sizeMedianAt90": {
+      "claude-94": 81.8,
+      "claude-96": 75.2,
+      "claude-97": 70.7
+    },
+    "meanSizeAt90DeathAsZero": {
+      "claude-94": 77.8,
+      "claude-96": 70.9,
+      "claude-97": 68.4
+    },
+    "pairedMinusClaude94At90": {
+      "n": 36,
+      "mean": -10.51,
+      "se": 3.37,
+      "better": 8
+    },
+    "pairedMinusClaude96At90": {
+      "n": 37,
+      "mean": -2.61,
+      "se": 2.53,
+      "better": 14
+    },
+    "foodGainMean": {
+      "claude-94": 22.6,
+      "claude-97": 18.8
+    },
+    "npcMealsMean20to90": {
+      "claude-94": 6.25,
+      "claude-97": 5.45
+    }
+  },
+  "targets": {
+    "onScreenNotEaten": 139,
+    "eatenDuring": 204
+  },
+  "conclusion": "Hunting white dots beside red dots (claude-95..97) is worse than claude-94 in every variant; the loss tracks the 2-map-px red filter that lets those targets in.",
+  "notes": [
+    "Idealized timing (DET=1).",
+    "Per-game data private."
+  ]
+}

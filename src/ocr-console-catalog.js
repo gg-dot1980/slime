@@ -703,7 +703,7 @@
       sourceUrl: blob("4347db7f2dd80e568d957199c708c4442e5a69f4", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-97"),
       evidenceUrl: blob("ocr", "docs/ocr/repro/claude-97/exploration.json"),
-      evidence: "測試中。",
+      evidence: "決定性分支 40 種子：比 claude-94 少 10.5 ± 3.4；追紅點旁的白點三種做法都比 claude-94 差。",
       strategyValue: "claude-97",
     },
     {
@@ -717,7 +717,7 @@
       sourceUrl: blob("f855e443186900bf0cb8a97b5972062e594a57c8", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-96"),
       evidenceUrl: blob("ocr", "docs/ocr/repro/claude-96/exploration.json"),
-      evidence: "測試中。",
+      evidence: "決定性分支 40 種子：和 claude-95 相同（+0.9 ± 2.3），比 claude-94 少 7.8 ± 3.2；沒吃到的畫面目標多半其實是大 NPC。",
       strategyValue: "claude-96",
     },
     {
