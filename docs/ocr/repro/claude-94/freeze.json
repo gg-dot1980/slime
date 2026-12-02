@@ -1,0 +1,24 @@
+{
+  "candidate": "claude-94",
+  "strategyValue": "claude-94",
+  "sourceCommit": "1164b8824662510744c220ea989d7445c19279c5",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "a42228b1f90af2527b1affc060b437e43aa3bc01369bf79ea63b89ebf0a173b7",
+  "sourceGitBlob": "2562855388652eb09fb83e87cf2ed10e9b1b8143",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "frozenAt": "2026-12-02 (Asia/Taipei)",
+  "tickMs": 100,
+  "base": "claude-93",
+  "workflow": "mobile-first: mobile cohort 384x467 v2.22 screen 12 (>=6/12), run with OBSERVE=1 PMETRIC=1 so perception metrics come from the same games",
+  "v2.13": "code path equals claude-55 (screen 9/12, confirmation 6/12); not rerun",
+  "geometry": {
+    "mobile": "window 402x753 portrait, native canvas 384x467, DPR 1, touch joystick + boost (OCR_GEOMETRY=mobile)"
+  },
+  "mobile": "primary",
+  "basis": "claude-93 DET truth (40 games, 20-90 s): off-screen prey (outside the edge band, <=1600 px) were reported as white dots 59% of the time; 11% were removed by the 5-map-px red filter; isolated prey were reported 86-90%, but with another NPC 2-4 map px away only 30-36% (touching dots form one blob that the shape test drops). Of 179 hunt targets lost before reaching the screen, 75 were live prey whose dot was no longer reported.",
+  "change": "C38.splitWhite (v2.22, view width <700 px): a minimap white blob that fails the single-dot shape test (too long, too wide or too big) is split at alpha peaks (>=.6, at least 2.2 map px apart); each pixel joins its nearest peak; split dots have unknown size. Previously the whole blob was dropped. Otherwise claude-93."
+}
