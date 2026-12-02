@@ -1,0 +1,147 @@
+{
+  "candidate": "claude-86",
+  "freeze": "freeze.json",
+  "stage": "mobile 384x467 v2.22 screen 12 (run to completion)",
+  "groups": {
+    "mobile-384x467": [
+      {
+        "version": "v2.22",
+        "planned": 12,
+        "started": 12,
+        "valid": 12,
+        "win150": 0,
+        "deaths": 1,
+        "cutoff150": 11,
+        "aborted": 0,
+        "unknown": 0,
+        "sizes": [
+          115,
+          72,
+          123,
+          95,
+          147,
+          137,
+          88,
+          85,
+          114,
+          82,
+          82,
+          113
+        ],
+        "sizeMedian": 104.0,
+        "canvas": [
+          384,
+          467
+        ],
+        "deathSeconds": [
+          134
+        ],
+        "observer": {
+          "npcEats": [
+            9,
+            2,
+            3,
+            7,
+            11,
+            7,
+            2,
+            5,
+            6,
+            5,
+            6,
+            6
+          ],
+          "npcEatsMedian": 6.0,
+          "npcGainMedian": 24.7,
+          "foodGainMedian": 43.2,
+          "killerRatios": [
+            2.44
+          ]
+        },
+        "sizeMedianAt": {
+          "30": 42.8,
+          "60": 55.9,
+          "90": 75.2,
+          "120": 89.3
+        },
+        "claude69MobileDiagnostic": {
+          "games": 4,
+          "sizes": [
+            89,
+            87,
+            64,
+            88
+          ],
+          "npcEats": [
+            0,
+            5,
+            1,
+            0
+          ],
+          "sizeMedianAt": {
+            "30": 39.5,
+            "60": 51.0,
+            "90": 64.9,
+            "120": 70.3
+          }
+        },
+        "clipArcAcceptedReadsByTruth": {
+          "prey": 123,
+          "lethalSliver": 23,
+          "between": 19
+        },
+        "perception": {
+          "samples": 5963,
+          "onScreenPrey": {
+            "n": 567,
+            "detected": 0.868,
+            "clippedOfDetected": 0.762,
+            "redOfDetected": 0.03,
+            "usableAsMeal": 0.203,
+            "usableUnderClipFit": 0.681,
+            "sizeReadOverTrue": [
+              0.54,
+              0.95,
+              1.08
+            ]
+          },
+          "onScreenLethal": {
+            "n": 1258,
+            "detected": 0.617,
+            "flaggedOfDetected": 0.999,
+            "acceptedAsMealUnderClipFit": 0.327
+          },
+          "offScreenPrey": {
+            "n": 23934,
+            "whiteDotsRecall": 0.583,
+            "growMarkersWhiteRecall": 0.155,
+            "within1000": 6496,
+            "whiteDotsRecallWithin1000": 0.605,
+            "sizeReadOfFound": 0.323,
+            "sizeReadOverTrue": [
+              0.91,
+              0.99,
+              2.62
+            ]
+          },
+          "offScreenLethal": {
+            "n": 66989,
+            "redRecall": 0.436,
+            "shownAsWhiteOnly": 0.009
+          },
+          "whiteDotsOffView": {
+            "n": 38008,
+            "matched": 0.505,
+            "edibleOfMatched": 0.82,
+            "lethalOfMatched": 0.039
+          }
+        }
+      }
+    ]
+  },
+  "notes": [
+    "OBSERVE=1 PMETRIC=1: test-side only.",
+    "Run as 12 consecutive 1-game invocations on the same frozen build.",
+    "Per-game raw records are not published."
+  ]
+}

@@ -703,7 +703,7 @@
       sourceUrl: blob("19e43b3126d5f8ac502f0ea857fa005b5cb4020e", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-86"),
       evidenceUrl: blob("ocr", "docs/ocr/repro/claude-86/exploration.json"),
-      evidence: "測試中。",
+      evidence: "手機組 384×467 v2.22 0/12（1 死、11 截止）；終場體型中位 104（claude-69 88），每局吃 NPC 中位 6 隻。",
       strategyValue: "claude-86",
     },
     {
