@@ -78,6 +78,8 @@ Claude 的迭代從食物與小地圖目標選擇，延伸到貼邊物件大小�
 
 | 版本或實驗 | 策略變更或研究問題 | 控制台狀態 | 來源與證據 |
 | --- | --- | --- | --- |
+| Claude93 | claude-92＋鎖定目標不中途換、白點消失預測 1.5 秒、畫面上只接手讀起來較小的身體；決定性分支（20 種子，20→90 秒）：90 秒體型 +10.2 ± 5.0（14/19 較大），看到獵物 160、吃到 84% | 可選 `claude-93` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/76fcbe681fe724d95912e6d347b54f275099c385/src/ocr-claude.html) · [紀錄](repro/claude-93/README.md) |
+| Claude92 | claude-91＋新白點追蹤：畫面框外 1.5 個小地圖像素內不信（取代 450px），依抵達時間挑目標、估速度提前瞄準、框旁用預測接手；決定性分支：90 秒體型 −0.1 ± 4.8，吃到比例 84% 但看到的獵物變少 | 可選 `claude-92` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/133a86cf910e83875fa17d6ef6d03ffec26dc30b/src/ocr-claude.html) · [紀錄](repro/claude-92/README.md) |
 | Claude91 | claude-90＋手機：截斷、非紅色、小於玩家 0.9 倍的 NPC 由硬危險改為軟危險（claude-86 畫面上 28% 的獵物因截斷被當成危險）；決定性分支 20 種子：90 秒體型 +6.8 ± 3.9、死亡 0 比 1，尚未實戰篩選 | 可選 `claude-91` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/b7e59ce4240ea6b4c50cd98b4c3583737a984d81/src/ocr-claude.html) · [紀錄](repro/claude-91/README.md) |
 | Claude90 | claude-89＋手機：體型 100 起截斷 NPC 不吃、白點大小上限當巨大；手機組 v2.22 0/12、3 死，大體型誤吃的死亡消失；60 秒體型中位 52，顯示 claude-89 的前段加速是雜訊 | 可選 `claude-90` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/8b2a003aa0f018fc0ac8077e4959649635240bba/src/ocr-claude.html) · [紀錄](repro/claude-90/README.md) |
 | Claude89 | claude-88＋手機：體型 70 前只追順路的白點（食物少時例外）；手機組 v2.22 0/12、6 死；60 秒體型中位 62（claude-88 52），每局吃 NPC 13 隻，但 4 局死於體型 ≥120 時把截斷的、略大的 NPC 當獵物 | 可選 `claude-89` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/a934a83ce01eec9006e63fd311951ad0fed4b72b/src/ocr-claude.html) · [紀錄](repro/claude-89/README.md) |

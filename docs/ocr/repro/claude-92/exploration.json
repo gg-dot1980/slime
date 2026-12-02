@@ -1,0 +1,68 @@
+{
+  "candidate": "claude-92",
+  "freeze": "freeze.json",
+  "stage": "DET=1 branch (not a live screen): seeds 40001-40020, mobile 384x467 v2.22, claude-91 to 20 s then claude-91 / claude-92 to 90 s",
+  "branch": {
+    "seeds": 20,
+    "prefixIdentical": true,
+    "deaths": {
+      "claude-91": 0,
+      "claude-92": 0
+    },
+    "sizeMedianAt90": {
+      "claude-91": 69.6,
+      "claude-92": 72.5
+    },
+    "pairedSizeDiffAt90": {
+      "n": 19,
+      "mean": -0.08,
+      "se": 4.75,
+      "better": 10
+    },
+    "pairedSizeDiffAt50": {
+      "n": 19,
+      "mean": 0.44,
+      "se": 1.74,
+      "better": 9
+    }
+  },
+  "preyConversion": {
+    "claude-91": {
+      "preySeen": 152,
+      "eaten": 110,
+      "rate": 0.72
+    },
+    "claude-92": {
+      "preySeen": 129,
+      "eaten": 109,
+      "rate": 0.84
+    }
+  },
+  "targetDiagnostics": {
+    "games": 6,
+    "window": "0-90 s",
+    "targetPresentShare": 0.84,
+    "targetTruthOffScreen": {
+      "prey": 841,
+      "lethal": 65,
+      "tie": 57,
+      "noNpc": 132
+    },
+    "positionErrorMedian": 63,
+    "episodes": 170,
+    "episodeMedianSeconds": 2.1,
+    "reachedScreen": 72,
+    "endings": {
+      "afterOnScreenNoMeal": 50,
+      "switchedWhileOldDotVisible": 36,
+      "eaten": 26,
+      "dotLostOutsideBand": 38,
+      "dotLostInBand": 13
+    },
+    "onScreenEndingsMatchedLethalOrTie": 21
+  },
+  "notes": [
+    "Idealized timing (DET=1).",
+    "Per-game data private."
+  ]
+}

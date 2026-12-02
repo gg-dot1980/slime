@@ -703,7 +703,7 @@
       sourceUrl: blob("76fcbe681fe724d95912e6d347b54f275099c385", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-93"),
       evidenceUrl: blob("ocr", "docs/ocr/repro/claude-93/exploration.json"),
-      evidence: "測試中。",
+      evidence: "決定性分支（20 種子，20→90 秒）：90 秒體型配對差 +10.2 ± 5.0（14/19 較大），看到獵物 160、吃到 84%；尚未實戰篩選。",
       strategyValue: "claude-93",
     },
     {
@@ -717,7 +717,7 @@
       sourceUrl: blob("133a86cf910e83875fa17d6ef6d03ffec26dc30b", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-92"),
       evidenceUrl: blob("ocr", "docs/ocr/repro/claude-92/exploration.json"),
-      evidence: "測試中。",
+      evidence: "決定性分支（20 種子，20→90 秒）：90 秒體型配對差 −0.1 ± 4.8；吃到比例 84% 但看到的獵物變少。",
       strategyValue: "claude-92",
     },
     {

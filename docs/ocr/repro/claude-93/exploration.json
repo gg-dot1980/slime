@@ -1,0 +1,50 @@
+{
+  "candidate": "claude-93",
+  "freeze": "freeze.json",
+  "stage": "DET=1 branch (not a live screen): same seeds and prefix as claude-92",
+  "branch": {
+    "seeds": 20,
+    "pairedSeedsWithoutDeath": 19,
+    "prefixIdentical": true,
+    "deaths": {
+      "claude-91": 0,
+      "claude-93": 1
+    },
+    "deathDetail": "90 s, size 88, killer 2.27x (visible giant, not a misread)",
+    "sizeMedianAt90": {
+      "claude-91": 69.6,
+      "claude-93": 82.8
+    },
+    "sizeMeanAt90": {
+      "claude-91": 75.3,
+      "claude-93": 85.3
+    },
+    "pairedSizeDiffAt90": {
+      "n": 19,
+      "mean": 10.24,
+      "se": 5.0,
+      "better": 14
+    },
+    "pairedSizeDiffAt50": {
+      "n": 19,
+      "mean": 1.75,
+      "se": 1.58,
+      "better": 12
+    },
+    "npcMealsMean20to90": {
+      "claude-91": 5.5,
+      "claude-92": 5.45,
+      "claude-93": 6.8
+    }
+  },
+  "preyConversion": {
+    "preySeen": 160,
+    "eaten": 134,
+    "rate": 0.84
+  },
+  "notes": [
+    "The first claude-93 freeze threw on a null target in every game and was replaced before any result (see freeze.json supersededFreeze).",
+    "Idealized timing (DET=1).",
+    "Per-game data private."
+  ]
+}
