@@ -700,7 +700,7 @@
       title: "手機：鎖定白點目標、安全接手",
       description: "claude-92 加上：追蹤中的白點目標不中途換；白點暫時消失時預測 1.5 秒；畫面上只接手讀起來小於玩家 0.9 倍的身體，完整可見時交給一般辨識判斷。桌機路徑同 claude-69。",
       url: blob("ocr", "docs/ocr/repro/claude-93/README.md"),
-      sourceUrl: blob("f397f4e5ee98857b4753ac4dac02a436577af282", "src/ocr-claude.html"),
+      sourceUrl: blob("76fcbe681fe724d95912e6d347b54f275099c385", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-93"),
       evidenceUrl: blob("ocr", "docs/ocr/repro/claude-93/exploration.json"),
       evidence: "測試中。",
