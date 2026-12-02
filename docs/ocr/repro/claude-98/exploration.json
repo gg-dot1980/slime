@@ -1,0 +1,61 @@
+{
+  "candidate": "claude-98",
+  "freeze": "freeze.json",
+  "stage": "DET=1 full games 0-90 s (not a live screen), iPhone view 402x618, seeds 50001-50040, claude-94 vs claude-98",
+  "result": {
+    "games": 40,
+    "deaths": {
+      "claude-94": 1,
+      "claude-98": 0
+    },
+    "sizeMedianAt": {
+      "claude-94": {
+        "30": 41.7,
+        "60": 59.7,
+        "90": 84.2
+      },
+      "claude-98": {
+        "30": 41.1,
+        "60": 58.5,
+        "90": 81.4
+      }
+    },
+    "meanAt90DeathAsZero": {
+      "claude-94": 86.2,
+      "claude-98": 81.0
+    },
+    "sameSeedDiff": {
+      "at30": {
+        "n": 40,
+        "mean": -1.3,
+        "se": 1.1
+      },
+      "at60": {
+        "n": 39,
+        "mean": -2.1,
+        "se": 2.9
+      },
+      "at90": {
+        "n": 39,
+        "mean": -7.5,
+        "se": 4.6,
+        "better": 17
+      }
+    },
+    "pathFromGameState30to90": {
+      "netOverPath5s": {
+        "claude-94": 0.66,
+        "claude-98": 0.67
+      },
+      "pathSpeedOverBoostedMax": {
+        "claude-94": 0.83,
+        "claude-98": 0.83
+      }
+    }
+  },
+  "conclusion": "Continuous joystick direction did not straighten the path (net/path 0.67 vs 0.66) or help growth; the bot's turning comes from replanning targets, not from octant alternation.",
+  "notes": [
+    "Idealized timing (DET=1).",
+    "Per-game data private."
+  ]
+}

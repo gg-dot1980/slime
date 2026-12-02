@@ -78,6 +78,7 @@ Claude 的迭代從食物與小地圖目標選擇，延伸到貼邊物件大小�
 
 | 版本或實驗 | 策略變更或研究問題 | 控制台狀態 | 來源與證據 |
 | --- | --- | --- | --- |
+| Claude98 | claude-94＋手機連續方向搖桿；決定性測試 iPhone 402×618、40 種子：90 秒 −7.5 ± 4.6，路線沒變直（淨位移／路徑 0.67 對 0.66） | 可選 `claude-98` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/0df2c34e6e6576da8e33fd3a0e96762794fa5717/src/ocr-claude.html) · [紀錄](repro/claude-98/README.md) |
 | Claude97 | claude-96＋目標和大 NPC 重疊就放棄；決定性分支 40 種子：比 claude-94 少 10.5 ± 3.4；追紅點旁白點的三種做法（95～97）都比 claude-94 差 | 可選 `claude-97` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/4347db7f2dd80e568d957199c708c4442e5a69f4/src/ocr-claude.html) · [紀錄](repro/claude-97/README.md) |
 | Claude96 | claude-95＋畫面上有可吃 NPC 時只保留硬避險；決定性分支 40 種子：和 claude-95 相同，比 claude-94 少 7.8 ± 3.2；追到畫面卻沒吃到的目標多半其實是大 NPC | 可選 `claude-96` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/f855e443186900bf0cb8a97b5972062e594a57c8/src/ocr-claude.html) · [紀錄](repro/claude-96/README.md) |
 | Claude95 | claude-94＋紅點 2 像素外的白點也追、大 NPC 依碰到時間計危險；決定性分支 40 種子：90 秒 −7.5 ± 2.9（比 claude-94 差），追到畫面卻不敢吃的目標 78→130 | 可選 `claude-95` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/59e8965529ddcb725dbb6525a16abbf45af0ba5f/src/ocr-claude.html) · [紀錄](repro/claude-95/README.md) |
