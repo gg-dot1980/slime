@@ -78,6 +78,8 @@ Claude 的迭代從食物與小地圖目標選擇，延伸到貼邊物件大小�
 
 | 版本或實驗 | 策略變更或研究問題 | 控制台狀態 | 來源與證據 |
 | --- | --- | --- | --- |
+| Claude88 | claude-87＋手機：450px 內的白點不當目標（約一半是玩家點旁的假點），目標 2 秒沒接近就換；手機組 v2.22 0/12、3 死，每局吃 NPC 中位 11 隻（claude-86 6 隻），但食物少了，各時間點體型沒有變快 | 可選 `claude-88` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/4cc94f0f89170b54cb2d75d796f077a688e6ee65/src/ocr-claude.html) · [紀錄](repro/claude-88/README.md) |
+| Claude87 | claude-86＋使用者設計的手機獵捕：只追最近最小的白點，記憶位置並在畫面上搜尋；2 局（65 截止、61 死亡），常追到玩家點旁的假白點，食物大減，停止 | 可選 `claude-87` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/ead0e710e0e812c57fc4db956ef4f3c80366a3f2/src/ocr-claude.html) · [紀錄](repro/claude-87/README.md) |
 | Claude86 | claude-69＋手機：截斷 NPC 用只取弧線的圓擬合半徑判斷可吃；手機組 v2.22 0/12，但 1 死，終場體型中位 104（claude-69 88），每局吃 NPC 中位 6 隻 | 可選 `claude-86` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/19e43b3126d5f8ac502f0ea857fa005b5cb4020e/src/ocr-claude.html) · [紀錄](repro/claude-86/README.md) |
 | Claude85 | claude-84＋手機：截斷讀值半徑在 0.2～0.5 秒內穩定才當獵物；2 局截止（98、105），通過的讀值仍有 39% 是大型 NPC 的一角，特徵無效 | 可選 `claude-85` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/445cd2cd1b9e83b40ed3e8e5b6efbbc7a505fb95/src/ocr-claude.html) · [紀錄](repro/claude-85/README.md) |
 | Claude84 | claude-69＋手機：小的截斷 NPC 依讀到的大小判斷可吃；手機組 v2.22 前 6 局 0 勝、4 死，提前停止；NPC 吃得較多（最多 12 隻、體型 141），但約一半被接受的截斷讀值其實是大型 NPC 的一角 | 可選 `claude-84` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/683a9ea95fa2815421016686342fef163caeb760/src/ocr-claude.html) · [紀錄](repro/claude-84/README.md) |

@@ -4700,6 +4700,58 @@
           ]
         }
       ]
+    },
+    {
+      "batch": "claude-87-exploration",
+      "condition": "natural_v222_mobile_screen",
+      "sourceId": "claude-87/exploration.json",
+      "conditionsSourceId": "claude-87/freeze.json",
+      "reportSourceId": "claude-87/README.md",
+      "groups": [
+        {
+          "group": "mobile-384x467",
+          "strategy": "claude-87",
+          "byVersion": [
+            {
+              "version": "v2.22",
+              "games": 2,
+              "valid": 2,
+              "excluded": 0,
+              "publishedWin150": 0,
+              "confirmedGameTimeWin150": 0,
+              "deaths": 1,
+              "sizeMedian": 63.0,
+              "npcEatsMedian": 7.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "claude-88-exploration",
+      "condition": "natural_v222_mobile_screen",
+      "sourceId": "claude-88/exploration.json",
+      "conditionsSourceId": "claude-88/freeze.json",
+      "reportSourceId": "claude-88/README.md",
+      "groups": [
+        {
+          "group": "mobile-384x467",
+          "strategy": "claude-88",
+          "byVersion": [
+            {
+              "version": "v2.22",
+              "games": 12,
+              "valid": 12,
+              "excluded": 0,
+              "publishedWin150": 0,
+              "confirmedGameTimeWin150": 0,
+              "deaths": 3,
+              "sizeMedian": 110.5,
+              "npcEatsMedian": 11.0
+            }
+          ]
+        }
+      ]
     }
   ],
   "diagnosticController": [
@@ -8039,6 +8091,30 @@
     },
     "claude-86/README.md": {
       "path": "docs/ocr/repro/claude-86/README.md",
+      "branch": "ocr"
+    },
+    "claude-87/exploration.json": {
+      "path": "docs/ocr/repro/claude-87/exploration.json",
+      "branch": "ocr"
+    },
+    "claude-87/freeze.json": {
+      "path": "docs/ocr/repro/claude-87/freeze.json",
+      "branch": "ocr"
+    },
+    "claude-87/README.md": {
+      "path": "docs/ocr/repro/claude-87/README.md",
+      "branch": "ocr"
+    },
+    "claude-88/exploration.json": {
+      "path": "docs/ocr/repro/claude-88/exploration.json",
+      "branch": "ocr"
+    },
+    "claude-88/freeze.json": {
+      "path": "docs/ocr/repro/claude-88/freeze.json",
+      "branch": "ocr"
+    },
+    "claude-88/README.md": {
+      "path": "docs/ocr/repro/claude-88/README.md",
       "branch": "ocr"
     }
   }

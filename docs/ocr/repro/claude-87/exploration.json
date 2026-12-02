@@ -1,0 +1,56 @@
+{
+  "candidate": "claude-87",
+  "freeze": "freeze.json",
+  "stage": "mobile 384x467 v2.22 screen, stopped after 2 games",
+  "groups": {
+    "mobile-384x467": [
+      {
+        "version": "v2.22",
+        "planned": 12,
+        "started": 2,
+        "valid": 2,
+        "win150": 0,
+        "deaths": 1,
+        "cutoff150": 1,
+        "aborted": 0,
+        "unknown": 0,
+        "sizes": [
+          65,
+          61
+        ],
+        "sizeMedian": 63.0,
+        "canvas": [
+          384,
+          467
+        ],
+        "deathSeconds": [
+          51
+        ],
+        "observer": {
+          "npcEats": [
+            6,
+            8
+          ],
+          "npcEatsMedian": 7.0,
+          "npcGainMedian": 23.8,
+          "foodGainMedian": 13.5,
+          "killerRatios": [
+            2.38
+          ]
+        },
+        "sizeMedianAt": {
+          "30": 45.6,
+          "60": 54.1,
+          "90": 56.9,
+          "120": 62.4
+        },
+        "stoppedEarly": "food collapsed (food gain 22 and 5); most targets were phantom white dots at the player's own minimap marker"
+      }
+    ]
+  },
+  "notes": [
+    "OBSERVE=1 PMETRIC=1: test-side only.",
+    "Run as consecutive 1-game invocations on the same frozen build.",
+    "Per-game raw records are not published."
+  ]
+}

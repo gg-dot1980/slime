@@ -1,0 +1,124 @@
+{
+  "candidate": "claude-88",
+  "freeze": "freeze.json",
+  "stage": "mobile 384x467 v2.22 screen 12 (run to completion)",
+  "groups": {
+    "mobile-384x467": [
+      {
+        "version": "v2.22",
+        "planned": 12,
+        "started": 12,
+        "valid": 12,
+        "win150": 0,
+        "deaths": 3,
+        "cutoff150": 9,
+        "aborted": 0,
+        "unknown": 0,
+        "sizes": [
+          87,
+          91,
+          113,
+          136,
+          89,
+          97,
+          112,
+          126,
+          79,
+          111,
+          110,
+          120
+        ],
+        "sizeMedian": 110.5,
+        "canvas": [
+          384,
+          467
+        ],
+        "deathSeconds": [
+          131,
+          106,
+          145
+        ],
+        "observer": {
+          "npcEats": [
+            7,
+            9,
+            11,
+            13,
+            9,
+            11,
+            13,
+            13,
+            8,
+            12,
+            11,
+            14
+          ],
+          "npcEatsMedian": 11.0,
+          "npcGainMedian": 50.1,
+          "foodGainMedian": 32.7,
+          "killerRatios": [
+            2.19,
+            2.24,
+            1.8
+          ]
+        },
+        "sizeMedianAt": {
+          "30": 39.6,
+          "60": 52.1,
+          "90": 71.8,
+          "120": 84.8
+        },
+        "perception": {
+          "onScreenPrey": {
+            "n": 782,
+            "detected": 0.852,
+            "clippedOfDetected": 0.662,
+            "redOfDetected": 0.057,
+            "usableAsMeal": 0.283,
+            "usableUnderClipFit": 0.674,
+            "sizeReadOverTrue": [
+              0.64,
+              0.97,
+              1.11
+            ]
+          },
+          "onScreenLethal": {
+            "n": 1700,
+            "detected": 0.685,
+            "flaggedOfDetected": 0.999,
+            "acceptedAsMealUnderClipFit": 0.305
+          },
+          "offScreenPrey": {
+            "n": 18818,
+            "whiteDotsRecall": 0.562,
+            "growMarkersWhiteRecall": 0.156,
+            "within1000": 5535,
+            "whiteDotsRecallWithin1000": 0.544,
+            "sizeReadOfFound": 0.315,
+            "sizeReadOverTrue": [
+              0.92,
+              0.98,
+              2.28
+            ]
+          },
+          "offScreenLethal": {
+            "n": 70567,
+            "redRecall": 0.387,
+            "shownAsWhiteOnly": 0.009
+          },
+          "whiteDotsOffView": {
+            "n": 31251,
+            "matched": 0.464,
+            "edibleOfMatched": 0.835,
+            "lethalOfMatched": 0.051
+          }
+        }
+      }
+    ]
+  },
+  "notes": [
+    "OBSERVE=1 PMETRIC=1: test-side only.",
+    "Run as consecutive 1-game invocations on the same frozen build.",
+    "Per-game raw records are not published."
+  ]
+}

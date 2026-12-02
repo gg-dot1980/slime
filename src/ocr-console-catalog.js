@@ -703,7 +703,7 @@
       sourceUrl: blob("4cc94f0f89170b54cb2d75d796f077a688e6ee65", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-88"),
       evidenceUrl: blob("ocr", "docs/ocr/repro/claude-88/exploration.json"),
-      evidence: "測試中。",
+      evidence: "手機組 384×467 v2.22 0/12（3 死、9 截止）；每局吃 NPC 中位 11 隻（claude-86 6 隻），終場體型中位 110.5，但各時間點體型沒有變快。",
       strategyValue: "claude-88",
     },
     {
@@ -717,7 +717,7 @@
       sourceUrl: blob("ead0e710e0e812c57fc4db956ef4f3c80366a3f2", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-87"),
       evidenceUrl: blob("ocr", "docs/ocr/repro/claude-87/exploration.json"),
-      evidence: "測試中。",
+      evidence: "手機組 v2.22 2 局後停止（65 截止、61 死亡）；常追到玩家點旁的假白點，食物成長大減。",
       strategyValue: "claude-87",
     },
     {
