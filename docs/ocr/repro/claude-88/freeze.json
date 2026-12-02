@@ -1,0 +1,23 @@
+{
+  "candidate": "claude-88",
+  "strategyValue": "claude-88",
+  "sourceCommit": "4cc94f0f89170b54cb2d75d796f077a688e6ee65",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "79f694a9453d373370743c7591ffd6d6920ac898f0518a5af1f0c2bf64b6f7c6",
+  "sourceGitBlob": "fa2fc218ebaa6b8deed7bc681531f1bb36544c3c",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "frozenAt": "2026-12-01 (Asia/Taipei)",
+  "tickMs": 100,
+  "base": "claude-87",
+  "workflow": "mobile-first: mobile cohort 384x467 v2.22 screen 12 (>=6/12), run with OBSERVE=1 PMETRIC=1 so perception metrics come from the same games",
+  "v2.13": "code path equals claude-55 (screen 9/12, confirmation 6/12); not rerun",
+  "geometry": {
+    "mobile": "window 402x753 portrait, native canvas 384x467, DPR 1, touch joystick + boost (OCR_GEOMETRY=mobile)"
+  },
+  "mobile": "primary",
+  "basis": "claude-87 mobile 2 games (65 cutoff, 61 death) and a probe: the target stayed 240-440 px away for a minute while HUD sat at 43; PMETRIC white dots 300-450 px from the player were only 49% real NPCs (315 dots in that ring vs ~120 per 150 px ring farther out, 97-100% real) - fringe pixels of the player's own minimap marker. claude-88: dots under 450 px ignored, near-player search radius 480 px, target dropped when its distance has not improved by 40 px for 2 s"
+}
