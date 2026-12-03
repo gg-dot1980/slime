@@ -1,0 +1,42 @@
+{
+  "candidate": "claude-103",
+  "freeze": "freeze.json",
+  "stage": "real-time iPhone 402x618, v2.13, full 150 s, no touch bridge, seeds 60001-60016; baseline rows from live-iphone-v213-baseline.json",
+  "byStrategy": {
+    "claude-100 (= v2.13 baseline)": {
+      "games": 16,
+      "clear": 0,
+      "deaths": 1,
+      "finalSizeMedian": 105.5,
+      "meanFinalDeathAsZero": 103.4,
+      "reached100": 10,
+      "medianTimeTo100": 122.0,
+      "reached150": 0,
+      "npcMealsMedian": 8.5,
+      "foodGainMedian": 53.0,
+      "npcGainMedian": 27.1
+    },
+    "claude-103": {
+      "games": 16,
+      "clear": 0,
+      "deaths": 0,
+      "finalSizeMedian": 114.5,
+      "meanFinalDeathAsZero": 110.6,
+      "reached100": 9,
+      "medianTimeTo100": 141,
+      "reached150": 0,
+      "npcMealsMedian": 16.5,
+      "foodGainMedian": 36.3,
+      "npcGainMedian": 49.1
+    }
+  },
+  "pairedMinusBaseline": {
+    "mean": 7.1,
+    "se": 7.3,
+    "better": 8
+  },
+  "v222Check": "DET seed 73001, 50 s: claude-103 input frame-identical to claude-100 on v2.22",
+  "notes": [
+    "Per-game data private."
+  ]
+}

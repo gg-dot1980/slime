@@ -703,7 +703,7 @@
       sourceUrl: blob("87d9b04d9741f92913f8939a9627bb62e2c81033", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-103"),
       evidenceUrl: blob("ocr", "docs/ocr/repro/claude-103/exploration.json"),
-      evidence: "測試中。",
+      evidence: "真實時間 iPhone v2.13 16 種子：吃 NPC 中位 8.5→16.5、死亡 1→0，最終體型 +7.1 ± 7.3，仍無局到 150；v2.22 上同 claude-100。",
       strategyValue: "claude-103",
     },
     {
