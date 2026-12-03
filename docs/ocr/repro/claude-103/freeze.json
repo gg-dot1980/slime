@@ -1,0 +1,24 @@
+{
+  "candidate": "claude-103",
+  "strategyValue": "claude-103",
+  "sourceCommit": "87d9b04d9741f92913f8939a9627bb62e2c81033",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "0ed25e384b51ec39c8689b1789da1c80fa9b32965ab20ea82fed83698dee8226",
+  "sourceGitBlob": "095ab9e33e04f86df6d09a4a866d503d9f105376",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "frozenAt": "2026-12-03 (Asia/Taipei)",
+  "tickMs": 100,
+  "base": "claude-100",
+  "workflow": "mobile-first: mobile cohort 384x467 v2.22 screen 12 (>=6/12), run with OBSERVE=1 PMETRIC=1 so perception metrics come from the same games",
+  "v2.13": "code path equals claude-55 (screen 9/12, confirmation 6/12); not rerun",
+  "geometry": {
+    "mobile": "window 402x753 portrait, native canvas 384x467, DPR 1, touch joystick + boost (OCR_GEOMETRY=mobile)"
+  },
+  "mobile": "primary",
+  "basis": "Live iPhone v2.13 baseline (claude-100 = 94 = 99 on v2.13, 16 games): 0 clears, no game reached 150, NPC meals median 8.5 vs 14 on v2.22; DET diagnosis: on-screen prey conversion normal, but with few NPCs near fewer prey come into view and the v2.13 path has no minimap hunting. User report: v2.13 pursues prey passively when reds are few. v2.13 and v2.22 share the eat rule (1.08x) and the minimap drawing.",
+  "change": "On v2.13 with a small view (<700 px) claude-103 runs claude-100's v2.22 path: every tick flag gated on v2.22 is also on (tick-local gv22), and planGrow46 sends the game to planHunt46 (C38.port103). The game version passed to the planner stays v2.13, so the v2.22 cap/immunity rules (cappedGame, immune from 186, claude-64 finish) stay off. On v2.22 claude-103 plays exactly like claude-100 (DET check: frame-identical input)."
+}
