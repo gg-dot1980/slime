@@ -2,7 +2,7 @@
 
 ## Grow55 桌機 OCR4 雙版本自然驗收
 
-2026-12-03 凍結 [逐版入口](repro/ocr4-grow55-qhd-20261203/README.md) 與[批次規格](repro/ocr4-grow55-qhd-20261203/protocol.json)。沿用 Grow55 原控制器，在 v2.13、v2.22 模擬桌機各驗 30 局，兩版各須至少 15 勝。此為開局前協議，成績待補。
+2026-12-03 凍結 [逐版入口](repro/ocr4-grow55-qhd-20261203/README.md) 與[批次規格](repro/ocr4-grow55-qhd-20261203/protocol.json)。沿用 Grow55 原控制器，在 v2.13、v2.22 模擬桌機各驗 30 局，兩版各須至少 15 勝。此批次已作廢。v2.13 的 11 個名額含 3 個無效和 1 個未完成，超過凍結上限。v2.13 有效 7 局 6 勝，v2.22 有效 7 局 3 勝。全部 21 個預留名額已封存。[終局交接與逐局核對](repro/ocr4-grow55-qhd-20261203/FINAL.md)。
 
 ## ocr4-claude55-acceptance — OCR4 正式驗收批次：未通過（v2.13 15/30、v2.22 12/30）
 
