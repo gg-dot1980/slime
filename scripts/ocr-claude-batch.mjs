@@ -85,6 +85,7 @@ await ctx.addInitScript(()=>{const ring=[];window.ocrClaudeRing=ring;window.ocrT
    det:npcs.filter(x=>!x.mapOnly&&!x.mapWhite33).map(x=>[Math.round(x.x),Math.round(x.y),Math.round(x.r),x.clipped?1:0,x.isRed?1:0,x.stable85===true?1:x.stable85===false?0:-1,...(x.fit?[Math.round(x.fit.x),Math.round(x.fit.y),Math.round(x.fit.r)]:[0,0,0])]),
    wd:(mp.claudeWhites||[]).map(m=>[...w(m),Number.isFinite(m.rEst)?Math.round(m.rEst):null,Number.isFinite(m.mass)?Math.round(m.mass*10)/10:null]),
    cls:window.__cls46||null,
+   rc:mp.redCrowd||null,
    h92:window.__c92&&window.__c92.t?(t=>[Math.round(t.x),Math.round(t.y),Math.round(t.est),t.onScreen?1:0,t.hand!=null?1:0,Math.round(t.vx||0),Math.round(t.vy||0)])(window.__c92.t):null,
    gm:(mp.growMarkers||[]).filter(m=>Number.isFinite(m.x)).map(m=>[...w(m),m.red===true?1:m.red===false?0:-1,Number.isFinite(m.area)?Math.round(m.area*10)/10:null])});}}
  if(typeof dbg==='function'){const P=(window.ocrClaudePercep??=[]);window.__pc=(window.__pc||0)+1;if(window.__pc%10===0&&P.length<160){const g=dbg(),pl=g.player,inView=q=>q.x+q.r>g.cam.x&&q.x-q.r<g.cam.x+g.vw&&q.y+q.r>g.cam.y&&q.y-q.r<g.cam.y+g.vh;
