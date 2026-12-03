@@ -703,7 +703,7 @@
       sourceUrl: blob("2b5630d16874edddaea2dfc778863b1b512fc15a", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-100"),
       evidenceUrl: blob("ocr", "docs/ocr/repro/claude-100/exploration.json"),
-      evidence: "測試中。",
+      evidence: "真實時間 iPhone 16 種子（150 秒）：死亡 10→3（相對 claude-99），到 150 共 6 局、過關 1；最終體型比 claude-99 +70.5 ± 24.9。",
       strategyValue: "claude-100",
     },
     {
@@ -717,7 +717,7 @@
       sourceUrl: blob("2b5630d16874edddaea2dfc778863b1b512fc15a", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-101"),
       evidenceUrl: blob("ocr", "docs/ocr/repro/claude-101/exploration.json"),
-      evidence: "測試中。",
+      evidence: "真實時間 iPhone 16 種子（150 秒）：死亡 7→3（相對 claude-98），到 150 共 4 局、過關 1。",
       strategyValue: "claude-101",
     },
     {

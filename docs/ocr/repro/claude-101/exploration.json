@@ -1,0 +1,125 @@
+{
+  "candidate": "claude-101",
+  "freeze": "freeze.json",
+  "stage": "real-time iPhone 402x618, v2.22, full 150 s, no touch bridge; paired seeds with claude-94/98/99",
+  "method": "same as live-iphone-v222-94to99.json; claude-100/101 run afterwards on the same seeds 60001-60016 (two lanes, back to back per seed); claude-94/98/99 rows reused from that run",
+  "completeSeeds": 16,
+  "byStrategy": {
+    "claude-94": {
+      "games": 16,
+      "clear": 1,
+      "deaths": 3,
+      "finalSizeMedian": 120.0,
+      "meanFinalDeathAsZero": 104.4,
+      "reached100": 12,
+      "medianTimeTo100": 121.5,
+      "reached150": 2,
+      "npcMealsMedian": 10.5
+    },
+    "claude-98": {
+      "games": 16,
+      "clear": 0,
+      "deaths": 7,
+      "finalSizeMedian": 119.0,
+      "meanFinalDeathAsZero": 76.6,
+      "reached100": 12,
+      "medianTimeTo100": 102.5,
+      "reached150": 2,
+      "npcMealsMedian": 12.5
+    },
+    "claude-99": {
+      "games": 16,
+      "clear": 1,
+      "deaths": 10,
+      "finalSizeMedian": 116.5,
+      "meanFinalDeathAsZero": 43.9,
+      "reached100": 10,
+      "medianTimeTo100": 106.5,
+      "reached150": 4,
+      "npcMealsMedian": 12.5
+    },
+    "claude-100": {
+      "games": 16,
+      "clear": 1,
+      "deaths": 3,
+      "finalSizeMedian": 130.0,
+      "meanFinalDeathAsZero": 114.4,
+      "reached100": 13,
+      "medianTimeTo100": 102,
+      "reached150": 6,
+      "npcMealsMedian": 14.0
+    },
+    "claude-101": {
+      "games": 16,
+      "clear": 1,
+      "deaths": 3,
+      "finalSizeMedian": 121.0,
+      "meanFinalDeathAsZero": 106.9,
+      "reached100": 12,
+      "medianTimeTo100": 121.0,
+      "reached150": 4,
+      "npcMealsMedian": 11.5
+    }
+  },
+  "paired": {
+    "claude-100 - claude-99": {
+      "mean": 70.5,
+      "se": 24.9,
+      "better": 12
+    },
+    "claude-101 - claude-98": {
+      "mean": 30.3,
+      "se": 25.7,
+      "better": 9
+    },
+    "claude-100 - claude-94": {
+      "mean": 10.1,
+      "se": 22.7,
+      "better": 10
+    },
+    "claude-101 - claude-94": {
+      "mean": 2.6,
+      "se": 22.6,
+      "better": 6
+    }
+  },
+  "deathsOfThisLine": {
+    "claude-100": [
+      {
+        "second": 124,
+        "size": 104,
+        "killerRatio": 1.26
+      },
+      {
+        "second": 144,
+        "size": 171,
+        "killerRatio": 1.17
+      },
+      {
+        "second": 123,
+        "size": 179,
+        "killerRatio": 1.12
+      }
+    ],
+    "claude-101": [
+      {
+        "second": 134,
+        "size": 184,
+        "killerRatio": 1.09
+      },
+      {
+        "second": 111,
+        "size": 90,
+        "killerRatio": 2.23
+      },
+      {
+        "second": 91,
+        "size": 99,
+        "killerRatio": 2.02
+      }
+    ]
+  },
+  "notes": [
+    "Per-game data and replay logs private."
+  ]
+}
