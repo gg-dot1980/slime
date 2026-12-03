@@ -1,0 +1,29 @@
+{
+  "protocolSha256": "c63a131ab7b40c1f857100a16336c63126f5fd28ccbccfd8e5a8dfa9f45c6e1c",
+  "ledgerSha256": "43977ffe50848442048ab53eeee1920dfd7004b6c202f5dc0b6e97b2573ccaa5",
+  "observedAt": "2026-12-03T00:33:28.835581+00:00",
+  "writerLockHeldAtSnapshot": true,
+  "state": "in_progress",
+  "counts": {
+    "v2.13": {
+      "reserved": 8,
+      "valid": 4,
+      "win": 4,
+      "death": 0,
+      "timeout": 0,
+      "invalid": 3,
+      "incomplete": 0,
+      "running": 1
+    },
+    "v2.22": {
+      "reserved": 7,
+      "valid": 4,
+      "win": 2,
+      "death": 0,
+      "timeout": 2,
+      "invalid": 3,
+      "incomplete": 0,
+      "running": 0
+    }
+  }
+}

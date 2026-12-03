@@ -1,0 +1,30 @@
+{"event": "protocol", "fingerprint": "c63a131ab7b40c1f857100a16336c63126f5fd28ccbccfd8e5a8dfa9f45c6e1c"}
+{"slot": 1, "version": "v2.13", "ts": "2026-12-03T00:10:34.257600+00:00", "smoke": false, "event": "reserve"}
+{"slot": 1, "version": "v2.13", "ts": "2026-12-03T00:10:34.257600+00:00", "smoke": false, "outcome": "invalid", "error": "AssertionError: 連續或嚴重計算逾時，已釋放控制並暫停", "event": "result", "wallSeconds": 101.19}
+{"slot": 2, "version": "v2.22", "ts": "2026-12-03T00:12:15.600978+00:00", "smoke": false, "event": "reserve"}
+{"slot": 2, "version": "v2.22", "ts": "2026-12-03T00:12:15.600978+00:00", "smoke": false, "outcome": "invalid", "error": "AssertionError: 連續或嚴重計算逾時，已釋放控制並暫停", "event": "result", "wallSeconds": 9.49}
+{"slot": 3, "version": "v2.13", "ts": "2026-12-03T00:12:25.368050+00:00", "smoke": false, "event": "reserve"}
+{"slot": 3, "version": "v2.13", "ts": "2026-12-03T00:12:25.368050+00:00", "smoke": false, "outcome": "invalid", "error": "AssertionError: 連續或嚴重計算逾時，已釋放控制並暫停", "event": "result", "wallSeconds": 7.59}
+{"slot": 4, "version": "v2.22", "ts": "2026-12-03T00:12:33.142174+00:00", "smoke": false, "event": "reserve"}
+{"slot": 4, "version": "v2.22", "ts": "2026-12-03T00:12:33.142174+00:00", "smoke": false, "outcome": "invalid", "error": "AssertionError: 連續或嚴重計算逾時，已釋放控制並暫停", "event": "result", "wallSeconds": 9.91}
+{"slot": 5, "version": "v2.13", "ts": "2026-12-03T00:12:43.263777+00:00", "smoke": false, "event": "reserve"}
+{"slot": 5, "version": "v2.13", "ts": "2026-12-03T00:12:43.263777+00:00", "smoke": false, "outcome": "invalid", "error": "AssertionError: 連續或嚴重計算逾時，已釋放控制並暫停", "event": "result", "wallSeconds": 8.72}
+{"slot": 6, "version": "v2.22", "ts": "2026-12-03T00:12:52.097264+00:00", "smoke": false, "event": "reserve"}
+{"slot": 6, "version": "v2.22", "ts": "2026-12-03T00:12:52.097264+00:00", "smoke": false, "outcome": "invalid", "error": "AssertionError: 連續或嚴重計算逾時，已釋放控制並暫停", "event": "result", "wallSeconds": 5.75}
+{"slot": 7, "version": "v2.13", "ts": "2026-12-03T00:12:57.996638+00:00", "smoke": false, "event": "reserve"}
+{"slot": 7, "version": "v2.13", "ts": "2026-12-03T00:12:57.996638+00:00", "smoke": false, "outcome": "win", "gameSeconds": 140.05850000001575, "terminalSize": 211.74548685925598, "visibleResult": "成功過關！", "released": true, "phaseSizes": {"30": 49, "60": 71, "90": 112, "120": 145}, "keyboardDown": 3669, "canvas": [2250, 1308], "event": "result", "wallSeconds": 172.47}
+{"slot": 8, "version": "v2.22", "ts": "2026-12-03T00:15:50.505951+00:00", "smoke": false, "event": "reserve"}
+{"slot": 8, "version": "v2.22", "ts": "2026-12-03T00:15:50.505951+00:00", "smoke": false, "outcome": "win", "gameSeconds": 114.58210000001056, "terminalSize": 200, "visibleResult": "成功過關！", "released": true, "phaseSizes": {"30": 85, "60": 122, "90": 137}, "keyboardDown": 2997, "canvas": [2250, 1308], "event": "result", "wallSeconds": 123.94}
+{"slot": 9, "version": "v2.13", "ts": "2026-12-03T00:17:54.483502+00:00", "smoke": false, "event": "reserve"}
+{"slot": 9, "version": "v2.13", "ts": "2026-12-03T00:17:54.483502+00:00", "smoke": false, "outcome": "win", "gameSeconds": 136.27450000001642, "terminalSize": 201.15362874040687, "visibleResult": "成功過關！", "released": true, "phaseSizes": {"30": 46, "60": 79, "90": 121, "120": 169}, "keyboardDown": 3410, "canvas": [2250, 1308], "event": "result", "wallSeconds": 140.18}
+{"slot": 10, "version": "v2.22", "ts": "2026-12-03T00:20:14.702221+00:00", "smoke": false, "event": "reserve"}
+{"slot": 10, "version": "v2.22", "ts": "2026-12-03T00:20:14.702221+00:00", "smoke": false, "outcome": "win", "gameSeconds": 125.82500000001222, "terminalSize": 200, "visibleResult": "成功過關！", "released": true, "phaseSizes": {"30": 52, "60": 91, "90": 138, "120": 179}, "keyboardDown": 3302, "canvas": [2250, 1308], "event": "result", "wallSeconds": 134.89}
+{"slot": 11, "version": "v2.13", "ts": "2026-12-03T00:22:29.628756+00:00", "smoke": false, "event": "reserve"}
+{"slot": 11, "version": "v2.13", "ts": "2026-12-03T00:22:29.628756+00:00", "smoke": false, "outcome": "win", "gameSeconds": 129.96780000001482, "terminalSize": 219.44986942057093, "visibleResult": "成功過關！", "released": true, "phaseSizes": {"30": 47, "60": 81, "90": 133, "120": 178}, "keyboardDown": 3396, "canvas": [2250, 1308], "event": "result", "wallSeconds": 135.37}
+{"slot": 12, "version": "v2.22", "ts": "2026-12-03T00:24:45.038327+00:00", "smoke": false, "event": "reserve"}
+{"slot": 12, "version": "v2.22", "ts": "2026-12-03T00:24:45.038327+00:00", "smoke": false, "outcome": "timeout", "gameSeconds": 150, "terminalSize": 196, "remainingHud": "02:29", "released": true, "phaseSizes": {"30": 54, "60": 95, "90": 112, "120": 154}, "keyboardDown": 3932, "canvas": [2250, 1308], "event": "result", "wallSeconds": 159.78}
+{"slot": 13, "version": "v2.13", "ts": "2026-12-03T00:27:24.849770+00:00", "smoke": false, "event": "reserve"}
+{"slot": 13, "version": "v2.13", "ts": "2026-12-03T00:27:24.849770+00:00", "smoke": false, "outcome": "win", "gameSeconds": 107.77690000001017, "terminalSize": 208.17923509421328, "visibleResult": "成功過關！", "released": true, "phaseSizes": {"30": 50, "60": 96, "90": 145}, "keyboardDown": 2674, "canvas": [2250, 1308], "event": "result", "wallSeconds": 112.28}
+{"slot": 14, "version": "v2.22", "ts": "2026-12-03T00:29:17.168665+00:00", "smoke": false, "event": "reserve"}
+{"slot": 14, "version": "v2.22", "ts": "2026-12-03T00:29:17.168665+00:00", "smoke": false, "outcome": "timeout", "gameSeconds": 150.08770000001812, "terminalSize": 200, "visibleResult": "成功過關！", "released": true, "phaseSizes": {"30": 52, "60": 74, "90": 112, "120": 143}, "keyboardDown": 3883, "canvas": [2250, 1308], "event": "result", "wallSeconds": 156.62}
+{"slot": 15, "version": "v2.13", "ts": "2026-12-03T00:31:53.823031+00:00", "smoke": false, "event": "reserve"}
