@@ -1,0 +1,155 @@
+{
+  "candidateCommit": "d7352933ee343d3940b41801e7a9708f9db869bd",
+  "registrationCommit": "65cc9f271fc41541c1fb6e1f5fd36d48f9df6c5f",
+  "evidenceCommit": "9aed484f909bb9ea99dc9e153efb56ae9dea4f29",
+  "ledgerSha256": "2a3fe4d7bde0b0d2de2ad93297bbd385919b1d67d197e52672fae54e9df40bf2",
+  "protocolSha256": "589ab900d811904e65fc8d2b295a4e36d8660a5e1057c5526f9870d80d2c642d",
+  "status": "failed",
+  "counts": {
+    "v2.13": {
+      "visibleNativeScores": 22,
+      "valid": 30,
+      "win": 21,
+      "timeout": 8,
+      "death": 1,
+      "reserved": 30,
+      "nativeStarts": 30,
+      "incomplete": 0,
+      "invalid": 0,
+      "running": 0,
+      "replacements": 0
+    },
+    "v2.22": {
+      "visibleNativeScores": 23,
+      "valid": 30,
+      "win": 13,
+      "death": 10,
+      "timeout": 7,
+      "reserved": 30,
+      "nativeStarts": 30,
+      "incomplete": 0,
+      "invalid": 0,
+      "running": 0,
+      "replacements": 0
+    }
+  },
+  "matchingPrefixHashesByLineCount": {
+    "153": "7332ee146c06ef7c50c9e037e4030b08f0322f88e60227dc1ae5813c56374d3d",
+    "156": "6764be09b35970a169f9709a61cf5c75a035c0c84af30e898e046c687b61437b",
+    "174": "1b975271a12fe68259d3b2a6e62c664f6536c4860da9e376ab0a2510325dd2ad"
+  },
+  "nativeWinSeconds": {
+    "v2.13": {
+      "min": 95.18310000000808,
+      "max": 148.926900000019
+    },
+    "v2.22": {
+      "min": 95.60640000000713,
+      "max": 148.9555000000175
+    }
+  },
+  "hudCutoffsAt0229": {
+    "v2.13": [
+      {
+        "slot": 5,
+        "hudSize": 197
+      },
+      {
+        "slot": 11,
+        "hudSize": 161
+      },
+      {
+        "slot": 19,
+        "hudSize": 188
+      },
+      {
+        "slot": 21,
+        "hudSize": 173
+      },
+      {
+        "slot": 51,
+        "hudSize": 115
+      },
+      {
+        "slot": 53,
+        "hudSize": 124
+      },
+      {
+        "slot": 57,
+        "hudSize": 154
+      },
+      {
+        "slot": 59,
+        "hudSize": 195
+      }
+    ],
+    "v2.22": [
+      {
+        "slot": 22,
+        "hudSize": 194
+      },
+      {
+        "slot": 26,
+        "hudSize": 149
+      },
+      {
+        "slot": 28,
+        "hudSize": 129
+      },
+      {
+        "slot": 34,
+        "hudSize": 189
+      },
+      {
+        "slot": 36,
+        "hudSize": 170
+      },
+      {
+        "slot": 38,
+        "hudSize": 197
+      },
+      {
+        "slot": 44,
+        "hudSize": 118
+      }
+    ]
+  },
+  "sampledFoodRoute": [
+    {
+      "version": "v2.22",
+      "slot": 4,
+      "elapsedHud": 120,
+      "hudSize": 192,
+      "outcome": "win"
+    },
+    {
+      "version": "v2.22",
+      "slot": 22,
+      "elapsedHud": 145,
+      "hudSize": 187,
+      "outcome": "timeout"
+    },
+    {
+      "version": "v2.22",
+      "slot": 38,
+      "elapsedHud": 135,
+      "hudSize": 187,
+      "outcome": "timeout"
+    },
+    {
+      "version": "v2.22",
+      "slot": 60,
+      "elapsedHud": 135,
+      "hudSize": 192,
+      "outcome": "win"
+    }
+  ],
+  "scope": [
+    "Static source and archived receipts. No browser was started for this review.",
+    "Visible endings are DOM observations with a matching fractional score from the original game.",
+    "The runner observed browser-synthesized direction and space events and release. The archive stores a keydown total and a release flag.",
+    "The original game advances by requestAnimationFrame delta capped at 40 ms. A cutoff row records the 150-second boundary and the floor-formatted remaining HUD clock.",
+    "The original game uses native Math.random without a supplied or recorded seed. The archive contains no replay seed, per-frame pixels, key stream or independent NPC path truth.",
+    "The sampled reason string is read from the controller's public diagnostic display. Sparse samples cannot establish frequency, absence between samples, or the cause of a win."
+  ]
+}

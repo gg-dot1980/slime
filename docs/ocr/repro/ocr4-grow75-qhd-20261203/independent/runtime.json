@@ -1,0 +1,9 @@
+{
+  "reviewPython": "CPython 3.12.16",
+  "reviewGit": "git version 2.56.1",
+  "reviewGameStarts": 0,
+  "parserSha256": "8dd95077c0b009f3ccb983d740dff06adb21df0ee2908b1a7581ce27a702bcab",
+  "rebuildBytes": 125956,
+  "rebuiltCandidateSha256": "d2a0ab2fc5b934e6504587be4ae6bd3cbee6e82b4523c18fb687e60fb6ebf900",
+  "source": "fresh Git fetch of immutable objects"
+}
