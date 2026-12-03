@@ -1,0 +1,3 @@
+{"event": "protocol", "fingerprint": "ddf36a8aba4ff7b70b62d1f59473409a2942b0ca1f6ba7504be9d6daf098d0ae"}
+{"slot": 1, "version": "v2.13", "ts": "2026-12-03T04:38:08.140858+00:00", "smoke": false, "event": "reserve"}
+{"slot": 1, "version": "v2.13", "smoke": false, "ts": "2026-12-03T04:38:09.216185+00:00", "event": "native-start", "nativeStart": {"edition": "v2.13", "framePath": "/v2.13", "runIdSha256": "9500035d84ce4fb69ee82ee9242529855842cf50d22ee20de40fcf84c3e62733", "candidateSha256": "dc560eb74a13931bed971b7afc5ed88098dd4245835e8d9365ce0405f294456e", "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"}}
