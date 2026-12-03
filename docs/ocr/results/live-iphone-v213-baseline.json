@@ -1,0 +1,18 @@
+{
+  "format": "ocr-live-v213-1",
+  "date": "2026-12-03",
+  "method": "real time, iPhone 402x618, no touch bridge, v2.13, full 150 s, seeds 60001-60016, claude-100 (on v2.13 claude-94/99/100 play identically: the DET check gave frame-identical input for all three, since every mobile feature after claude-94 is v2.22-only)",
+  "games": 16,
+  "clear": 0,
+  "deaths": 1,
+  "finalSizeMedian": 105.5,
+  "reached100": 10,
+  "medianTimeTo100": 122.0,
+  "reached150": 0,
+  "npcMealsMedian": 8.5,
+  "detDiagnosis": {
+    "games": 15,
+    "onScreenPreyConversion": "64-85% by size band; fewer prey come into view when few bigger NPCs are near (48 vs 85 sightings)",
+    "note": "the v2.13 path has no minimap hunting, so with few NPCs around it waits for prey to appear"
+  }
+}

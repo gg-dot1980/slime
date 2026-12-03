@@ -703,7 +703,7 @@
       sourceUrl: blob("0c86b434d826b4673403b8e75a02eca14a85399d", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-102"),
       evidenceUrl: blob("ocr", "docs/ocr/repro/claude-102/exploration.json"),
-      evidence: "測試中。",
+      evidence: "真實時間 iPhone 16 種子：死亡 3（同 claude-100），到 150 只有 2 局；比 claude-100 −7.9 ± 23.5，沒有改善。",
       strategyValue: "claude-102",
     },
     {

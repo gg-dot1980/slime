@@ -1,0 +1,102 @@
+{
+  "candidate": "claude-102",
+  "freeze": "freeze.json",
+  "stage": "real-time iPhone 402x618, v2.22, full 150 s, no touch bridge; seeds 60001-60016, other rows reused from the earlier runs",
+  "byStrategy": {
+    "claude-94": {
+      "games": 16,
+      "clear": 1,
+      "deaths": 3,
+      "finalSizeMedian": 120.0,
+      "meanFinalDeathAsZero": 104.4,
+      "reached100": 12,
+      "medianTimeTo100": 121.5,
+      "reached150": 2,
+      "npcMealsMedian": 10.5
+    },
+    "claude-99": {
+      "games": 16,
+      "clear": 1,
+      "deaths": 10,
+      "finalSizeMedian": 116.5,
+      "meanFinalDeathAsZero": 43.9,
+      "reached100": 10,
+      "medianTimeTo100": 106.5,
+      "reached150": 4,
+      "npcMealsMedian": 12.5
+    },
+    "claude-100": {
+      "games": 16,
+      "clear": 1,
+      "deaths": 3,
+      "finalSizeMedian": 130.0,
+      "meanFinalDeathAsZero": 114.4,
+      "reached100": 13,
+      "medianTimeTo100": 102,
+      "reached150": 6,
+      "npcMealsMedian": 14.0
+    },
+    "claude-102": {
+      "games": 16,
+      "clear": 0,
+      "deaths": 3,
+      "finalSizeMedian": 132.0,
+      "meanFinalDeathAsZero": 106.6,
+      "reached100": 14,
+      "medianTimeTo100": 116.5,
+      "reached150": 2,
+      "npcMealsMedian": 12.5
+    }
+  },
+  "paired": {
+    "claude-102 - claude-100": {
+      "mean": -7.9,
+      "se": 23.5,
+      "better": 8
+    },
+    "claude-102 - claude-94": {
+      "mean": 2.2,
+      "se": 17.6,
+      "better": 8
+    }
+  },
+  "deaths": [
+    {
+      "second": 115,
+      "size": 87,
+      "killerRatio": 2.3
+    },
+    {
+      "second": 131,
+      "size": 158,
+      "killerRatio": 1.27
+    },
+    {
+      "second": 131,
+      "size": 116,
+      "killerRatio": 1.72
+    }
+  ],
+  "diagnosisDET": {
+    "games": 40,
+    "strategy": "claude-100",
+    "view": "iPhone 402x618",
+    "deaths": 4,
+    "lateNearSizeDeaths": 3,
+    "killerReadOnScreen": "55-136 (true 133-200), clipped, classed neutral or soft",
+    "fromR100SmallerPreyFirstClassedMeal": 0,
+    "fromR100ConversionByPreyRatio": {
+      "0.45-0.6": 0.54,
+      "0.6-0.75": 0.5,
+      "0.75-0.93": 0.25
+    },
+    "r60to100Conversion": {
+      "0.45-0.6": 0.79,
+      "0.6-0.75": 0.83
+    }
+  },
+  "notes": [
+    "claude-102 did not improve on claude-100: same deaths (3), fewer games reaching 150 (2 vs 6).",
+    "Per-game data private."
+  ]
+}
