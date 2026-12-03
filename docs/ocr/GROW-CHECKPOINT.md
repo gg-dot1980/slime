@@ -1,5 +1,10 @@
 # OCR Grow 接續檢查點
 
+## 2026-12-03 桌機 Grow75 研究候選
+
+Grow55 正式批次第 21 個名額中斷，v2.13 已有 3 次無效，依原規格整批作廢。所有已占名額均留於[舊桌機終局](https://github.com/gg-dot1980/slime/tree/4ae918aa4acc142527f86842618fdf93389bd783/docs/ocr/repro/ocr4-grow55-qhd-20261203)。新桌機候選 Grow75 在 v2.22 HUD 至少 186 且無可攔截 NPC 時，前往同屏可達的多粒食物路線。凍結時正式開局數為 0。手機另循 Grow74 凍結版與原帳本。桌機新協議由 test/ocr-test 獨立登記。[實作與重製](repro/grow-mobile-research/grow75/README.md) · [凍結](repro/grow-mobile-research/grow75/freeze.json)
+
+
 **2026-12-03（臺灣）Grow74 手機研究候選已凍結。** 兩版 HTML 共用 SHA-256 `d66904cf176ba9f3c9fe4e22b5fdd915b10a120d37219613765509fa5923fbba`。固定時步 v2.13 為 1/4、v2.22 為 1/6；正式自然探索於此提交仍為各 0 局，獨立確認各 0 局。下一步先核對同一 SHA 是否已有正式帳本，再從兩版各 4 局探索開始。研究選單與 OCR4 的實際發布需各自保留部署回讀。[來源與重建](repro/grow-mobile-research/grow74/README.md) · [凍結指紋](repro/grow-mobile-research/grow74/freeze.json) · [診斷分母](repro/grow-mobile-research/grow74/research-results.json)。
 
 **2026-12-03（台灣）Grow72 手機輸入與路線複驗。** 兩版的受信任搖桿、獨立加速及放開均已實測；這份操作收據的正式開局數為 0。另有固定時步碰撞及食物／獵物選路研究。[環境、校驗與研究紀錄](repro/grow-mobile-input-20261203/README.md)。

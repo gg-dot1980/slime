@@ -1,0 +1,68 @@
+{
+  "candidate": "grow75",
+  "parent": "Grow55",
+  "strategy": "桌機尾程可見多粒食物路線",
+  "strategyOption": "grow-23",
+  "candidatePath": "docs/ocr/repro/grow-mobile-research/grow75/ocr-grow75.html",
+  "candidateSha256": "d2a0ab2fc5b934e6504587be4ae6bd3cbee6e82b4523c18fb687e60fb6ebf900",
+  "supportedGameVersions": [
+    "v2.13",
+    "v2.22"
+  ],
+  "originalGames": {
+    "v2.13": {
+      "path": "src/game-v2.13.html",
+      "gitBlob": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+      "sha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+    },
+    "v2.22": {
+      "path": "src/game.html",
+      "gitBlob": "30af12f7608da91514711ecdbc01b57654ab2eab",
+      "sha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+    }
+  },
+  "device": "desktop",
+  "geometry": {
+    "viewport": [
+      2560,
+      1440
+    ],
+    "canvas": [
+      2250,
+      1308
+    ],
+    "dpr": 1,
+    "iframe": "same-origin"
+  },
+  "input": {
+    "formal": "original desktop arrow keys and space boost; release verified"
+  },
+  "parentSha256": "089f8b8e1dad3b1a7696c5b941d3783154c1b680c2f53eeaf3c114024b4327a4",
+  "portedFoodModuleSha256": "2a21f28d3834662cf407c85c8c51984b80ad29d481c6625fd626b237f098890b",
+  "buildSources": {
+    "docs/ocr/repro/grow-55-public/ocr-grow55.html": "089f8b8e1dad3b1a7696c5b941d3783154c1b680c2f53eeaf3c114024b4327a4",
+    "docs/ocr/repro/grow-43-public/endgame.js": "2a21f28d3834662cf407c85c8c51984b80ad29d481c6625fd626b237f098890b"
+  },
+  "publicDependenciesSha256": {
+    "CHECKPOINT.md": "fc28794b1a05c7a2485761d3d86e7b6a3031cb06ea3886721d50712366dcfd4d",
+    "README.md": "7ef91a8217bf16fe4725b26385c0ecd0b8cf64e611e7f363a1459c74ac049904",
+    "build.py": "75ebebbb8a7f490c18db0b987b130ad0a8453a28e1b63f53593c073f9f75d33b",
+    "check.cjs": "4084fa4a0c4b77ef6770e0741103c78dcd3e217280dc2665e18120d04a345405",
+    "ocr-grow75.html": "d2a0ab2fc5b934e6504587be4ae6bd3cbee6e82b4523c18fb687e60fb6ebf900",
+    "validation.json": "645431c604bb74997f5b2dbcf5a1806613bf6553166ecf38b33964a3e7dca2ac"
+  },
+  "formalDesktop": {
+    "phase": "not-started-at-freeze",
+    "effectiveGamesPerEdition": 30,
+    "winsPerEdition": 15,
+    "deadlineGameSeconds": 150,
+    "minimumVisibleWinSize": 200,
+    "maximumInvalidPerEdition": 3
+  },
+  "formalMobile": {
+    "phase": "desktop-candidate-no-mobile-starts",
+    "starts": 0
+  },
+  "researchMenuEligible": true,
+  "deploymentEligible": false
+}

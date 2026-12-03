@@ -1,0 +1,19 @@
+{
+  "device": "desktop",
+  "mode": "offline-synthetic",
+  "formalStarts": 0,
+  "passed": 11,
+  "cases": [
+    "v2.13 dispatch and planner bytes match the parent",
+    "earlier v2.22 phases match the parent",
+    "looks beyond existing horizon for a visible multi-food direction",
+    "rounded HUD 186 permits a visible route",
+    "credible interceptable NPC preserves parent selection",
+    "nearby food sufficient to finish takes precedence",
+    "single isolated far food and nearby foods preserve existing decision",
+    "clipped food, unsupported size and blocked detection are excluded",
+    "minimap white marks cannot supply a food route",
+    "no minimap or unreachable destinations preserve the parent",
+    "a stalled route is suppressed after lack of progress"
+  ]
+}
