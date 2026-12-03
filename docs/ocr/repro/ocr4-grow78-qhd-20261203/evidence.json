@@ -1,0 +1,3643 @@
+{
+  "state": "failed",
+  "counts": {
+    "v2.13": {
+      "reserved": 31,
+      "valid": 30,
+      "win": 21,
+      "death": 4,
+      "timeout": 5,
+      "invalid": 0,
+      "incomplete": 1,
+      "running": 0,
+      "nativeStarts": 31,
+      "incompleteNativeStarts": 1
+    },
+    "v2.22": {
+      "reserved": 30,
+      "valid": 30,
+      "win": 10,
+      "death": 12,
+      "timeout": 8,
+      "invalid": 0,
+      "incomplete": 0,
+      "running": 0,
+      "nativeStarts": 30,
+      "incompleteNativeStarts": 0
+    }
+  },
+  "ledgerSha256": "66ecb228bf51969bfe328e24ca4bcabe5760db6b981e92c9116878b398509020",
+  "protocolSha256": "2b0816cd2c1ad7441ebbbf277bf34247968d6ac6b96bd971af1ef6705382d8b5",
+  "writerLockHeldAtSnapshot": false,
+  "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+  "runnerSha256": "25584230d226dc4551432baa8d0673cd117ebfabffd9162dea5a728900d296b0",
+  "sourceHashes": {
+    "src/game-v2.13.html": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97",
+    "src/game.html": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14",
+    "docs/ocr/repro/grow-mobile-research/grow78/ocr-grow78.html": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f"
+  },
+  "observedAt": "2026-12-03T17:33:39.823240+00:00",
+  "reservations": [
+    {
+      "slot": 1,
+      "version": "v2.13",
+      "reservedAt": "2026-12-03T12:32:49.742812+00:00",
+      "result": {
+        "slot": 1,
+        "version": "v2.13",
+        "ts": "2026-12-03T12:32:49.742812+00:00",
+        "smoke": false,
+        "lateSamples": [
+          {
+            "hudElapsed": 120,
+            "hudSize": 143,
+            "action": "比較成長路徑 · 東",
+            "detail": "預測安全間距 247 · 成長收益 3.70 · 可見威脅 1 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 125,
+            "hudSize": 159,
+            "action": "比較成長路徑 · 西北",
+            "detail": "預測安全間距 352 · 成長收益 0.68 · 可見威脅 2 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 130,
+            "hudSize": 183,
+            "action": "比較成長路徑 · 北",
+            "detail": "預測安全間距 203 · 成長收益 5.54 · 可見威脅 2 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 135,
+            "hudSize": 192,
+            "action": "比較成長路徑 · 東",
+            "detail": "預測安全間距 496 · 成長收益 8.00 · 可見威脅 1 · intercept-growth · 加速中"
+          }
+        ],
+        "nativeStart": {
+          "edition": "v2.13",
+          "framePath": "/v2.13",
+          "runIdSha256": "0ba7ba830053de10e76d28769438d8095714fde2a5d92c46331746137054a362",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+        },
+        "nativeScore": {
+          "edition": "v2.13",
+          "runIdSha256": "0ba7ba830053de10e76d28769438d8095714fde2a5d92c46331746137054a362",
+          "seconds": 135.37070000001563,
+          "size": 203.27807598488533,
+          "scoreCount": 1
+        },
+        "outcome": "win",
+        "gameSeconds": 135.37070000001563,
+        "terminalSize": 203.27807598488533,
+        "visibleResult": "成功過關！",
+        "released": true,
+        "phaseSizes": {
+          "30": 54,
+          "60": 91,
+          "90": 109,
+          "120": 143
+        },
+        "keyboardDown": 3450,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 138.27
+      }
+    },
+    {
+      "slot": 2,
+      "version": "v2.22",
+      "reservedAt": "2026-12-03T12:35:35.154525+00:00",
+      "result": {
+        "slot": 2,
+        "version": "v2.22",
+        "ts": "2026-12-03T12:35:35.154525+00:00",
+        "smoke": false,
+        "nativeStart": {
+          "edition": "v2.22",
+          "framePath": "/v2.22",
+          "runIdSha256": "c1b86d376c6b51b8716a3f35d05c82ba944b7402837042ee7596b6fba0c94d7d",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+        },
+        "lateSamples": [],
+        "nativeScore": {
+          "edition": "v2.22",
+          "runIdSha256": "c1b86d376c6b51b8716a3f35d05c82ba944b7402837042ee7596b6fba0c94d7d",
+          "seconds": 102.19650000000878,
+          "size": 109.18100044483354,
+          "scoreCount": 1
+        },
+        "outcome": "death",
+        "gameSeconds": 102.19650000000878,
+        "terminalSize": 109.18100044483354,
+        "visibleResult": "被大史萊姆吞掉了",
+        "released": true,
+        "phaseSizes": {
+          "30": 52,
+          "60": 87,
+          "90": 97
+        },
+        "keyboardDown": 2609,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 106.19
+      }
+    },
+    {
+      "slot": 3,
+      "version": "v2.13",
+      "reservedAt": "2026-12-03T12:37:49.687221+00:00",
+      "result": {
+        "slot": 3,
+        "version": "v2.13",
+        "ts": "2026-12-03T12:37:49.687221+00:00",
+        "smoke": false,
+        "lateSamples": [],
+        "nativeStart": {
+          "edition": "v2.13",
+          "framePath": "/v2.13",
+          "runIdSha256": "5c3139278e6ec33d4c7867cfbeb9fb140f0c95d1432e81bd416a232ad44b7bbb",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+        },
+        "nativeScore": {
+          "edition": "v2.13",
+          "runIdSha256": "5c3139278e6ec33d4c7867cfbeb9fb140f0c95d1432e81bd416a232ad44b7bbb",
+          "seconds": 117.91500000001261,
+          "size": 205.30422341354958,
+          "scoreCount": 1
+        },
+        "outcome": "win",
+        "gameSeconds": 117.91500000001261,
+        "terminalSize": 205.30422341354958,
+        "visibleResult": "成功過關！",
+        "released": true,
+        "phaseSizes": {
+          "30": 53,
+          "60": 88,
+          "90": 124
+        },
+        "keyboardDown": 2928,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 120.49
+      }
+    },
+    {
+      "slot": 4,
+      "version": "v2.22",
+      "reservedAt": "2026-12-03T12:40:22.839509+00:00",
+      "result": {
+        "slot": 4,
+        "version": "v2.22",
+        "ts": "2026-12-03T12:40:22.839509+00:00",
+        "smoke": false,
+        "lateSamples": [
+          {
+            "hudElapsed": 120,
+            "hudSize": 176,
+            "action": "比較成長路徑 · 西",
+            "detail": "預測安全間距 37 · 成長收益 2.54 · 可見威脅 3 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 125,
+            "hudSize": 177,
+            "action": "比較成長路徑 · 南",
+            "detail": "預測安全間距 275 · 成長收益 1.63 · 可見威脅 3 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 130,
+            "hudSize": 177,
+            "action": "比較成長路徑 · 南",
+            "detail": "預測安全間距 104 · 成長收益 0.84 · 可見威脅 5 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 135,
+            "hudSize": 177,
+            "action": "比較成長路徑 · 南",
+            "detail": "預測安全間距 72 · 成長收益 0.76 · 可見威脅 6 · scout-visible-dot · 加速中"
+          },
+          {
+            "hudElapsed": 140,
+            "hudSize": 181,
+            "action": "比較成長路徑 · 西",
+            "detail": "預測安全間距 449 · 成長收益 2.35 · 可見威脅 5 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 145,
+            "hudSize": 187,
+            "action": "比較成長路徑 · 西",
+            "detail": "預測安全間距 1000000 · 成長收益 3.64 · 可見威脅 0 · cap200-finish · 加速中"
+          }
+        ],
+        "nativeStart": {
+          "edition": "v2.22",
+          "framePath": "/v2.22",
+          "runIdSha256": "841d92278f7daeeee26860d90707b7329fb7abd3bc7ac78bae7a93e0b16ae5ef",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+        },
+        "nativeScore": {
+          "edition": "v2.22",
+          "runIdSha256": "841d92278f7daeeee26860d90707b7329fb7abd3bc7ac78bae7a93e0b16ae5ef",
+          "seconds": 148.7737000000172,
+          "size": 200,
+          "scoreCount": 1
+        },
+        "outcome": "win",
+        "gameSeconds": 148.7737000000172,
+        "terminalSize": 200,
+        "visibleResult": "成功過關！",
+        "released": true,
+        "phaseSizes": {
+          "30": 47,
+          "60": 97,
+          "90": 109,
+          "120": 176
+        },
+        "keyboardDown": 3738,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 154.8
+      }
+    },
+    {
+      "slot": 5,
+      "version": "v2.13",
+      "reservedAt": "2026-12-03T12:43:31.614772+00:00",
+      "result": {
+        "slot": 5,
+        "version": "v2.13",
+        "ts": "2026-12-03T12:43:31.614772+00:00",
+        "smoke": false,
+        "lateSamples": [
+          {
+            "hudElapsed": 120,
+            "hudSize": 193,
+            "action": "比較成長路徑 · 西南",
+            "detail": "預測安全間距 525 · 成長收益 2.77 · 可見威脅 1 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 125,
+            "hudSize": 197,
+            "action": "比較成長路徑 · 西北",
+            "detail": "預測安全間距 757 · 成長收益 3.00 · 可見威脅 1 · intercept-growth · 加速中"
+          }
+        ],
+        "nativeStart": {
+          "edition": "v2.13",
+          "framePath": "/v2.13",
+          "runIdSha256": "ea9fce516bcc3c2c93085526a31e0c918065993872146cea85e9df09b1e74cef",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+        },
+        "nativeScore": {
+          "edition": "v2.13",
+          "runIdSha256": "ea9fce516bcc3c2c93085526a31e0c918065993872146cea85e9df09b1e74cef",
+          "seconds": 126.56790000001403,
+          "size": 201.89158240962294,
+          "scoreCount": 1
+        },
+        "outcome": "win",
+        "gameSeconds": 126.56790000001403,
+        "terminalSize": 201.89158240962294,
+        "visibleResult": "成功過關！",
+        "released": true,
+        "phaseSizes": {
+          "30": 65,
+          "60": 127,
+          "90": 164,
+          "120": 193
+        },
+        "keyboardDown": 3198,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 130.81
+      }
+    },
+    {
+      "slot": 6,
+      "version": "v2.22",
+      "reservedAt": "2026-12-03T12:46:14.827435+00:00",
+      "result": {
+        "slot": 6,
+        "version": "v2.22",
+        "ts": "2026-12-03T12:46:14.827435+00:00",
+        "smoke": false,
+        "lateSamples": [],
+        "nativeStart": {
+          "edition": "v2.22",
+          "framePath": "/v2.22",
+          "runIdSha256": "abf4cc115c616b80e47f4f2056ea8e5a5b1e2cb31b8de0c0e79e26d7ae6bf8ad",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+        },
+        "nativeScore": {
+          "edition": "v2.22",
+          "runIdSha256": "abf4cc115c616b80e47f4f2056ea8e5a5b1e2cb31b8de0c0e79e26d7ae6bf8ad",
+          "seconds": 107.72900000000935,
+          "size": 87.52538884161156,
+          "scoreCount": 1
+        },
+        "outcome": "death",
+        "gameSeconds": 107.72900000000935,
+        "terminalSize": 87.52538884161156,
+        "visibleResult": "被大史萊姆吞掉了",
+        "released": true,
+        "phaseSizes": {
+          "30": 40,
+          "60": 76,
+          "90": 84
+        },
+        "keyboardDown": 2779,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 112.98
+      }
+    },
+    {
+      "slot": 7,
+      "version": "v2.13",
+      "reservedAt": "2026-12-03T12:48:43.612788+00:00",
+      "result": {
+        "slot": 7,
+        "version": "v2.13",
+        "ts": "2026-12-03T12:48:43.612788+00:00",
+        "smoke": false,
+        "lateSamples": [],
+        "nativeStart": {
+          "edition": "v2.13",
+          "framePath": "/v2.13",
+          "runIdSha256": "8a77d6b232d6f2495964e30350059b6cadad908f2b74e8cf7d401f73187d8958",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+        },
+        "nativeScore": {
+          "edition": "v2.13",
+          "runIdSha256": "8a77d6b232d6f2495964e30350059b6cadad908f2b74e8cf7d401f73187d8958",
+          "seconds": 102.52260000000943,
+          "size": 204.29245065706593,
+          "scoreCount": 1
+        },
+        "outcome": "win",
+        "gameSeconds": 102.52260000000943,
+        "terminalSize": 204.29245065706593,
+        "visibleResult": "成功過關！",
+        "released": true,
+        "phaseSizes": {
+          "30": 48,
+          "60": 108,
+          "90": 157
+        },
+        "keyboardDown": 2607,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 105.5
+      }
+    },
+    {
+      "slot": 8,
+      "version": "v2.22",
+      "reservedAt": "2026-12-03T12:50:52.783450+00:00",
+      "result": {
+        "slot": 8,
+        "version": "v2.22",
+        "ts": "2026-12-03T12:50:52.783450+00:00",
+        "smoke": false,
+        "lateSamples": [],
+        "nativeStart": {
+          "edition": "v2.22",
+          "framePath": "/v2.22",
+          "runIdSha256": "128182056dddc6eff830e6b7ae6a69f215f22f36569835581dde76e8508e718b",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+        },
+        "nativeScore": {
+          "edition": "v2.22",
+          "runIdSha256": "128182056dddc6eff830e6b7ae6a69f215f22f36569835581dde76e8508e718b",
+          "seconds": 101.46800000000788,
+          "size": 163.83213945820566,
+          "scoreCount": 1
+        },
+        "outcome": "death",
+        "gameSeconds": 101.46800000000788,
+        "terminalSize": 163.83213945820566,
+        "visibleResult": "被大史萊姆吞掉了",
+        "released": true,
+        "phaseSizes": {
+          "30": 58,
+          "60": 82,
+          "90": 158
+        },
+        "keyboardDown": 2575,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 109.12
+      }
+    },
+    {
+      "slot": 9,
+      "version": "v2.13",
+      "reservedAt": "2026-12-03T12:53:15.449780+00:00",
+      "result": {
+        "slot": 9,
+        "version": "v2.13",
+        "ts": "2026-12-03T12:53:15.449780+00:00",
+        "smoke": false,
+        "lateSamples": [
+          {
+            "hudElapsed": 120,
+            "hudSize": 159,
+            "action": "比較成長路徑 · 東北",
+            "detail": "預測安全間距 597 · 成長收益 0.75 · 可見威脅 3 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 125,
+            "hudSize": 172,
+            "action": "比較成長路徑 · 西",
+            "detail": "預測安全間距 1000000 · 成長收益 5.13 · 可見威脅 0 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 130,
+            "hudSize": 186,
+            "action": "比較成長路徑 · 東北",
+            "detail": "預測安全間距 1000000 · 成長收益 14.00 · 可見威脅 0 · intercept-growth · 加速中"
+          }
+        ],
+        "nativeStart": {
+          "edition": "v2.13",
+          "framePath": "/v2.13",
+          "runIdSha256": "41a0582c4365543848bb280dd65d331876ee4461d9bfe78a7fed8d71f87a11be",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+        },
+        "nativeScore": {
+          "edition": "v2.13",
+          "runIdSha256": "41a0582c4365543848bb280dd65d331876ee4461d9bfe78a7fed8d71f87a11be",
+          "seconds": 129.37760000001444,
+          "size": 209.4772297094524,
+          "scoreCount": 1
+        },
+        "outcome": "win",
+        "gameSeconds": 129.37760000001444,
+        "terminalSize": 209.4772297094524,
+        "visibleResult": "成功過關！",
+        "released": true,
+        "phaseSizes": {
+          "30": 44,
+          "60": 78,
+          "90": 107,
+          "120": 159
+        },
+        "keyboardDown": 3277,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 132.78
+      }
+    },
+    {
+      "slot": 10,
+      "version": "v2.22",
+      "reservedAt": "2026-12-03T12:55:55.356683+00:00",
+      "result": {
+        "slot": 10,
+        "version": "v2.22",
+        "ts": "2026-12-03T12:55:55.356683+00:00",
+        "smoke": false,
+        "lateSamples": [
+          {
+            "hudElapsed": 120,
+            "hudSize": 152,
+            "action": "比較成長路徑 · 東南",
+            "detail": "預測安全間距 530 · 成長收益 4.57 · 可見威脅 1 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 125,
+            "hudSize": 159,
+            "action": "比較成長路徑 · 西",
+            "detail": "預測安全間距 476 · 成長收益 1.63 · 可見威脅 2 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 130,
+            "hudSize": 164,
+            "action": "比較成長路徑 · 北",
+            "detail": "預測安全間距 138 · 成長收益 1.19 · 可見威脅 3 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 135,
+            "hudSize": 178,
+            "action": "比較成長路徑 · 東北",
+            "detail": "預測安全間距 144 · 成長收益 0.91 · 可見威脅 7 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 140,
+            "hudSize": 178,
+            "action": "比較成長路徑 · 北",
+            "detail": "預測安全間距 50 · 成長收益 0.46 · 可見威脅 7 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 145,
+            "hudSize": 178,
+            "action": "比較成長路徑 · 南",
+            "detail": "預測安全間距 45 · 成長收益 0.38 · 可見威脅 9 · food-and-exploration · 加速中"
+          }
+        ],
+        "nativeStart": {
+          "edition": "v2.22",
+          "framePath": "/v2.22",
+          "runIdSha256": "8dcab5ab083005d23a6d7d21f51e743545a911c04e8a2bf334fd8d77706c78b3",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+        },
+        "nativeScore": {
+          "edition": "v2.22",
+          "runIdSha256": "8dcab5ab083005d23a6d7d21f51e743545a911c04e8a2bf334fd8d77706c78b3",
+          "seconds": 146.69130000001738,
+          "size": 178.34109658235676,
+          "scoreCount": 1
+        },
+        "outcome": "death",
+        "gameSeconds": 146.69130000001738,
+        "terminalSize": 178.34109658235676,
+        "visibleResult": "被大史萊姆吞掉了",
+        "released": true,
+        "phaseSizes": {
+          "30": 39,
+          "60": 76,
+          "90": 129,
+          "120": 152
+        },
+        "keyboardDown": 3749,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 152.25
+      }
+    },
+    {
+      "slot": 11,
+      "version": "v2.13",
+      "reservedAt": "2026-12-03T13:26:57.379336+00:00",
+      "result": {
+        "slot": 11,
+        "version": "v2.13",
+        "ts": "2026-12-03T13:26:57.379336+00:00",
+        "smoke": false,
+        "lateSamples": [],
+        "nativeStart": {
+          "edition": "v2.13",
+          "framePath": "/v2.13",
+          "runIdSha256": "ccfdb54419f5c71246258d4a5dff036fd19ac29d36dc9c7d6ec28e84ad20da80",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+        },
+        "nativeScore": {
+          "edition": "v2.13",
+          "runIdSha256": "ccfdb54419f5c71246258d4a5dff036fd19ac29d36dc9c7d6ec28e84ad20da80",
+          "seconds": 71.82390000000323,
+          "size": 66.5456663900229,
+          "scoreCount": 1
+        },
+        "outcome": "death",
+        "gameSeconds": 71.82390000000323,
+        "terminalSize": 66.5456663900229,
+        "visibleResult": "被大史萊姆吞掉了",
+        "released": true,
+        "phaseSizes": {
+          "30": 45,
+          "60": 65
+        },
+        "keyboardDown": 1779,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 74.77
+      }
+    },
+    {
+      "slot": 12,
+      "version": "v2.22",
+      "reservedAt": "2026-12-03T13:28:44.057458+00:00",
+      "result": {
+        "slot": 12,
+        "version": "v2.22",
+        "ts": "2026-12-03T13:28:44.057458+00:00",
+        "smoke": false,
+        "lateSamples": [],
+        "nativeStart": {
+          "edition": "v2.22",
+          "framePath": "/v2.22",
+          "runIdSha256": "6a2040f99b6f0298eda9d87ec4d7015b52f7744fc80bc9ee573930ee5117dd9a",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+        },
+        "nativeScore": {
+          "edition": "v2.22",
+          "runIdSha256": "6a2040f99b6f0298eda9d87ec4d7015b52f7744fc80bc9ee573930ee5117dd9a",
+          "seconds": 91.23970000000595,
+          "size": 140.07403301538548,
+          "scoreCount": 1
+        },
+        "outcome": "death",
+        "gameSeconds": 91.23970000000595,
+        "terminalSize": 140.07403301538548,
+        "visibleResult": "被大史萊姆吞掉了",
+        "released": true,
+        "phaseSizes": {
+          "30": 56,
+          "60": 107,
+          "90": 140
+        },
+        "keyboardDown": 2347,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 96.15
+      }
+    },
+    {
+      "slot": 13,
+      "version": "v2.13",
+      "reservedAt": "2026-12-03T13:30:55.942342+00:00",
+      "result": {
+        "slot": 13,
+        "version": "v2.13",
+        "ts": "2026-12-03T13:30:55.942342+00:00",
+        "smoke": false,
+        "lateSamples": [
+          {
+            "hudElapsed": 120,
+            "hudSize": 124,
+            "action": "比較成長路徑 · 北",
+            "detail": "預測安全間距 521 · 成長收益 2.46 · 可見威脅 1 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 125,
+            "hudSize": 128,
+            "action": "比較成長路徑 · 南",
+            "detail": "預測安全間距 673 · 成長收益 2.52 · 可見威脅 1 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 130,
+            "hudSize": 134,
+            "action": "比較成長路徑 · 西",
+            "detail": "預測安全間距 524 · 成長收益 3.92 · 可見威脅 1 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 135,
+            "hudSize": 174,
+            "action": "比較成長路徑 · 西南",
+            "detail": "預測安全間距 1000000 · 成長收益 2.80 · 可見威脅 0 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 140,
+            "hudSize": 174,
+            "action": "比較成長路徑 · 西北",
+            "detail": "預測安全間距 1000000 · 成長收益 2.77 · 可見威脅 0 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 145,
+            "hudSize": 175,
+            "action": "比較成長路徑 · 西北",
+            "detail": "預測安全間距 702 · 成長收益 5.79 · 可見威脅 1 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 150,
+            "hudSize": 182,
+            "action": "比較成長路徑 · 西南",
+            "detail": "預測安全間距 130 · 成長收益 0.54 · 可見威脅 1 · food-and-exploration · 加速中"
+          }
+        ],
+        "nativeStart": {
+          "edition": "v2.13",
+          "framePath": "/v2.13",
+          "runIdSha256": "bf836808241f65fc1c19af774913523778573f91a354ff747ad719c45a1b17c3",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+        },
+        "outcome": "timeout",
+        "gameSeconds": 150,
+        "terminalSize": 183,
+        "remainingHud": "02:29",
+        "released": true,
+        "phaseSizes": {
+          "30": 43,
+          "60": 67,
+          "90": 91,
+          "120": 124
+        },
+        "keyboardDown": 3744,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 153.93
+      }
+    },
+    {
+      "slot": 14,
+      "version": "v2.22",
+      "reservedAt": "2026-12-03T13:34:09.862579+00:00",
+      "result": {
+        "slot": 14,
+        "version": "v2.22",
+        "ts": "2026-12-03T13:34:09.862579+00:00",
+        "smoke": false,
+        "lateSamples": [
+          {
+            "hudElapsed": 120,
+            "hudSize": 179,
+            "action": "比較成長路徑 · 東北",
+            "detail": "預測安全間距 200 · 成長收益 0.38 · 可見威脅 1 · scout-visible-dot · 加速中"
+          },
+          {
+            "hudElapsed": 125,
+            "hudSize": 191,
+            "action": "比較成長路徑 · 西南",
+            "detail": "預測安全間距 1000000 · 成長收益 1.60 · 可見威脅 0 · forage75-food-route · 加速中"
+          },
+          {
+            "hudElapsed": 130,
+            "hudSize": 195,
+            "action": "比較成長路徑 · 東南",
+            "detail": "預測安全間距 1000000 · 成長收益 5.00 · 可見威脅 0 · cap200-finish · 加速中"
+          }
+        ],
+        "nativeStart": {
+          "edition": "v2.22",
+          "framePath": "/v2.22",
+          "runIdSha256": "67e0ffd7ef38d4ac2a1ad7b05fec1c0e1d377c3fef328caa186390e76d7f02ad",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+        },
+        "nativeScore": {
+          "edition": "v2.22",
+          "runIdSha256": "67e0ffd7ef38d4ac2a1ad7b05fec1c0e1d377c3fef328caa186390e76d7f02ad",
+          "seconds": 130.20790000001358,
+          "size": 200,
+          "scoreCount": 1
+        },
+        "outcome": "win",
+        "gameSeconds": 130.20790000001358,
+        "terminalSize": 200,
+        "visibleResult": "成功過關！",
+        "released": true,
+        "phaseSizes": {
+          "30": 61,
+          "60": 91,
+          "90": 152,
+          "120": 179
+        },
+        "keyboardDown": 3394,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 136.95
+      }
+    },
+    {
+      "slot": 15,
+      "version": "v2.13",
+      "reservedAt": "2026-12-03T13:36:58.369293+00:00",
+      "result": {
+        "slot": 15,
+        "version": "v2.13",
+        "ts": "2026-12-03T13:36:58.369293+00:00",
+        "smoke": false,
+        "lateSamples": [
+          {
+            "hudElapsed": 120,
+            "hudSize": 144,
+            "action": "比較成長路徑 · 西北",
+            "detail": "預測安全間距 1000000 · 成長收益 11.69 · 可見威脅 0 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 125,
+            "hudSize": 146,
+            "action": "比較成長路徑 · 西北",
+            "detail": "預測安全間距 1000000 · 成長收益 10.20 · 可見威脅 0 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 130,
+            "hudSize": 179,
+            "action": "比較成長路徑 · 東北",
+            "detail": "預測安全間距 1000000 · 成長收益 21.00 · 可見威脅 0 · intercept-growth · 加速中"
+          }
+        ],
+        "nativeStart": {
+          "edition": "v2.13",
+          "framePath": "/v2.13",
+          "runIdSha256": "2f3d5ff0693bebecbcd5f391b4a49ceb6d78e51ede06a974861664faf31b977b",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+        },
+        "nativeScore": {
+          "edition": "v2.13",
+          "runIdSha256": "2f3d5ff0693bebecbcd5f391b4a49ceb6d78e51ede06a974861664faf31b977b",
+          "seconds": 131.40550000001443,
+          "size": 226.02428130478086,
+          "scoreCount": 1
+        },
+        "outcome": "win",
+        "gameSeconds": 131.40550000001443,
+        "terminalSize": 226.02428130478086,
+        "visibleResult": "成功過關！",
+        "released": true,
+        "phaseSizes": {
+          "30": 44,
+          "60": 70,
+          "90": 98,
+          "120": 144
+        },
+        "keyboardDown": 3315,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 134.06
+      }
+    },
+    {
+      "slot": 16,
+      "version": "v2.22",
+      "reservedAt": "2026-12-03T13:39:39.858971+00:00",
+      "result": {
+        "slot": 16,
+        "version": "v2.22",
+        "ts": "2026-12-03T13:39:39.858971+00:00",
+        "smoke": false,
+        "lateSamples": [
+          {
+            "hudElapsed": 120,
+            "hudSize": 187,
+            "action": "比較成長路徑 · 東",
+            "detail": "預測安全間距 1000000 · 成長收益 8.70 · 可見威脅 0 · cap200-finish · 加速中"
+          },
+          {
+            "hudElapsed": 125,
+            "hudSize": 187,
+            "action": "比較成長路徑 · 西",
+            "detail": "預測安全間距 1000000 · 成長收益 8.70 · 可見威脅 0 · cap200-finish · 加速中"
+          }
+        ],
+        "nativeStart": {
+          "edition": "v2.22",
+          "framePath": "/v2.22",
+          "runIdSha256": "88120db87d17f18f3d0f12399619d1373bef0ee4b9136d4c9ba74110379f25d3",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+        },
+        "nativeScore": {
+          "edition": "v2.22",
+          "runIdSha256": "88120db87d17f18f3d0f12399619d1373bef0ee4b9136d4c9ba74110379f25d3",
+          "seconds": 128.22350000001353,
+          "size": 200,
+          "scoreCount": 1
+        },
+        "outcome": "win",
+        "gameSeconds": 128.22350000001353,
+        "terminalSize": 200,
+        "visibleResult": "成功過關！",
+        "released": true,
+        "phaseSizes": {
+          "30": 55,
+          "60": 104,
+          "90": 136,
+          "120": 187
+        },
+        "keyboardDown": 3308,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 134.17
+      }
+    },
+    {
+      "slot": 17,
+      "version": "v2.13",
+      "reservedAt": "2026-12-03T13:42:33.672900+00:00",
+      "result": {
+        "slot": 17,
+        "version": "v2.13",
+        "ts": "2026-12-03T13:42:33.672900+00:00",
+        "smoke": false,
+        "lateSamples": [
+          {
+            "hudElapsed": 120,
+            "hudSize": 151,
+            "action": "比較成長路徑 · 西南",
+            "detail": "預測安全間距 1000000 · 成長收益 4.22 · 可見威脅 0 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 125,
+            "hudSize": 161,
+            "action": "比較成長路徑 · 西北",
+            "detail": "預測安全間距 541 · 成長收益 1.21 · 可見威脅 1 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 130,
+            "hudSize": 164,
+            "action": "比較成長路徑 · 西南",
+            "detail": "預測安全間距 311 · 成長收益 12.05 · 可見威脅 1 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 135,
+            "hudSize": 177,
+            "action": "比較成長路徑 · 西南",
+            "detail": "預測安全間距 318 · 成長收益 3.71 · 可見威脅 1 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 140,
+            "hudSize": 184,
+            "action": "比較成長路徑 · 東南",
+            "detail": "預測安全間距 1000000 · 成長收益 2.50 · 可見威脅 0 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 145,
+            "hudSize": 188,
+            "action": "比較成長路徑 · 東北",
+            "detail": "預測安全間距 443 · 成長收益 10.72 · 可見威脅 1 · intercept-growth · 加速中"
+          }
+        ],
+        "nativeStart": {
+          "edition": "v2.13",
+          "framePath": "/v2.13",
+          "runIdSha256": "9429971dde8f43f170dc5b85f8a935c6aa4c2994a19046f4b7bbf1826b84e6b4",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+        },
+        "nativeScore": {
+          "edition": "v2.13",
+          "runIdSha256": "9429971dde8f43f170dc5b85f8a935c6aa4c2994a19046f4b7bbf1826b84e6b4",
+          "seconds": 147.67090000001863,
+          "size": 200.2295162708507,
+          "scoreCount": 1
+        },
+        "outcome": "win",
+        "gameSeconds": 147.67090000001863,
+        "terminalSize": 200.2295162708507,
+        "visibleResult": "成功過關！",
+        "released": true,
+        "phaseSizes": {
+          "30": 53,
+          "60": 89,
+          "90": 98,
+          "120": 151
+        },
+        "keyboardDown": 3692,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 150.85
+      }
+    },
+    {
+      "slot": 18,
+      "version": "v2.22",
+      "reservedAt": "2026-12-03T13:45:44.751678+00:00",
+      "result": {
+        "slot": 18,
+        "version": "v2.22",
+        "ts": "2026-12-03T13:45:44.751678+00:00",
+        "smoke": false,
+        "lateSamples": [
+          {
+            "hudElapsed": 120,
+            "hudSize": 180,
+            "action": "比較成長路徑 · 北",
+            "detail": "預測安全間距 772 · 成長收益 20.00 · 可見威脅 1 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 125,
+            "hudSize": 180,
+            "action": "比較成長路徑 · 西北",
+            "detail": "預測安全間距 348 · 成長收益 20.00 · 可見威脅 3 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 130,
+            "hudSize": 180,
+            "action": "比較成長路徑 · 北",
+            "detail": "預測安全間距 611 · 成長收益 20.00 · 可見威脅 6 · intercept-growth · 加速中"
+          }
+        ],
+        "nativeStart": {
+          "edition": "v2.22",
+          "framePath": "/v2.22",
+          "runIdSha256": "7d5e63f2e27b7181205fddd95f30ee293f1ea8852ff91e3e84cca4f6bb1d00ff",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+        },
+        "nativeScore": {
+          "edition": "v2.22",
+          "runIdSha256": "7d5e63f2e27b7181205fddd95f30ee293f1ea8852ff91e3e84cca4f6bb1d00ff",
+          "seconds": 129.90600000001368,
+          "size": 180.05380333251978,
+          "scoreCount": 1
+        },
+        "outcome": "death",
+        "gameSeconds": 129.90600000001368,
+        "terminalSize": 180.05380333251978,
+        "visibleResult": "被大史萊姆吞掉了",
+        "released": true,
+        "phaseSizes": {
+          "30": 45,
+          "60": 93,
+          "90": 121,
+          "120": 180
+        },
+        "keyboardDown": 3360,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 136.06
+      }
+    },
+    {
+      "slot": 19,
+      "version": "v2.13",
+      "reservedAt": "2026-12-03T13:48:36.121705+00:00",
+      "result": {
+        "slot": 19,
+        "version": "v2.13",
+        "ts": "2026-12-03T13:48:36.121705+00:00",
+        "smoke": false,
+        "lateSamples": [],
+        "nativeStart": {
+          "edition": "v2.13",
+          "framePath": "/v2.13",
+          "runIdSha256": "ee3b4db5460537c02665a5147f498d7dc221d5d55d45c3a81c534e84612e3db8",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+        },
+        "nativeScore": {
+          "edition": "v2.13",
+          "runIdSha256": "ee3b4db5460537c02665a5147f498d7dc221d5d55d45c3a81c534e84612e3db8",
+          "seconds": 93.48920000000747,
+          "size": 207.83765488838878,
+          "scoreCount": 1
+        },
+        "outcome": "win",
+        "gameSeconds": 93.48920000000747,
+        "terminalSize": 207.83765488838878,
+        "visibleResult": "成功過關！",
+        "released": true,
+        "phaseSizes": {
+          "30": 54,
+          "60": 96,
+          "90": 164
+        },
+        "keyboardDown": 2311,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 96.17
+      }
+    },
+    {
+      "slot": 20,
+      "version": "v2.22",
+      "reservedAt": "2026-12-03T13:50:51.549134+00:00",
+      "result": {
+        "slot": 20,
+        "version": "v2.22",
+        "ts": "2026-12-03T13:50:51.549134+00:00",
+        "smoke": false,
+        "lateSamples": [
+          {
+            "hudElapsed": 120,
+            "hudSize": 192,
+            "action": "比較成長路徑 · 西",
+            "detail": "預測安全間距 1000000 · 成長收益 1.14 · 可見威脅 0 · forage75-food-route · 加速中"
+          },
+          {
+            "hudElapsed": 125,
+            "hudSize": 198,
+            "action": "比較成長路徑 · 西",
+            "detail": "預測安全間距 1000000 · 成長收益 2.00 · 可見威脅 0 · cap200-finish · 加速中"
+          }
+        ],
+        "nativeStart": {
+          "edition": "v2.22",
+          "framePath": "/v2.22",
+          "runIdSha256": "cfabfa89f7843c6d7f0ce6f0e57af85b6198cdf618919f2c6319580f249fb619",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+        },
+        "nativeScore": {
+          "edition": "v2.22",
+          "runIdSha256": "cfabfa89f7843c6d7f0ce6f0e57af85b6198cdf618919f2c6319580f249fb619",
+          "seconds": 124.99100000001235,
+          "size": 200,
+          "scoreCount": 1
+        },
+        "outcome": "win",
+        "gameSeconds": 124.99100000001235,
+        "terminalSize": 200,
+        "visibleResult": "成功過關！",
+        "released": true,
+        "phaseSizes": {
+          "30": 59,
+          "60": 94,
+          "90": 146,
+          "120": 192
+        },
+        "keyboardDown": 3305,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 131.65
+      }
+    },
+    {
+      "slot": 21,
+      "version": "v2.13",
+      "reservedAt": "2026-12-03T13:55:33.275014+00:00",
+      "result": {
+        "slot": 21,
+        "version": "v2.13",
+        "ts": "2026-12-03T13:55:33.275014+00:00",
+        "smoke": false,
+        "nativeStart": {
+          "edition": "v2.13",
+          "framePath": "/v2.13",
+          "runIdSha256": "18475ccab9ce89fb230646f66b33fed7d9c933b8232323afebf21f17eb49c5a0",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+        },
+        "lateSamples": [],
+        "nativeScore": {
+          "edition": "v2.13",
+          "runIdSha256": "18475ccab9ce89fb230646f66b33fed7d9c933b8232323afebf21f17eb49c5a0",
+          "seconds": 106.72590000001013,
+          "size": 204.7469803248128,
+          "scoreCount": 1
+        },
+        "outcome": "win",
+        "gameSeconds": 106.72590000001013,
+        "terminalSize": 204.7469803248128,
+        "visibleResult": "成功過關！",
+        "released": true,
+        "phaseSizes": {
+          "30": 44,
+          "60": 75,
+          "90": 131
+        },
+        "keyboardDown": 2679,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 109.55
+      }
+    },
+    {
+      "slot": 22,
+      "version": "v2.22",
+      "reservedAt": "2026-12-03T13:57:53.991361+00:00",
+      "result": {
+        "slot": 22,
+        "version": "v2.22",
+        "ts": "2026-12-03T13:57:53.991361+00:00",
+        "smoke": false,
+        "lateSamples": [
+          {
+            "hudElapsed": 120,
+            "hudSize": 147,
+            "action": "比較成長路徑 · 東南",
+            "detail": "預測安全間距 501 · 成長收益 2.54 · 可見威脅 2 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 125,
+            "hudSize": 152,
+            "action": "比較成長路徑 · 東南",
+            "detail": "預測安全間距 161 · 成長收益 3.60 · 可見威脅 1 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 130,
+            "hudSize": 159,
+            "action": "比較成長路徑 · 東南",
+            "detail": "預測安全間距 340 · 成長收益 2.46 · 可見威脅 4 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 135,
+            "hudSize": 165,
+            "action": "比較成長路徑 · 東南",
+            "detail": "預測安全間距 160 · 成長收益 1.17 · 可見威脅 4 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 140,
+            "hudSize": 166,
+            "action": "比較成長路徑 · 西南",
+            "detail": "預測安全間距 55 · 成長收益 1.70 · 可見威脅 5 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 145,
+            "hudSize": 171,
+            "action": "比較成長路徑 · 東南",
+            "detail": "預測安全間距 605 · 成長收益 3.34 · 可見威脅 3 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 150,
+            "hudSize": 179,
+            "action": "比較成長路徑 · 西南",
+            "detail": "預測安全間距 439 · 成長收益 2.58 · 可見威脅 4 · food-and-exploration · 加速中"
+          }
+        ],
+        "nativeStart": {
+          "edition": "v2.22",
+          "framePath": "/v2.22",
+          "runIdSha256": "6dba61aea2d702584b7670c6be2ab74bb230ae00dda097f49618563dc78e2a12",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+        },
+        "outcome": "timeout",
+        "gameSeconds": 150,
+        "terminalSize": 179,
+        "remainingHud": "02:29",
+        "released": true,
+        "phaseSizes": {
+          "30": 50,
+          "60": 83,
+          "90": 98,
+          "120": 147
+        },
+        "keyboardDown": 3878,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 157.09
+      }
+    },
+    {
+      "slot": 23,
+      "version": "v2.13",
+      "reservedAt": "2026-12-03T14:01:00.475244+00:00",
+      "result": {
+        "slot": 23,
+        "version": "v2.13",
+        "ts": "2026-12-03T14:01:00.475244+00:00",
+        "smoke": false,
+        "lateSamples": [],
+        "nativeStart": {
+          "edition": "v2.13",
+          "framePath": "/v2.13",
+          "runIdSha256": "aecbc9a691b8c8e1bc518ad17b5e47e853491663d05a92d9c2bbe703478bda73",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+        },
+        "nativeScore": {
+          "edition": "v2.13",
+          "runIdSha256": "aecbc9a691b8c8e1bc518ad17b5e47e853491663d05a92d9c2bbe703478bda73",
+          "seconds": 116.88880000001234,
+          "size": 206.09151688795455,
+          "scoreCount": 1
+        },
+        "outcome": "win",
+        "gameSeconds": 116.88880000001234,
+        "terminalSize": 206.09151688795455,
+        "visibleResult": "成功過關！",
+        "released": true,
+        "phaseSizes": {
+          "30": 53,
+          "60": 74,
+          "90": 111
+        },
+        "keyboardDown": 2894,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 120.48
+      }
+    },
+    {
+      "slot": 24,
+      "version": "v2.22",
+      "reservedAt": "2026-12-03T14:03:41.816257+00:00",
+      "result": {
+        "slot": 24,
+        "version": "v2.22",
+        "ts": "2026-12-03T14:03:41.816257+00:00",
+        "smoke": false,
+        "lateSamples": [
+          {
+            "hudElapsed": 120,
+            "hudSize": 162,
+            "action": "比較成長路徑 · 南",
+            "detail": "預測安全間距 424 · 成長收益 1.57 · 可見威脅 2 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 125,
+            "hudSize": 166,
+            "action": "比較成長路徑 · 北",
+            "detail": "預測安全間距 544 · 成長收益 1.63 · 可見威脅 3 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 130,
+            "hudSize": 167,
+            "action": "比較成長路徑 · 西",
+            "detail": "預測安全間距 255 · 成長收益 1.66 · 可見威脅 4 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 135,
+            "hudSize": 189,
+            "action": "比較成長路徑 · 西",
+            "detail": "預測安全間距 1000000 · 成長收益 0.84 · 可見威脅 0 · forage75-food-route · 加速中"
+          },
+          {
+            "hudElapsed": 140,
+            "hudSize": 199,
+            "action": "比較成長路徑 · 西北",
+            "detail": "預測安全間距 1000000 · 成長收益 1.00 · 可見威脅 0 · cap200-finish · 加速中"
+          },
+          {
+            "hudElapsed": 145,
+            "hudSize": 199,
+            "action": "比較成長路徑 · 東南",
+            "detail": "預測安全間距 1000000 · 成長收益 0.00 · 可見威脅 0 · forage75-food-route · 加速中"
+          }
+        ],
+        "nativeStart": {
+          "edition": "v2.22",
+          "framePath": "/v2.22",
+          "runIdSha256": "31000d980b44c3f8d504458448ec77e123584f1d48b02459ed876f9fccdc1e16",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+        },
+        "nativeScore": {
+          "edition": "v2.22",
+          "runIdSha256": "31000d980b44c3f8d504458448ec77e123584f1d48b02459ed876f9fccdc1e16",
+          "seconds": 148.18240000001694,
+          "size": 200,
+          "scoreCount": 1
+        },
+        "outcome": "win",
+        "gameSeconds": 148.18240000001694,
+        "terminalSize": 200,
+        "visibleResult": "成功過關！",
+        "released": true,
+        "phaseSizes": {
+          "30": 43,
+          "60": 72,
+          "90": 125,
+          "120": 162
+        },
+        "keyboardDown": 3918,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 157.0
+      }
+    },
+    {
+      "slot": 25,
+      "version": "v2.13",
+      "reservedAt": "2026-12-03T14:55:43.147014+00:00",
+      "result": {
+        "slot": 25,
+        "version": "v2.13",
+        "ts": "2026-12-03T14:55:43.147014+00:00",
+        "smoke": false,
+        "lateSamples": [
+          {
+            "hudElapsed": 120,
+            "hudSize": 185,
+            "action": "比較成長路徑 · 西",
+            "detail": "預測安全間距 1000000 · 成長收益 4.02 · 可見威脅 0 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 125,
+            "hudSize": 192,
+            "action": "比較成長路徑 · 西",
+            "detail": "預測安全間距 1000000 · 成長收益 2.97 · 可見威脅 0 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 130,
+            "hudSize": 197,
+            "action": "比較成長路徑 · 東",
+            "detail": "預測安全間距 1000000 · 成長收益 0.79 · 可見威脅 0 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 135,
+            "hudSize": 200,
+            "action": "比較成長路徑 · 北",
+            "detail": "預測安全間距 1000000 · 成長收益 0.00 · 可見威脅 0 · food-and-exploration · 加速中"
+          }
+        ],
+        "nativeStart": {
+          "edition": "v2.13",
+          "framePath": "/v2.13",
+          "runIdSha256": "71a91c8926af420c594f72ef5bf65e0e13a5738d9a89659f1c50b98492eaa8b5",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+        },
+        "nativeScore": {
+          "edition": "v2.13",
+          "runIdSha256": "71a91c8926af420c594f72ef5bf65e0e13a5738d9a89659f1c50b98492eaa8b5",
+          "seconds": 134.27140000001475,
+          "size": 200.16301547477937,
+          "scoreCount": 1
+        },
+        "outcome": "win",
+        "gameSeconds": 134.27140000001475,
+        "terminalSize": 200.16301547477937,
+        "visibleResult": "成功過關！",
+        "released": true,
+        "phaseSizes": {
+          "30": 52,
+          "60": 80,
+          "90": 118,
+          "120": 185
+        },
+        "keyboardDown": 3270,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 136.95
+      }
+    },
+    {
+      "slot": 26,
+      "version": "v2.22",
+      "reservedAt": "2026-12-03T14:58:00.941778+00:00",
+      "result": {
+        "slot": 26,
+        "version": "v2.22",
+        "ts": "2026-12-03T14:58:00.941778+00:00",
+        "smoke": false,
+        "lateSamples": [],
+        "nativeStart": {
+          "edition": "v2.22",
+          "framePath": "/v2.22",
+          "runIdSha256": "36fdd213059f8181f584b1ca6befda28a72109a368aa24b877ccd4f4a2f9e35a",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+        },
+        "nativeScore": {
+          "edition": "v2.22",
+          "runIdSha256": "36fdd213059f8181f584b1ca6befda28a72109a368aa24b877ccd4f4a2f9e35a",
+          "seconds": 93.20070000000652,
+          "size": 97.03051120080379,
+          "scoreCount": 1
+        },
+        "outcome": "death",
+        "gameSeconds": 93.20070000000652,
+        "terminalSize": 97.03051120080379,
+        "visibleResult": "被大史萊姆吞掉了",
+        "released": true,
+        "phaseSizes": {
+          "30": 45,
+          "60": 61,
+          "90": 97
+        },
+        "keyboardDown": 2404,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 98.08
+      }
+    },
+    {
+      "slot": 27,
+      "version": "v2.13",
+      "reservedAt": "2026-12-03T14:59:40.038550+00:00",
+      "result": {
+        "slot": 27,
+        "version": "v2.13",
+        "ts": "2026-12-03T14:59:40.038550+00:00",
+        "smoke": false,
+        "lateSamples": [],
+        "nativeStart": {
+          "edition": "v2.13",
+          "framePath": "/v2.13",
+          "runIdSha256": "ba32950251d4e325d1be6cebc9e87891e8e37328b67f25db12193db7205c29e8",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+        },
+        "nativeScore": {
+          "edition": "v2.13",
+          "runIdSha256": "ba32950251d4e325d1be6cebc9e87891e8e37328b67f25db12193db7205c29e8",
+          "seconds": 103.3489000000099,
+          "size": 208.3261986813419,
+          "scoreCount": 1
+        },
+        "outcome": "win",
+        "gameSeconds": 103.3489000000099,
+        "terminalSize": 208.3261986813419,
+        "visibleResult": "成功過關！",
+        "released": true,
+        "phaseSizes": {
+          "30": 60,
+          "60": 105,
+          "90": 151
+        },
+        "keyboardDown": 2568,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 105.83
+      }
+    },
+    {
+      "slot": 28,
+      "version": "v2.22",
+      "reservedAt": "2026-12-03T15:01:26.695269+00:00",
+      "result": {
+        "slot": 28,
+        "version": "v2.22",
+        "ts": "2026-12-03T15:01:26.695269+00:00",
+        "smoke": false,
+        "lateSamples": [],
+        "nativeStart": {
+          "edition": "v2.22",
+          "framePath": "/v2.22",
+          "runIdSha256": "dd5710bd277a4621b14881d3f0ffe7e28b2e2b321edea718d11491f0496e8c19",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+        },
+        "nativeScore": {
+          "edition": "v2.22",
+          "runIdSha256": "dd5710bd277a4621b14881d3f0ffe7e28b2e2b321edea718d11491f0496e8c19",
+          "seconds": 60.354300000001,
+          "size": 76.61695077280591,
+          "scoreCount": 1
+        },
+        "outcome": "death",
+        "gameSeconds": 60.354300000001,
+        "terminalSize": 76.61695077280591,
+        "visibleResult": "被大史萊姆吞掉了",
+        "released": true,
+        "phaseSizes": {
+          "30": 40,
+          "60": 75
+        },
+        "keyboardDown": 1544,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 63.46
+      }
+    },
+    {
+      "slot": 29,
+      "version": "v2.13",
+      "reservedAt": "2026-12-03T15:02:30.951100+00:00",
+      "result": null
+    },
+    {
+      "slot": 30,
+      "version": "v2.22",
+      "reservedAt": "2026-12-03T15:35:20.030705+00:00",
+      "result": {
+        "slot": 30,
+        "version": "v2.22",
+        "ts": "2026-12-03T15:35:20.030705+00:00",
+        "smoke": false,
+        "lateSamples": [
+          {
+            "hudElapsed": 120,
+            "hudSize": 139,
+            "action": "比較成長路徑 · 東",
+            "detail": "預測安全間距 161 · 成長收益 2.15 · 可見威脅 4 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 125,
+            "hudSize": 147,
+            "action": "比較成長路徑 · 西北",
+            "detail": "預測安全間距 94 · 成長收益 1.22 · 可見威脅 3 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 130,
+            "hudSize": 149,
+            "action": "比較成長路徑 · 東南",
+            "detail": "預測安全間距 72 · 成長收益 1.03 · 可見威脅 9 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 135,
+            "hudSize": 165,
+            "action": "緊急脫離 · 北",
+            "detail": "預測安全間距 -159 · 成長收益 0.84 · 可見威脅 10 · escape · 加速中"
+          }
+        ],
+        "nativeStart": {
+          "edition": "v2.22",
+          "framePath": "/v2.22",
+          "runIdSha256": "e0239d051734636cfa182e1d1dfb37f44be716c264021791cc4819854ccff1e1",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+        },
+        "nativeScore": {
+          "edition": "v2.22",
+          "runIdSha256": "e0239d051734636cfa182e1d1dfb37f44be716c264021791cc4819854ccff1e1",
+          "seconds": 135.4044000000148,
+          "size": 164.89311381889647,
+          "scoreCount": 1
+        },
+        "outcome": "death",
+        "gameSeconds": 135.4044000000148,
+        "terminalSize": 164.89311381889647,
+        "visibleResult": "被大史萊姆吞掉了",
+        "released": true,
+        "phaseSizes": {
+          "30": 51,
+          "60": 84,
+          "90": 127,
+          "120": 139
+        },
+        "keyboardDown": 3454,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 140.79
+      }
+    },
+    {
+      "slot": 31,
+      "version": "v2.13",
+      "reservedAt": "2026-12-03T15:38:10.246621+00:00",
+      "result": {
+        "slot": 31,
+        "version": "v2.13",
+        "ts": "2026-12-03T15:38:10.246621+00:00",
+        "smoke": false,
+        "lateSamples": [],
+        "nativeStart": {
+          "edition": "v2.13",
+          "framePath": "/v2.13",
+          "runIdSha256": "fdbd5f79b9a88a9c4a26c54f283452f751d38c5edf57d21493d3cf32b73ed897",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+        },
+        "nativeScore": {
+          "edition": "v2.13",
+          "runIdSha256": "fdbd5f79b9a88a9c4a26c54f283452f751d38c5edf57d21493d3cf32b73ed897",
+          "seconds": 57.72130000000121,
+          "size": 87.0981060346835,
+          "scoreCount": 1
+        },
+        "outcome": "death",
+        "gameSeconds": 57.72130000000121,
+        "terminalSize": 87.0981060346835,
+        "visibleResult": "被大史萊姆吞掉了",
+        "released": true,
+        "phaseSizes": {
+          "30": 58
+        },
+        "keyboardDown": 1428,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 60.01
+      }
+    },
+    {
+      "slot": 32,
+      "version": "v2.22",
+      "reservedAt": "2026-12-03T15:39:30.138573+00:00",
+      "result": {
+        "slot": 32,
+        "version": "v2.22",
+        "ts": "2026-12-03T15:39:30.138573+00:00",
+        "smoke": false,
+        "lateSamples": [
+          {
+            "hudElapsed": 120,
+            "hudSize": 118,
+            "action": "比較成長路徑 · 西南",
+            "detail": "預測安全間距 205 · 成長收益 2.13 · 可見威脅 3 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 125,
+            "hudSize": 130,
+            "action": "比較成長路徑 · 西南",
+            "detail": "預測安全間距 246 · 成長收益 1.55 · 可見威脅 1 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 130,
+            "hudSize": 135,
+            "action": "比較成長路徑 · 東南",
+            "detail": "預測安全間距 123 · 成長收益 1.78 · 可見威脅 3 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 135,
+            "hudSize": 138,
+            "action": "比較成長路徑 · 東",
+            "detail": "預測安全間距 185 · 成長收益 4.28 · 可見威脅 4 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 140,
+            "hudSize": 145,
+            "action": "比較成長路徑 · 東北",
+            "detail": "預測安全間距 416 · 成長收益 3.53 · 可見威脅 1 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 145,
+            "hudSize": 152,
+            "action": "比較成長路徑 · 西北",
+            "detail": "預測安全間距 461 · 成長收益 8.72 · 可見威脅 1 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 150,
+            "hudSize": 162,
+            "action": "比較成長路徑 · 西南",
+            "detail": "預測安全間距 106 · 成長收益 0.41 · 可見威脅 7 · food-and-exploration · 加速中"
+          }
+        ],
+        "nativeStart": {
+          "edition": "v2.22",
+          "framePath": "/v2.22",
+          "runIdSha256": "088c9b80f93fb53ebd5662e41d572377b28ef2f88b053cfe83415fd1daa11e9e",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+        },
+        "outcome": "timeout",
+        "gameSeconds": 150,
+        "terminalSize": 163,
+        "remainingHud": "02:29",
+        "released": true,
+        "phaseSizes": {
+          "30": 53,
+          "60": 87,
+          "90": 92,
+          "120": 118
+        },
+        "keyboardDown": 4000,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 157.93
+      }
+    },
+    {
+      "slot": 33,
+      "version": "v2.13",
+      "reservedAt": "2026-12-03T15:42:31.730084+00:00",
+      "result": {
+        "slot": 33,
+        "version": "v2.13",
+        "ts": "2026-12-03T15:42:31.730084+00:00",
+        "smoke": false,
+        "lateSamples": [],
+        "nativeStart": {
+          "edition": "v2.13",
+          "framePath": "/v2.13",
+          "runIdSha256": "5cf507f099d6cc2299e7f8b6d6aea88f336cd8e10243020a32b97a1c18920900",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+        },
+        "nativeScore": {
+          "edition": "v2.13",
+          "runIdSha256": "5cf507f099d6cc2299e7f8b6d6aea88f336cd8e10243020a32b97a1c18920900",
+          "seconds": 56.30410000000102,
+          "size": 78.11108385996296,
+          "scoreCount": 1
+        },
+        "outcome": "death",
+        "gameSeconds": 56.30410000000102,
+        "terminalSize": 78.11108385996296,
+        "visibleResult": "被大史萊姆吞掉了",
+        "released": true,
+        "phaseSizes": {
+          "30": 50
+        },
+        "keyboardDown": 1417,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 58.73
+      }
+    },
+    {
+      "slot": 34,
+      "version": "v2.22",
+      "reservedAt": "2026-12-03T16:15:34.544496+00:00",
+      "result": {
+        "slot": 34,
+        "version": "v2.22",
+        "ts": "2026-12-03T16:15:34.544496+00:00",
+        "smoke": false,
+        "lateSamples": [
+          {
+            "hudElapsed": 120,
+            "hudSize": 154,
+            "action": "比較成長路徑 · 北",
+            "detail": "預測安全間距 90 · 成長收益 1.59 · 可見威脅 3 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 125,
+            "hudSize": 157,
+            "action": "比較成長路徑 · 西",
+            "detail": "預測安全間距 325 · 成長收益 2.69 · 可見威脅 5 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 130,
+            "hudSize": 160,
+            "action": "比較成長路徑 · 北",
+            "detail": "預測安全間距 329 · 成長收益 17.70 · 可見威脅 4 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 135,
+            "hudSize": 181,
+            "action": "比較成長路徑 · 東南",
+            "detail": "預測安全間距 99 · 成長收益 0.91 · 可見威脅 4 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 140,
+            "hudSize": 182,
+            "action": "比較成長路徑 · 西",
+            "detail": "預測安全間距 128 · 成長收益 1.30 · 可見威脅 4 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 145,
+            "hudSize": 186,
+            "action": "比較成長路徑 · 西北",
+            "detail": "預測安全間距 1000000 · 成長收益 1.93 · 可見威脅 0 · forage75-food-route · 加速中"
+          },
+          {
+            "hudElapsed": 150,
+            "hudSize": 188,
+            "action": "比較成長路徑 · 東北",
+            "detail": "預測安全間距 1000000 · 成長收益 12.00 · 可見威脅 0 · cap200-finish · 加速中"
+          }
+        ],
+        "nativeStart": {
+          "edition": "v2.22",
+          "framePath": "/v2.22",
+          "runIdSha256": "fbb2a3f0a1d6252658b81552b93a68cf50c0bf2466d24ad2741e52342a2760c6",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+        },
+        "outcome": "timeout",
+        "gameSeconds": 150,
+        "terminalSize": 189,
+        "remainingHud": "02:29",
+        "released": true,
+        "phaseSizes": {
+          "30": 69,
+          "60": 91,
+          "90": 127,
+          "120": 154
+        },
+        "keyboardDown": 3889,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 157.74
+      }
+    },
+    {
+      "slot": 35,
+      "version": "v2.13",
+      "reservedAt": "2026-12-03T16:18:37.352979+00:00",
+      "result": {
+        "slot": 35,
+        "version": "v2.13",
+        "ts": "2026-12-03T16:18:37.352979+00:00",
+        "smoke": false,
+        "lateSamples": [
+          {
+            "hudElapsed": 120,
+            "hudSize": 150,
+            "action": "比較成長路徑 · 北",
+            "detail": "預測安全間距 15 · 成長收益 0.00 · 可見威脅 3 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 125,
+            "hudSize": 150,
+            "action": "比較成長路徑 · 西",
+            "detail": "預測安全間距 603 · 成長收益 15.57 · 可見威脅 1 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 130,
+            "hudSize": 184,
+            "action": "比較成長路徑 · 西北",
+            "detail": "預測安全間距 1000000 · 成長收益 5.26 · 可見威脅 0 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 135,
+            "hudSize": 192,
+            "action": "比較成長路徑 · 西北",
+            "detail": "預測安全間距 1000000 · 成長收益 3.16 · 可見威脅 0 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 140,
+            "hudSize": 198,
+            "action": "比較成長路徑 · 西北",
+            "detail": "預測安全間距 620 · 成長收益 0.41 · 可見威脅 1 · intercept-growth · 加速中"
+          }
+        ],
+        "nativeStart": {
+          "edition": "v2.13",
+          "framePath": "/v2.13",
+          "runIdSha256": "015cee4fa96b5266f0fe43889b23591065bc06995494019b3b15935bbb41227c",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+        },
+        "nativeScore": {
+          "edition": "v2.13",
+          "runIdSha256": "015cee4fa96b5266f0fe43889b23591065bc06995494019b3b15935bbb41227c",
+          "seconds": 143.23970000001765,
+          "size": 200.31062099839272,
+          "scoreCount": 1
+        },
+        "outcome": "win",
+        "gameSeconds": 143.23970000001765,
+        "terminalSize": 200.31062099839272,
+        "visibleResult": "成功過關！",
+        "released": true,
+        "phaseSizes": {
+          "30": 50,
+          "60": 86,
+          "90": 127,
+          "120": 150
+        },
+        "keyboardDown": 3475,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 146.03
+      }
+    },
+    {
+      "slot": 36,
+      "version": "v2.22",
+      "reservedAt": "2026-12-03T16:21:50.320734+00:00",
+      "result": {
+        "slot": 36,
+        "version": "v2.22",
+        "ts": "2026-12-03T16:21:50.320734+00:00",
+        "smoke": false,
+        "lateSamples": [],
+        "nativeStart": {
+          "edition": "v2.22",
+          "framePath": "/v2.22",
+          "runIdSha256": "586b5135c16a9e43ca3d5cb9ad9dd282c714b9ab508d0f936af02f9a96352237",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+        },
+        "nativeScore": {
+          "edition": "v2.22",
+          "runIdSha256": "586b5135c16a9e43ca3d5cb9ad9dd282c714b9ab508d0f936af02f9a96352237",
+          "seconds": 95.79220000000635,
+          "size": 135.02183465006908,
+          "scoreCount": 1
+        },
+        "outcome": "death",
+        "gameSeconds": 95.79220000000635,
+        "terminalSize": 135.02183465006908,
+        "visibleResult": "被大史萊姆吞掉了",
+        "released": true,
+        "phaseSizes": {
+          "30": 53,
+          "60": 88,
+          "90": 124
+        },
+        "keyboardDown": 2482,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 102.43
+      }
+    },
+    {
+      "slot": 37,
+      "version": "v2.13",
+      "reservedAt": "2026-12-03T16:24:25.963534+00:00",
+      "result": {
+        "slot": 37,
+        "version": "v2.13",
+        "ts": "2026-12-03T16:24:25.963534+00:00",
+        "smoke": false,
+        "lateSamples": [
+          {
+            "hudElapsed": 120,
+            "hudSize": 132,
+            "action": "比較成長路徑 · 南",
+            "detail": "預測安全間距 142 · 成長收益 1.16 · 可見威脅 4 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 125,
+            "hudSize": 149,
+            "action": "比較成長路徑 · 西北",
+            "detail": "預測安全間距 311 · 成長收益 1.70 · 可見威脅 3 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 130,
+            "hudSize": 155,
+            "action": "比較成長路徑 · 西",
+            "detail": "預測安全間距 717 · 成長收益 1.21 · 可見威脅 1 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 135,
+            "hudSize": 161,
+            "action": "比較成長路徑 · 西南",
+            "detail": "預測安全間距 1000000 · 成長收益 0.84 · 可見威脅 0 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 140,
+            "hudSize": 169,
+            "action": "比較成長路徑 · 西南",
+            "detail": "預測安全間距 1000000 · 成長收益 13.51 · 可見威脅 0 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 145,
+            "hudSize": 188,
+            "action": "比較成長路徑 · 南",
+            "detail": "預測安全間距 1000000 · 成長收益 2.31 · 可見威脅 0 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 150,
+            "hudSize": 193,
+            "action": "比較成長路徑 · 西北",
+            "detail": "預測安全間距 1000000 · 成長收益 1.67 · 可見威脅 0 · food-and-exploration · 加速中"
+          }
+        ],
+        "nativeStart": {
+          "edition": "v2.13",
+          "framePath": "/v2.13",
+          "runIdSha256": "79aaa5873af6c2befcdd82ef5c52050d58e8601d4c812cd2c929ac84a75d0ab7",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+        },
+        "outcome": "timeout",
+        "gameSeconds": 150,
+        "terminalSize": 193,
+        "remainingHud": "02:29",
+        "released": true,
+        "phaseSizes": {
+          "30": 42,
+          "60": 59,
+          "90": 97,
+          "120": 132
+        },
+        "keyboardDown": 3725,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 153.53
+      }
+    },
+    {
+      "slot": 38,
+      "version": "v2.22",
+      "reservedAt": "2026-12-03T16:27:27.535968+00:00",
+      "result": {
+        "slot": 38,
+        "version": "v2.22",
+        "ts": "2026-12-03T16:27:27.535968+00:00",
+        "smoke": false,
+        "lateSamples": [
+          {
+            "hudElapsed": 120,
+            "hudSize": 159,
+            "action": "比較成長路徑 · 西南",
+            "detail": "預測安全間距 110 · 成長收益 2.05 · 可見威脅 3 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 125,
+            "hudSize": 164,
+            "action": "比較成長路徑 · 西",
+            "detail": "預測安全間距 281 · 成長收益 1.66 · 可見威脅 4 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 130,
+            "hudSize": 168,
+            "action": "比較成長路徑 · 西",
+            "detail": "預測安全間距 312 · 成長收益 3.68 · 可見威脅 5 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 135,
+            "hudSize": 172,
+            "action": "比較成長路徑 · 東北",
+            "detail": "預測安全間距 99 · 成長收益 9.74 · 可見威脅 3 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 140,
+            "hudSize": 186,
+            "action": "比較成長路徑 · 西南",
+            "detail": "預測安全間距 1000000 · 成長收益 0.79 · 可見威脅 0 · cap200-finish · 加速中"
+          }
+        ],
+        "nativeStart": {
+          "edition": "v2.22",
+          "framePath": "/v2.22",
+          "runIdSha256": "614184a3afe449de19b08eb1ddf342d1b27b7c5dc7442afd73c2eed7314bbefe",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+        },
+        "nativeScore": {
+          "edition": "v2.22",
+          "runIdSha256": "614184a3afe449de19b08eb1ddf342d1b27b7c5dc7442afd73c2eed7314bbefe",
+          "seconds": 143.0344000000157,
+          "size": 200,
+          "scoreCount": 1
+        },
+        "outcome": "win",
+        "gameSeconds": 143.0344000000157,
+        "terminalSize": 200,
+        "visibleResult": "成功過關！",
+        "released": true,
+        "phaseSizes": {
+          "30": 45,
+          "60": 74,
+          "90": 108,
+          "120": 159
+        },
+        "keyboardDown": 3671,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 149.28
+      }
+    },
+    {
+      "slot": 39,
+      "version": "v2.13",
+      "reservedAt": "2026-12-03T16:30:25.284745+00:00",
+      "result": {
+        "slot": 39,
+        "version": "v2.13",
+        "ts": "2026-12-03T16:30:25.284745+00:00",
+        "smoke": false,
+        "nativeStart": {
+          "edition": "v2.13",
+          "framePath": "/v2.13",
+          "runIdSha256": "ac106aa96a517eda3d76d4b15371004e30e7382f77b406010eb7d66eb77adb4f",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+        },
+        "lateSamples": [],
+        "nativeScore": {
+          "edition": "v2.13",
+          "runIdSha256": "ac106aa96a517eda3d76d4b15371004e30e7382f77b406010eb7d66eb77adb4f",
+          "seconds": 93.06630000000756,
+          "size": 211.4113992629162,
+          "scoreCount": 1
+        },
+        "outcome": "win",
+        "gameSeconds": 93.06630000000756,
+        "terminalSize": 211.4113992629162,
+        "visibleResult": "成功過關！",
+        "released": true,
+        "phaseSizes": {
+          "30": 56,
+          "60": 116,
+          "90": 170
+        },
+        "keyboardDown": 2310,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 95.58
+      }
+    },
+    {
+      "slot": 40,
+      "version": "v2.22",
+      "reservedAt": "2026-12-03T16:32:44.768226+00:00",
+      "result": {
+        "slot": 40,
+        "version": "v2.22",
+        "ts": "2026-12-03T16:32:44.768226+00:00",
+        "smoke": false,
+        "lateSamples": [
+          {
+            "hudElapsed": 120,
+            "hudSize": 137,
+            "action": "比較成長路徑 · 東南",
+            "detail": "預測安全間距 239 · 成長收益 13.79 · 可見威脅 3 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 125,
+            "hudSize": 138,
+            "action": "比較成長路徑 · 西南",
+            "detail": "預測安全間距 27 · 成長收益 13.06 · 可見威脅 4 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 130,
+            "hudSize": 138,
+            "action": "緊急脫離 · 西南",
+            "detail": "預測安全間距 -83 · 成長收益 0.00 · 可見威脅 8 · escape · 加速中"
+          }
+        ],
+        "nativeStart": {
+          "edition": "v2.22",
+          "framePath": "/v2.22",
+          "runIdSha256": "1db00f70055f87f8651276d614938c6f03a9d49a372503ef8e834a82d32ec4fa",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+        },
+        "nativeScore": {
+          "edition": "v2.22",
+          "runIdSha256": "1db00f70055f87f8651276d614938c6f03a9d49a372503ef8e834a82d32ec4fa",
+          "seconds": 129.28400000001398,
+          "size": 138.25971650129847,
+          "scoreCount": 1
+        },
+        "outcome": "death",
+        "gameSeconds": 129.28400000001398,
+        "terminalSize": 138.25971650129847,
+        "visibleResult": "被大史萊姆吞掉了",
+        "released": true,
+        "phaseSizes": {
+          "30": 50,
+          "60": 83,
+          "90": 109,
+          "120": 137
+        },
+        "keyboardDown": 3296,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 133.35
+      }
+    },
+    {
+      "slot": 41,
+      "version": "v2.13",
+      "reservedAt": "2026-12-03T16:35:26.187649+00:00",
+      "result": {
+        "slot": 41,
+        "version": "v2.13",
+        "ts": "2026-12-03T16:35:26.187649+00:00",
+        "smoke": false,
+        "lateSamples": [
+          {
+            "hudElapsed": 120,
+            "hudSize": 142,
+            "action": "比較成長路徑 · 西",
+            "detail": "預測安全間距 1000000 · 成長收益 3.86 · 可見威脅 0 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 125,
+            "hudSize": 147,
+            "action": "比較成長路徑 · 東",
+            "detail": "預測安全間距 1000000 · 成長收益 4.05 · 可見威脅 0 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 130,
+            "hudSize": 151,
+            "action": "比較成長路徑 · 西南",
+            "detail": "預測安全間距 787 · 成長收益 2.40 · 可見威脅 1 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 135,
+            "hudSize": 159,
+            "action": "比較成長路徑 · 東",
+            "detail": "預測安全間距 1000000 · 成長收益 3.45 · 可見威脅 0 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 140,
+            "hudSize": 165,
+            "action": "比較成長路徑 · 東北",
+            "detail": "預測安全間距 1000000 · 成長收益 4.58 · 可見威脅 0 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 145,
+            "hudSize": 178,
+            "action": "比較成長路徑 · 東",
+            "detail": "預測安全間距 1000000 · 成長收益 2.84 · 可見威脅 0 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 150,
+            "hudSize": 183,
+            "action": "比較成長路徑 · 西",
+            "detail": "預測安全間距 68 · 成長收益 1.14 · 可見威脅 2 · intercept-growth · 加速中"
+          }
+        ],
+        "nativeStart": {
+          "edition": "v2.13",
+          "framePath": "/v2.13",
+          "runIdSha256": "e4817a02b0ada71e71caa0af4b47ec6478f6ef3047dfe5ebfdcfbe73113b4f3d",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+        },
+        "outcome": "timeout",
+        "gameSeconds": 150,
+        "terminalSize": 183,
+        "remainingHud": "02:29",
+        "released": true,
+        "phaseSizes": {
+          "30": 47,
+          "60": 74,
+          "90": 102,
+          "120": 142
+        },
+        "keyboardDown": 3763,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 152.42
+      }
+    },
+    {
+      "slot": 42,
+      "version": "v2.22",
+      "reservedAt": "2026-12-03T16:38:23.923220+00:00",
+      "result": {
+        "slot": 42,
+        "version": "v2.22",
+        "ts": "2026-12-03T16:38:23.923220+00:00",
+        "smoke": false,
+        "lateSamples": [
+          {
+            "hudElapsed": 120,
+            "hudSize": 126,
+            "action": "比較成長路徑 · 西北",
+            "detail": "預測安全間距 224 · 成長收益 1.70 · 可見威脅 4 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 125,
+            "hudSize": 128,
+            "action": "比較成長路徑 · 東南",
+            "detail": "預測安全間距 463 · 成長收益 1.59 · 可見威脅 2 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 130,
+            "hudSize": 130,
+            "action": "比較成長路徑 · 東南",
+            "detail": "預測安全間距 250 · 成長收益 0.41 · 可見威脅 4 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 135,
+            "hudSize": 131,
+            "action": "比較成長路徑 · 東南",
+            "detail": "預測安全間距 160 · 成長收益 1.17 · 可見威脅 4 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 140,
+            "hudSize": 131,
+            "action": "比較成長路徑 · 東北",
+            "detail": "預測安全間距 135 · 成長收益 0.29 · 可見威脅 5 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 145,
+            "hudSize": 132,
+            "action": "比較成長路徑 · 東",
+            "detail": "預測安全間距 702 · 成長收益 4.02 · 可見威脅 3 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 150,
+            "hudSize": 147,
+            "action": "比較成長路徑 · 東南",
+            "detail": "預測安全間距 244 · 成長收益 1.14 · 可見威脅 6 · scout-visible-dot · 加速中"
+          }
+        ],
+        "nativeStart": {
+          "edition": "v2.22",
+          "framePath": "/v2.22",
+          "runIdSha256": "7cfc7f9aa3508eda4b992590b3f9063bc434d1115defa7ac4dcbc00b56372a7b",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+        },
+        "outcome": "timeout",
+        "gameSeconds": 150,
+        "terminalSize": 148,
+        "remainingHud": "02:29",
+        "released": true,
+        "phaseSizes": {
+          "30": 46,
+          "60": 98,
+          "90": 111,
+          "120": 126
+        },
+        "keyboardDown": 3819,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 156.55
+      }
+    },
+    {
+      "slot": 43,
+      "version": "v2.13",
+      "reservedAt": "2026-12-03T16:41:24.393022+00:00",
+      "result": {
+        "slot": 43,
+        "version": "v2.13",
+        "ts": "2026-12-03T16:41:24.393022+00:00",
+        "smoke": false,
+        "lateSamples": [],
+        "nativeStart": {
+          "edition": "v2.13",
+          "framePath": "/v2.13",
+          "runIdSha256": "efcd84d85049408ed38ce2f95642491046701bc07ba7455cfe29a6eb87b832a4",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+        },
+        "nativeScore": {
+          "edition": "v2.13",
+          "runIdSha256": "efcd84d85049408ed38ce2f95642491046701bc07ba7455cfe29a6eb87b832a4",
+          "seconds": 99.07890000000863,
+          "size": 212.24584634353388,
+          "scoreCount": 1
+        },
+        "outcome": "win",
+        "gameSeconds": 99.07890000000863,
+        "terminalSize": 212.24584634353388,
+        "visibleResult": "成功過關！",
+        "released": true,
+        "phaseSizes": {
+          "30": 51,
+          "60": 97,
+          "90": 154
+        },
+        "keyboardDown": 2567,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 101.61
+      }
+    },
+    {
+      "slot": 44,
+      "version": "v2.22",
+      "reservedAt": "2026-12-03T16:43:43.395563+00:00",
+      "result": {
+        "slot": 44,
+        "version": "v2.22",
+        "ts": "2026-12-03T16:43:43.395563+00:00",
+        "smoke": false,
+        "lateSamples": [],
+        "nativeStart": {
+          "edition": "v2.22",
+          "framePath": "/v2.22",
+          "runIdSha256": "077008dbf01132369f8cc12f29a8fcf1b808f06759ad39b276ebae8376ef47e2",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+        },
+        "nativeScore": {
+          "edition": "v2.22",
+          "runIdSha256": "077008dbf01132369f8cc12f29a8fcf1b808f06759ad39b276ebae8376ef47e2",
+          "seconds": 110.66850000001023,
+          "size": 200,
+          "scoreCount": 1
+        },
+        "outcome": "win",
+        "gameSeconds": 110.66850000001023,
+        "terminalSize": 200,
+        "visibleResult": "成功過關！",
+        "released": true,
+        "phaseSizes": {
+          "30": 61,
+          "60": 115,
+          "90": 121
+        },
+        "keyboardDown": 2852,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 115.95
+      }
+    },
+    {
+      "slot": 45,
+      "version": "v2.13",
+      "reservedAt": "2026-12-03T16:46:15.148646+00:00",
+      "result": {
+        "slot": 45,
+        "version": "v2.13",
+        "ts": "2026-12-03T16:46:15.148646+00:00",
+        "smoke": false,
+        "lateSamples": [],
+        "nativeStart": {
+          "edition": "v2.13",
+          "framePath": "/v2.13",
+          "runIdSha256": "7aded6b2598e50c929e31c5933d6d8f3171290dca124c20c22b4e8559c6c547c",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+        },
+        "nativeScore": {
+          "edition": "v2.13",
+          "runIdSha256": "7aded6b2598e50c929e31c5933d6d8f3171290dca124c20c22b4e8559c6c547c",
+          "seconds": 44.688300000000275,
+          "size": 87.41257848187276,
+          "scoreCount": 1
+        },
+        "outcome": "death",
+        "gameSeconds": 44.688300000000275,
+        "terminalSize": 87.41257848187276,
+        "visibleResult": "被大史萊姆吞掉了",
+        "released": true,
+        "phaseSizes": {
+          "30": 63
+        },
+        "keyboardDown": 1149,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 46.69
+      }
+    },
+    {
+      "slot": 46,
+      "version": "v2.22",
+      "reservedAt": "2026-12-03T16:47:41.522062+00:00",
+      "result": {
+        "slot": 46,
+        "version": "v2.22",
+        "ts": "2026-12-03T16:47:41.522062+00:00",
+        "smoke": false,
+        "lateSamples": [
+          {
+            "hudElapsed": 120,
+            "hudSize": 163,
+            "action": "緊急脫離 · 西北",
+            "detail": "預測安全間距 -123 · 成長收益 0.38 · 可見威脅 3 · escape · 加速中"
+          },
+          {
+            "hudElapsed": 125,
+            "hudSize": 163,
+            "action": "緊急脫離 · 東南",
+            "detail": "預測安全間距 580 · 成長收益 22.94 · 可見威脅 2 · escape · 加速中"
+          },
+          {
+            "hudElapsed": 130,
+            "hudSize": 163,
+            "action": "緊急脫離 · 東南",
+            "detail": "預測安全間距 408 · 成長收益 23.32 · 可見威脅 3 · escape · 加速中"
+          },
+          {
+            "hudElapsed": 135,
+            "hudSize": 163,
+            "action": "緊急脫離 · 東南",
+            "detail": "預測安全間距 353 · 成長收益 22.83 · 可見威脅 4 · escape · 加速中"
+          },
+          {
+            "hudElapsed": 140,
+            "hudSize": 163,
+            "action": "緊急脫離 · 西南",
+            "detail": "預測安全間距 -122 · 成長收益 0.79 · 可見威脅 8 · escape · 加速中"
+          },
+          {
+            "hudElapsed": 145,
+            "hudSize": 185,
+            "action": "比較成長路徑 · 西北",
+            "detail": "預測安全間距 441 · 成長收益 2.43 · 可見威脅 3 · scout-visible-dot · 加速中"
+          },
+          {
+            "hudElapsed": 150,
+            "hudSize": 187,
+            "action": "比較成長路徑 · 北",
+            "detail": "預測安全間距 1000000 · 成長收益 1.98 · 可見威脅 0 · forage75-food-route · 加速中"
+          }
+        ],
+        "nativeStart": {
+          "edition": "v2.22",
+          "framePath": "/v2.22",
+          "runIdSha256": "7db42b1e8be0053f5e99f23ab780079375bac8846ee20612d8186bb532a4158a",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+        },
+        "outcome": "timeout",
+        "gameSeconds": 150,
+        "terminalSize": 188,
+        "remainingHud": "02:29",
+        "released": true,
+        "phaseSizes": {
+          "30": 47,
+          "60": 84,
+          "90": 113,
+          "120": 163
+        },
+        "keyboardDown": 3986,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 156.2
+      }
+    },
+    {
+      "slot": 47,
+      "version": "v2.13",
+      "reservedAt": "2026-12-03T16:50:51.150977+00:00",
+      "result": {
+        "slot": 47,
+        "version": "v2.13",
+        "ts": "2026-12-03T16:50:51.150977+00:00",
+        "smoke": false,
+        "lateSamples": [
+          {
+            "hudElapsed": 120,
+            "hudSize": 182,
+            "action": "比較成長路徑 · 東南",
+            "detail": "預測安全間距 1000000 · 成長收益 2.92 · 可見威脅 0 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 125,
+            "hudSize": 190,
+            "action": "比較成長路徑 · 南",
+            "detail": "預測安全間距 1000000 · 成長收益 2.84 · 可見威脅 0 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 130,
+            "hudSize": 197,
+            "action": "比較成長路徑 · 南",
+            "detail": "預測安全間距 1000000 · 成長收益 2.16 · 可見威脅 0 · food-and-exploration · 加速中"
+          }
+        ],
+        "nativeStart": {
+          "edition": "v2.13",
+          "framePath": "/v2.13",
+          "runIdSha256": "5395869981254c4b8db099486bd49db4eb62955548151b4fe63ca4b5d9f98201",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+        },
+        "nativeScore": {
+          "edition": "v2.13",
+          "runIdSha256": "5395869981254c4b8db099486bd49db4eb62955548151b4fe63ca4b5d9f98201",
+          "seconds": 131.848200000015,
+          "size": 200.05326152990702,
+          "scoreCount": 1
+        },
+        "outcome": "win",
+        "gameSeconds": 131.848200000015,
+        "terminalSize": 200.05326152990702,
+        "visibleResult": "成功過關！",
+        "released": true,
+        "phaseSizes": {
+          "30": 53,
+          "60": 87,
+          "90": 137,
+          "120": 182
+        },
+        "keyboardDown": 3335,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 134.91
+      }
+    },
+    {
+      "slot": 48,
+      "version": "v2.22",
+      "reservedAt": "2026-12-03T16:53:38.371103+00:00",
+      "result": {
+        "slot": 48,
+        "version": "v2.22",
+        "ts": "2026-12-03T16:53:38.371103+00:00",
+        "smoke": false,
+        "lateSamples": [
+          {
+            "hudElapsed": 120,
+            "hudSize": 161,
+            "action": "比較成長路徑 · 東北",
+            "detail": "預測安全間距 174 · 成長收益 1.66 · 可見威脅 1 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 125,
+            "hudSize": 166,
+            "action": "比較成長路徑 · 東北",
+            "detail": "預測安全間距 153 · 成長收益 2.16 · 可見威脅 7 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 130,
+            "hudSize": 168,
+            "action": "比較成長路徑 · 西北",
+            "detail": "預測安全間距 156 · 成長收益 0.87 · 可見威脅 12 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 135,
+            "hudSize": 184,
+            "action": "比較成長路徑 · 東",
+            "detail": "預測安全間距 164 · 成長收益 1.25 · 可見威脅 3 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 140,
+            "hudSize": 186,
+            "action": "比較成長路徑 · 東",
+            "detail": "預測安全間距 173 · 成長收益 2.54 · 可見威脅 5 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 145,
+            "hudSize": 188,
+            "action": "比較成長路徑 · 南",
+            "detail": "預測安全間距 1000000 · 成長收益 0.87 · 可見威脅 0 · cap200-finish · 加速中"
+          },
+          {
+            "hudElapsed": 150,
+            "hudSize": 189,
+            "action": "比較成長路徑 · 西北",
+            "detail": "預測安全間距 1000000 · 成長收益 1.67 · 可見威脅 0 · forage75-food-route · 加速中"
+          }
+        ],
+        "nativeStart": {
+          "edition": "v2.22",
+          "framePath": "/v2.22",
+          "runIdSha256": "e8e3204817fc402cb79c4407001aa9dc9db1ea7c9a46db47f0c41207b8ac35d0",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+        },
+        "outcome": "timeout",
+        "gameSeconds": 150,
+        "terminalSize": 189,
+        "remainingHud": "02:29",
+        "released": true,
+        "phaseSizes": {
+          "30": 53,
+          "60": 84,
+          "90": 126,
+          "120": 161
+        },
+        "keyboardDown": 3927,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 157.94
+      }
+    },
+    {
+      "slot": 49,
+      "version": "v2.13",
+      "reservedAt": "2026-12-03T16:57:01.788325+00:00",
+      "result": {
+        "slot": 49,
+        "version": "v2.13",
+        "ts": "2026-12-03T16:57:01.788325+00:00",
+        "smoke": false,
+        "lateSamples": [],
+        "nativeStart": {
+          "edition": "v2.13",
+          "framePath": "/v2.13",
+          "runIdSha256": "cffd6b926c329995b27044f3b3d3c21d4051e2a60d1f0eccc9c122b400dd4529",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+        },
+        "nativeScore": {
+          "edition": "v2.13",
+          "runIdSha256": "cffd6b926c329995b27044f3b3d3c21d4051e2a60d1f0eccc9c122b400dd4529",
+          "seconds": 98.63270000000873,
+          "size": 200.11724412480947,
+          "scoreCount": 1
+        },
+        "outcome": "win",
+        "gameSeconds": 98.63270000000873,
+        "terminalSize": 200.11724412480947,
+        "visibleResult": "成功過關！",
+        "released": true,
+        "phaseSizes": {
+          "30": 42,
+          "60": 92,
+          "90": 177
+        },
+        "keyboardDown": 2483,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 100.92
+      }
+    },
+    {
+      "slot": 50,
+      "version": "v2.22",
+      "reservedAt": "2026-12-03T16:59:36.588098+00:00",
+      "result": {
+        "slot": 50,
+        "version": "v2.22",
+        "ts": "2026-12-03T16:59:36.588098+00:00",
+        "smoke": false,
+        "lateSamples": [],
+        "nativeStart": {
+          "edition": "v2.22",
+          "framePath": "/v2.22",
+          "runIdSha256": "dfb0923f79f960a6f27a76679ec34168ef8ae5e2602a323fe6ba4c03dbf879d7",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+        },
+        "nativeScore": {
+          "edition": "v2.22",
+          "runIdSha256": "dfb0923f79f960a6f27a76679ec34168ef8ae5e2602a323fe6ba4c03dbf879d7",
+          "seconds": 115.49280000001089,
+          "size": 200,
+          "scoreCount": 1
+        },
+        "outcome": "win",
+        "gameSeconds": 115.49280000001089,
+        "terminalSize": 200,
+        "visibleResult": "成功過關！",
+        "released": true,
+        "phaseSizes": {
+          "30": 46,
+          "60": 79,
+          "90": 123
+        },
+        "keyboardDown": 3012,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 121.04
+      }
+    },
+    {
+      "slot": 51,
+      "version": "v2.13",
+      "reservedAt": "2026-12-03T17:02:33.433459+00:00",
+      "result": {
+        "slot": 51,
+        "version": "v2.13",
+        "ts": "2026-12-03T17:02:33.433459+00:00",
+        "smoke": false,
+        "lateSamples": [
+          {
+            "hudElapsed": 120,
+            "hudSize": 150,
+            "action": "比較成長路徑 · 東北",
+            "detail": "預測安全間距 1000000 · 成長收益 3.37 · 可見威脅 0 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 125,
+            "hudSize": 156,
+            "action": "比較成長路徑 · 西北",
+            "detail": "預測安全間距 1000000 · 成長收益 4.08 · 可見威脅 0 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 130,
+            "hudSize": 163,
+            "action": "比較成長路徑 · 西",
+            "detail": "預測安全間距 1000000 · 成長收益 22.83 · 可見威脅 0 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 135,
+            "hudSize": 193,
+            "action": "比較成長路徑 · 北",
+            "detail": "預測安全間距 1000000 · 成長收益 3.70 · 可見威脅 0 · food-and-exploration · 加速中"
+          }
+        ],
+        "nativeStart": {
+          "edition": "v2.13",
+          "framePath": "/v2.13",
+          "runIdSha256": "12b51f78629e425a887cd6c495e22fdc635ea3c9cfdd9c8e2da27d0bb15af524",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+        },
+        "nativeScore": {
+          "edition": "v2.13",
+          "runIdSha256": "12b51f78629e425a887cd6c495e22fdc635ea3c9cfdd9c8e2da27d0bb15af524",
+          "seconds": 138.19750000001667,
+          "size": 211.15427477915546,
+          "scoreCount": 1
+        },
+        "outcome": "win",
+        "gameSeconds": 138.19750000001667,
+        "terminalSize": 211.15427477915546,
+        "visibleResult": "成功過關！",
+        "released": true,
+        "phaseSizes": {
+          "30": 46,
+          "60": 79,
+          "90": 109,
+          "120": 150
+        },
+        "keyboardDown": 3497,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 144.75
+      }
+    },
+    {
+      "slot": 52,
+      "version": "v2.22",
+      "reservedAt": "2026-12-03T17:05:36.010337+00:00",
+      "result": {
+        "slot": 52,
+        "version": "v2.22",
+        "ts": "2026-12-03T17:05:36.010337+00:00",
+        "smoke": false,
+        "lateSamples": [
+          {
+            "hudElapsed": 120,
+            "hudSize": 128,
+            "action": "比較成長路徑 · 北",
+            "detail": "預測安全間距 25 · 成長收益 0.66 · 可見威脅 9 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 125,
+            "hudSize": 128,
+            "action": "比較成長路徑 · 東南",
+            "detail": "預測安全間距 151 · 成長收益 0.37 · 可見威脅 11 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 130,
+            "hudSize": 157,
+            "action": "比較成長路徑 · 東",
+            "detail": "預測安全間距 380 · 成長收益 0.79 · 可見威脅 11 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 135,
+            "hudSize": 158,
+            "action": "比較成長路徑 · 西南",
+            "detail": "預測安全間距 150 · 成長收益 0.00 · 可見威脅 6 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 140,
+            "hudSize": 159,
+            "action": "比較成長路徑 · 西",
+            "detail": "預測安全間距 132 · 成長收益 1.76 · 可見威脅 3 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 145,
+            "hudSize": 162,
+            "action": "比較成長路徑 · 南",
+            "detail": "預測安全間距 1000000 · 成長收益 2.69 · 可見威脅 0 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 150,
+            "hudSize": 175,
+            "action": "比較成長路徑 · 南",
+            "detail": "預測安全間距 526 · 成長收益 2.39 · 可見威脅 1 · food-and-exploration · 加速中"
+          }
+        ],
+        "nativeStart": {
+          "edition": "v2.22",
+          "framePath": "/v2.22",
+          "runIdSha256": "856c76925f915d9c196fe67285c67613737b1bf9f3a73fcfbfcce5cd54869139",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+        },
+        "outcome": "timeout",
+        "gameSeconds": 150,
+        "terminalSize": 177,
+        "remainingHud": "02:29",
+        "released": true,
+        "phaseSizes": {
+          "30": 60,
+          "60": 95,
+          "90": 113,
+          "120": 128
+        },
+        "keyboardDown": 3893,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 159.49
+      }
+    },
+    {
+      "slot": 53,
+      "version": "v2.13",
+      "reservedAt": "2026-12-03T17:08:40.036450+00:00",
+      "result": {
+        "slot": 53,
+        "version": "v2.13",
+        "ts": "2026-12-03T17:08:40.036450+00:00",
+        "smoke": false,
+        "lateSamples": [
+          {
+            "hudElapsed": 120,
+            "hudSize": 159,
+            "action": "比較成長路徑 · 南",
+            "detail": "預測安全間距 133 · 成長收益 0.53 · 可見威脅 2 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 125,
+            "hudSize": 159,
+            "action": "比較成長路徑 · 西南",
+            "detail": "預測安全間距 359 · 成長收益 2.66 · 可見威脅 6 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 130,
+            "hudSize": 162,
+            "action": "比較成長路徑 · 東",
+            "detail": "預測安全間距 69 · 成長收益 0.00 · 可見威脅 2 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 135,
+            "hudSize": 170,
+            "action": "比較成長路徑 · 東南",
+            "detail": "預測安全間距 423 · 成長收益 1.51 · 可見威脅 2 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 140,
+            "hudSize": 170,
+            "action": "比較成長路徑 · 東南",
+            "detail": "預測安全間距 805 · 成長收益 0.87 · 可見威脅 1 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 145,
+            "hudSize": 178,
+            "action": "比較成長路徑 · 南",
+            "detail": "預測安全間距 1000000 · 成長收益 1.11 · 可見威脅 0 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 150,
+            "hudSize": 182,
+            "action": "比較成長路徑 · 西",
+            "detail": "預測安全間距 1000000 · 成長收益 4.81 · 可見威脅 0 · intercept-growth · 加速中"
+          }
+        ],
+        "nativeStart": {
+          "edition": "v2.13",
+          "framePath": "/v2.13",
+          "runIdSha256": "1b0c94a0e9b54f47fae65c4a933706168582837c2d254ab974c74d14a81b6863",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+        },
+        "outcome": "timeout",
+        "gameSeconds": 150,
+        "terminalSize": 182,
+        "remainingHud": "02:29",
+        "released": true,
+        "phaseSizes": {
+          "30": 46,
+          "60": 73,
+          "90": 122,
+          "120": 159
+        },
+        "keyboardDown": 3729,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 153.08
+      }
+    },
+    {
+      "slot": 54,
+      "version": "v2.22",
+      "reservedAt": "2026-12-03T17:11:41.491706+00:00",
+      "result": {
+        "slot": 54,
+        "version": "v2.22",
+        "ts": "2026-12-03T17:11:41.491706+00:00",
+        "smoke": false,
+        "lateSamples": [
+          {
+            "hudElapsed": 120,
+            "hudSize": 157,
+            "action": "緊急脫離 · 西北",
+            "detail": "預測安全間距 -14 · 成長收益 0.00 · 可見威脅 6 · escape · 加速中"
+          },
+          {
+            "hudElapsed": 125,
+            "hudSize": 157,
+            "action": "比較成長路徑 · 西",
+            "detail": "預測安全間距 132 · 成長收益 0.46 · 可見威脅 8 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 130,
+            "hudSize": 158,
+            "action": "比較成長路徑 · 東北",
+            "detail": "預測安全間距 91 · 成長收益 2.13 · 可見威脅 5 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 135,
+            "hudSize": 158,
+            "action": "比較成長路徑 · 東",
+            "detail": "預測安全間距 35 · 成長收益 2.04 · 可見威脅 11 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 140,
+            "hudSize": 158,
+            "action": "比較成長路徑 · 北",
+            "detail": "預測安全間距 87 · 成長收益 0.00 · 可見威脅 9 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 145,
+            "hudSize": 159,
+            "action": "比較成長路徑 · 東北",
+            "detail": "預測安全間距 267 · 成長收益 0.38 · 可見威脅 4 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 150,
+            "hudSize": 159,
+            "action": "比較成長路徑 · 東北",
+            "detail": "預測安全間距 155 · 成長收益 1.17 · 可見威脅 3 · food-and-exploration · 加速中"
+          }
+        ],
+        "nativeStart": {
+          "edition": "v2.22",
+          "framePath": "/v2.22",
+          "runIdSha256": "0c1061c3efe7534d4b163853d406036583d69e9735a76483888b1e88fd597ff7",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+        },
+        "outcome": "timeout",
+        "gameSeconds": 150,
+        "terminalSize": 159,
+        "remainingHud": "02:29",
+        "released": true,
+        "phaseSizes": {
+          "30": 44,
+          "60": 94,
+          "90": 142,
+          "120": 157
+        },
+        "keyboardDown": 3824,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 156.19
+      }
+    },
+    {
+      "slot": 55,
+      "version": "v2.13",
+      "reservedAt": "2026-12-03T17:14:42.116916+00:00",
+      "result": {
+        "slot": 55,
+        "version": "v2.13",
+        "ts": "2026-12-03T17:14:42.116916+00:00",
+        "smoke": false,
+        "lateSamples": [
+          {
+            "hudElapsed": 120,
+            "hudSize": 144,
+            "action": "比較成長路徑 · 東",
+            "detail": "預測安全間距 1000000 · 成長收益 5.77 · 可見威脅 0 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 125,
+            "hudSize": 153,
+            "action": "比較成長路徑 · 西南",
+            "detail": "預測安全間距 1000000 · 成長收益 1.22 · 可見威脅 0 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 130,
+            "hudSize": 158,
+            "action": "比較成長路徑 · 西",
+            "detail": "預測安全間距 574 · 成長收益 0.41 · 可見威脅 1 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 135,
+            "hudSize": 160,
+            "action": "比較成長路徑 · 北",
+            "detail": "預測安全間距 596 · 成長收益 1.60 · 可見威脅 1 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 140,
+            "hudSize": 162,
+            "action": "比較成長路徑 · 東南",
+            "detail": "預測安全間距 494 · 成長收益 9.29 · 可見威脅 1 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 145,
+            "hudSize": 172,
+            "action": "比較成長路徑 · 東",
+            "detail": "預測安全間距 159 · 成長收益 1.59 · 可見威脅 3 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 150,
+            "hudSize": 173,
+            "action": "比較成長路徑 · 北",
+            "detail": "預測安全間距 82 · 成長收益 0.00 · 可見威脅 2 · scout-visible-dot · 加速中"
+          }
+        ],
+        "nativeStart": {
+          "edition": "v2.13",
+          "framePath": "/v2.13",
+          "runIdSha256": "84a51ccb63168bdf36c51e381b4a95df4277519ac971b50d33d54e449673c774",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+        },
+        "outcome": "timeout",
+        "gameSeconds": 150,
+        "terminalSize": 173,
+        "remainingHud": "02:29",
+        "released": true,
+        "phaseSizes": {
+          "30": 42,
+          "60": 64,
+          "90": 79,
+          "120": 144
+        },
+        "keyboardDown": 3791,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 153.17
+      }
+    },
+    {
+      "slot": 56,
+      "version": "v2.22",
+      "reservedAt": "2026-12-03T17:17:38.991898+00:00",
+      "result": {
+        "slot": 56,
+        "version": "v2.22",
+        "ts": "2026-12-03T17:17:38.991898+00:00",
+        "smoke": false,
+        "lateSamples": [
+          {
+            "hudElapsed": 120,
+            "hudSize": 187,
+            "action": "比較成長路徑 · 東南",
+            "detail": "預測安全間距 1000000 · 成長收益 2.36 · 可見威脅 0 · cap200-finish · 加速中"
+          },
+          {
+            "hudElapsed": 125,
+            "hudSize": 193,
+            "action": "比較成長路徑 · 東南",
+            "detail": "預測安全間距 1000000 · 成長收益 7.00 · 可見威脅 0 · cap200-finish · 加速中"
+          }
+        ],
+        "nativeStart": {
+          "edition": "v2.22",
+          "framePath": "/v2.22",
+          "runIdSha256": "a3590a35556cc51d04c0a13c15882a255ec1e0232ad1605ece0e20f30855766b",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+        },
+        "nativeScore": {
+          "edition": "v2.22",
+          "runIdSha256": "a3590a35556cc51d04c0a13c15882a255ec1e0232ad1605ece0e20f30855766b",
+          "seconds": 125.66500000001233,
+          "size": 200,
+          "scoreCount": 1
+        },
+        "outcome": "win",
+        "gameSeconds": 125.66500000001233,
+        "terminalSize": 200,
+        "visibleResult": "成功過關！",
+        "released": true,
+        "phaseSizes": {
+          "30": 56,
+          "60": 87,
+          "90": 130,
+          "120": 187
+        },
+        "keyboardDown": 3201,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 133.06
+      }
+    },
+    {
+      "slot": 57,
+      "version": "v2.13",
+      "reservedAt": "2026-12-03T17:20:31.541547+00:00",
+      "result": {
+        "slot": 57,
+        "version": "v2.13",
+        "ts": "2026-12-03T17:20:31.541547+00:00",
+        "smoke": false,
+        "lateSamples": [
+          {
+            "hudElapsed": 120,
+            "hudSize": 155,
+            "action": "比較成長路徑 · 東北",
+            "detail": "預測安全間距 402 · 成長收益 2.66 · 可見威脅 1 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 125,
+            "hudSize": 157,
+            "action": "比較成長路徑 · 東",
+            "detail": "預測安全間距 342 · 成長收益 11.78 · 可見威脅 1 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 130,
+            "hudSize": 173,
+            "action": "比較成長路徑 · 東",
+            "detail": "預測安全間距 1000000 · 成長收益 0.41 · 可見威脅 0 · intercept-growth · 加速中"
+          }
+        ],
+        "nativeStart": {
+          "edition": "v2.13",
+          "framePath": "/v2.13",
+          "runIdSha256": "124f46f15461bffd49cffe92c17a39048329edaf9b9710f2b6822dbc775dad60",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+        },
+        "nativeScore": {
+          "edition": "v2.13",
+          "runIdSha256": "124f46f15461bffd49cffe92c17a39048329edaf9b9710f2b6822dbc775dad60",
+          "seconds": 133.0093000000157,
+          "size": 200.15854216762818,
+          "scoreCount": 1
+        },
+        "outcome": "win",
+        "gameSeconds": 133.0093000000157,
+        "terminalSize": 200.15854216762818,
+        "visibleResult": "成功過關！",
+        "released": true,
+        "phaseSizes": {
+          "30": 51,
+          "60": 60,
+          "90": 79,
+          "120": 155
+        },
+        "keyboardDown": 3213,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 137.45
+      }
+    },
+    {
+      "slot": 58,
+      "version": "v2.22",
+      "reservedAt": "2026-12-03T17:23:20.883846+00:00",
+      "result": {
+        "slot": 58,
+        "version": "v2.22",
+        "ts": "2026-12-03T17:23:20.883846+00:00",
+        "smoke": false,
+        "lateSamples": [],
+        "nativeStart": {
+          "edition": "v2.22",
+          "framePath": "/v2.22",
+          "runIdSha256": "619b5d0a6b07745e9593d8e33bfd651fdc04ab8a9915a10f466413eeea48136e",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+        },
+        "nativeScore": {
+          "edition": "v2.22",
+          "runIdSha256": "619b5d0a6b07745e9593d8e33bfd651fdc04ab8a9915a10f466413eeea48136e",
+          "seconds": 95.19050000000703,
+          "size": 159.83556502849245,
+          "scoreCount": 1
+        },
+        "outcome": "death",
+        "gameSeconds": 95.19050000000703,
+        "terminalSize": 159.83556502849245,
+        "visibleResult": "被大史萊姆吞掉了",
+        "released": true,
+        "phaseSizes": {
+          "30": 47,
+          "60": 94,
+          "90": 157
+        },
+        "keyboardDown": 2431,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 100.63
+      }
+    },
+    {
+      "slot": 59,
+      "version": "v2.13",
+      "reservedAt": "2026-12-03T17:25:48.879381+00:00",
+      "result": {
+        "slot": 59,
+        "version": "v2.13",
+        "ts": "2026-12-03T17:25:48.879381+00:00",
+        "smoke": false,
+        "lateSamples": [],
+        "nativeStart": {
+          "edition": "v2.13",
+          "framePath": "/v2.13",
+          "runIdSha256": "a3d082172d874153ca6602abf6e99c806d25ee3176520b34415ac0e8fce2465b",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+        },
+        "nativeScore": {
+          "edition": "v2.13",
+          "runIdSha256": "a3d082172d874153ca6602abf6e99c806d25ee3176520b34415ac0e8fce2465b",
+          "seconds": 117.0185000000125,
+          "size": 206.68867666555798,
+          "scoreCount": 1
+        },
+        "outcome": "win",
+        "gameSeconds": 117.0185000000125,
+        "terminalSize": 206.68867666555798,
+        "visibleResult": "成功過關！",
+        "released": true,
+        "phaseSizes": {
+          "30": 62,
+          "60": 101,
+          "90": 183
+        },
+        "keyboardDown": 2915,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 120.02
+      }
+    },
+    {
+      "slot": 60,
+      "version": "v2.22",
+      "reservedAt": "2026-12-03T17:28:25.517743+00:00",
+      "result": {
+        "slot": 60,
+        "version": "v2.22",
+        "ts": "2026-12-03T17:28:25.517743+00:00",
+        "smoke": false,
+        "lateSamples": [
+          {
+            "hudElapsed": 120,
+            "hudSize": 153,
+            "action": "比較成長路徑 · 南",
+            "detail": "預測安全間距 141 · 成長收益 2.54 · 可見威脅 4 · food-and-exploration · 加速中"
+          },
+          {
+            "hudElapsed": 125,
+            "hudSize": 160,
+            "action": "比較成長路徑 · 西南",
+            "detail": "預測安全間距 661 · 成長收益 9.17 · 可見威脅 1 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 130,
+            "hudSize": 174,
+            "action": "比較成長路徑 · 西北",
+            "detail": "預測安全間距 99 · 成長收益 20.34 · 可見威脅 4 · intercept-growth · 加速中"
+          },
+          {
+            "hudElapsed": 135,
+            "hudSize": 175,
+            "action": "比較成長路徑 · 北",
+            "detail": "預測安全間距 49 · 成長收益 2.43 · 可見威脅 7 · food-and-exploration · 加速中"
+          }
+        ],
+        "nativeStart": {
+          "edition": "v2.22",
+          "framePath": "/v2.22",
+          "runIdSha256": "f68c5757332b902edd786db0ecee55de1c168b7f1213476fbad94a9f7518b2b9",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+        },
+        "nativeScore": {
+          "edition": "v2.22",
+          "runIdSha256": "f68c5757332b902edd786db0ecee55de1c168b7f1213476fbad94a9f7518b2b9",
+          "seconds": 137.49760000001493,
+          "size": 200,
+          "scoreCount": 1
+        },
+        "outcome": "win",
+        "gameSeconds": 137.49760000001493,
+        "terminalSize": 200,
+        "visibleResult": "成功過關！",
+        "released": true,
+        "phaseSizes": {
+          "30": 51,
+          "60": 73,
+          "90": 96,
+          "120": 153
+        },
+        "keyboardDown": 3564,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 143.32
+      }
+    },
+    {
+      "slot": 61,
+      "version": "v2.13",
+      "reservedAt": "2026-12-03T17:31:42.187385+00:00",
+      "result": {
+        "slot": 61,
+        "version": "v2.13",
+        "ts": "2026-12-03T17:31:42.187385+00:00",
+        "smoke": false,
+        "lateSamples": [],
+        "nativeStart": {
+          "edition": "v2.13",
+          "framePath": "/v2.13",
+          "runIdSha256": "d5b2fc8efb54e8d65c447cc8a548f2b558e91c587797db5abc75ed4c9d2edb4b",
+          "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+          "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+        },
+        "nativeScore": {
+          "edition": "v2.13",
+          "runIdSha256": "d5b2fc8efb54e8d65c447cc8a548f2b558e91c587797db5abc75ed4c9d2edb4b",
+          "seconds": 95.52170000000793,
+          "size": 200.32416169152629,
+          "scoreCount": 1
+        },
+        "outcome": "win",
+        "gameSeconds": 95.52170000000793,
+        "terminalSize": 200.32416169152629,
+        "visibleResult": "成功過關！",
+        "released": true,
+        "phaseSizes": {
+          "30": 53,
+          "60": 118,
+          "90": 192
+        },
+        "keyboardDown": 2371,
+        "canvas": [
+          2250,
+          1308
+        ],
+        "event": "result",
+        "wallSeconds": 98.86
+      }
+    }
+  ]
+}
