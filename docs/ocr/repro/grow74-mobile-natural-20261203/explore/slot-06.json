@@ -1,0 +1,107 @@
+{
+ "edition": "v2.22",
+ "events": [
+  {
+   "edition": "v2.22",
+   "ready": {
+    "active": false,
+    "browserTouch": true,
+    "canvas": [
+     384,
+     467
+    ],
+    "coarse": true,
+    "controlGeometry": {
+     "boost": {
+      "height": 88,
+      "left": 27,
+      "top": 398.84375,
+      "width": 88,
+      "x": 71,
+      "y": 442.84375
+     },
+     "canvas": [
+      384,
+      467
+     ],
+     "coarse": true,
+     "dpr": 1,
+     "gameZoom": 1,
+     "iframe": [
+      9,
+      43.84375,
+      384,
+      467
+     ],
+     "joy": {
+      "height": 130,
+      "left": 249,
+      "top": 366.84375,
+      "width": 130,
+      "x": 314,
+      "y": 431.84375
+     },
+     "touchPoints": 2,
+     "viewport": [
+      402,
+      753
+     ],
+     "zoom": 1
+    },
+    "correctStrategy": true,
+    "css": [
+     384,
+     467
+    ],
+    "documentSha256": "50f18a882ed07d21f960ecc8aaf874621e46a5df5eacba9d30244bd53ad22250",
+    "dpr": 1,
+    "edition": "v2.22",
+    "ending": false,
+    "endingTitle": null,
+    "fireworks": false,
+    "foreground": true,
+    "gameDpr": 1,
+    "maxTouchPoints": 2,
+    "navigationSha256": {
+     "candidate": "d66904cf176ba9f3c9fe4e22b5fdd915b10a120d37219613765509fa5923fbba",
+     "game": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+    },
+    "outer": [
+     402,
+     753
+    ],
+    "overlay": true,
+    "paused": false,
+    "remaining": "05:00",
+    "result": false,
+    "serial": 2,
+    "size": 25,
+    "startGate": {
+     "accepted": 0,
+     "blocked": 0
+    },
+    "title": null
+   },
+   "seq": 149,
+   "sourceEventSha256": "5f785a25adbe7c476bd6cb1aa5c955acdea3427144d3716e95d46c0915b8e564",
+   "stage": "start-intent",
+   "utc": "2026-12-03T01:10:53.564601+00:00"
+  },
+  {
+   "active": true,
+   "gate": {
+    "accepted": 1,
+    "blocked": 0
+   },
+   "hidden": true,
+   "seq": 150,
+   "serial": 2,
+   "sourceEventSha256": "e5747558a3c2156773dadac1a521982cafce6e1e8200b1aa6d7163f3e4a1ed94",
+   "stage": "native-start",
+   "utc": "2026-12-03T01:10:53.583867+00:00"
+  }
+ ],
+ "nativeStarted": true,
+ "slot": 6,
+ "terminal": false
+}

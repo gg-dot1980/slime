@@ -20,8 +20,8 @@
    "death": 0,
    "game-timeout": 0,
    "late-win": 0,
-   "nativeStarted": 2,
-   "reserved": 2,
+   "nativeStarted": 3,
+   "reserved": 3,
    "unknown": 0,
    "win": 0
   }
@@ -39,6 +39,6 @@
   "touch-bridge.js": "225d25e616f6a011ae1e075f5104a3bc168345ea52ff6b0a5d774c71243c6599",
   "touch.py": "4bd7567168595c9976337210c3a1dfe6f2690dce816f11d11a1aff5bad963404"
  },
- "sourceEventPrefixSha256": "bf161711fd8bb69093e8b625647a48cc9f218089af227fec4dfbc45bce17243d",
- "throughSequence": 148
+ "sourceEventPrefixSha256": "2bc691a51c210eff722ebe828dea23217580ef95456054764f6649bdff9845ce",
+ "throughSequence": 150
 }
