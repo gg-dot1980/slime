@@ -1,0 +1,12 @@
+--- a/ocr-grow77.html
++++ b/ocr-grow77.html
+@@ -1358,7 +1358,8 @@
+     }
+     let approach = 0, target = null;
+     for (const o of targets) {
+-      const before = hypot(o.x, o.y), after = hypot(o.x + (o.vx || 0) * 1.4 - x, o.y + (o.vy || 0) * 1.4 - y);
++      const horizon = steps * dt;
++      const before = hypot(o.x, o.y), after = hypot(o.x + (o.vx || 0) * horizon - x, o.y + (o.vy || 0) * horizon - y);
+       const captured = !o.mapOnly && [...picked].some(i => {
+         const meal = reachableMeals[i];
+         return !!meal.npc === !!o.npc && Math.abs(meal.x - o.x) < 1e-6 && Math.abs(meal.y - o.y) < 1e-6;
