@@ -1,5 +1,9 @@
 # OCR Grow 接續檢查點
 
+## 2026-12-03 Grow76 手機結案與 Grow77 桌機驗收
+
+Grow76 探索兩版各占 4 局，v2.13 確認 1 勝、v2.22 確認 0 勝；第 4 號名額中斷列未知。確認階段沒有開局。詳見[獨立逐局核對](repro/grow76-mobile-natural-20261203/review/)、[手機終盤評分實驗](repro/grow76-mobile-finish-value/)。Grow77 桌機[凍結控制器](repro/grow-mobile-research/grow77/)使用可見 NPC 吞食後體型預估，[事前登記](https://github.com/gg-dot1980/slime/tree/751eae300e354fa7484ffecdc9d460e5833a50b0/docs/ocr/repro/ocr4-grow77-qhd-20261203)。原帳在 upstream/desktop77/natural-desktop.jsonl。接手時回讀原帳及最新遠端增量，已可能占用的名額不可重開。
+
 ## 2026-12-03 手機 Grow76 探索
 
 [凍結來源與配對實驗](repro/grow-mobile-research/grow76/)已備妥，正式批次從獨立新帳本開始。Grow74 手機已結案，Grow75 桌機兩版為 21/30、13/30，仍待兩平台達標。

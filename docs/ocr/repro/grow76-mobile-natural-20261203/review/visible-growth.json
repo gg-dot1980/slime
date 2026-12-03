@@ -1,0 +1,186 @@
+[
+  {
+    "slot": 1,
+    "edition": "v2.13",
+    "outcome": "win",
+    "samples": {
+      "30": {
+        "observedGameSecond": 31,
+        "visibleSize": 58
+      },
+      "60": {
+        "observedGameSecond": 61,
+        "visibleSize": 98
+      },
+      "90": {
+        "observedGameSecond": 91,
+        "visibleSize": 152
+      },
+      "120": {
+        "observedGameSecond": 121,
+        "visibleSize": 180
+      }
+    }
+  },
+  {
+    "slot": 2,
+    "edition": "v2.22",
+    "outcome": "death",
+    "samples": {
+      "30": {
+        "observedGameSecond": 31,
+        "visibleSize": 50
+      },
+      "60": {
+        "observedGameSecond": 61,
+        "visibleSize": 79
+      },
+      "90": {
+        "observedGameSecond": 91,
+        "visibleSize": 111
+      }
+    }
+  },
+  {
+    "slot": 3,
+    "edition": "v2.13",
+    "outcome": "deadline",
+    "samples": {
+      "30": {
+        "observedGameSecond": 30,
+        "visibleSize": 51
+      },
+      "60": {
+        "observedGameSecond": 60,
+        "visibleSize": 67
+      },
+      "90": {
+        "observedGameSecond": 90,
+        "visibleSize": 99
+      },
+      "120": {
+        "observedGameSecond": 120,
+        "visibleSize": 123
+      }
+    }
+  },
+  {
+    "slot": 4,
+    "edition": "v2.22",
+    "outcome": "unknown",
+    "samples": {
+      "30": {
+        "observedGameSecond": 31,
+        "visibleSize": 40
+      },
+      "60": {
+        "observedGameSecond": 61,
+        "visibleSize": 51
+      },
+      "90": {
+        "observedGameSecond": 90,
+        "visibleSize": 89
+      },
+      "120": {
+        "observedGameSecond": 120,
+        "visibleSize": 92
+      }
+    }
+  },
+  {
+    "slot": 5,
+    "edition": "v2.13",
+    "outcome": "deadline",
+    "samples": {
+      "30": {
+        "observedGameSecond": 31,
+        "visibleSize": 44
+      },
+      "60": {
+        "observedGameSecond": 61,
+        "visibleSize": 71
+      },
+      "90": {
+        "observedGameSecond": 91,
+        "visibleSize": 108
+      },
+      "120": {
+        "observedGameSecond": 121,
+        "visibleSize": 144
+      }
+    }
+  },
+  {
+    "slot": 6,
+    "edition": "v2.22",
+    "outcome": "deadline",
+    "samples": {
+      "30": {
+        "observedGameSecond": 31,
+        "visibleSize": 36
+      },
+      "60": {
+        "observedGameSecond": 61,
+        "visibleSize": 51
+      },
+      "90": {
+        "observedGameSecond": 91,
+        "visibleSize": 59
+      },
+      "120": {
+        "observedGameSecond": 121,
+        "visibleSize": 88
+      }
+    }
+  },
+  {
+    "slot": 7,
+    "edition": "v2.13",
+    "outcome": "deadline",
+    "samples": {
+      "30": {
+        "observedGameSecond": 31,
+        "visibleSize": 47
+      },
+      "60": {
+        "observedGameSecond": 61,
+        "visibleSize": 57
+      },
+      "90": {
+        "observedGameSecond": 91,
+        "visibleSize": 76
+      },
+      "120": {
+        "observedGameSecond": 121,
+        "visibleSize": 127
+      }
+    }
+  },
+  {
+    "slot": 8,
+    "edition": "v2.22",
+    "outcome": "deadline",
+    "samples": {
+      "30": {
+        "observedGameSecond": 30,
+        "visibleSize": 39
+      },
+      "60": {
+        "observedGameSecond": 60,
+        "visibleSize": 48
+      },
+      "90": {
+        "observedGameSecond": 90,
+        "visibleSize": 82
+      },
+      "120": {
+        "observedGameSecond": 120,
+        "visibleSize": 135
+      },
+      "150": {
+        "observedGameSecond": 150,
+        "visibleSize": 179
+      }
+    }
+  }
+]
