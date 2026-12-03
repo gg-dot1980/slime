@@ -48,7 +48,7 @@
      ],
      "zoom": 1
     },
-    "correctStrategy": false,
+    "correctStrategy": true,
     "css": [
      384,
      467
@@ -285,7 +285,7 @@
      467
     ],
     "coarse": true,
-    "correctStrategy": false,
+    "correctStrategy": true,
     "css": [
      384,
      467
@@ -343,7 +343,7 @@
      467
     ],
     "coarse": true,
-    "correctStrategy": false,
+    "correctStrategy": true,
     "css": [
      384,
      467
@@ -382,7 +382,7 @@
      467
     ],
     "coarse": true,
-    "correctStrategy": false,
+    "correctStrategy": true,
     "css": [
      384,
      467

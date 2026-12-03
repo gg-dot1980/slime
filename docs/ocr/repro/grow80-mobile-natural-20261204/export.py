@@ -36,7 +36,7 @@ def clock(s):
     return s if isinstance(s,str) and re.fullmatch(r'[0-9]{1,2}:[0-5][0-9]',s) else None
 def gate(x):
     return numeric(x or {},('accepted','blocked'))
-def view(v):
+def view(v, strategy):
     if not v: return None
     p={**numeric(v,('serial','size','dpr','gameDpr','maxTouchPoints')),**bools(v,('active','foreground','coarse','overlay','result','ending','paused','fireworks')),
        'remaining':clock(v.get('remaining')),'startGate':gate(v.get('startGate')),
@@ -44,7 +44,7 @@ def view(v):
        'title':v.get('title') if v.get('title') in TITLES else None,
        'endingTitle':v.get('endingTitle') if v.get('endingTitle') in TITLES else None,
        'edition':v.get('edition') if v.get('edition') in EDITIONS else None,
-       'browserTouch':v.get('input')=='browser-touch','correctStrategy':v.get('strategy')=='grow-76'}
+       'browserTouch':v.get('input')=='browser-touch','correctStrategy':v.get('strategy')==strategy}
     text=v.get('description','')
     t=re.search(r'(?:遊玩時間|play time)\s*([0-9]+:[0-5][0-9])\b',text,re.I)
     if t: p['settlementClock']=clock(t[1])
@@ -66,14 +66,14 @@ def touch(x):
        'receiver':{**numeric(r,('serial','unexpectedKeys','blockedKeyboardEvents','untrustedPointers','overdueHolds','maxLateMs','maxSimultaneous')),
           'nub':vec(r.get('nub'),2),'activeCount':len(r['active']) if 'active' in r else None,
           **{k:numeric(r.get(k,{}),('joy','boost')) for k in ('downs','moves','ups','cancels')}}}
-def event(stage,d,edition):
-    if stage=='start-intent': return {'edition':edition,'ready':view(d['visible'])}
+def event(stage,d,edition,strategy):
+    if stage=='start-intent': return {'edition':edition,'ready':view(d['visible'],strategy)}
     if stage=='native-start':
         t=d['transition'];return {**bools(t,('active','hidden')),**numeric(t,('serial',)),'gate':gate(t.get('gate'))}
     if stage=='observation':
         key='firstEnding' if 'firstEnding' in d else 'visible'
         v=d[key]
-        return {key: view(v) if key=='firstEnding' else {**numeric(v,('size','serial')),'remaining':clock(v['remaining'])}}
+        return {key: view(v,strategy) if key=='firstEnding' else {**numeric(v,('size','serial')),'remaining':clock(v['remaining'])}}
     r=d.get('scoreReceipt') or {}; c=d.get('controller') or {}
     out=d['outcome']
     if out not in OUTCOMES: raise ValueError('Unexpected outcome')
@@ -81,7 +81,7 @@ def event(stage,d,edition):
             'scoreReceipt':{'runIdSha256':digest(r.get('runIdSha256')),'matchesEdition':r.get('edition')==edition,
                             'originalGameFrame':r.get('frameUrl')=='http://127.0.0.1:19453/'+edition,
                             **numeric(r,('seconds','size'))} if r else None,
-            'lastVisible':view(d.get('lastVisible')),'firstVisibleEnding':view(d.get('firstVisibleEnding')),
+            'lastVisible':view(d.get('lastVisible'),strategy),'firstVisibleEnding':view(d.get('firstVisibleEnding'),strategy),
             **bools(d,('controlVerified','releaseVerified')),'postStopGate':gate(d.get('postStopGate')),
             'touch':touch(d.get('touch')),'controllerStopped':c.get('active') is False and c.get('held')==[],
             'errorRecorded':bool(d.get('error')),'releaseErrorCount':len(d.get('releaseErrors',[]))}
@@ -107,7 +107,7 @@ def export(dbpath,phase):
         if stage=='result': s['terminal']=True;allcounts[edition][d['outcome']]+=1
         row=(encode((seq,slot,stage,utc,raw))+'\n').encode()
         journal.update(row)
-        s['events'].append({'seq':seq,'stage':stage,'utc':stamp,'sourceEventSha256':sha(row),**event(stage,d,edition)})
+        s['events'].append({'seq':seq,'stage':stage,'utc':stamp,'sourceEventSha256':sha(row),**event(stage,d,edition,c['strategy'])})
     counts={v:{k:cnt[k] for k in ('reserved','nativeStarted',*OUTCOMES)} for v,cnt in allcounts.items()}
     summary={'candidateSha256':PIN,'frozenCommit':COMMIT,'phase':phase,'plannedPerEdition':len(plan)//2,
              'editions':counts,'throughSequence':seq_previous,'sourceEventPrefixSha256':journal.hexdigest(),
