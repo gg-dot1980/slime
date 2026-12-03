@@ -1,0 +1,21 @@
+{
+  "state": "registered",
+  "testedCommit": "d768a20d744bc697f3bc1d8be2d30653e8759d5e",
+  "protocolSha256": "9681fdced3956a952253ba8ddcf987e734b2102bfa5831419a1a2db8f16f29e0",
+  "twoEditionCountAtRegistration": {
+    "v2.13": {
+      "reserved": 0,
+      "nativeStarts": 0
+    },
+    "v2.22": {
+      "reserved": 0,
+      "nativeStarts": 0
+    }
+  },
+  "offlineTests": {
+    "isolatedNativeScoreAndFrame": 8,
+    "independentVerifier": 9,
+    "errors": 0
+  },
+  "browserPreflight": "Run after original mobile browser releases host lock, before any desktop reservation."
+}
