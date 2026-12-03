@@ -10,3 +10,5 @@ d=docs/ocr/repro/grow76-mobile-finish-value
 patch -o /tmp/grow76-finish-planner.js "$p" "$d/finish-value.patch"
 node "$d/check.cjs" "$p" /tmp/grow76-finish-planner.js
 ```
+
+22 組配對、44 個私有固定開局已完成，沒有一組改變勝負。v2.13 開發組兩者均 2/4，保留組均 0/6；v2.22 開發組與保留組均 0/6。20 組的軌跡指紋完全相同。此修改不進自然驗收。[逐次分組結果](paired-results.json)

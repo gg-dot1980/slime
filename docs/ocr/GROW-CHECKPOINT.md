@@ -1,5 +1,11 @@
 # OCR Grow 接續檢查點
 
+## Grow77 桌機結案、Grow78 桌機凍結
+
+Grow77 共 62 個原生開局。桌機 v2.13 為 23/30 勝、兩局中斷保留；v2.22 為 8/30 勝。[逐局獨立審核](https://github.com/gg-dot1980/slime/blob/1565e0d89903955cc80bca994824bdd076b2930d/docs/ocr/repro/ocr4-grow77-qhd-20261203/FINAL.md)。[Grow78](repro/grow-mobile-research/grow78/) 對齊移動獵物與玩家的預測時間，凍結時正式開局為零。接續前先核對 test/ocr-test 事前登記、已占名額與原 runner。
+
+手機的[終盤收益診斷](repro/grow76-mobile-finish-value/paired-results.json)未增加勝局，[移動途中食物接觸](repro/grow76-mobile-swept-food/)失去兩個 v2.13 勝局。兩項研究均未進自然驗收。
+
 ## 2026-12-03 Grow76 手機結案與 Grow77 桌機驗收
 
 Grow76 探索兩版各占 4 局，v2.13 確認 1 勝、v2.22 確認 0 勝；第 4 號名額中斷列未知。確認階段沒有開局。詳見[獨立逐局核對](repro/grow76-mobile-natural-20261203/review/)、[手機終盤評分實驗](repro/grow76-mobile-finish-value/)。Grow77 桌機[凍結控制器](repro/grow-mobile-research/grow77/)使用可見 NPC 吞食後體型預估，[事前登記](https://github.com/gg-dot1980/slime/tree/751eae300e354fa7484ffecdc9d460e5833a50b0/docs/ocr/repro/ocr4-grow77-qhd-20261203)。原帳在 upstream/desktop77/natural-desktop.jsonl。接手時回讀原帳及最新遠端增量，已可能占用的名額不可重開。

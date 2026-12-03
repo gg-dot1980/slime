@@ -1,0 +1,41 @@
+{
+  "strategyOption": "grow-23",
+  "supportedGameVersions": [
+    "v2.13",
+    "v2.22"
+  ],
+  "originalGames": {
+    "v2.13": {
+      "path": "src/game-v2.13.html",
+      "gitBlob": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+      "sha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+    },
+    "v2.22": {
+      "path": "src/game.html",
+      "gitBlob": "30af12f7608da91514711ecdbc01b57654ab2eab",
+      "sha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+    }
+  },
+  "device": "desktop",
+  "geometry": {
+    "viewport": [
+      2560,
+      1440
+    ],
+    "canvas": [
+      2250,
+      1308
+    ],
+    "dpr": 1,
+    "iframe": "same-origin"
+  },
+  "input": {
+    "formal": "original desktop arrow keys and space boost; release verified"
+  },
+  "candidate": "grow78",
+  "parent": "Grow77",
+  "parentSha256": "dc560eb74a13931bed971b7afc5ed88098dd4245835e8d9365ce0405f294456e",
+  "candidatePath": "docs/ocr/repro/grow-mobile-research/grow78/ocr-grow78.html",
+  "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
+  "formalStartsAtFreeze": 0
+}

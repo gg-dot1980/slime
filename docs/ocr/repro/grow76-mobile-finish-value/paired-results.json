@@ -1,0 +1,774 @@
+{
+  "scope": "private paired diagnostic",
+  "naturalStarts": 0,
+  "groups": [
+    {
+      "edition": "v2.13",
+      "group": "dev",
+      "plannedPairs": 4,
+      "completedPairs": 4,
+      "dispatches": {
+        "parent": 4,
+        "candidate": 4
+      },
+      "outcomes": {
+        "parent": {
+          "win": 2,
+          "cutoff": 2
+        },
+        "candidate": {
+          "win": 2,
+          "cutoff": 2
+        }
+      },
+      "transitions": {
+        "win->win": 2,
+        "cutoff->cutoff": 2
+      },
+      "medianTerminalSizeChange": 0.0
+    },
+    {
+      "edition": "v2.13",
+      "group": "hold",
+      "plannedPairs": 6,
+      "completedPairs": 6,
+      "dispatches": {
+        "parent": 6,
+        "candidate": 6
+      },
+      "outcomes": {
+        "parent": {
+          "cutoff": 5,
+          "death": 1
+        },
+        "candidate": {
+          "cutoff": 5,
+          "death": 1
+        }
+      },
+      "transitions": {
+        "cutoff->cutoff": 5,
+        "death->death": 1
+      },
+      "medianTerminalSizeChange": 0.0
+    },
+    {
+      "edition": "v2.22",
+      "group": "dev",
+      "plannedPairs": 6,
+      "completedPairs": 6,
+      "dispatches": {
+        "parent": 6,
+        "candidate": 6
+      },
+      "outcomes": {
+        "parent": {
+          "cutoff": 5,
+          "death": 1
+        },
+        "candidate": {
+          "cutoff": 5,
+          "death": 1
+        }
+      },
+      "transitions": {
+        "cutoff->cutoff": 5,
+        "death->death": 1
+      },
+      "medianTerminalSizeChange": 0.0
+    },
+    {
+      "edition": "v2.22",
+      "group": "hold",
+      "plannedPairs": 6,
+      "completedPairs": 6,
+      "dispatches": {
+        "parent": 6,
+        "candidate": 6
+      },
+      "outcomes": {
+        "parent": {
+          "death": 3,
+          "cutoff": 3
+        },
+        "candidate": {
+          "death": 3,
+          "cutoff": 3
+        }
+      },
+      "transitions": {
+        "death->death": 3,
+        "cutoff->cutoff": 3
+      },
+      "medianTerminalSizeChange": 0.0
+    }
+  ],
+  "parentSha256": "1c9dea6bfea6f0e8efbe428a81d630f84c1a4889cd8ab52b4e7d44b278bb236d",
+  "draftSha256": "4dbc5fea8c134ef9709a85c63d7eb2ca75cd95164e70fbd85769e8d2095138ff",
+  "attempts": [
+    {
+      "context": "v2.13-dev-1-parent",
+      "controllerSha256": "1c9dea6bfea6f0e8efbe428a81d630f84c1a4889cd8ab52b4e7d44b278bb236d",
+      "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97",
+      "outcome": "win",
+      "seconds": 127.817,
+      "size": 210.163,
+      "milestones": {
+        "40": 17.4,
+        "60": 39.8,
+        "80": 57.1,
+        "100": 66.1,
+        "120": 85.8,
+        "150": 93.9,
+        "180": 122.2,
+        "200": 127.817
+      }
+    },
+    {
+      "context": "v2.13-dev-1-candidate",
+      "controllerSha256": "4dbc5fea8c134ef9709a85c63d7eb2ca75cd95164e70fbd85769e8d2095138ff",
+      "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97",
+      "outcome": "win",
+      "seconds": 127.817,
+      "size": 210.163,
+      "milestones": {
+        "40": 17.4,
+        "60": 39.8,
+        "80": 57.1,
+        "100": 66.1,
+        "120": 85.8,
+        "150": 93.9,
+        "180": 122.2,
+        "200": 127.817
+      }
+    },
+    {
+      "context": "v2.13-dev-2-parent",
+      "controllerSha256": "1c9dea6bfea6f0e8efbe428a81d630f84c1a4889cd8ab52b4e7d44b278bb236d",
+      "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97",
+      "outcome": "cutoff",
+      "seconds": 150,
+      "size": 147.686,
+      "milestones": {
+        "40": 22.6,
+        "60": 62.3,
+        "80": 98.5,
+        "100": 105.4,
+        "120": 114.7
+      }
+    },
+    {
+      "context": "v2.13-dev-2-candidate",
+      "controllerSha256": "4dbc5fea8c134ef9709a85c63d7eb2ca75cd95164e70fbd85769e8d2095138ff",
+      "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97",
+      "outcome": "cutoff",
+      "seconds": 150,
+      "size": 147.686,
+      "milestones": {
+        "40": 22.6,
+        "60": 62.3,
+        "80": 98.5,
+        "100": 105.4,
+        "120": 114.7
+      }
+    },
+    {
+      "context": "v2.13-dev-3-parent",
+      "controllerSha256": "1c9dea6bfea6f0e8efbe428a81d630f84c1a4889cd8ab52b4e7d44b278bb236d",
+      "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97",
+      "outcome": "win",
+      "seconds": 135.533,
+      "size": 202.775,
+      "milestones": {
+        "40": 14.2,
+        "60": 30.3,
+        "80": 47,
+        "100": 69.6,
+        "120": 92.5,
+        "150": 108.9,
+        "180": 126.1,
+        "200": 135.533
+      }
+    },
+    {
+      "context": "v2.13-dev-3-candidate",
+      "controllerSha256": "4dbc5fea8c134ef9709a85c63d7eb2ca75cd95164e70fbd85769e8d2095138ff",
+      "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97",
+      "outcome": "win",
+      "seconds": 135.533,
+      "size": 202.775,
+      "milestones": {
+        "40": 14.2,
+        "60": 30.3,
+        "80": 47,
+        "100": 69.6,
+        "120": 92.5,
+        "150": 108.9,
+        "180": 126.1,
+        "200": 135.533
+      }
+    },
+    {
+      "context": "v2.13-dev-4-parent",
+      "controllerSha256": "1c9dea6bfea6f0e8efbe428a81d630f84c1a4889cd8ab52b4e7d44b278bb236d",
+      "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97",
+      "outcome": "cutoff",
+      "seconds": 150,
+      "size": 128.35,
+      "milestones": {
+        "40": 24.5,
+        "60": 48,
+        "80": 81.8,
+        "100": 112.3,
+        "120": 130.4
+      }
+    },
+    {
+      "context": "v2.13-dev-4-candidate",
+      "controllerSha256": "4dbc5fea8c134ef9709a85c63d7eb2ca75cd95164e70fbd85769e8d2095138ff",
+      "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97",
+      "outcome": "cutoff",
+      "seconds": 150,
+      "size": 128.35,
+      "milestones": {
+        "40": 24.5,
+        "60": 48,
+        "80": 81.8,
+        "100": 112.3,
+        "120": 130.4
+      }
+    },
+    {
+      "context": "v2.22-dev-1-parent",
+      "controllerSha256": "1c9dea6bfea6f0e8efbe428a81d630f84c1a4889cd8ab52b4e7d44b278bb236d",
+      "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14",
+      "outcome": "cutoff",
+      "seconds": 150,
+      "size": 189.271,
+      "milestones": {
+        "40": 29.9,
+        "60": 62.7,
+        "80": 77.8,
+        "100": 95,
+        "120": 109.5,
+        "150": 125,
+        "180": 143.2
+      }
+    },
+    {
+      "context": "v2.22-dev-1-candidate",
+      "controllerSha256": "4dbc5fea8c134ef9709a85c63d7eb2ca75cd95164e70fbd85769e8d2095138ff",
+      "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14",
+      "outcome": "cutoff",
+      "seconds": 150,
+      "size": 189.271,
+      "milestones": {
+        "40": 29.9,
+        "60": 62.7,
+        "80": 77.8,
+        "100": 95,
+        "120": 109.5,
+        "150": 125,
+        "180": 143.2
+      }
+    },
+    {
+      "context": "v2.22-dev-2-parent",
+      "controllerSha256": "1c9dea6bfea6f0e8efbe428a81d630f84c1a4889cd8ab52b4e7d44b278bb236d",
+      "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14",
+      "outcome": "cutoff",
+      "seconds": 150,
+      "size": 168.812,
+      "milestones": {
+        "40": 27.2,
+        "60": 65.2,
+        "80": 84.4,
+        "100": 94.4,
+        "120": 116.6,
+        "150": 126.6
+      }
+    },
+    {
+      "context": "v2.22-dev-2-candidate",
+      "controllerSha256": "4dbc5fea8c134ef9709a85c63d7eb2ca75cd95164e70fbd85769e8d2095138ff",
+      "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14",
+      "outcome": "cutoff",
+      "seconds": 150,
+      "size": 168.812,
+      "milestones": {
+        "40": 27.2,
+        "60": 65.2,
+        "80": 84.4,
+        "100": 94.4,
+        "120": 116.6,
+        "150": 126.6
+      }
+    },
+    {
+      "context": "v2.22-dev-3-parent",
+      "controllerSha256": "1c9dea6bfea6f0e8efbe428a81d630f84c1a4889cd8ab52b4e7d44b278bb236d",
+      "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14",
+      "outcome": "cutoff",
+      "seconds": 150,
+      "size": 120.674,
+      "milestones": {
+        "40": 42.8,
+        "60": 73.5,
+        "80": 95.5,
+        "100": 114.7,
+        "120": 142
+      }
+    },
+    {
+      "context": "v2.22-dev-3-candidate",
+      "controllerSha256": "4dbc5fea8c134ef9709a85c63d7eb2ca75cd95164e70fbd85769e8d2095138ff",
+      "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14",
+      "outcome": "cutoff",
+      "seconds": 150,
+      "size": 120.674,
+      "milestones": {
+        "40": 42.8,
+        "60": 73.5,
+        "80": 95.5,
+        "100": 114.7,
+        "120": 142
+      }
+    },
+    {
+      "context": "v2.22-dev-4-parent",
+      "controllerSha256": "1c9dea6bfea6f0e8efbe428a81d630f84c1a4889cd8ab52b4e7d44b278bb236d",
+      "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14",
+      "outcome": "death",
+      "seconds": 147.367,
+      "size": 131.473,
+      "milestones": {
+        "40": 25.5,
+        "60": 55.4,
+        "80": 88.2,
+        "100": 103.9,
+        "120": 119.3
+      }
+    },
+    {
+      "context": "v2.22-dev-4-candidate",
+      "controllerSha256": "4dbc5fea8c134ef9709a85c63d7eb2ca75cd95164e70fbd85769e8d2095138ff",
+      "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14",
+      "outcome": "death",
+      "seconds": 147.367,
+      "size": 131.473,
+      "milestones": {
+        "40": 25.5,
+        "60": 55.4,
+        "80": 88.2,
+        "100": 103.9,
+        "120": 119.3
+      }
+    },
+    {
+      "context": "v2.22-dev-5-parent",
+      "controllerSha256": "1c9dea6bfea6f0e8efbe428a81d630f84c1a4889cd8ab52b4e7d44b278bb236d",
+      "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14",
+      "outcome": "cutoff",
+      "seconds": 150,
+      "size": 151.045,
+      "milestones": {
+        "40": 25.1,
+        "60": 48.1,
+        "80": 80,
+        "100": 97.4,
+        "120": 135.5,
+        "150": 149.4
+      }
+    },
+    {
+      "context": "v2.22-dev-5-candidate",
+      "controllerSha256": "4dbc5fea8c134ef9709a85c63d7eb2ca75cd95164e70fbd85769e8d2095138ff",
+      "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14",
+      "outcome": "cutoff",
+      "seconds": 150,
+      "size": 151.045,
+      "milestones": {
+        "40": 25.1,
+        "60": 48.1,
+        "80": 80,
+        "100": 97.4,
+        "120": 135.5,
+        "150": 149.4
+      }
+    },
+    {
+      "context": "v2.22-dev-6-parent",
+      "controllerSha256": "1c9dea6bfea6f0e8efbe428a81d630f84c1a4889cd8ab52b4e7d44b278bb236d",
+      "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14",
+      "outcome": "cutoff",
+      "seconds": 150,
+      "size": 130.24,
+      "milestones": {
+        "40": 18.1,
+        "60": 46.6,
+        "80": 61.3,
+        "100": 78.7,
+        "120": 135.9
+      }
+    },
+    {
+      "context": "v2.22-dev-6-candidate",
+      "controllerSha256": "4dbc5fea8c134ef9709a85c63d7eb2ca75cd95164e70fbd85769e8d2095138ff",
+      "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14",
+      "outcome": "cutoff",
+      "seconds": 150,
+      "size": 130.24,
+      "milestones": {
+        "40": 18.1,
+        "60": 46.6,
+        "80": 61.3,
+        "100": 78.7,
+        "120": 135.9
+      }
+    },
+    {
+      "context": "v2.13-hold-1-parent",
+      "controllerSha256": "1c9dea6bfea6f0e8efbe428a81d630f84c1a4889cd8ab52b4e7d44b278bb236d",
+      "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97",
+      "outcome": "cutoff",
+      "seconds": 150,
+      "size": 170.176,
+      "milestones": {
+        "40": 22,
+        "60": 46.3,
+        "80": 81.1,
+        "100": 101,
+        "120": 126.3,
+        "150": 138.6
+      }
+    },
+    {
+      "context": "v2.13-hold-1-candidate",
+      "controllerSha256": "4dbc5fea8c134ef9709a85c63d7eb2ca75cd95164e70fbd85769e8d2095138ff",
+      "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97",
+      "outcome": "cutoff",
+      "seconds": 150,
+      "size": 170.176,
+      "milestones": {
+        "40": 22,
+        "60": 46.3,
+        "80": 81.1,
+        "100": 101,
+        "120": 126.3,
+        "150": 138.6
+      }
+    },
+    {
+      "context": "v2.13-hold-2-parent",
+      "controllerSha256": "1c9dea6bfea6f0e8efbe428a81d630f84c1a4889cd8ab52b4e7d44b278bb236d",
+      "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97",
+      "outcome": "death",
+      "seconds": 124.017,
+      "size": 147.358,
+      "milestones": {
+        "40": 23.3,
+        "60": 49.1,
+        "80": 76.6,
+        "100": 93.3,
+        "120": 104.6
+      }
+    },
+    {
+      "context": "v2.13-hold-2-candidate",
+      "controllerSha256": "4dbc5fea8c134ef9709a85c63d7eb2ca75cd95164e70fbd85769e8d2095138ff",
+      "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97",
+      "outcome": "death",
+      "seconds": 124.017,
+      "size": 147.358,
+      "milestones": {
+        "40": 23.3,
+        "60": 49.1,
+        "80": 76.6,
+        "100": 93.3,
+        "120": 104.6
+      }
+    },
+    {
+      "context": "v2.13-hold-3-parent",
+      "controllerSha256": "1c9dea6bfea6f0e8efbe428a81d630f84c1a4889cd8ab52b4e7d44b278bb236d",
+      "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97",
+      "outcome": "cutoff",
+      "seconds": 150,
+      "size": 167.262,
+      "milestones": {
+        "40": 21.7,
+        "60": 44.7,
+        "80": 72.3,
+        "100": 87.4,
+        "120": 100.3,
+        "150": 127.2
+      }
+    },
+    {
+      "context": "v2.13-hold-3-candidate",
+      "controllerSha256": "4dbc5fea8c134ef9709a85c63d7eb2ca75cd95164e70fbd85769e8d2095138ff",
+      "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97",
+      "outcome": "cutoff",
+      "seconds": 150,
+      "size": 167.262,
+      "milestones": {
+        "40": 21.7,
+        "60": 44.7,
+        "80": 72.3,
+        "100": 87.4,
+        "120": 100.3,
+        "150": 127.2
+      }
+    },
+    {
+      "context": "v2.13-hold-4-parent",
+      "controllerSha256": "1c9dea6bfea6f0e8efbe428a81d630f84c1a4889cd8ab52b4e7d44b278bb236d",
+      "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97",
+      "outcome": "cutoff",
+      "seconds": 150,
+      "size": 133.347,
+      "milestones": {
+        "40": 20.9,
+        "60": 79,
+        "80": 93.2,
+        "100": 126,
+        "120": 137.3
+      }
+    },
+    {
+      "context": "v2.13-hold-4-candidate",
+      "controllerSha256": "4dbc5fea8c134ef9709a85c63d7eb2ca75cd95164e70fbd85769e8d2095138ff",
+      "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97",
+      "outcome": "cutoff",
+      "seconds": 150,
+      "size": 133.347,
+      "milestones": {
+        "40": 20.9,
+        "60": 79,
+        "80": 93.2,
+        "100": 126,
+        "120": 137.3
+      }
+    },
+    {
+      "context": "v2.13-hold-5-parent",
+      "controllerSha256": "1c9dea6bfea6f0e8efbe428a81d630f84c1a4889cd8ab52b4e7d44b278bb236d",
+      "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97",
+      "outcome": "cutoff",
+      "seconds": 150,
+      "size": 144.486,
+      "milestones": {
+        "40": 22.7,
+        "60": 54.4,
+        "80": 66.8,
+        "100": 98.2,
+        "120": 107.6
+      }
+    },
+    {
+      "context": "v2.13-hold-5-candidate",
+      "controllerSha256": "4dbc5fea8c134ef9709a85c63d7eb2ca75cd95164e70fbd85769e8d2095138ff",
+      "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97",
+      "outcome": "cutoff",
+      "seconds": 150,
+      "size": 144.486,
+      "milestones": {
+        "40": 22.7,
+        "60": 54.4,
+        "80": 66.8,
+        "100": 98.2,
+        "120": 107.6
+      }
+    },
+    {
+      "context": "v2.13-hold-6-parent",
+      "controllerSha256": "1c9dea6bfea6f0e8efbe428a81d630f84c1a4889cd8ab52b4e7d44b278bb236d",
+      "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97",
+      "outcome": "cutoff",
+      "seconds": 150,
+      "size": 143.796,
+      "milestones": {
+        "40": 18.9,
+        "60": 51.4,
+        "80": 98.4,
+        "100": 109.9,
+        "120": 122.2
+      }
+    },
+    {
+      "context": "v2.13-hold-6-candidate",
+      "controllerSha256": "4dbc5fea8c134ef9709a85c63d7eb2ca75cd95164e70fbd85769e8d2095138ff",
+      "gameSha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97",
+      "outcome": "cutoff",
+      "seconds": 150,
+      "size": 143.796,
+      "milestones": {
+        "40": 18.9,
+        "60": 51.4,
+        "80": 98.4,
+        "100": 109.9,
+        "120": 122.2
+      }
+    },
+    {
+      "context": "v2.22-hold-1-parent",
+      "controllerSha256": "1c9dea6bfea6f0e8efbe428a81d630f84c1a4889cd8ab52b4e7d44b278bb236d",
+      "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14",
+      "outcome": "death",
+      "seconds": 69.817,
+      "size": 88.223,
+      "milestones": {
+        "40": 22.1,
+        "60": 46.9,
+        "80": 61.6
+      }
+    },
+    {
+      "context": "v2.22-hold-1-candidate",
+      "controllerSha256": "4dbc5fea8c134ef9709a85c63d7eb2ca75cd95164e70fbd85769e8d2095138ff",
+      "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14",
+      "outcome": "death",
+      "seconds": 69.817,
+      "size": 88.223,
+      "milestones": {
+        "40": 22.1,
+        "60": 46.9,
+        "80": 61.6
+      }
+    },
+    {
+      "context": "v2.22-hold-2-parent",
+      "controllerSha256": "1c9dea6bfea6f0e8efbe428a81d630f84c1a4889cd8ab52b4e7d44b278bb236d",
+      "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14",
+      "outcome": "death",
+      "seconds": 63.5,
+      "size": 55.091,
+      "milestones": {
+        "40": 22.4
+      }
+    },
+    {
+      "context": "v2.22-hold-2-candidate",
+      "controllerSha256": "4dbc5fea8c134ef9709a85c63d7eb2ca75cd95164e70fbd85769e8d2095138ff",
+      "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14",
+      "outcome": "death",
+      "seconds": 63.5,
+      "size": 55.091,
+      "milestones": {
+        "40": 22.4
+      }
+    },
+    {
+      "context": "v2.22-hold-3-parent",
+      "controllerSha256": "1c9dea6bfea6f0e8efbe428a81d630f84c1a4889cd8ab52b4e7d44b278bb236d",
+      "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14",
+      "outcome": "cutoff",
+      "seconds": 150,
+      "size": 116.78,
+      "milestones": {
+        "40": 33.6,
+        "60": 93.6,
+        "80": 112.1,
+        "100": 128.1
+      }
+    },
+    {
+      "context": "v2.22-hold-3-candidate",
+      "controllerSha256": "4dbc5fea8c134ef9709a85c63d7eb2ca75cd95164e70fbd85769e8d2095138ff",
+      "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14",
+      "outcome": "cutoff",
+      "seconds": 150,
+      "size": 116.78,
+      "milestones": {
+        "40": 33.6,
+        "60": 93.6,
+        "80": 112.1,
+        "100": 128.1
+      }
+    },
+    {
+      "context": "v2.22-hold-4-parent",
+      "controllerSha256": "1c9dea6bfea6f0e8efbe428a81d630f84c1a4889cd8ab52b4e7d44b278bb236d",
+      "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14",
+      "outcome": "cutoff",
+      "seconds": 150,
+      "size": 112.525,
+      "milestones": {
+        "40": 58.2,
+        "60": 87.3,
+        "80": 116.5,
+        "100": 142.5
+      }
+    },
+    {
+      "context": "v2.22-hold-4-candidate",
+      "controllerSha256": "4dbc5fea8c134ef9709a85c63d7eb2ca75cd95164e70fbd85769e8d2095138ff",
+      "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14",
+      "outcome": "cutoff",
+      "seconds": 150,
+      "size": 112.525,
+      "milestones": {
+        "40": 58.2,
+        "60": 87.3,
+        "80": 116.5,
+        "100": 142.5
+      }
+    },
+    {
+      "context": "v2.22-hold-5-parent",
+      "controllerSha256": "1c9dea6bfea6f0e8efbe428a81d630f84c1a4889cd8ab52b4e7d44b278bb236d",
+      "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14",
+      "outcome": "cutoff",
+      "seconds": 150,
+      "size": 115.459,
+      "milestones": {
+        "40": 27.4,
+        "60": 39,
+        "80": 70.8,
+        "100": 138.7
+      }
+    },
+    {
+      "context": "v2.22-hold-5-candidate",
+      "controllerSha256": "4dbc5fea8c134ef9709a85c63d7eb2ca75cd95164e70fbd85769e8d2095138ff",
+      "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14",
+      "outcome": "cutoff",
+      "seconds": 150,
+      "size": 115.459,
+      "milestones": {
+        "40": 27.4,
+        "60": 39,
+        "80": 70.8,
+        "100": 138.7
+      }
+    },
+    {
+      "context": "v2.22-hold-6-parent",
+      "controllerSha256": "1c9dea6bfea6f0e8efbe428a81d630f84c1a4889cd8ab52b4e7d44b278bb236d",
+      "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14",
+      "outcome": "death",
+      "seconds": 105.317,
+      "size": 101.155,
+      "milestones": {
+        "40": 23.9,
+        "60": 71.9,
+        "80": 86,
+        "100": 98.8
+      }
+    },
+    {
+      "context": "v2.22-hold-6-candidate",
+      "controllerSha256": "4dbc5fea8c134ef9709a85c63d7eb2ca75cd95164e70fbd85769e8d2095138ff",
+      "gameSha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14",
+      "outcome": "death",
+      "seconds": 105.317,
+      "size": 101.155,
+      "milestones": {
+        "40": 23.9,
+        "60": 71.9,
+        "80": 86,
+        "100": 98.8
+      }
+    }
+  ]
+}
