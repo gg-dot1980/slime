@@ -1,0 +1,24 @@
+{
+  "candidate": "claude-101",
+  "strategyValue": "claude-101",
+  "sourceCommit": "2b5630d16874edddaea2dfc778863b1b512fc15a",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "ab78e760d92c610cb5849c67f3d5e7a37d75d6cbafd122d97b54efae3b8c81d9",
+  "sourceGitBlob": "0f6ba3c2bef1a954cf5f39750fd65d67b19aaac2",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "frozenAt": "2026-12-03 (Asia/Taipei)",
+  "tickMs": 100,
+  "base": "claude-98",
+  "workflow": "mobile-first: mobile cohort 384x467 v2.22 screen 12 (>=6/12), run with OBSERVE=1 PMETRIC=1 so perception metrics come from the same games",
+  "v2.13": "code path equals claude-55 (screen 9/12, confirmation 6/12); not rerun",
+  "geometry": {
+    "mobile": "window 402x753 portrait, native canvas 384x467, DPR 1, touch joystick + boost (OCR_GEOMETRY=mobile)"
+  },
+  "mobile": "primary",
+  "basis": "Real-time iPhone paired evaluation of claude-94..99 (15 seeds, full 150 s): deaths 3/3/4/4/7/9; 25 of 31 deaths (exact replays) were encirclements; 10 s before death a median 7 bigger NPCs were within 1000 px, while minimap red markers near the player were found only 23% of the time. Calibration (DET iPhone, 8 games): minimap red pixel mass within 1000 px grows about 13 per bigger NPC.",
+  "change": "C38.crowd100 (v2.22, view width <700 px): map.redCrowd sums minimap red-tinted pixel mass within 1000 world px of the player (and per 45-deg sector). Leave mode starts at mass >=70 and ends after 1.5 s below 45: a goal 1200 px out toward the 16-direction heading with the least red mass (walls within 1200 px penalized), utility 2.2; NPC meals keep 30% of their utility (hunt targets 10%) unless reachable within 0.6 s. Otherwise claude-98."
+}
