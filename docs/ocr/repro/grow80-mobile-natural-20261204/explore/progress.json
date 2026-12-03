@@ -5,7 +5,7 @@
  "editions": {
   "v2.13": {
    "abort": 0,
-   "deadline": 0,
+   "deadline": 1,
    "death": 1,
    "game-timeout": 0,
    "late-win": 0,
@@ -20,8 +20,8 @@
    "death": 1,
    "game-timeout": 0,
    "late-win": 0,
-   "nativeStarted": 1,
-   "reserved": 1,
+   "nativeStarted": 2,
+   "reserved": 2,
    "unknown": 0,
    "win": 0
   }
@@ -39,6 +39,6 @@
   "touch-bridge.js": "225d25e616f6a011ae1e075f5104a3bc168345ea52ff6b0a5d774c71243c6599",
   "touch.py": "4bd7567168595c9976337210c3a1dfe6f2690dce816f11d11a1aff5bad963404"
  },
- "sourceEventPrefixSha256": "fa20785c9fed8e35d2fb08cae664789897df6953abfb1d7c0fdbc761f143e5c0",
- "throughSequence": 51
+ "sourceEventPrefixSha256": "18869720d7ada14ce55f3b39cd92d91c1ca21a22290714cabfa615ee77262ab0",
+ "throughSequence": 83
 }
