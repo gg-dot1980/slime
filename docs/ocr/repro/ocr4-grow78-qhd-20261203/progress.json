@@ -2,33 +2,33 @@
   "state": "in_progress",
   "counts": {
     "v2.13": {
-      "reserved": 12,
-      "valid": 12,
-      "win": 10,
+      "reserved": 13,
+      "valid": 13,
+      "win": 11,
       "death": 1,
       "timeout": 1,
       "invalid": 0,
       "incomplete": 0,
       "running": 0,
-      "nativeStarts": 12,
+      "nativeStarts": 13,
       "incompleteNativeStarts": 0
     },
     "v2.22": {
-      "reserved": 12,
+      "reserved": 13,
       "valid": 12,
       "win": 5,
       "death": 6,
       "timeout": 1,
       "invalid": 0,
       "incomplete": 0,
-      "running": 0,
-      "nativeStarts": 12,
+      "running": 1,
+      "nativeStarts": 13,
       "incompleteNativeStarts": 0
     }
   },
-  "ledgerSha256": "d13072cf634880b3c0acd0b3447c64faace614c08ffb3df2e95ac50eec229aa7",
+  "ledgerSha256": "40a85a115f23f269c299a79765ba6414107871f1032a40ce7e48aa6e47b03f14",
   "protocolSha256": "2b0816cd2c1ad7441ebbbf277bf34247968d6ac6b96bd971af1ef6705382d8b5",
-  "writerLockHeldAtSnapshot": false,
+  "writerLockHeldAtSnapshot": true,
   "candidateSha256": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f",
   "runnerSha256": "25584230d226dc4551432baa8d0673cd117ebfabffd9162dea5a728900d296b0",
   "sourceHashes": {
@@ -36,5 +36,5 @@
     "src/game.html": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14",
     "docs/ocr/repro/grow-mobile-research/grow78/ocr-grow78.html": "6891782e4a82cabe620d93c4e05e4805673791a22e77cda8d9220c2d941f154f"
   },
-  "observedAt": "2026-12-03T14:55:04.525057+00:00"
+  "observedAt": "2026-12-03T14:58:07.175104+00:00"
 }
