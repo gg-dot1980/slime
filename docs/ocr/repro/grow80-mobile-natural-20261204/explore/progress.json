@@ -1,0 +1,44 @@
+{
+ "allSlotsSettled": false,
+ "browserSha256": "08d4d32ba8cadf24d815c13eabba519cfc8052df66b75836738e94d3f97e4ed7",
+ "candidateSha256": "84438bc98ad753d483acf30785d05243c5d8c162e867a97071a24042c231eb45",
+ "editions": {
+  "v2.13": {
+   "abort": 0,
+   "deadline": 0,
+   "death": 0,
+   "game-timeout": 0,
+   "late-win": 0,
+   "nativeStarted": 1,
+   "reserved": 1,
+   "unknown": 0,
+   "win": 0
+  },
+  "v2.22": {
+   "abort": 0,
+   "deadline": 0,
+   "death": 0,
+   "game-timeout": 0,
+   "late-win": 0,
+   "nativeStarted": 0,
+   "reserved": 0,
+   "unknown": 0,
+   "win": 0
+  }
+ },
+ "frozenCommit": "30f8ab33668a572d89efb172522c5fe43292a08f",
+ "originalGameSha256": {
+  "v2.13": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97",
+  "v2.22": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+ },
+ "phase": "explore",
+ "plannedPerEdition": 4,
+ "runnerSha256": {
+  "mobile_ledger.py": "ba28c06ab30116c36182b728a95ab97f1cc9dae9635abb5ab8d1cf1020309bda",
+  "run.py": "c1582925f6cb470b37130a1aeb010185e4afd43ed395a727366ad00f08c81f3a",
+  "touch-bridge.js": "225d25e616f6a011ae1e075f5104a3bc168345ea52ff6b0a5d774c71243c6599",
+  "touch.py": "4bd7567168595c9976337210c3a1dfe6f2690dce816f11d11a1aff5bad963404"
+ },
+ "sourceEventPrefixSha256": "21f59bf07f9780795257a5eb4e4260ce628c5f3632f6addf0979a4a4bdec741a",
+ "throughSequence": 2
+}
