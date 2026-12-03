@@ -1,0 +1,114 @@
+{
+  "candidate": "grow80",
+  "parent": "Grow76 手機控制器（74efd3257df69abbb66e8555e0725de05b2ca4cb）。",
+  "strategy": "v2.22 未吞食獵物的收益上限",
+  "strategyOption": "grow-80",
+  "candidatePath": "docs/ocr/repro/grow-mobile-research/grow80/ocr-grow80.html",
+  "candidateSha256": "84438bc98ad753d483acf30785d05243c5d8c162e867a97071a24042c231eb45",
+  "supportedGameVersions": [
+    "v2.13",
+    "v2.22"
+  ],
+  "originalGames": {
+    "v2.13": {
+      "path": "src/game-v2.13.html",
+      "gitBlob": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+      "sha256": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97"
+    },
+    "v2.22": {
+      "path": "src/game.html",
+      "gitBlob": "30af12f7608da91514711ecdbc01b57654ab2eab",
+      "sha256": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+    }
+  },
+  "publicDependenciesSha256": {
+    "ocr-grow80.html": "84438bc98ad753d483acf30785d05243c5d8c162e867a97071a24042c231eb45",
+    "planner.js": "b7164e6161691850177ad07d50fb6052cfbc2762d4b448b2ce7cdbfdfae50a39",
+    "research-summary.json": "447183cbdce356267d4743554e8f2c731dc949e3eb38ea7b7a881f881f6449ca",
+    "v213-source.js": "1c9dea6bfea6f0e8efbe428a81d630f84c1a4889cd8ab52b4e7d44b278bb236d",
+    "v222-source.js": "57f0e830037046de29bdabdf473118e52e6ab6849a0447e0076a68a4e4595ac3",
+    "verify/README.md": "9de0c9bda4461ba25be9fa17387129d4161349d7ceada32ac44fd856cf3b134f",
+    "verify/build.py": "c8016b7fc931c96001281986934c44141717a33df3c234c001c3d0cd308dcaec",
+    "verify/check-freeze.py": "b8faf3716de3729fee2efa3a12200cb75abc438416d077a0b129e645b0d61791",
+    "verify/check-hosted.py": "58b8431cbd3518f382388c180968ce4f65e6dc65aee6c73b230922413af79a3f",
+    "verify/check-page.py": "02eff3d6a8a31921b0579921dc399be593b8d16f042fe1d79167c88e3099baa3",
+    "verify/mobile-client.js": "29991480c9dc5b099e87f36978b00e78093c8536571b8bc8f0069edcf4be6866",
+    "verify/mobile-page.html": "6ded53151069127e7f63348bbaf8c304bcefb58803451b82087e8929dca3282d",
+    "verify/mobile_ledger.py": "ba28c06ab30116c36182b728a95ab97f1cc9dae9635abb5ab8d1cf1020309bda",
+    "verify/pursuit-expiry.js": "194f153116e76dd4e1d243a3366ac62cb715a52cdf9e39fc6f4e21154caf8076",
+    "verify/requirements.txt": "8d8fe725654459eb2fcc04ae980e25f7a11d63c28fb3d4d8508d75f195e8dc68",
+    "verify/run.py": "c1582925f6cb470b37130a1aeb010185e4afd43ed395a727366ad00f08c81f3a",
+    "verify/smoke.py": "82c9c962ed589f489e25acee77f01b478e17ca854e46129346305a43dea3aa81",
+    "verify/test-expiry.cjs": "f2efff567867114635871f88a60744f64a3fb37e4e875171231c50d5b7bb558b",
+    "verify/test-expiry.py": "16f23f2d27ace52bc4c593a09c02729f619f2e380bac6b0e083f8690ca09e333",
+    "verify/test-receipts.py": "1452827a2b346e746108913927491579066c8d629c1bcb9e3c57df6d536e4b43",
+    "verify/test_batch.py": "5090428d4777523f2c64a6bce343d36de1eb99807292fb0b87447ba790449e46",
+    "verify/touch-bridge.js": "225d25e616f6a011ae1e075f5104a3bc168345ea52ff6b0a5d774c71243c6599",
+    "verify/touch.py": "4bd7567168595c9976337210c3a1dfe6f2690dce816f11d11a1aff5bad963404"
+  },
+  "factory": {
+    "entry": "createController(edition)",
+    "input": "visible canvas, HUD size/mix/bite and monotonic clock",
+    "output": "normalized joystick x/y, active and boost",
+    "versionSelection": "visible game edition"
+  },
+  "geometry": {
+    "outer": [
+      402,
+      753
+    ],
+    "cssCanvas": [
+      384,
+      467
+    ],
+    "backingCanvas": [
+      384,
+      467
+    ],
+    "dpr": 1,
+    "zoom": 1,
+    "iframe": "same-origin"
+  },
+  "clock": {
+    "game": "browser requestAnimationFrame, unmodified native game",
+    "decisionMs": 100,
+    "nativeSeconds": 300,
+    "deadlineGameSeconds": 150,
+    "goalSize": 200,
+    "initialSize": 25
+  },
+  "input": {
+    "formal": "trusted 2-contact Chromium touch: joystick and independent boost; release+cancel audited",
+    "web": "synthetic pointer events on the same two native controls",
+    "uncertainPursuit": {
+      "observationDeadlineMs": 1500,
+      "releaseLeadMs": 150,
+      "clock": "performance.now() in parent, timeOrigin mapped into child; independent host monotonic deadline",
+      "overdue": "An observed physical hold past a deadline invalidates the attempt."
+    }
+  },
+  "runtime": {
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "architecture": "x86_64",
+    "python": "3.12.16",
+    "node": "v24.22.3",
+    "playwright": "1.62.0",
+    "pythonDependencies": {
+      "playwright": "1.62.0",
+      "pyee": "13.0.1",
+      "greenlet": "3.5.5",
+      "typing_extensions": "4.16.0"
+    },
+    "chromium": "Google Chrome for Testing 158.0.8127.91",
+    "chromiumSha256": "08d4d32ba8cadf24d815c13eabba519cfc8052df66b75836738e94d3f97e4ed7"
+  },
+  "formalMobile": {
+    "phase": "not-started-at-freeze",
+    "explorePerEdition": 4,
+    "exploreRequiredWins": 2,
+    "confirmPerEdition": 12,
+    "confirmRequiredWins": 6
+  },
+  "researchMenuEligible": true,
+  "deploymentEligible": false
+}
