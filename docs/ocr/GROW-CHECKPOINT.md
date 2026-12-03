@@ -1,5 +1,9 @@
 # OCR Grow 接續檢查點
 
+## Grow79 桌機紅點配對研究候選
+
+Grow78 桌機第 46 個名額核對時，v2.13 已有 15 勝／22 有效局，另 1 局中斷。v2.22 為 7 勝／23 有效局，即使後七局全勝也僅 14/30。原批次仍須完成兩版各 30 有效局。[逐局核對](https://github.com/gg-dot1980/slime/tree/ad7c1013561df9ce7ee99cd484dd19a19f06b678/docs/ocr/repro/ocr4-grow78-qhd-20261203)。凍結的 [Grow79 控制器與重建方式](repro/grow-mobile-research/grow79/) 已通過三個反例及五個對照，正式自然開局為零。手機依原隊列接續。
+
 ## Grow77 桌機結案、Grow78 桌機凍結
 
 Grow77 共 62 個原生開局。桌機 v2.13 為 23/30 勝、兩局中斷保留；v2.22 為 8/30 勝。[逐局獨立審核](https://github.com/gg-dot1980/slime/blob/1565e0d89903955cc80bca994824bdd076b2930d/docs/ocr/repro/ocr4-grow77-qhd-20261203/FINAL.md)。[Grow78](repro/grow-mobile-research/grow78/) 對齊移動獵物與玩家的預測時間，凍結時正式開局為零。接續前先核對 test/ocr-test 事前登記、已占名額與原 runner。
