@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#101820">
+<title>操作記錄｜史萊姆競技場</title>
+<style>
+:root{color-scheme:dark;--ink:#eaf5f2;--muted:#9ab1ad;--panel:#16242b;--line:#34464d;--mint:#a3f3d1;--rec:#ff5d6c}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#101820;color:var(--ink);font:13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+body{display:flex;flex-direction:column}
+.bar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:5px max(10px,env(safe-area-inset-right)) 5px max(10px,env(safe-area-inset-left));min-height:38px;border-bottom:1px solid var(--line);background:#111d22;white-space:nowrap;overflow-x:auto}
+.bar strong{font-size:13px}.bar select,.bar input,.bar button{font:inherit;color:var(--ink);background:#1b2c33;border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.bar input{width:8.5em}.bar button{cursor:pointer}.bar button:hover{border-color:var(--mint)}
+.status{display:flex;align-items:center;gap:6px;color:var(--muted);margin-left:auto}
+.dot{width:9px;height:9px;border-radius:50%;background:#56656a}.dot.on{background:var(--rec);box-shadow:0 0 0 3px #ff5d6c33;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.35}}
+.err{color:#ffb4a8}.ok{color:var(--mint)}
+.stage{position:relative;flex:1 1 auto;min-height:0}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#101820}
+.consent{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:#091115e6;padding:16px}
+.consent.hidden{display:none}
+.card{width:min(460px,100%);background:#17272e;border:1px solid #ffffff22;border-radius:18px;padding:22px}
+.card h1{margin:0 0 8px;font-size:20px}.card p,.card li{color:#b2c6c2;line-height:1.65}.card ul{padding-left:20px;margin:8px 0}
+.card .go{margin-top:12px;border:0;border-radius:12px;padding:11px 22px;background:var(--mint);color:#10211b;font-weight:800;font-size:14px;cursor:pointer}
+@media (max-width:640px){.hide-sm{display:none}.bar{gap:6px}}
+</style>
+</head>
+<body>
+<header class="bar" aria-label="記錄設定">
+  <strong>操作記錄</strong>
+  <label>版本 <select id="version" aria-label="遊戲版本"><option>載入中</option></select></label>
+  <label class="hide-sm">標籤 <input id="label" maxlength="40" placeholder="測試者／批次" aria-label="記錄標籤"></label>
+  <span class="status" role="status"><i class="dot" id="dot"></i><span id="status">待命</span></span>
+  <button id="export" type="button" title="下載本次頁面已記錄的局（JSON）">匯出</button>
+  <button id="about" type="button">說明</button>
+</header>
+<div class="stage">
+  <iframe id="game" title="史萊姆競技場（記錄中）" allow="accelerometer; gyroscope; magnetometer; fullscreen"></iframe>
+  <div class="consent hidden" id="consent" role="dialog" aria-modal="true" aria-labelledby="consentTitle">
+    <div class="card">
+      <h1 id="consentTitle">遊戲操作記錄</h1>
+      <p>這個頁面會在你玩每一局時記錄操作，並上傳到本站供遊戲平衡與策略分析：</p>
+      <ul>
+        <li>鍵盤按鍵、滑鼠／觸控位置（相對遊戲畫面比例）、螢幕搖桿與加速鍵</li>
+        <li>手機傾斜角度（使用傾斜控制時）、暫停／切換視窗</li>
+        <li>畫面上的體型、吞食、剩餘時間與結果</li>
+        <li>瀏覽器類型與畫面尺寸</li>
+      </ul>
+      <p>不記錄遊戲畫面、暱稱或排行榜身分；遊戲本身的玩法與畫面完全不變。</p>
+      <button class="go" id="agree" type="button">同意並開始</button>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const frame = $('game'), versionSelect = $('version'), labelInput = $('label'), statusText = $('status'), dot = $('dot');
+const params = new URLSearchParams(location.search);
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} }
+};
+const randomHex = n => [...crypto.getRandomValues(new Uint8Array(n))].map(x => x.toString(16).padStart(2, '0')).join('');
+let recorderId = store.get('slimeRecorderId');
+if (!/^[a-f0-9]{32}$/.test(recorderId || '')) { recorderId = randomHex(16); store.set('slimeRecorderId', recorderId); }
+labelInput.value = params.get('label') ?? store.get('slimeRecorderLabel') ?? '';
+labelInput.addEventListener('change', () => store.set('slimeRecorderLabel', labelInput.value.trim()));
+
+const RESULT_TITLES = {'成功過關！': 'clear', 'You win!': 'clear', '時間到！未達成目標': 'timeout', "Time's up!": 'timeout', '被大史萊姆吞掉了': 'eaten', 'You were eaten!': 'eaten'};
+const BUTTON_IDS = new Set(['start', 'pauseButton', 'resumeButton', 'tiltToggle', 'openLeaderboard', 'closeLeaderboard', 'refreshLeaderboard', 'boost']);
+const FLUSH_MS = 5000, SAMPLE_MS = 50, MOVE_MS = 40, TILT_MS = 100;
+const runs = [];          // every run recorded in this page view (for export)
+let run = null;           // current run
+let hooks = null;         // listeners attached to the current iframe
+let consented = store.get('slimeRecorderConsent') === '1';
+let uploadState = '';
+
+function setStatus() {
+  if (!consented) { statusText.textContent = '等待同意'; dot.classList.remove('on'); return; }
+  if (!run) {
+    const done = runs.filter(r => r.final).length;
+    statusText.textContent = (done ? `已記錄 ${done} 局 · ` : '') + '開始遊戲即自動記錄' + (uploadState ? ' · ' + uploadState : '');
+    dot.classList.remove('on');
+    return;
+  }
+  const total = run.events.length + run.uploadedEvents;
+  statusText.textContent = `REC 第 ${runs.length} 局 · ${total} 筆` + (uploadState ? ' · ' + uploadState : '');
+  dot.classList.add('on');
+}
+
+function setUpload(text, cls) { uploadState = text; statusText.className = cls || ''; setStatus(); }
+
+// ---------- iframe hooks ----------
+function gameRect(doc) {
+  const el = doc.getElementById('game');
+  const r = el ? el.getBoundingClientRect() : {left: 0, top: 0, width: doc.documentElement.clientWidth, height: doc.documentElement.clientHeight};
+  return r;
+}
+const r3 = v => Math.round(v * 1000) / 1000;
+const r2 = v => Math.round(v * 100) / 100;
+const normKey = k => k.length === 1 ? k.toLowerCase() : k;
+
+function attach() {
+  detach();
+  let win, doc;
+  try { win = frame.contentWindow; doc = frame.contentDocument; if (!doc?.getElementById('overlay')) throw Error('no game'); }
+  catch { setUpload('無法連結遊戲畫面', 'err'); return; }
+  const ui = id => doc.getElementById(id);
+  const held = new Set(), pointers = new Map();
+  let boostPointer = null, lastTilt = 0, lastVec = '', lastHud = '', lastCtl = '', lastRect = '';
+  const off = [];
+  const on = (target, type, fn, opts = {capture: true, passive: true}) => { target.addEventListener(type, fn, opts); off.push(() => target.removeEventListener(type, fn, opts)); };
+  const rel = e => { const r = gameRect(doc); return [r3((e.clientX - r.left) / Math.max(1, r.width)), r3((e.clientY - r.top) / Math.max(1, r.height))]; };
+  const targetId = e => { const el = e.target?.closest?.('[id]'); return el ? el.id : ''; };
+  const gameKeys = new Set(['w','a','s','d','ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' ','Escape']);
+  const isInput = e => e.target?.closest?.('input, textarea, select, [contenteditable]');
+
+  on(win, 'keydown', e => { if (isInput(e)) return; const k = normKey(e.key); if (!gameKeys.has(k) || (e.repeat && held.has(k))) return; held.add(k); push('kd', k); });
+  on(win, 'keyup', e => { const k = normKey(e.key); held.delete(k); if (gameKeys.has(k) && !isInput(e)) push('ku', k); });
+  on(win, 'pointerdown', e => {
+    const [x, y] = rel(e), t = targetId(e);
+    pointers.set(e.pointerId, 0);
+    if (t === 'boost') boostPointer = e.pointerId;
+    push('pd', x, y, e.pointerId, e.pointerType || '', t);
+  });
+  let lastHover = 0;
+  on(win, 'pointermove', e => {
+    const now = performance.now();
+    if (pointers.has(e.pointerId)) { if (now - pointers.get(e.pointerId) < MOVE_MS) return; pointers.set(e.pointerId, now); }
+    else if (e.pointerType === 'mouse') { if (now - lastHover < MOVE_MS * 5) return; lastHover = now; }
+    else return;
+    const [x, y] = rel(e); push('pm', x, y, e.pointerId);
+  });
+  const up = type => e => { const [x, y] = rel(e); pointers.delete(e.pointerId); if (boostPointer === e.pointerId) boostPointer = null; push(type, x, y, e.pointerId); };
+  on(win, 'pointerup', up('pu'));
+  on(win, 'pointercancel', up('pc'));
+  on(win, 'click', e => { const t = targetId(e); if (BUTTON_IDS.has(t)) push('ui', t); });
+  on(win, 'deviceorientation', e => {
+    const now = performance.now(); if (now - lastTilt < TILT_MS) return; lastTilt = now;
+    if (ui('tiltToggle')?.getAttribute('aria-pressed') !== 'true' || (e.beta == null && e.gamma == null)) return;
+    push('or', r2(e.beta ?? 0), r2(e.gamma ?? 0));
+  });
+  on(win, 'blur', () => { held.clear(); pointers.clear(); boostPointer = null; push('blur'); });
+  on(win, 'focus', () => push('focus'));
+  on(doc, 'visibilitychange', () => push('hid', doc.hidden ? 1 : 0));
+
+  const overlay = ui('overlay'), pause = ui('pauseScreen');
+  const observer = new win.MutationObserver(() => {
+    const visible = !overlay.classList.contains('hidden');
+    if (!visible && !run) startRun(doc);
+    else if (visible && run) { sampleHud(true); endRun(RESULT_TITLES[ui('title')?.textContent.trim()] || 'aborted'); }
+    if (run) {
+      const paused = pause?.classList.contains('open') ? 1 : 0;
+      if (paused !== run.paused) { run.paused = paused; if (paused) run.pauseStart = performance.now(); else if (run.pauseStart) { run.pausedMs += performance.now() - run.pauseStart; run.pauseStart = 0; } push('pause', paused); }
+    }
+  });
+  observer.observe(overlay, {attributes: true, attributeFilter: ['class']});
+  if (pause) observer.observe(pause, {attributes: true, attributeFilter: ['class']});
+  off.push(() => observer.disconnect());
+
+  function sampleHud(force) {
+    if (!run) return;
+    const size = Number(ui('size')?.textContent) || 0, eaten = Number(ui('eaten')?.textContent) || 0;
+    const m = /(\d+):(\d+)/.exec(ui('time')?.textContent || ''), remain = m ? Number(m[1]) * 60 + Number(m[2]) : null;
+    const key = size + '|' + eaten + '|' + remain;
+    if (key !== lastHud || force) { lastHud = key; push('h', size, eaten, remain); run.hud = {size, eaten, remain}; }
+  }
+  function sampleInput() {
+    if (!run) return;
+    let dx = (held.has('ArrowRight') || held.has('d') ? 1 : 0) - (held.has('ArrowLeft') || held.has('a') ? 1 : 0);
+    let dy = (held.has('ArrowDown') || held.has('s') ? 1 : 0) - (held.has('ArrowUp') || held.has('w') ? 1 : 0);
+    let src = dx || dy ? 'k' : '';
+    const nub = ui('nub'), joy = ui('joy');
+    const mt = /translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/.exec(nub?.style.transform || '');
+    if (mt && joy) {
+      const lim = joy.getBoundingClientRect().width * .31 || 1, jx = Number(mt[1]) / lim, jy = Number(mt[2]) / lim;
+      if (Math.abs(jx) > .001 || Math.abs(jy) > .001) { dx += jx; dy += jy; src += 'j'; }
+    }
+    const len = Math.hypot(dx, dy); if (len > 1) { dx /= len; dy /= len; }
+    const boost = held.has(' ') || boostPointer !== null ? 1 : 0;
+    const key = r2(dx) + '|' + r2(dy) + '|' + boost;
+    if (key !== lastVec) { lastVec = key; push('v', r2(dx), r2(dy), boost, src); }
+    const tilt = ui('tiltToggle'), ctl = tilt ? (tilt.getAttribute('aria-pressed') === 'true' ? 'tilt' : 'joystick') + (tilt.classList.contains('active') ? '+' : '') : '';
+    if (ctl !== lastCtl) { lastCtl = ctl; push('ctl', ctl); }
+    const r = gameRect(doc), rk = Math.round(r.width) + 'x' + Math.round(r.height);
+    if (rk !== lastRect) { lastRect = rk; push('rs', Math.round(r.width), Math.round(r.height)); }
+  }
+  const timer = setInterval(() => { sampleInput(); sampleHud(false); }, SAMPLE_MS);
+  off.push(() => clearInterval(timer));
+  hooks = {off, doc, reset() { lastVec = lastHud = lastCtl = lastRect = ''; }, sampleHud, sampleInput};
+  try { win.focus(); } catch {}
+  if (overlay.classList.contains('hidden') && !run) startRun(doc);
+  setStatus();
+}
+function detach() { if (hooks) { hooks.off.forEach(fn => { try { fn(); } catch {} }); hooks = null; } }
+
+// ---------- runs ----------
+function push(type, ...data) {
+  if (!run || !consented) return;
+  const event = [Math.round(performance.now() - run.t0), type, ...data];
+  run.events.push(event); run.all.push(event);
+}
+
+function clientInfo(doc) {
+  const r = gameRect(doc);
+  return {
+    lang: navigator.language || '', vw: innerWidth, vh: innerHeight, gw: Math.round(r.width), gh: Math.round(r.height),
+    dpr: devicePixelRatio || 1, touch: navigator.maxTouchPoints > 0, coarse: matchMedia('(pointer:coarse)').matches, recorder: 'record-1'
+  };
+}
+
+function startRun(doc) {
+  if (!consented) return;
+  const version = versionSelect.value;
+  run = {
+    version, label: labelInput.value.trim(), client: clientInfo(doc), startedAt: Date.now(), t0: performance.now(),
+    events: [], all: [], queue: [], seq: 0, uploadedEvents: 0, id: null, token: null, creating: null, final: null,
+    paused: 0, pausedMs: 0, pauseStart: 0, hud: null
+  };
+  runs.push(run);
+  hooks?.reset();
+  push('start', version);
+  hooks?.sampleInput(); hooks?.sampleHud(true);
+  run.creating = createRemote(run);
+  setStatus();
+}
+
+function endRun(result) {
+  if (!run) return;
+  const r = run;
+  if (r.pauseStart) r.pausedMs += performance.now() - r.pauseStart;
+  const active = (performance.now() - r.t0 - r.pausedMs) / 1000;
+  const hudSeconds = r.hud?.remain != null ? 300 - r.hud.remain : null;
+  push('end', result);
+  r.final = {
+    result, size: r.hud?.size ?? null, eaten: r.hud?.eaten ?? null,
+    seconds: Math.round(Math.min(300, result === 'timeout' ? 300 : active) * 100) / 100, hudSeconds, endedAt: Date.now()
+  };
+  run = null;
+  enqueue(r);
+  flushRun(r);
+  setStatus();
+}
+
+async function createRemote(r) {
+  for (let attempt = 0; attempt < 5 && !r.id; attempt++) {
+    try {
+      const res = await fetch('/api/recordings', {method: 'POST', headers: {'Content-Type': 'application/json'}, credentials: 'same-origin',
+        body: JSON.stringify({version: r.version, label: r.label, recorder: recorderId, client: r.client})});
+      const data = await res.json();
+      if (!res.ok) throw Error(data.error || res.status);
+      r.id = data.id; r.token = data.token;
+      setUpload('已連線', 'ok');
+      flushRun(r);
+      return;
+    } catch (error) {
+      setUpload('上傳失敗，稍後重試（' + (error.message || error) + '）', 'err');
+      await new Promise(done => setTimeout(done, 2000 * (attempt + 1)));
+    }
+  }
+}
+
+function enqueue(r) {
+  if (!r.events.length && !r.final) return;
+  const events = r.events.splice(0);
+  r.queue.push({seq: r.seq++, events, final: r.final && !r.queue.some(c => c.final) ? r.final : null});
+  r.uploadedEvents += events.length;
+}
+
+async function flushRun(r, beacon = false) {
+  if (!r.id || r.flushing) return;
+  r.flushing = true;
+  try {
+    while (r.queue.length) {
+      const chunk = r.queue[0];
+      const body = JSON.stringify({token: r.token, seq: chunk.seq, events: chunk.events, final: chunk.final});
+      const res = await fetch('/api/recordings/' + encodeURIComponent(r.id) + '/chunks', {method: 'POST', headers: {'Content-Type': 'application/json'}, credentials: 'same-origin', body, keepalive: beacon && body.length < 60000});
+      if (!res.ok) { const data = await res.json().catch(() => ({})); throw Error(data.error || res.status); }
+      r.queue.shift();
+      if (chunk.final) r.uploaded = true;
+    }
+    setUpload(r.uploaded ? '已上傳' : '同步中', 'ok');
+  } catch (error) {
+    setUpload('上傳失敗，稍後重試（' + (error.message || error) + '）', 'err');
+  } finally { r.flushing = false; }
+}
+
+setInterval(() => {
+  if (run) enqueue(run);
+  for (const r of runs) if (r.queue.length) { if (r.id) flushRun(r); }
+  setStatus();
+}, FLUSH_MS);
+addEventListener('online', () => runs.forEach(r => flushRun(r)));
+function beaconAll() {
+  for (const r of runs) {
+    if (!r.queue.length || !r.id || r.flushing) continue;
+    // sendBeacon survives tab close / app switch better than fetch; chunks are idempotent by seq.
+    r.queue.forEach(c => navigator.sendBeacon?.('/api/recordings/' + encodeURIComponent(r.id) + '/chunks',
+      new Blob([JSON.stringify({token: r.token, seq: c.seq, events: c.events, final: c.final})], {type: 'application/json'})));
+    // A queued beacon is not an acknowledgement. Retain chunks for a normal retry on resume.
+  }
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) { if (run) enqueue(run); beaconAll(); } });
+addEventListener('pagehide', () => {
+  if (run) { const r = run; push('end', 'aborted'); r.final = {result: 'aborted', size: r.hud?.size ?? null, eaten: r.hud?.eaten ?? null, seconds: Math.round((performance.now() - r.t0 - r.pausedMs) / 10) / 100, endedAt: Date.now()}; run = null; enqueue(r); }
+  beaconAll();
+});
+
+// ---------- versions / iframe ----------
+function loadVersion() {
+  if (run) endRun('aborted');
+  detach();
+  const v = versionSelect.value;
+  const url = new URL(location.href); url.searchParams.set('v', v); history.replaceState(null, '', url);
+  frame.src = '/' + v;
+}
+frame.addEventListener('load', attach);
+versionSelect.addEventListener('change', loadVersion);
+
+async function init() {
+  let versions = [];
+  try {
+    const data = await (await fetch('/api/versions', {cache: 'no-store'})).json();
+    versions = data.versions || [];
+  } catch { versions = ['v2.22', 'v2.21', 'v2.20', 'v2.13'].map((version, i) => ({version, current: i === 0})); }
+  versionSelect.replaceChildren(...versions.map(v => new Option(v.version + (v.current ? '（目前）' : ''), v.version)));
+  const wanted = params.get('v');
+  versionSelect.value = versions.some(v => v.version === wanted) ? wanted : (versions.find(v => v.current) || versions[0]).version;
+  if (!consented) $('consent').classList.remove('hidden');
+  loadVersion();
+  setStatus();
+}
+$('agree').addEventListener('click', () => {
+  consented = true; store.set('slimeRecorderConsent', '1'); $('consent').classList.add('hidden'); setStatus();
+  try { frame.contentWindow.focus(); } catch {}
+});
+$('about').addEventListener('click', () => $('consent').classList.remove('hidden'));
+$('export').addEventListener('click', () => {
+  if (run) enqueue(run);
+  const data = {format: 'slime-rec-1', exported: Date.now(), recorder: recorderId.slice(0, 8), runs: runs.map(r => ({
+    id: r.id, version: r.version, label: r.label, client: r.client, started: r.startedAt,
+    result: r.final?.result ?? null, size: r.final?.size ?? r.hud?.size ?? null, eaten: r.final?.eaten ?? r.hud?.eaten ?? null,
+    seconds: r.final?.seconds ?? null, events: r.all
+  }))};
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], {type: 'application/json'}));
+  a.download = `slime-recordings-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.json`;
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+});
+init();
+})();
+</script>
+</body>

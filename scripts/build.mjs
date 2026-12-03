@@ -54,7 +54,13 @@ const consoleAssets = [
   ['catalog.js', ['text/javascript', catalog]],
   ['runtime.js', ['text/javascript', await readText('src/ocr-console-runtime.js')]]
 ];
+const analysisPage = await readText('tools/recording-analysis/index.html');
+const analysisScripts = [...analysisPage.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)];
+if (analysisScripts.length !== 1) throw Error('Expected one embedded analysis script');
+const analysisHash = createHash('sha256').update(analysisScripts[0][1].replace(/\r\n?/g, '\n')).digest('base64');
 const content = {
+  __RECORDING_ANALYSIS_HTML__: analysisPage,
+  __RECORDING_CLIENT_JS__: await readText('tools/recording-analysis/client.mjs'),
   __OCR_GUI_DESIGN_DOCUMENTS__: designDocuments(shell, catalog),
   __OCR_CONSOLE_ASSETS__: consoleAssets,
   __SITEMAP_XML__: await readText('src/sitemap.xml'),
@@ -69,12 +75,21 @@ const content = {
   __OCR_HTML__: shell,
   __OCR_TEST_HTML__: await readText('src/ocr-test.html'),
   __OCR3_HTML__: await readText('src/ocr3.html'),
-  __OCR2_HTML__: await readText('src/ocr2.html')
+  __OCR2_HTML__: await readText('src/ocr2.html'),
+  __RECORD_HTML__: await readText('src/record.html')
 };
 
 // Insert only into the original Worker template. Native source can contain
 // dollar replacement patterns and strings that resemble other placeholders.
-const template = await readText('src/worker.js');
+// The player recorder API is plain Worker code; inline it before placeholder substitution.
+let template = await readText('src/worker.js');
+template = template.replace('__RECORDING_ANALYSIS_SCRIPT_HASH__', () => analysisHash);
+for (const [marker, file] of [['// @recording-read-auth', 'src/recording-read-auth.js'], ['// @recorder-api', 'src/recorder-api.js']]) {
+  if (template.split(marker).length !== 2) throw Error('Missing or repeated marker: ' + marker);
+  const code = await readText(file);
+  if (/__[A-Z][A-Z0-9_]*__/.test(code)) throw Error('Unexpected Worker placeholder in ' + file);
+  template = template.replace(marker, () => code);
+}
 const used = new Set();
 const worker = template.replace(/__[A-Z][A-Z0-9_]*__/g, token => {
   if (!Object.hasOwn(content, token)) throw Error('Unknown Worker placeholder: ' + token);
