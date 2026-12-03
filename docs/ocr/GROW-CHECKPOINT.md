@@ -1,5 +1,9 @@
 # OCR Grow 接續檢查點
 
+## Grow80 手機自然對局結案
+
+探索 v2.13 0/4 勝、v2.22 0/4 勝。確認階段零開局。[逐局證據與獨立核對](repro/grow80-mobile-natural-20261204/review/README.md)。[Grow79 桌機事前登記](https://github.com/gg-dot1980/slime/tree/5757280b7056c1bf7c9e3906b0ad9f73883b685f/docs/ocr/repro/ocr4-grow79-qhd-20261204)。
+
 ## Grow80 手機研究候選
 
 v2.22 對預測路徑內尚未吞食的獵物收益設定上限，v2.13 使用 Grow76 原控制器。兩版共用一份凍結 HTML，凍結時自然開局為零。[實作、操作條件與重建](repro/grow-mobile-research/grow80/) · [Grow78 桌機結案](https://github.com/gg-dot1980/slime/blob/f1e6c18136399b0ac8b9a0d5d0cae076efc1633b/docs/ocr/repro/ocr4-grow78-qhd-20261203/FINAL.md)。

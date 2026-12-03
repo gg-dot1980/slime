@@ -1,0 +1,681 @@
+{
+  "status": "NOT_MET",
+  "issues": [],
+  "phases": {
+    "explore": {
+      "planned": 8,
+      "perEditionThreshold": 2,
+      "supplied": true,
+      "slots": [
+        {
+          "slot": 1,
+          "edition": "v2.13",
+          "reserved": true,
+          "nativeStart": true,
+          "resultRecorded": true,
+          "reported": "death",
+          "derived": "death",
+          "independentlyVerified": true,
+          "terminalEvidence": {
+            "nativeSeconds": 119.12850000001367,
+            "nativeSize": 134.59582848072313,
+            "visibleResultTitle": "被大史萊姆吞掉了",
+            "lastVisibleRemaining": "03:00",
+            "lastVisibleSize": 135,
+            "controlVerifiedByRunner": true,
+            "releaseVerifiedByRunner": true,
+            "recordedCutoffSeconds": null
+          },
+          "inputEvidence": {
+            "overdueHolds": 0,
+            "maxLateMs": 0,
+            "maxSimultaneous": 2,
+            "receiverActiveAfterStop": [],
+            "nativeDowns": {
+              "boost": 38,
+              "joy": 38
+            },
+            "nativeUps": {
+              "boost": 38,
+              "joy": 38
+            },
+            "nativeCancels": {
+              "boost": 0,
+              "joy": 0
+            },
+            "directionChecks": 820,
+            "minimumDirectionDot": 0.9900394882088092,
+            "releaseErrorCount": 0
+          }
+        },
+        {
+          "slot": 2,
+          "edition": "v2.22",
+          "reserved": true,
+          "nativeStart": true,
+          "resultRecorded": true,
+          "reported": "death",
+          "derived": "death",
+          "independentlyVerified": true,
+          "terminalEvidence": {
+            "nativeSeconds": 85.00010000000597,
+            "nativeSize": 91.97490188752349,
+            "visibleResultTitle": "被大史萊姆吞掉了",
+            "lastVisibleRemaining": "03:34",
+            "lastVisibleSize": 92,
+            "controlVerifiedByRunner": true,
+            "releaseVerifiedByRunner": true,
+            "recordedCutoffSeconds": null
+          },
+          "inputEvidence": {
+            "overdueHolds": 0,
+            "maxLateMs": 0,
+            "maxSimultaneous": 2,
+            "receiverActiveAfterStop": [],
+            "nativeDowns": {
+              "boost": 45,
+              "joy": 45
+            },
+            "nativeUps": {
+              "boost": 45,
+              "joy": 45
+            },
+            "nativeCancels": {
+              "boost": 0,
+              "joy": 0
+            },
+            "directionChecks": 520,
+            "minimumDirectionDot": 0.9901274222020712,
+            "releaseErrorCount": 0
+          }
+        },
+        {
+          "slot": 3,
+          "edition": "v2.13",
+          "reserved": true,
+          "nativeStart": true,
+          "resultRecorded": true,
+          "reported": "deadline",
+          "derived": "deadline",
+          "independentlyVerified": true,
+          "terminalEvidence": {
+            "nativeSeconds": null,
+            "nativeSize": null,
+            "visibleResultTitle": null,
+            "lastVisibleRemaining": "02:29",
+            "lastVisibleSize": 130,
+            "controlVerifiedByRunner": true,
+            "releaseVerifiedByRunner": true,
+            "recordedCutoffSeconds": 150
+          },
+          "inputEvidence": {
+            "overdueHolds": 0,
+            "maxLateMs": 0,
+            "maxSimultaneous": 2,
+            "receiverActiveAfterStop": [],
+            "nativeDowns": {
+              "boost": 49,
+              "joy": 49
+            },
+            "nativeUps": {
+              "boost": 49,
+              "joy": 49
+            },
+            "nativeCancels": {
+              "boost": 0,
+              "joy": 0
+            },
+            "directionChecks": 1048,
+            "minimumDirectionDot": 0.9900772542708669,
+            "releaseErrorCount": 0
+          }
+        },
+        {
+          "slot": 4,
+          "edition": "v2.22",
+          "reserved": true,
+          "nativeStart": true,
+          "resultRecorded": true,
+          "reported": "deadline",
+          "derived": "deadline",
+          "independentlyVerified": true,
+          "terminalEvidence": {
+            "nativeSeconds": null,
+            "nativeSize": null,
+            "visibleResultTitle": null,
+            "lastVisibleRemaining": "02:29",
+            "lastVisibleSize": 150,
+            "controlVerifiedByRunner": true,
+            "releaseVerifiedByRunner": true,
+            "recordedCutoffSeconds": 150
+          },
+          "inputEvidence": {
+            "overdueHolds": 0,
+            "maxLateMs": 0,
+            "maxSimultaneous": 2,
+            "receiverActiveAfterStop": [],
+            "nativeDowns": {
+              "boost": 85,
+              "joy": 85
+            },
+            "nativeUps": {
+              "boost": 85,
+              "joy": 85
+            },
+            "nativeCancels": {
+              "boost": 0,
+              "joy": 0
+            },
+            "directionChecks": 1088,
+            "minimumDirectionDot": 0.9905104369341343,
+            "releaseErrorCount": 0
+          }
+        },
+        {
+          "slot": 5,
+          "edition": "v2.13",
+          "reserved": true,
+          "nativeStart": true,
+          "resultRecorded": true,
+          "reported": "deadline",
+          "derived": "deadline",
+          "independentlyVerified": true,
+          "terminalEvidence": {
+            "nativeSeconds": null,
+            "nativeSize": null,
+            "visibleResultTitle": null,
+            "lastVisibleRemaining": "02:29",
+            "lastVisibleSize": 181,
+            "controlVerifiedByRunner": true,
+            "releaseVerifiedByRunner": true,
+            "recordedCutoffSeconds": 150
+          },
+          "inputEvidence": {
+            "overdueHolds": 0,
+            "maxLateMs": 0,
+            "maxSimultaneous": 2,
+            "receiverActiveAfterStop": [],
+            "nativeDowns": {
+              "boost": 43,
+              "joy": 43
+            },
+            "nativeUps": {
+              "boost": 43,
+              "joy": 43
+            },
+            "nativeCancels": {
+              "boost": 0,
+              "joy": 0
+            },
+            "directionChecks": 1128,
+            "minimumDirectionDot": 0.9904517897852612,
+            "releaseErrorCount": 0
+          }
+        },
+        {
+          "slot": 6,
+          "edition": "v2.22",
+          "reserved": true,
+          "nativeStart": true,
+          "resultRecorded": true,
+          "reported": "death",
+          "derived": "death",
+          "independentlyVerified": true,
+          "terminalEvidence": {
+            "nativeSeconds": 57.83100000000109,
+            "nativeSize": 54.83249510887201,
+            "visibleResultTitle": "被大史萊姆吞掉了",
+            "lastVisibleRemaining": "04:02",
+            "lastVisibleSize": 55,
+            "controlVerifiedByRunner": true,
+            "releaseVerifiedByRunner": true,
+            "recordedCutoffSeconds": null
+          },
+          "inputEvidence": {
+            "overdueHolds": 0,
+            "maxLateMs": 0,
+            "maxSimultaneous": 2,
+            "receiverActiveAfterStop": [],
+            "nativeDowns": {
+              "boost": 39,
+              "joy": 39
+            },
+            "nativeUps": {
+              "boost": 39,
+              "joy": 39
+            },
+            "nativeCancels": {
+              "boost": 0,
+              "joy": 0
+            },
+            "directionChecks": 322,
+            "minimumDirectionDot": 0.9911003604981065,
+            "releaseErrorCount": 0
+          }
+        },
+        {
+          "slot": 7,
+          "edition": "v2.13",
+          "reserved": true,
+          "nativeStart": true,
+          "resultRecorded": true,
+          "reported": "deadline",
+          "derived": "deadline",
+          "independentlyVerified": true,
+          "terminalEvidence": {
+            "nativeSeconds": null,
+            "nativeSize": null,
+            "visibleResultTitle": null,
+            "lastVisibleRemaining": "02:29",
+            "lastVisibleSize": 125,
+            "controlVerifiedByRunner": true,
+            "releaseVerifiedByRunner": true,
+            "recordedCutoffSeconds": 150
+          },
+          "inputEvidence": {
+            "overdueHolds": 0,
+            "maxLateMs": 0,
+            "maxSimultaneous": 2,
+            "receiverActiveAfterStop": [],
+            "nativeDowns": {
+              "boost": 50,
+              "joy": 50
+            },
+            "nativeUps": {
+              "boost": 50,
+              "joy": 50
+            },
+            "nativeCancels": {
+              "boost": 0,
+              "joy": 0
+            },
+            "directionChecks": 1072,
+            "minimumDirectionDot": 0.9902123718926406,
+            "releaseErrorCount": 0
+          }
+        },
+        {
+          "slot": 8,
+          "edition": "v2.22",
+          "reserved": true,
+          "nativeStart": true,
+          "resultRecorded": true,
+          "reported": "death",
+          "derived": "death",
+          "independentlyVerified": true,
+          "terminalEvidence": {
+            "nativeSeconds": 99.50960000000912,
+            "nativeSize": 82.19537444001388,
+            "visibleResultTitle": "被大史萊姆吞掉了",
+            "lastVisibleRemaining": "03:20",
+            "lastVisibleSize": 82,
+            "controlVerifiedByRunner": true,
+            "releaseVerifiedByRunner": true,
+            "recordedCutoffSeconds": null
+          },
+          "inputEvidence": {
+            "overdueHolds": 0,
+            "maxLateMs": 0,
+            "maxSimultaneous": 2,
+            "receiverActiveAfterStop": [],
+            "nativeDowns": {
+              "boost": 43,
+              "joy": 43
+            },
+            "nativeUps": {
+              "boost": 43,
+              "joy": 43
+            },
+            "nativeCancels": {
+              "boost": 0,
+              "joy": 0
+            },
+            "directionChecks": 661,
+            "minimumDirectionDot": 0.9905465558582169,
+            "releaseErrorCount": 0
+          }
+        }
+      ],
+      "editions": {
+        "v2.13": {
+          "planned": 4,
+          "reservations": 4,
+          "verifiedNativeStarts": 4,
+          "resultRows": 4,
+          "verifiedOutcomes": 4,
+          "unresolved": 0,
+          "unverifiedReserved": 0,
+          "verifiedWins": 0,
+          "winsOverPlanned": "0/4",
+          "outcomes": {
+            "death": 1,
+            "deadline": 3
+          },
+          "verifiedWinPercent": 0.0
+        },
+        "v2.22": {
+          "planned": 4,
+          "reservations": 4,
+          "verifiedNativeStarts": 4,
+          "resultRows": 4,
+          "verifiedOutcomes": 4,
+          "unresolved": 0,
+          "unverifiedReserved": 0,
+          "verifiedWins": 0,
+          "winsOverPlanned": "0/4",
+          "outcomes": {
+            "death": 3,
+            "deadline": 1
+          },
+          "verifiedWinPercent": 0.0
+        }
+      },
+      "eventsSha256": "436e2031f2b98a575cfa51dfc1306739a92d92e1a6d69f39d4a2bdee639d031a",
+      "eventCount": 216,
+      "allVerified": true,
+      "qualified": false,
+      "evidenceStatus": "COMPLETE",
+      "firstEventUtc": "2026-12-03T17:46:49.909301+00:00",
+      "lastEventUtc": "2026-12-03T18:03:02.853412+00:00"
+    },
+    "confirm": {
+      "planned": 24,
+      "perEditionThreshold": 6,
+      "supplied": false,
+      "slots": [
+        {
+          "slot": 1,
+          "edition": "v2.13",
+          "reserved": false,
+          "nativeStart": false,
+          "resultRecorded": false,
+          "reported": null,
+          "derived": null,
+          "independentlyVerified": false
+        },
+        {
+          "slot": 2,
+          "edition": "v2.22",
+          "reserved": false,
+          "nativeStart": false,
+          "resultRecorded": false,
+          "reported": null,
+          "derived": null,
+          "independentlyVerified": false
+        },
+        {
+          "slot": 3,
+          "edition": "v2.13",
+          "reserved": false,
+          "nativeStart": false,
+          "resultRecorded": false,
+          "reported": null,
+          "derived": null,
+          "independentlyVerified": false
+        },
+        {
+          "slot": 4,
+          "edition": "v2.22",
+          "reserved": false,
+          "nativeStart": false,
+          "resultRecorded": false,
+          "reported": null,
+          "derived": null,
+          "independentlyVerified": false
+        },
+        {
+          "slot": 5,
+          "edition": "v2.13",
+          "reserved": false,
+          "nativeStart": false,
+          "resultRecorded": false,
+          "reported": null,
+          "derived": null,
+          "independentlyVerified": false
+        },
+        {
+          "slot": 6,
+          "edition": "v2.22",
+          "reserved": false,
+          "nativeStart": false,
+          "resultRecorded": false,
+          "reported": null,
+          "derived": null,
+          "independentlyVerified": false
+        },
+        {
+          "slot": 7,
+          "edition": "v2.13",
+          "reserved": false,
+          "nativeStart": false,
+          "resultRecorded": false,
+          "reported": null,
+          "derived": null,
+          "independentlyVerified": false
+        },
+        {
+          "slot": 8,
+          "edition": "v2.22",
+          "reserved": false,
+          "nativeStart": false,
+          "resultRecorded": false,
+          "reported": null,
+          "derived": null,
+          "independentlyVerified": false
+        },
+        {
+          "slot": 9,
+          "edition": "v2.13",
+          "reserved": false,
+          "nativeStart": false,
+          "resultRecorded": false,
+          "reported": null,
+          "derived": null,
+          "independentlyVerified": false
+        },
+        {
+          "slot": 10,
+          "edition": "v2.22",
+          "reserved": false,
+          "nativeStart": false,
+          "resultRecorded": false,
+          "reported": null,
+          "derived": null,
+          "independentlyVerified": false
+        },
+        {
+          "slot": 11,
+          "edition": "v2.13",
+          "reserved": false,
+          "nativeStart": false,
+          "resultRecorded": false,
+          "reported": null,
+          "derived": null,
+          "independentlyVerified": false
+        },
+        {
+          "slot": 12,
+          "edition": "v2.22",
+          "reserved": false,
+          "nativeStart": false,
+          "resultRecorded": false,
+          "reported": null,
+          "derived": null,
+          "independentlyVerified": false
+        },
+        {
+          "slot": 13,
+          "edition": "v2.13",
+          "reserved": false,
+          "nativeStart": false,
+          "resultRecorded": false,
+          "reported": null,
+          "derived": null,
+          "independentlyVerified": false
+        },
+        {
+          "slot": 14,
+          "edition": "v2.22",
+          "reserved": false,
+          "nativeStart": false,
+          "resultRecorded": false,
+          "reported": null,
+          "derived": null,
+          "independentlyVerified": false
+        },
+        {
+          "slot": 15,
+          "edition": "v2.13",
+          "reserved": false,
+          "nativeStart": false,
+          "resultRecorded": false,
+          "reported": null,
+          "derived": null,
+          "independentlyVerified": false
+        },
+        {
+          "slot": 16,
+          "edition": "v2.22",
+          "reserved": false,
+          "nativeStart": false,
+          "resultRecorded": false,
+          "reported": null,
+          "derived": null,
+          "independentlyVerified": false
+        },
+        {
+          "slot": 17,
+          "edition": "v2.13",
+          "reserved": false,
+          "nativeStart": false,
+          "resultRecorded": false,
+          "reported": null,
+          "derived": null,
+          "independentlyVerified": false
+        },
+        {
+          "slot": 18,
+          "edition": "v2.22",
+          "reserved": false,
+          "nativeStart": false,
+          "resultRecorded": false,
+          "reported": null,
+          "derived": null,
+          "independentlyVerified": false
+        },
+        {
+          "slot": 19,
+          "edition": "v2.13",
+          "reserved": false,
+          "nativeStart": false,
+          "resultRecorded": false,
+          "reported": null,
+          "derived": null,
+          "independentlyVerified": false
+        },
+        {
+          "slot": 20,
+          "edition": "v2.22",
+          "reserved": false,
+          "nativeStart": false,
+          "resultRecorded": false,
+          "reported": null,
+          "derived": null,
+          "independentlyVerified": false
+        },
+        {
+          "slot": 21,
+          "edition": "v2.13",
+          "reserved": false,
+          "nativeStart": false,
+          "resultRecorded": false,
+          "reported": null,
+          "derived": null,
+          "independentlyVerified": false
+        },
+        {
+          "slot": 22,
+          "edition": "v2.22",
+          "reserved": false,
+          "nativeStart": false,
+          "resultRecorded": false,
+          "reported": null,
+          "derived": null,
+          "independentlyVerified": false
+        },
+        {
+          "slot": 23,
+          "edition": "v2.13",
+          "reserved": false,
+          "nativeStart": false,
+          "resultRecorded": false,
+          "reported": null,
+          "derived": null,
+          "independentlyVerified": false
+        },
+        {
+          "slot": 24,
+          "edition": "v2.22",
+          "reserved": false,
+          "nativeStart": false,
+          "resultRecorded": false,
+          "reported": null,
+          "derived": null,
+          "independentlyVerified": false
+        }
+      ],
+      "editions": {
+        "v2.13": {
+          "planned": 12,
+          "reservations": null,
+          "verifiedNativeStarts": 0,
+          "resultRows": 0,
+          "verifiedOutcomes": 0,
+          "unresolved": 12,
+          "unverifiedReserved": 0,
+          "verifiedWins": 0,
+          "winsOverPlanned": null,
+          "outcomes": {},
+          "verifiedWinPercent": null
+        },
+        "v2.22": {
+          "planned": 12,
+          "reservations": null,
+          "verifiedNativeStarts": 0,
+          "resultRows": 0,
+          "verifiedOutcomes": 0,
+          "unresolved": 12,
+          "unverifiedReserved": 0,
+          "verifiedWins": 0,
+          "winsOverPlanned": null,
+          "outcomes": {},
+          "verifiedWinPercent": null
+        }
+      },
+      "eventsSha256": null,
+      "eventCount": null,
+      "allVerified": false,
+      "qualified": false,
+      "evidenceStatus": "NO_LEDGER_SUPPLIED",
+      "firstEventUtc": null,
+      "lastEventUtc": null
+    }
+  },
+  "candidate": "grow80",
+  "candidateSha256": "84438bc98ad753d483acf30785d05243c5d8c162e867a97071a24042c231eb45",
+  "originalGameSha256": {
+    "v2.13": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97",
+    "v2.22": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+  },
+  "runnerSha256": {
+    "run.py": "c1582925f6cb470b37130a1aeb010185e4afd43ed395a727366ad00f08c81f3a",
+    "mobile_ledger.py": "ba28c06ab30116c36182b728a95ab97f1cc9dae9635abb5ab8d1cf1020309bda",
+    "touch.py": "4bd7567168595c9976337210c3a1dfe6f2690dce816f11d11a1aff5bad963404",
+    "touch-bridge.js": "225d25e616f6a011ae1e075f5104a3bc168345ea52ff6b0a5d774c71243c6599"
+  },
+  "dependenciesChecked": 23,
+  "externalPinChecked": true,
+  "freezeSha256": "83d4f1128676299d74782d832e24879c9eee52c18febb51c6598727d5bd2d021",
+  "checkedGitCommit": "30f8ab33668a572d89efb172522c5fe43292a08f",
+  "reviewerSha256": "d195040d94c38d86c4bedd2d29e0431cacb2a9abbdc7362ade2366da5958c39d"
+}
