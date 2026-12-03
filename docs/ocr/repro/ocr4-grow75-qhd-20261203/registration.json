@@ -1,0 +1,21 @@
+{
+  "state": "registered",
+  "testedCommit": "d7352933ee343d3940b41801e7a9708f9db869bd",
+  "protocolSha256": "589ab900d811904e65fc8d2b295a4e36d8660a5e1057c5526f9870d80d2c642d",
+  "twoEditionCountAtRegistration": {
+    "v2.13": {
+      "reserved": 0,
+      "nativeStarts": 0
+    },
+    "v2.22": {
+      "reserved": 0,
+      "nativeStarts": 0
+    }
+  },
+  "offlineTests": {
+    "isolatedNativeScoreAndFrame": 8,
+    "independentVerifier": 9,
+    "errors": 0
+  },
+  "browserPreflight": "Deferred. The original mobile process held the shared browser lock; no desktop browser or reservation started. Run --preflight before the first natural desktop slot."
+}

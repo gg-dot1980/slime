@@ -1,0 +1,49 @@
+{
+  "id": "ocr4-grow75-qhd-20261203",
+  "strategy": "grow75",
+  "selector": "grow-23",
+  "testedCommit": "d7352933ee343d3940b41801e7a9708f9db869bd",
+  "specCommit": "c528d4420c3ddc00bf3af8de298b5e74f78cdebb",
+  "sourceHashes": {
+    "src/game-v2.13.html": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97",
+    "src/game.html": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14",
+    "docs/ocr/repro/grow-mobile-research/grow75/ocr-grow75.html": "d2a0ab2fc5b934e6504587be4ae6bd3cbee6e82b4523c18fb687e60fb6ebf900"
+  },
+  "runnerSha256": "6a83766df79d62535cbbdeb85a5e8d3123832ef1a299e68f91643739920c90f7",
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "playwright": "1.62.0",
+    "chromium": "158.0.8127.91",
+    "viewport": [
+      2560,
+      1440
+    ],
+    "canvas": [
+      2250,
+      1308
+    ],
+    "dpr": 1,
+    "locale": "zh-TW",
+    "input": "Grow75 native desktop arrow keys and space; candidate menu option grow-23",
+    "clock": "unmodified natural requestAnimationFrame and browser clock",
+    "chromiumSha256": "08d4d32ba8cadf24d815c13eabba519cfc8052df66b75836738e94d3f97e4ed7"
+  },
+  "plannedOrder": "alternate v2.13, v2.22, one foreground game at a time for 60 primary reservations, then if necessary each version in same order up to 3 replacement slots",
+  "random": "native Math.random, seed unknown",
+  "deadlineSeconds": 150,
+  "winRule": "Visible success settlement plus isolated original native score size >= 200 and seconds <= 150; on boundary original fractional seconds prevail over the formatted HUD.",
+  "failRule": "Death or failure to clear by 150 game seconds is a valid failure. Infrastructure errors and incomplete starts are invalid, retained and replaced at batch end only. If 30 valid games cannot be reached with 3 extra starts for either version, void batch.",
+  "passCriterion": "at least 15 wins of 30 valid games for each version; no result-dependent early stopping or candidate changes",
+  "independentVerification": "Independent reviewer checks source/runner hashes, every reserved slot and every valid outcome, deadlines, releases, numerators, denominators and optional sample replay.",
+  "output": "Append-only local JSONL (reserve before any possible start, native-start before acknowledging native POST, and one result when known). No private seeds, player or pixel data. Valid starts and unknowns are independently recounted.",
+  "phaseSizes": "Approximate integer HUD samples grouped near elapsed 30, 60, 90, 120. Never used to qualify wins.",
+  "verifierSha256": "f884cab7ae1b97e2c78410ee2548f2a15d01415577f868fa0f988d6be99e5b7c",
+  "formalAtRegistration": {
+    "v2.13": 0,
+    "v2.22": 0
+  },
+  "scoringReceipt": "Per fresh context, bind the original navigation frame, edition, actual response bytes, native /api/runs receipt, and unique run token; terminal score carries the matching anonymous run fingerprint and fractional body size and seconds. No network scores sent to a live service.",
+  "lateSamples": "From 120 to 150 elapsed HUD seconds, record an approximate sample every five seconds of HUD size, visible public action/reason and clock. forage75-food-route denotes the selected mechanism at time sampled; a missing sample cannot rule out intervening use.",
+  "predecessor": "Grow55 desktop batch void at 21 reservations, archive test/ocr-test 4ae918aa4acc142527f86842618fdf93389bd783. No slot or result is transferred into this batch."
+}
