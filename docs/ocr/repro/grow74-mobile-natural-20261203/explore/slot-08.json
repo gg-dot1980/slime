@@ -99,9 +99,361 @@
    "sourceEventSha256": "cb767a86772368fb393bd59a2a392e4b22d9ea65ba42d0111e86a42649c2d92b",
    "stage": "native-start",
    "utc": "2026-12-03T01:15:15.729963+00:00"
+  },
+  {
+   "seq": 209,
+   "sourceEventSha256": "ed45ed24de2ccb1deb1733ef4b01d39e47bab4d2dedf8a39839ff2c9edb64ea7",
+   "stage": "observation",
+   "utc": "2026-12-03T01:15:20.823815+00:00",
+   "visible": {
+    "remaining": "04:54",
+    "serial": 2,
+    "size": 28
+   }
+  },
+  {
+   "seq": 210,
+   "sourceEventSha256": "dac85b123151a5c9978133a05157ad96b385c5118002ab0595e58c8a653776a4",
+   "stage": "observation",
+   "utc": "2026-12-03T01:15:25.766204+00:00",
+   "visible": {
+    "remaining": "04:49",
+    "serial": 2,
+    "size": 30
+   }
+  },
+  {
+   "seq": 211,
+   "sourceEventSha256": "647c0e40ef1c53e18f765a91d015780047d2fe5b439a1866691ae93b294fb838",
+   "stage": "observation",
+   "utc": "2026-12-03T01:15:30.790431+00:00",
+   "visible": {
+    "remaining": "04:45",
+    "serial": 2,
+    "size": 34
+   }
+  },
+  {
+   "seq": 212,
+   "sourceEventSha256": "3f4f3a48c9415efc886fbeaf02e156ff7f2dc33a1437f6560869c5354a20816f",
+   "stage": "observation",
+   "utc": "2026-12-03T01:15:35.771828+00:00",
+   "visible": {
+    "remaining": "04:39",
+    "serial": 2,
+    "size": 34
+   }
+  },
+  {
+   "seq": 213,
+   "sourceEventSha256": "316c307bdff1c229d56a8d598682ab05b59ae1585ada81c8539d429f5eec949e",
+   "stage": "observation",
+   "utc": "2026-12-03T01:15:40.772579+00:00",
+   "visible": {
+    "remaining": "04:34",
+    "serial": 2,
+    "size": 34
+   }
+  },
+  {
+   "seq": 214,
+   "sourceEventSha256": "82e60bdbc4b05265610ba617412ce25873dbd549251968ae5b6119c5518fd371",
+   "stage": "observation",
+   "utc": "2026-12-03T01:15:45.774702+00:00",
+   "visible": {
+    "remaining": "04:29",
+    "serial": 2,
+    "size": 42
+   }
+  },
+  {
+   "seq": 215,
+   "sourceEventSha256": "e8ac53bc645aaeeaf6d43975b4e0dbf003bc069bc70d71882702db59d5379b87",
+   "stage": "observation",
+   "utc": "2026-12-03T01:15:50.838666+00:00",
+   "visible": {
+    "remaining": "04:24",
+    "serial": 2,
+    "size": 45
+   }
+  },
+  {
+   "seq": 216,
+   "sourceEventSha256": "c6e5e48e465ef5567066cfe945d02fd92897f356bb2db678ab9ab7eb751bdfb7",
+   "stage": "observation",
+   "utc": "2026-12-03T01:15:55.805274+00:00",
+   "visible": {
+    "remaining": "04:19",
+    "serial": 2,
+    "size": 52
+   }
+  },
+  {
+   "seq": 217,
+   "sourceEventSha256": "767cb76d2446f7d0f8d5cc08d461dd6eb02313d7534b3962c8f9a7ab5ceaab09",
+   "stage": "observation",
+   "utc": "2026-12-03T01:16:00.851993+00:00",
+   "visible": {
+    "remaining": "04:14",
+    "serial": 2,
+    "size": 58
+   }
+  },
+  {
+   "seq": 218,
+   "sourceEventSha256": "a3e1e8ca3704caab814e878d1e05227b3523498411bf4cd1fa7b430542c724b4",
+   "stage": "observation",
+   "utc": "2026-12-03T01:16:05.853733+00:00",
+   "visible": {
+    "remaining": "04:09",
+    "serial": 2,
+    "size": 66
+   }
+  },
+  {
+   "seq": 219,
+   "sourceEventSha256": "a03ecdffad974f126ad06330784e8af9777ea0d8c8c6119e9d58a73371ed1ffc",
+   "stage": "observation",
+   "utc": "2026-12-03T01:16:10.869175+00:00",
+   "visible": {
+    "remaining": "04:04",
+    "serial": 2,
+    "size": 83
+   }
+  },
+  {
+   "seq": 220,
+   "sourceEventSha256": "c146d508b9241348190a77c634d3e3605390392bffecace2610fee9aaef430e9",
+   "stage": "observation",
+   "utc": "2026-12-03T01:16:15.885919+00:00",
+   "visible": {
+    "remaining": "03:59",
+    "serial": 2,
+    "size": 86
+   }
+  },
+  {
+   "seq": 221,
+   "sourceEventSha256": "6f52f617d52218f97e4a4acb356e15b34cf215773f4bc361ebfbb73651d5e26c",
+   "stage": "observation",
+   "utc": "2026-12-03T01:16:20.966463+00:00",
+   "visible": {
+    "remaining": "03:54",
+    "serial": 2,
+    "size": 88
+   }
+  },
+  {
+   "seq": 222,
+   "sourceEventSha256": "e334b4522260f1613a8c110175172ad0626b9ef7ed375bb50c9cb7f5234ae4f0",
+   "stage": "observation",
+   "utc": "2026-12-03T01:16:25.933843+00:00",
+   "visible": {
+    "remaining": "03:49",
+    "serial": 2,
+    "size": 96
+   }
+  },
+  {
+   "firstEnding": {
+    "active": true,
+    "browserTouch": true,
+    "canvas": [
+     384,
+     467
+    ],
+    "coarse": true,
+    "correctStrategy": true,
+    "css": [
+     384,
+     467
+    ],
+    "documentSha256": "5e379c2f9945872d97aa79943476ac9746bcda066621ee599ebcae95d59c739e",
+    "dpr": 1,
+    "edition": null,
+    "ending": true,
+    "endingTitle": "被大史萊姆吞掉了",
+    "fireworks": false,
+    "foreground": true,
+    "gameDpr": 1,
+    "maxTouchPoints": 2,
+    "outer": [
+     402,
+     753
+    ],
+    "overlay": false,
+    "paused": false,
+    "remaining": "03:49",
+    "result": false,
+    "serial": 2,
+    "size": 96,
+    "startGate": {
+     "accepted": 1,
+     "blocked": 0
+    },
+    "title": null
+   },
+   "seq": 223,
+   "sourceEventSha256": "456b5647a25ddf9dd9e649c02ddcb702044fbf7b8c4e483e506896717392ef8e",
+   "stage": "observation",
+   "utc": "2026-12-03T01:16:26.265387+00:00"
+  },
+  {
+   "controlVerified": true,
+   "controllerStopped": true,
+   "errorRecorded": false,
+   "firstVisibleEnding": {
+    "active": true,
+    "browserTouch": true,
+    "canvas": [
+     384,
+     467
+    ],
+    "coarse": true,
+    "correctStrategy": true,
+    "css": [
+     384,
+     467
+    ],
+    "documentSha256": "5e379c2f9945872d97aa79943476ac9746bcda066621ee599ebcae95d59c739e",
+    "dpr": 1,
+    "edition": null,
+    "ending": true,
+    "endingTitle": "被大史萊姆吞掉了",
+    "fireworks": false,
+    "foreground": true,
+    "gameDpr": 1,
+    "maxTouchPoints": 2,
+    "outer": [
+     402,
+     753
+    ],
+    "overlay": false,
+    "paused": false,
+    "remaining": "03:49",
+    "result": false,
+    "serial": 2,
+    "size": 96,
+    "startGate": {
+     "accepted": 1,
+     "blocked": 0
+    },
+    "title": null
+   },
+   "gameSeconds": 70.4606000000027,
+   "lastVisible": {
+    "active": false,
+    "browserTouch": true,
+    "canvas": [
+     384,
+     467
+    ],
+    "coarse": true,
+    "correctStrategy": true,
+    "css": [
+     384,
+     467
+    ],
+    "documentSha256": "5e379c2f9945872d97aa79943476ac9746bcda066621ee599ebcae95d59c739e",
+    "dpr": 1,
+    "edition": "v2.22",
+    "ending": false,
+    "endingTitle": null,
+    "fireworks": false,
+    "foreground": true,
+    "gameDpr": 1,
+    "maxTouchPoints": 2,
+    "outer": [
+     402,
+     753
+    ],
+    "overlay": true,
+    "paused": false,
+    "remaining": "03:49",
+    "result": true,
+    "serial": 2,
+    "settlementClock": "01:10",
+    "settlementReports200": false,
+    "size": 96,
+    "startGate": {
+     "accepted": 1,
+     "blocked": 0
+    },
+    "title": "被大史萊姆吞掉了"
+   },
+   "nativeScore": {
+    "seconds": 70.4606000000027,
+    "size": 96.43178508444136
+   },
+   "outcome": "death",
+   "postStopGate": {
+    "accepted": 1,
+    "blocked": 0
+   },
+   "releaseErrorCount": 0,
+   "releaseVerified": true,
+   "scoreReceipt": {
+    "matchesEdition": true,
+    "originalGameFrame": true,
+    "runIdSha256": "8f7ee56f68a5dc5282be9ccb56c968087409b1cbca6d5e98aa9cdbc4d0144733",
+    "seconds": 70.4606000000027,
+    "size": 96.43178508444136
+   },
+   "seq": 224,
+   "sourceEventSha256": "4b933bd6d89afb2db8937fa22e897b9f2cae7d49585cf1fb5b68f0c19726c9be",
+   "stage": "result",
+   "touch": {
+    "directionChecks": 549,
+    "dispatched": {
+     "touchCancel": 0,
+     "touchEnd": 66,
+     "touchMove": 479,
+     "touchStart": 66
+    },
+    "maxPollAgeMs": 73.3,
+    "minimumDirectionDot": 0.9913515225555186,
+    "receiver": {
+     "activeCount": 0,
+     "blockedKeyboardEvents": 0,
+     "cancels": {
+      "boost": 0,
+      "joy": 0
+     },
+     "downs": {
+      "boost": 66,
+      "joy": 66
+     },
+     "maxLateMs": 0,
+     "maxSimultaneous": 2,
+     "moves": {
+      "boost": 0,
+      "joy": 479
+     },
+     "nub": [
+      0,
+      0
+     ],
+     "overdueHolds": 0,
+     "serial": 2,
+     "unexpectedKeys": 0,
+     "untrustedPointers": 0,
+     "ups": {
+      "boost": 66,
+      "joy": 66
+     }
+    },
+    "releasedContactCount": 0,
+    "requiredPointers": {
+     "boost": 550,
+     "joy": 550,
+     "simultaneous": 550
+    },
+    "supersededChanges": 48
+   },
+   "utc": "2026-12-03T01:16:28.240291+00:00"
   }
  ],
  "nativeStarted": true,
  "slot": 8,
- "terminal": false
+ "terminal": true
 }

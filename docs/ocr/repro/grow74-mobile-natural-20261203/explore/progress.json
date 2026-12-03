@@ -1,5 +1,5 @@
 {
- "allSlotsSettled": false,
+ "allSlotsSettled": true,
  "browserSha256": "08d4d32ba8cadf24d815c13eabba519cfc8052df66b75836738e94d3f97e4ed7",
  "candidateSha256": "d66904cf176ba9f3c9fe4e22b5fdd915b10a120d37219613765509fa5923fbba",
  "editions": {
@@ -17,7 +17,7 @@
   "v2.22": {
    "abort": 0,
    "deadline": 3,
-   "death": 0,
+   "death": 1,
    "game-timeout": 0,
    "late-win": 0,
    "nativeStarted": 4,
@@ -39,6 +39,6 @@
   "touch-bridge.js": "225d25e616f6a011ae1e075f5104a3bc168345ea52ff6b0a5d774c71243c6599",
   "touch.py": "4bd7567168595c9976337210c3a1dfe6f2690dce816f11d11a1aff5bad963404"
  },
- "sourceEventPrefixSha256": "c49a9334e20891acd750da200c353420d46cf9c1c87e778fe82e0819aa303b61",
- "throughSequence": 208
+ "sourceEventPrefixSha256": "4b2abbf1896da0f8442485453bf86af71812268a54c64b09baa92dbee3ac2d18",
+ "throughSequence": 224
 }
