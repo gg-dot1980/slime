@@ -99,9 +99,434 @@
    "sourceEventSha256": "40df9be6a43b2f150643292d01f5b9ec924515628d85ce0ec3698f46aa270ae7",
    "stage": "native-start",
    "utc": "2026-12-03T17:58:50.241520+00:00"
+  },
+  {
+   "seq": 163,
+   "sourceEventSha256": "a2e03ad18f2a24a1edaa22260e7f0ad6e689cb78825522315bb89743cb230f11",
+   "stage": "observation",
+   "utc": "2026-12-03T17:58:55.311965+00:00",
+   "visible": {
+    "remaining": "04:54",
+    "serial": 3,
+    "size": 27
+   }
+  },
+  {
+   "seq": 164,
+   "sourceEventSha256": "de41f4979a782ec6ec9462d96cefe25b566c467d72c1e333252ae5eb5f026ec5",
+   "stage": "observation",
+   "utc": "2026-12-03T17:59:00.316648+00:00",
+   "visible": {
+    "remaining": "04:49",
+    "serial": 3,
+    "size": 35
+   }
+  },
+  {
+   "seq": 165,
+   "sourceEventSha256": "4e4c1140a0dc234495b5c16ce9e8b4c7aafa8884aa00e3cfe7080b4c008cd534",
+   "stage": "observation",
+   "utc": "2026-12-03T17:59:05.396228+00:00",
+   "visible": {
+    "remaining": "04:44",
+    "serial": 3,
+    "size": 36
+   }
+  },
+  {
+   "seq": 166,
+   "sourceEventSha256": "7f09b8556589bb23ea0602895e06872b39cd632153b0ee344895b10541cd6079",
+   "stage": "observation",
+   "utc": "2026-12-03T17:59:10.396539+00:00",
+   "visible": {
+    "remaining": "04:39",
+    "serial": 3,
+    "size": 37
+   }
+  },
+  {
+   "seq": 167,
+   "sourceEventSha256": "a04b9a19324ee61bb76d3c3fdd854f5e1cfa900204a9fae99cd18749c3d2433c",
+   "stage": "observation",
+   "utc": "2026-12-03T17:59:15.395228+00:00",
+   "visible": {
+    "remaining": "04:34",
+    "serial": 3,
+    "size": 41
+   }
+  },
+  {
+   "seq": 168,
+   "sourceEventSha256": "50e8ed7448719e72e204472318c69aa2ea7817ba98b41b04107b14807e8d2780",
+   "stage": "observation",
+   "utc": "2026-12-03T17:59:20.414913+00:00",
+   "visible": {
+    "remaining": "04:29",
+    "serial": 3,
+    "size": 42
+   }
+  },
+  {
+   "seq": 169,
+   "sourceEventSha256": "91f7d4f8413625b1bcea1e4aec86b4750dcc1f977a23b5664e190ad2789fc0f4",
+   "stage": "observation",
+   "utc": "2026-12-03T17:59:25.431439+00:00",
+   "visible": {
+    "remaining": "04:24",
+    "serial": 3,
+    "size": 44
+   }
+  },
+  {
+   "seq": 170,
+   "sourceEventSha256": "5f694070f31ccdbaf32bae475750869d5b5ffc63e3613710da274c3a191df445",
+   "stage": "observation",
+   "utc": "2026-12-03T17:59:30.429352+00:00",
+   "visible": {
+    "remaining": "04:19",
+    "serial": 3,
+    "size": 46
+   }
+  },
+  {
+   "seq": 171,
+   "sourceEventSha256": "5a0c0d108293c639352d3925c32476def514cf7bb3de2aee3ceaf0d3d1062645",
+   "stage": "observation",
+   "utc": "2026-12-03T17:59:35.440200+00:00",
+   "visible": {
+    "remaining": "04:14",
+    "serial": 3,
+    "size": 49
+   }
+  },
+  {
+   "seq": 172,
+   "sourceEventSha256": "6da5535b8a7a14db4f6b3fb532f443c9e80af4fdc6f4772337a610c9a92ccd19",
+   "stage": "observation",
+   "utc": "2026-12-03T17:59:40.469918+00:00",
+   "visible": {
+    "remaining": "04:09",
+    "serial": 3,
+    "size": 51
+   }
+  },
+  {
+   "seq": 173,
+   "sourceEventSha256": "ace6ee6434d97b5d64b4f33353fad63a6680df316138c7f1e2285ed28005284b",
+   "stage": "observation",
+   "utc": "2026-12-03T17:59:45.455181+00:00",
+   "visible": {
+    "remaining": "04:04",
+    "serial": 3,
+    "size": 55
+   }
+  },
+  {
+   "seq": 174,
+   "sourceEventSha256": "b154734a1c45f8010b575d74e642c3c51f2d8689465a5b7c1905aa1aaec79f36",
+   "stage": "observation",
+   "utc": "2026-12-03T17:59:50.468857+00:00",
+   "visible": {
+    "remaining": "03:59",
+    "serial": 3,
+    "size": 65
+   }
+  },
+  {
+   "seq": 175,
+   "sourceEventSha256": "f0bf862e4c07d19e978d5dd834d1059b4d3590498458db01d5e856c9898f6e7a",
+   "stage": "observation",
+   "utc": "2026-12-03T17:59:55.480308+00:00",
+   "visible": {
+    "remaining": "03:54",
+    "serial": 3,
+    "size": 67
+   }
+  },
+  {
+   "seq": 176,
+   "sourceEventSha256": "599374894889327a6c206a9a767dece034db3fa1df5a8bedabb825476e07dfd9",
+   "stage": "observation",
+   "utc": "2026-12-03T18:00:00.549700+00:00",
+   "visible": {
+    "remaining": "03:49",
+    "serial": 3,
+    "size": 68
+   }
+  },
+  {
+   "seq": 177,
+   "sourceEventSha256": "fb8b39518a24a54bc6b449b2865c357e517397d953332ec6b37a040f3a553ca6",
+   "stage": "observation",
+   "utc": "2026-12-03T18:00:05.556325+00:00",
+   "visible": {
+    "remaining": "03:44",
+    "serial": 3,
+    "size": 75
+   }
+  },
+  {
+   "seq": 178,
+   "sourceEventSha256": "d2030cc4822844c0cd90d513164aee8c057ecb7f6050109c7a6f2471ad0f2f17",
+   "stage": "observation",
+   "utc": "2026-12-03T18:00:10.565479+00:00",
+   "visible": {
+    "remaining": "03:39",
+    "serial": 3,
+    "size": 82
+   }
+  },
+  {
+   "seq": 179,
+   "sourceEventSha256": "3807b1b00386a3327fd8a60998cfad2d7ae2f8089c63004faa0afc00d1a4c03b",
+   "stage": "observation",
+   "utc": "2026-12-03T18:00:15.624651+00:00",
+   "visible": {
+    "remaining": "03:34",
+    "serial": 3,
+    "size": 83
+   }
+  },
+  {
+   "seq": 180,
+   "sourceEventSha256": "f406999539aba3abf6b7e0d7cc005de58fb9cd3590e5deba8b83d0d0409f0197",
+   "stage": "observation",
+   "utc": "2026-12-03T18:00:20.677787+00:00",
+   "visible": {
+    "remaining": "03:29",
+    "serial": 3,
+    "size": 93
+   }
+  },
+  {
+   "seq": 181,
+   "sourceEventSha256": "4e8791c7a8904cbc1acaa35bc6d4cf77b5df117deaa0b81ef32e7f06170674c9",
+   "stage": "observation",
+   "utc": "2026-12-03T18:00:25.627749+00:00",
+   "visible": {
+    "remaining": "03:24",
+    "serial": 3,
+    "size": 95
+   }
+  },
+  {
+   "seq": 182,
+   "sourceEventSha256": "041416561ff5d359882864146662d488225ab8e53fe192c22243ba40ef215cc0",
+   "stage": "observation",
+   "utc": "2026-12-03T18:00:30.642537+00:00",
+   "visible": {
+    "remaining": "03:19",
+    "serial": 3,
+    "size": 105
+   }
+  },
+  {
+   "seq": 183,
+   "sourceEventSha256": "2103b0f4493680aacce175dab413474d2c211bee3d7f4e4d93ee93778f0993b5",
+   "stage": "observation",
+   "utc": "2026-12-03T18:00:35.659733+00:00",
+   "visible": {
+    "remaining": "03:14",
+    "serial": 3,
+    "size": 114
+   }
+  },
+  {
+   "seq": 184,
+   "sourceEventSha256": "ae0128b34ddf76ec7759897d17071e847e8d9c85638bfdbd2c5d060f798aa0f5",
+   "stage": "observation",
+   "utc": "2026-12-03T18:00:40.708787+00:00",
+   "visible": {
+    "remaining": "03:09",
+    "serial": 3,
+    "size": 117
+   }
+  },
+  {
+   "seq": 185,
+   "sourceEventSha256": "a64746828e9edb44bffe6c6c357c874a96b31bbe44715ddeec5f50c39039bd11",
+   "stage": "observation",
+   "utc": "2026-12-03T18:00:45.741783+00:00",
+   "visible": {
+    "remaining": "03:04",
+    "serial": 3,
+    "size": 118
+   }
+  },
+  {
+   "seq": 186,
+   "sourceEventSha256": "77491f3871164d2803095d7214d316423227362b435914e77aa2b20b20bb60b9",
+   "stage": "observation",
+   "utc": "2026-12-03T18:00:50.774735+00:00",
+   "visible": {
+    "remaining": "02:59",
+    "serial": 3,
+    "size": 120
+   }
+  },
+  {
+   "seq": 187,
+   "sourceEventSha256": "f7a206f16fe5e60ab4263bbe9990fcff5504ee05fb5b210da0f7ce3df18cbf7c",
+   "stage": "observation",
+   "utc": "2026-12-03T18:00:55.891726+00:00",
+   "visible": {
+    "remaining": "02:54",
+    "serial": 3,
+    "size": 121
+   }
+  },
+  {
+   "seq": 188,
+   "sourceEventSha256": "603e97fc62ab4439758d7a701ddbd26c2fe614889d2aa090f891da56cd36e3e2",
+   "stage": "observation",
+   "utc": "2026-12-03T18:01:00.874903+00:00",
+   "visible": {
+    "remaining": "02:49",
+    "serial": 3,
+    "size": 122
+   }
+  },
+  {
+   "seq": 189,
+   "sourceEventSha256": "a77e66bb705329d0485538721444d73c8e8c8a0a92ace50797c3057638074dfc",
+   "stage": "observation",
+   "utc": "2026-12-03T18:01:05.893130+00:00",
+   "visible": {
+    "remaining": "02:44",
+    "serial": 3,
+    "size": 122
+   }
+  },
+  {
+   "seq": 190,
+   "sourceEventSha256": "1b9edfa77ef2acfb75e5f47e16f0150bb3e7ea2908df3f9de05a81aa58461d70",
+   "stage": "observation",
+   "utc": "2026-12-03T18:01:10.914750+00:00",
+   "visible": {
+    "remaining": "02:39",
+    "serial": 3,
+    "size": 122
+   }
+  },
+  {
+   "seq": 191,
+   "sourceEventSha256": "8b75e9afa9a7ab1e491f6e2a653afbd6348ae0059c118d841c5ee63e4984dfeb",
+   "stage": "observation",
+   "utc": "2026-12-03T18:01:15.928108+00:00",
+   "visible": {
+    "remaining": "02:34",
+    "serial": 3,
+    "size": 123
+   }
+  },
+  {
+   "controlVerified": true,
+   "controllerStopped": true,
+   "errorRecorded": false,
+   "firstVisibleEnding": null,
+   "gameSeconds": 150,
+   "lastVisible": {
+    "active": true,
+    "browserTouch": true,
+    "canvas": [
+     384,
+     467
+    ],
+    "coarse": true,
+    "correctStrategy": false,
+    "css": [
+     384,
+     467
+    ],
+    "documentSha256": "be546957eb0468461711c7ae1829203141d3609c9c2fa8e4153a90dd5e1e31b0",
+    "dpr": 1,
+    "edition": null,
+    "ending": false,
+    "endingTitle": null,
+    "fireworks": false,
+    "foreground": true,
+    "gameDpr": 1,
+    "maxTouchPoints": 2,
+    "outer": [
+     402,
+     753
+    ],
+    "overlay": false,
+    "paused": false,
+    "remaining": "02:29",
+    "result": false,
+    "serial": 3,
+    "size": 125,
+    "startGate": {
+     "accepted": 1,
+     "blocked": 0
+    },
+    "title": null
+   },
+   "nativeScore": {},
+   "outcome": "deadline",
+   "postStopGate": {
+    "accepted": 1,
+    "blocked": 0
+   },
+   "releaseErrorCount": 0,
+   "releaseVerified": true,
+   "scoreReceipt": null,
+   "seq": 192,
+   "sourceEventSha256": "aa14282212f351489cf5c01a6fb07c9fa95e115702edc625f967fdc3088393b3",
+   "stage": "result",
+   "touch": {
+    "directionChecks": 1072,
+    "dispatched": {
+     "touchCancel": 0,
+     "touchEnd": 50,
+     "touchMove": 1013,
+     "touchStart": 50
+    },
+    "maxPollAgeMs": 154.3,
+    "minimumDirectionDot": 0.9902123718926406,
+    "receiver": {
+     "activeCount": 0,
+     "blockedKeyboardEvents": 0,
+     "cancels": {
+      "boost": 0,
+      "joy": 0
+     },
+     "downs": {
+      "boost": 50,
+      "joy": 50
+     },
+     "maxLateMs": 0,
+     "maxSimultaneous": 2,
+     "moves": {
+      "boost": 0,
+      "joy": 1013
+     },
+     "nub": [
+      0,
+      0
+     ],
+     "overdueHolds": 0,
+     "serial": 3,
+     "unexpectedKeys": 0,
+     "untrustedPointers": 0,
+     "ups": {
+      "boost": 50,
+      "joy": 50
+     }
+    },
+    "releasedContactCount": 0,
+    "requiredPointers": {
+     "boost": 1072,
+     "joy": 1072,
+     "simultaneous": 1072
+    },
+    "supersededChanges": 43
+   },
+   "utc": "2026-12-03T18:01:20.647200+00:00"
   }
  ],
  "nativeStarted": true,
  "slot": 7,
- "terminal": false
+ "terminal": true
 }
