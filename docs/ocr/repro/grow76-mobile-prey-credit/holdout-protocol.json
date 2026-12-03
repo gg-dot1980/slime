@@ -1,0 +1,23 @@
+{
+  "purpose": "Private paired diagnostic only; no natural starts. Register before reading development outcomes.",
+  "contextFileSha256": "1846708d82617188a7117dbb40596d5ef4ba52529dd606af200536c8831c0d71",
+  "parentSha256": "1c9dea6bfea6f0e8efbe428a81d630f84c1a4889cd8ab52b4e7d44b278bb236d",
+  "candidateSha256": "57f0e830037046de29bdabdf473118e52e6ab6849a0447e0076a68a4e4595ac3",
+  "developmentPairs": {
+    "v2.13": 4,
+    "v2.22": 6
+  },
+  "heldOutPairs": {
+    "v2.13": 6,
+    "v2.22": 6
+  },
+  "trigger": "Complete and reconcile all ten registered development pairs. If either edition gains wins over its paired parent, evaluate both editions on their six fixed held-out contexts. Otherwise retain the results and do not dispatch holdouts.",
+  "method": "Same original game hashes and frozen visible-input controllers, fixed simulation step, drawEvery=6, limit=150, DPR1, canvas 384x467. Each paired parent and candidate share context, initial fingerprint and browser. Run one browser at a time after desktop closes.",
+  "outcomes": "Report each edition separately, including both win transition directions, deaths and cutoffs, size and bites at 60 seconds where available and all dispatches. An edition-level improvement reproduces only if candidate wins exceed parent wins in that edition on held-out pairs.",
+  "recovery": "The private context file is salted. Verify its exact bytes against this digest. An unavailable or mismatched file leaves this holdout unavailable. Retain interrupted dispatches; do not replace them.",
+  "simulationFilesSha256": {
+    "run.py": "82fd5c3d671d30ad5295443eb3316dae73b042a461ac5ba783644fe8071fb694",
+    "session.js": "683ce413bda833334f2930342d4f21be6e818d5ff75ab5931e10cf729465cd88",
+    "bridge.js": "c105371df430212888cd4a2ed437700acd62ea230dcb102c86f90ad5984e797d"
+  }
+}
