@@ -1,0 +1,24 @@
+{
+  "candidate": "claude-105",
+  "strategyValue": "claude-105",
+  "sourceCommit": "c43378d2c3296019825e160a70386a5d83567977",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "2e9ae5af3d1bd8c1a7ec49ba385507812e564e93fd5f8d990583d4d3caeb705c",
+  "sourceGitBlob": "f19e95a3861327639b3c122e18ada7b80ee95a0f",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "frozenAt": "2026-12-03 (Asia/Taipei)",
+  "tickMs": 100,
+  "base": "claude-104",
+  "workflow": "mobile-first: mobile cohort 384x467 v2.22 screen 12 (>=6/12), run with OBSERVE=1 PMETRIC=1 so perception metrics come from the same games",
+  "v2.13": "code path equals claude-55 (screen 9/12, confirmation 6/12); not rerun",
+  "geometry": {
+    "mobile": "window 402x753 portrait, native canvas 384x467, DPR 1, touch joystick + boost (OCR_GEOMETRY=mobile)"
+  },
+  "mobile": "primary",
+  "basis": "DET claude-100 iPhone: from R 100 clipped edges carry no usable size (killers 133-200 read 55-136; smaller prey never first classed meal); minimap dot size is accurate while the NPC is away (median 0.98x at 450-1600 px).",
+  "change": "C38.mem105: as claude-104 but with the raw dot size (no x1.058), tracks seen within 1 s only, and only bodies whose clipped read is not above the remembered size. Otherwise claude-104."
+}

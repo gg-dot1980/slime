@@ -1,0 +1,12 @@
+{
+  "candidate": "claude-105",
+  "stage": "DET=1 iPhone v2.22, seeds 72001-72010, full 150 s, vs claude-100",
+  "result": {
+    "framesIdenticalToClaude100": "checked 4 of 10 seeds: all 18,118 frames identical; all 10 outcomes identical",
+    "memMatchedBodySamples": 20
+  },
+  "conclusion": "With the stricter match almost no clipped body gets a remembered size; behaviour is unchanged. Neither variant was run live.",
+  "notes": [
+    "Per-game data private."
+  ]
+}

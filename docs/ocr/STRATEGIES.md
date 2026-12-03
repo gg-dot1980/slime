@@ -78,6 +78,8 @@ Claude 的迭代從食物與小地圖目標選擇，延伸到貼邊物件大小�
 
 | 版本或實驗 | 策略變更或研究問題 | 控制台狀態 | 來源與證據 |
 | --- | --- | --- | --- |
+| Claude105 | claude-104 校正（原始點大小、嚴格配對）；決定性 iPhone 10 局：和 claude-100 逐幀相同，無效 | 可選 `claude-105` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/c43378d2c3296019825e160a70386a5d83567977/src/ocr-claude.html) · [紀錄](repro/claude-105/README.md) |
+| Claude104 | claude-103＋截斷身體沿用小地圖點的大小；決定性 iPhone 10 局：結果和 claude-100 相同，記住的大小偏大 1.27 倍、5% 配錯 | 可選 `claude-104` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/c43378d2c3296019825e160a70386a5d83567977/src/ocr-claude.html) · [紀錄](repro/claude-104/README.md) |
 | Claude103 | claude-100 的手機路徑也用在 v2.13；真實時間 iPhone v2.13 16 種子：吃 NPC 中位 8.5→16.5、死亡 1→0，最終體型 +7.1 ± 7.3，仍無局到 150；v2.22 上同 claude-100 | 可選 `claude-103` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/87d9b04d9741f92913f8939a9627bb62e2c81033/src/ocr-claude.html) · [紀錄](repro/claude-103/README.md) |
 | Claude102 | claude-100＋體型 100 起截斷身體一律當危險；真實時間 iPhone 16 種子：死亡 3（同 claude-100），到 150 只有 2（claude-100 6），−7.9 ± 23.5 | 可選 `claude-102` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/0c86b434d826b4673403b8e75a02eca14a85399d/src/ocr-claude.html) · [紀錄](repro/claude-102/README.md) |
 | Claude101 | claude-98＋大 NPC 聚集時提早離開；真實時間 iPhone 16 種子：死亡 7→3，過關 1、到 150 共 4 | 可選 `claude-101` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/2b5630d16874edddaea2dfc778863b1b512fc15a/src/ocr-claude.html) · [紀錄](repro/claude-101/README.md) |

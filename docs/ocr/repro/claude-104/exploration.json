@@ -1,0 +1,26 @@
+{
+  "candidate": "claude-104",
+  "stage": "DET=1 iPhone v2.22, seeds 72001-72010, full 150 s, vs claude-100 on the same seeds",
+  "result": {
+    "outcomesIdenticalToClaude100": "10/10 (same final sizes and deaths)",
+    "memMatchedBodySamples": 128,
+    "truthOverRememberedSize": {
+      "p5": 0.63,
+      "p25": 0.69,
+      "p50": 0.81,
+      "p75": 1.1,
+      "p95": 1.78,
+      "max": 2.77
+    },
+    "plannerClassOfMatched": {
+      "neutral": 77,
+      "meal": 16,
+      "hardHazard": 23,
+      "softHazard": 22
+    }
+  },
+  "conclusion": "The remembered size was 1.27x too large at the median (matched prey stayed neutral) and 5% of matches were 1.8x too small (dangerous); no decision changed.",
+  "notes": [
+    "Per-game data private."
+  ]
+}
