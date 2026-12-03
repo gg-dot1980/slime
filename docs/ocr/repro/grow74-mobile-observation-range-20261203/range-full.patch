@@ -1,0 +1,47 @@
+--- a/planner.js
++++ b/planner.js
+@@ -613,7 +613,7 @@
+   return {meals,bodies};
+ }
+ // Pure routing reference. Object and food observations are relative to player.
+-function makeRoute() {
++function makeRoute(requireReachableObservation = false) {
+   let lx=1,ly=0,lastAction="";
+   const worldW=10400,worldH=7200,hyp=Math.hypot;
+   return function choose({px,py,vx,vy,r,foods,bodies},mix){
+@@ -621,7 +621,16 @@
+     const luma=rgb?(rgb[1]*.2126+rgb[2]*.7152+rgb[3]*.0722)/255:.6;
+     const speed=Math.max(92,260-Math.max(0,r-25)*.65)*(.72+.58*luma)*1.38;
+     const dangers=bodies.filter(o=>o.r>=r*1.08&&hyp(o.x,o.y)<1100);
+-    const prey=bodies.filter(o=>o.r*1.08<=r);
++    const prey=bodies.filter(o=>{
++      if(o.r*1.08>r)return false;
++      if(!requireReachableObservation||!o.unresolved||o.local)return true;
++      // A partial contour needs to enter the visible mobile canvas before
++      // the existing uncertainty deadline. Keep confirmed prey at all ranges.
++      const time=1.25;
++      const predictedX=o.x+o.vx*time, predictedY=o.y+o.vy*time;
++      const distance=hyp(Math.max(0,Math.abs(predictedX)-162),Math.max(0,Math.abs(predictedY)-203));
++      return distance<=speed*time;
++    });
+     const choices=[];
+     for(let a=0;a<40;a++){
+       const t=a*Math.PI/20; choices.push([Math.cos(t),Math.sin(t)]);
+@@ -821,7 +830,7 @@
+ }
+ // BEGIN V213 DECISION
+ function createOlderEditionController(edition){
+-  const mapRead=createSlimeMapReader(edition), route=makeRoute();
++  const mapRead=createSlimeMapReader(edition), route=makeRoute(true);
+   const cv=document.createElement('canvas');cv.width=384;cv.height=467;
+   const ctx=cv.getContext('2d',{willReadFrequently:true});
+   const pursuit=createUncertainPursuit();const infer=createRadiusBelief(edition);let last=null,history=[],nextId=1;const decorateSize=createSlimeSizeHistory(edition), mono=createMonotoneReader(); const finish=createImmuneFinish(); const warning=createWarningTrack();
+@@ -901,7 +910,7 @@
+ }
+ // BEGIN V222 DECISION
+ function createCurrentEditionController(edition){
+-  const mapRead=createSlimeMapReader(edition), route=makeRoute();
++  const mapRead=createSlimeMapReader(edition), route=makeRoute(true);
+   const cv=document.createElement('canvas');cv.width=384;cv.height=467;
+   const ctx=cv.getContext('2d',{willReadFrequently:true});
+   const pursuit=createUncertainPursuit();const infer=createRadiusBelief(edition);let last=null,history=[],nextId=1; const finish=createImmuneFinish(); const warning=createWarningTrack();
