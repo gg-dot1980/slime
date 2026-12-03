@@ -33,7 +33,10 @@ const {fileURLToPath}=await import('node:url');
 // The touch bridge is skipped: the controller's key events reach the game directly (same 8 directions + boost).
 const DET=!!process.env.DET;
 if(DET)await ctx.addInitScript({path:fileURLToPath(new URL('./replay/vclock.js',import.meta.url))});
-if(MOBILE&&!DET)await ctx.addInitScript({path:fileURLToPath(new URL('./ocr-claude-touch-bridge.js',import.meta.url))});
+// NOBRIDGE=1 (2026-12-03): real-time run on a phone-sized view without the CDP touch bridge, as when the controller page
+// runs in the phone's own browser: key events (and claude-98's joystick pointer events) go straight to the game.
+const NOBRIDGE=!!process.env.NOBRIDGE;
+if(MOBILE&&!DET&&!NOBRIDGE)await ctx.addInitScript({path:fileURLToPath(new URL('./ocr-claude-touch-bridge.js',import.meta.url))});
 const TOUCH_GEOMETRY=([x,y])=>{const frame=document.querySelector('#game'),win=frame?.contentWindow,doc=frame?.contentDocument;
  if(!doc||!win.__growTouchBridge)throw Error('Touch bridge missing from #game');const r=frame.getBoundingClientRect(),left=r.left+frame.clientLeft,top=r.top+frame.clientTop;
  const point=(id,dx,dy)=>{const el=doc.getElementById(id),b=el.getBoundingClientRect(),dist=Math.hypot(dx,dy)||1,rad=Math.min(b.width,b.height)*.36,px=b.left+b.width/2+dx/dist*rad,py=b.top+b.height/2+dy/dist*rad;
@@ -127,8 +130,8 @@ for(const [version,strategyChoice] of order){
   if(strategyChoice)await page.selectOption('#strategy',strategyChoice);
   row.strategy=await page.$eval('#strategy',s=>s.value);
   row.geometry=process.env.OCR_GEOMETRY||'standard';row.canvas=await applyGeometry(page);
-  if(MOBILE){row.canvas=await (await gameFrame(page)).evaluate(()=>{const c=document.querySelector('canvas').getBoundingClientRect();return [Math.round(c.width),Math.round(c.height)];});if(!DET)row.__touch=await touchAdapter(page);}
-  if(SEED!==null){row.seed=(SEED+(DET&&strategies.length>1?Math.ceil(index/strategies.length):index))>>>0;await page.evaluate(sd=>{window.__rpSeed=sd;},row.seed);}
+  if(MOBILE){row.canvas=await (await gameFrame(page)).evaluate(()=>{const c=document.querySelector('canvas').getBoundingClientRect();return [Math.round(c.width),Math.round(c.height)];});if(!DET&&!NOBRIDGE)row.__touch=await touchAdapter(page);}
+  if(SEED!==null){row.seed=(SEED+((DET||process.env.SEEDPAIR)&&strategies.length>1?Math.ceil(index/strategies.length):index))>>>0;await page.evaluate(sd=>{window.__rpSeed=sd;},row.seed);}
   // DET: freeze virtual time and start in the same synchronous step, so the game's first frame always lines up the same way.
   if(DET)await page.evaluate(h=>{window.__vc.manual();window.__DETHASH=h;document.getElementById('go').onclick();},!!process.env.DETHASH);
   else await page.click('#go');

@@ -1,0 +1,127 @@
+{
+  "format": "ocr-live-paired-1",
+  "date": "2026-12-03",
+  "method": "real time (no virtual clock), iPhone game view 402x618, no touch bridge (key and joystick events go straight to the game, as in a phone browser), v2.22, full 150 s, seeds 60001-60016 with the six candidates run back to back per seed (two lanes in parallel); OBSERVE=1 for meals and killer data",
+  "completeSeeds": 15,
+  "excluded": "seed 60010 (claude-97 controller-stop); its claude-94 game reached 200 at 147 s",
+  "byStrategy": {
+    "claude-94": {
+      "games": 15,
+      "clear": 0,
+      "deaths": 3,
+      "finalSizeMedian": 118,
+      "meanFinalDeathAsZero": 98,
+      "reached100": 11,
+      "medianTimeTo100": 122,
+      "reached150": 1,
+      "npcMealsMedian": 10
+    },
+    "claude-95": {
+      "games": 15,
+      "clear": 0,
+      "deaths": 3,
+      "finalSizeMedian": 120,
+      "meanFinalDeathAsZero": 100.3,
+      "reached100": 9,
+      "medianTimeTo100": 122,
+      "reached150": 2,
+      "npcMealsMedian": 10,
+      "pairedFinalMinusClaude94DeathAsZero": {
+        "mean": 2.3,
+        "se": 13.8,
+        "better": 6
+      }
+    },
+    "claude-96": {
+      "games": 15,
+      "clear": 0,
+      "deaths": 4,
+      "finalSizeMedian": 105,
+      "meanFinalDeathAsZero": 81.6,
+      "reached100": 9,
+      "medianTimeTo100": 141,
+      "reached150": 1,
+      "npcMealsMedian": 12,
+      "pairedFinalMinusClaude94DeathAsZero": {
+        "mean": -16.4,
+        "se": 23.0,
+        "better": 5
+      }
+    },
+    "claude-97": {
+      "games": 15,
+      "clear": 0,
+      "deaths": 4,
+      "finalSizeMedian": 108,
+      "meanFinalDeathAsZero": 79.7,
+      "reached100": 10,
+      "medianTimeTo100": 106.5,
+      "reached150": 1,
+      "npcMealsMedian": 11,
+      "pairedFinalMinusClaude94DeathAsZero": {
+        "mean": -18.3,
+        "se": 19.5,
+        "better": 5
+      }
+    },
+    "claude-98": {
+      "games": 15,
+      "clear": 0,
+      "deaths": 7,
+      "finalSizeMedian": 118,
+      "meanFinalDeathAsZero": 70.7,
+      "reached100": 11,
+      "medianTimeTo100": 103,
+      "reached150": 2,
+      "npcMealsMedian": 12,
+      "pairedFinalMinusClaude94DeathAsZero": {
+        "mean": -27.3,
+        "se": 24.1,
+        "better": 4
+      }
+    },
+    "claude-99": {
+      "games": 15,
+      "clear": 1,
+      "deaths": 9,
+      "finalSizeMedian": 124,
+      "meanFinalDeathAsZero": 46.9,
+      "reached100": 10,
+      "medianTimeTo100": 106.5,
+      "reached150": 4,
+      "npcMealsMedian": 13,
+      "pairedFinalMinusClaude94DeathAsZero": {
+        "mean": -51.1,
+        "se": 24.0,
+        "better": 5
+      }
+    }
+  },
+  "deaths": {
+    "replayed": 31,
+    "allReplaysExact": true,
+    "surrounded": 25,
+    "twoSided": 3,
+    "singleThreat": 2,
+    "severalOnOneSide": 1,
+    "definition": "from exact replays: 1.5 s before death, surrounded = >=3 NPCs at least 1.08x the player with edge gap <500 px and the largest free direction arc <200 deg",
+    "beforeDeathMedians": {
+      "10s": {
+        "biggerWithin500": 3,
+        "biggerWithin1000": 7,
+        "chasingWithin1000": 3
+      },
+      "6s": {
+        "biggerWithin500": 3,
+        "biggerWithin1000": 8,
+        "chasingWithin1000": 5
+      },
+      "3s": {
+        "biggerWithin500": 4,
+        "biggerWithin1000": 9,
+        "chasingWithin1000": 6
+      }
+    }
+  },
+  "userObservation": "iPhone Safari with the ocr-all launcher, v2.13 and v2.22, claude-94/98/99: early prey eating good; v2.13 passive pursuit mid-game when reds are few; v2.22 mid-late surrounded and eaten when reds are many."
+}
