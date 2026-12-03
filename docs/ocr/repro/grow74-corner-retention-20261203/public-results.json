@@ -1,0 +1,279 @@
+{
+  "scope": "Private fixed-timestep development, 60 Hz game / 10 Hz decisions, 384 by 467; all natural starts by this experiment: zero.",
+  "edition": "v2.22",
+  "parentFactorySha256": "8ca3bd343030f4369fb59787936d450adeeb5020f262438df25404e3990a809c",
+  "instantFactorySha256": "995d4d97c6fd20a75eb226f6be2fc087d507c04170ce9e03de00848af4ed7608",
+  "retainedFactorySha256": "a36ef7b31d432c926be3679aa308d190877f90e7068f7ebf8b807949a0848bea",
+  "unchangedEdition": "v2.13 uses the previously frozen decisions; no new v2.13 game performance claimed.",
+  "pairedOnFrozen": {
+    "parent": {
+      "starts": 6,
+      "wins": 1,
+      "deaths": 1,
+      "cutoffs": 4,
+      "medianTerminalSize": 117.773
+    },
+    "candidate": {
+      "starts": 6,
+      "wins": 1,
+      "deaths": 2,
+      "cutoffs": 3,
+      "medianTerminalSize": 125.862
+    },
+    "pairs": [
+      {
+        "pair": 1,
+        "parent": {
+          "outcome": "death",
+          "size": 98.397,
+          "seconds": 89.533
+        },
+        "candidate": {
+          "outcome": "death",
+          "size": 98.397,
+          "seconds": 89.533
+        }
+      },
+      {
+        "pair": 2,
+        "parent": {
+          "outcome": "win",
+          "size": 200,
+          "seconds": 139.483
+        },
+        "candidate": {
+          "outcome": "win",
+          "size": 200,
+          "seconds": 139.483
+        }
+      },
+      {
+        "pair": 3,
+        "parent": {
+          "outcome": "cutoff",
+          "size": 161.681,
+          "seconds": 150
+        },
+        "candidate": {
+          "outcome": "death",
+          "size": 162.287,
+          "seconds": 142.267
+        }
+      },
+      {
+        "pair": 4,
+        "parent": {
+          "outcome": "cutoff",
+          "size": 131.195,
+          "seconds": 150
+        },
+        "candidate": {
+          "outcome": "cutoff",
+          "size": 131.195,
+          "seconds": 150
+        }
+      },
+      {
+        "pair": 5,
+        "parent": {
+          "outcome": "cutoff",
+          "size": 104.351,
+          "seconds": 150
+        },
+        "candidate": {
+          "outcome": "cutoff",
+          "size": 120.529,
+          "seconds": 150
+        }
+      },
+      {
+        "pair": 6,
+        "parent": {
+          "outcome": "cutoff",
+          "size": 77.763,
+          "seconds": 150
+        },
+        "candidate": {
+          "outcome": "cutoff",
+          "size": 77.763,
+          "seconds": 150
+        }
+      }
+    ]
+  },
+  "instantComparison": {
+    "parent": {
+      "starts": 6,
+      "wins": 1,
+      "deaths": 1,
+      "cutoffs": 4,
+      "medianTerminalSize": 117.773
+    },
+    "candidate": {
+      "starts": 6,
+      "wins": 1,
+      "deaths": 2,
+      "cutoffs": 3,
+      "medianTerminalSize": 130.349
+    },
+    "pairs": [
+      {
+        "pair": 1,
+        "parent": {
+          "outcome": "death",
+          "size": 98.397,
+          "seconds": 89.533
+        },
+        "candidate": {
+          "outcome": "death",
+          "size": 98.397,
+          "seconds": 89.533
+        }
+      },
+      {
+        "pair": 2,
+        "parent": {
+          "outcome": "win",
+          "size": 200,
+          "seconds": 139.483
+        },
+        "candidate": {
+          "outcome": "win",
+          "size": 200,
+          "seconds": 139.483
+        }
+      },
+      {
+        "pair": 3,
+        "parent": {
+          "outcome": "cutoff",
+          "size": 161.681,
+          "seconds": 150
+        },
+        "candidate": {
+          "outcome": "death",
+          "size": 162.287,
+          "seconds": 142.267
+        }
+      },
+      {
+        "pair": 4,
+        "parent": {
+          "outcome": "cutoff",
+          "size": 131.195,
+          "seconds": 150
+        },
+        "candidate": {
+          "outcome": "cutoff",
+          "size": 131.195,
+          "seconds": 150
+        }
+      },
+      {
+        "pair": 5,
+        "parent": {
+          "outcome": "cutoff",
+          "size": 104.351,
+          "seconds": 150
+        },
+        "candidate": {
+          "outcome": "cutoff",
+          "size": 129.503,
+          "seconds": 150
+        }
+      },
+      {
+        "pair": 6,
+        "parent": {
+          "outcome": "cutoff",
+          "size": 77.763,
+          "seconds": 150
+        },
+        "candidate": {
+          "outcome": "cutoff",
+          "size": 77.763,
+          "seconds": 150
+        }
+      }
+    ]
+  },
+  "historicalPolicyAblation": {
+    "parent": {
+      "starts": 3,
+      "wins": 1,
+      "deaths": 2,
+      "cutoffs": 0,
+      "medianTerminalSize": 167.614
+    },
+    "candidate": {
+      "starts": 3,
+      "wins": 1,
+      "deaths": 2,
+      "cutoffs": 0,
+      "medianTerminalSize": 167.614
+    },
+    "pairs": [
+      {
+        "pair": 1,
+        "parent": {
+          "outcome": "death",
+          "size": 167.614,
+          "seconds": 100.35
+        },
+        "candidate": {
+          "outcome": "death",
+          "size": 167.614,
+          "seconds": 100.667
+        }
+      },
+      {
+        "pair": 2,
+        "parent": {
+          "outcome": "death",
+          "size": 53.963,
+          "seconds": 39.65
+        },
+        "candidate": {
+          "outcome": "death",
+          "size": 53.963,
+          "seconds": 39.65
+        }
+      },
+      {
+        "pair": 3,
+        "parent": {
+          "outcome": "win",
+          "size": 200,
+          "seconds": 117.2
+        },
+        "candidate": {
+          "outcome": "win",
+          "size": 200,
+          "seconds": 117.2
+        }
+      }
+    ]
+  },
+  "mechanismValidation": {
+    "withinPixels": 100,
+    "instantOnTwoEarlierGames": {
+      "trajectories": 2,
+      "decisionFrames": 1401,
+      "instant": 8,
+      "retained": 0,
+      "matchedDanger": 8,
+      "matchedEdible": 0,
+      "unverified": 0
+    },
+    "instantAndRetainedOnSameFatalTrajectory": {
+      "trajectories": 1,
+      "decisionFrames": 1004,
+      "instant": 8,
+      "retained": 11,
+      "matchedDanger": 19,
+      "matchedEdible": 0,
+      "unverified": 0
+    },
+    "note": "Decision frames are correlated and two near-overlapping r200 actors cannot be identified individually."
+  }
+}
