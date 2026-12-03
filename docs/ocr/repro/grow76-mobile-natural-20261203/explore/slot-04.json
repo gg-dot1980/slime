@@ -1,0 +1,445 @@
+{
+ "edition": "v2.22",
+ "events": [
+  {
+   "edition": "v2.22",
+   "ready": {
+    "active": false,
+    "browserTouch": true,
+    "canvas": [
+     384,
+     467
+    ],
+    "coarse": true,
+    "controlGeometry": {
+     "boost": {
+      "height": 88,
+      "left": 27,
+      "top": 398.84375,
+      "width": 88,
+      "x": 71,
+      "y": 442.84375
+     },
+     "canvas": [
+      384,
+      467
+     ],
+     "coarse": true,
+     "dpr": 1,
+     "gameZoom": 1,
+     "iframe": [
+      9,
+      43.84375,
+      384,
+      467
+     ],
+     "joy": {
+      "height": 130,
+      "left": 249,
+      "top": 366.84375,
+      "width": 130,
+      "x": 314,
+      "y": 431.84375
+     },
+     "touchPoints": 2,
+     "viewport": [
+      402,
+      753
+     ],
+     "zoom": 1
+    },
+    "correctStrategy": true,
+    "css": [
+     384,
+     467
+    ],
+    "documentSha256": "b774037bd0a4adeb826cd0acfa00a480f77ee7ac5295397428f21db44b98b3fe",
+    "dpr": 1,
+    "edition": "v2.22",
+    "ending": false,
+    "endingTitle": null,
+    "fireworks": false,
+    "foreground": true,
+    "gameDpr": 1,
+    "maxTouchPoints": 2,
+    "navigationSha256": {
+     "candidate": "7ac5f67d27086fc024de8efa97c47e5c72e6b11009b0217038ed5e5f87a1b71c",
+     "game": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+    },
+    "outer": [
+     402,
+     753
+    ],
+    "overlay": true,
+    "paused": false,
+    "remaining": "05:00",
+    "result": false,
+    "serial": 2,
+    "size": 25,
+    "startGate": {
+     "accepted": 0,
+     "blocked": 0
+    },
+    "title": null
+   },
+   "seq": 86,
+   "sourceEventSha256": "6065ad7da682b38f30883c4bfd5a49b6af0db27cbcb579cd79cbc72146546d05",
+   "stage": "start-intent",
+   "utc": "2026-12-03T03:53:45.448815+00:00"
+  },
+  {
+   "active": true,
+   "gate": {
+    "accepted": 1,
+    "blocked": 0
+   },
+   "hidden": true,
+   "seq": 87,
+   "serial": 2,
+   "sourceEventSha256": "6537084d1b71e078d7b0382300904610ca885ab9cab4fd49dff9b6ff55733ec1",
+   "stage": "native-start",
+   "utc": "2026-12-03T03:53:45.463557+00:00"
+  },
+  {
+   "seq": 88,
+   "sourceEventSha256": "037fc09912e7d37d9e3b549a1217f542dfbc777c77ed70ca2d009acbb51908c1",
+   "stage": "observation",
+   "utc": "2026-12-03T03:53:50.523429+00:00",
+   "visible": {
+    "remaining": "04:54",
+    "serial": 2,
+    "size": 27
+   }
+  },
+  {
+   "seq": 89,
+   "sourceEventSha256": "7e89e1464c5a852248b22eb34d06cfb40cf51c5445ffca7e849d1df60f296438",
+   "stage": "observation",
+   "utc": "2026-12-03T03:53:55.535648+00:00",
+   "visible": {
+    "remaining": "04:49",
+    "serial": 2,
+    "size": 27
+   }
+  },
+  {
+   "seq": 90,
+   "sourceEventSha256": "595ff887d85541c645ac68cce11b5fe6214ef739c7d72c555ef91b47963ed4b7",
+   "stage": "observation",
+   "utc": "2026-12-03T03:54:00.542425+00:00",
+   "visible": {
+    "remaining": "04:44",
+    "serial": 2,
+    "size": 28
+   }
+  },
+  {
+   "seq": 91,
+   "sourceEventSha256": "44f8eb45f5f126f637df72a3d771e5b1c7db64fdfb1f79323381a80c512059da",
+   "stage": "observation",
+   "utc": "2026-12-03T03:54:05.590151+00:00",
+   "visible": {
+    "remaining": "04:39",
+    "serial": 2,
+    "size": 30
+   }
+  },
+  {
+   "seq": 92,
+   "sourceEventSha256": "2a8926b33ff24b4a18c84a33f69306aae785662cf9ce7b951ad9aea6d4706525",
+   "stage": "observation",
+   "utc": "2026-12-03T03:54:10.568383+00:00",
+   "visible": {
+    "remaining": "04:34",
+    "serial": 2,
+    "size": 35
+   }
+  },
+  {
+   "seq": 93,
+   "sourceEventSha256": "ae9df428193b0cfa6511fd12aff5369023875bd6f79449e60662b7b37f6f23e0",
+   "stage": "observation",
+   "utc": "2026-12-03T03:54:15.591611+00:00",
+   "visible": {
+    "remaining": "04:29",
+    "serial": 2,
+    "size": 40
+   }
+  },
+  {
+   "seq": 94,
+   "sourceEventSha256": "8bc0d67f4bb6c1133b8ac046687b47b274800c9bb17d48fce007a0902290c7c1",
+   "stage": "observation",
+   "utc": "2026-12-03T03:54:20.595471+00:00",
+   "visible": {
+    "remaining": "04:24",
+    "serial": 2,
+    "size": 45
+   }
+  },
+  {
+   "seq": 95,
+   "sourceEventSha256": "8591da37953c53d86b25ebcfb5c2df293f44fe1c369d76ae75d56d54e1270c04",
+   "stage": "observation",
+   "utc": "2026-12-03T03:54:25.606198+00:00",
+   "visible": {
+    "remaining": "04:19",
+    "serial": 2,
+    "size": 46
+   }
+  },
+  {
+   "seq": 96,
+   "sourceEventSha256": "58cf7dfa881c52c489ecd12b940ebcc9e3c9c350c92e959288969c2b2020d340",
+   "stage": "observation",
+   "utc": "2026-12-03T03:54:30.622208+00:00",
+   "visible": {
+    "remaining": "04:14",
+    "serial": 2,
+    "size": 47
+   }
+  },
+  {
+   "seq": 97,
+   "sourceEventSha256": "862e9efb788f399b48da6301f38488aa1db91cc924806804da35aebffb4b080a",
+   "stage": "observation",
+   "utc": "2026-12-03T03:54:35.622199+00:00",
+   "visible": {
+    "remaining": "04:09",
+    "serial": 2,
+    "size": 50
+   }
+  },
+  {
+   "seq": 98,
+   "sourceEventSha256": "0eb1c07e391adccedb901f20833aba899cedb86013ecc31ae817c621a630eca3",
+   "stage": "observation",
+   "utc": "2026-12-03T03:54:40.669919+00:00",
+   "visible": {
+    "remaining": "04:04",
+    "serial": 2,
+    "size": 51
+   }
+  },
+  {
+   "seq": 99,
+   "sourceEventSha256": "fe912f27f9b3ee3a175aa40ade6bb14c4591f71a1532177b172a5420c4fabb74",
+   "stage": "observation",
+   "utc": "2026-12-03T03:54:45.688643+00:00",
+   "visible": {
+    "remaining": "03:59",
+    "serial": 2,
+    "size": 51
+   }
+  },
+  {
+   "seq": 100,
+   "sourceEventSha256": "60052bfe2d4b57f50181573fbe5dab434a492837170444539122f2e8bbe0ed78",
+   "stage": "observation",
+   "utc": "2026-12-03T03:54:50.705909+00:00",
+   "visible": {
+    "remaining": "03:54",
+    "serial": 2,
+    "size": 57
+   }
+  },
+  {
+   "seq": 101,
+   "sourceEventSha256": "2c7f1f9b9a432b7dcf28ed207b937132ba4ed35262ed50c8103ad6fa7fd5d056",
+   "stage": "observation",
+   "utc": "2026-12-03T03:54:55.721992+00:00",
+   "visible": {
+    "remaining": "03:49",
+    "serial": 2,
+    "size": 61
+   }
+  },
+  {
+   "seq": 102,
+   "sourceEventSha256": "b1db887da7d9ed8ba81cb90e3017eb820411b7516457777202347adf003fe079",
+   "stage": "observation",
+   "utc": "2026-12-03T03:55:00.743246+00:00",
+   "visible": {
+    "remaining": "03:44",
+    "serial": 2,
+    "size": 69
+   }
+  },
+  {
+   "seq": 103,
+   "sourceEventSha256": "84dab5d77a162d495998137af5dd1680c984f1d27b4517e0248e61103b0e7496",
+   "stage": "observation",
+   "utc": "2026-12-03T03:55:05.743974+00:00",
+   "visible": {
+    "remaining": "03:39",
+    "serial": 2,
+    "size": 72
+   }
+  },
+  {
+   "seq": 104,
+   "sourceEventSha256": "560097ebfd6515658ae5edd540b640c48d95f997954b10e371ec187e1bd8763f",
+   "stage": "observation",
+   "utc": "2026-12-03T03:55:10.787321+00:00",
+   "visible": {
+    "remaining": "03:34",
+    "serial": 2,
+    "size": 79
+   }
+  },
+  {
+   "seq": 105,
+   "sourceEventSha256": "8a530b15464c62a14f24ae1d7cb8b42629a45c7ce8287e32577cdeff88bde7a0",
+   "stage": "observation",
+   "utc": "2026-12-03T03:55:15.785020+00:00",
+   "visible": {
+    "remaining": "03:30",
+    "serial": 2,
+    "size": 89
+   }
+  },
+  {
+   "seq": 106,
+   "sourceEventSha256": "66a19beb0e824f51d4ab2e7811cf3203f72e692df556594139ad2c96f4749d64",
+   "stage": "observation",
+   "utc": "2026-12-03T03:55:20.797694+00:00",
+   "visible": {
+    "remaining": "03:25",
+    "serial": 2,
+    "size": 90
+   }
+  },
+  {
+   "seq": 107,
+   "sourceEventSha256": "33e0ffb0ee277ad892288aea9b8239605aa749fac3c659d276a1c9b6ef521a3a",
+   "stage": "observation",
+   "utc": "2026-12-03T03:55:25.799971+00:00",
+   "visible": {
+    "remaining": "03:20",
+    "serial": 2,
+    "size": 91
+   }
+  },
+  {
+   "seq": 108,
+   "sourceEventSha256": "a4ad395867faaa900ef0efaeda3d05f654c245088dac36bf9eac8758f15fc311",
+   "stage": "observation",
+   "utc": "2026-12-03T03:55:30.811572+00:00",
+   "visible": {
+    "remaining": "03:15",
+    "serial": 2,
+    "size": 91
+   }
+  },
+  {
+   "seq": 109,
+   "sourceEventSha256": "1da3be902946e46f93651cd0551314ee541c137076b64d3b57073b767a02e776",
+   "stage": "observation",
+   "utc": "2026-12-03T03:55:35.813905+00:00",
+   "visible": {
+    "remaining": "03:10",
+    "serial": 2,
+    "size": 92
+   }
+  },
+  {
+   "seq": 110,
+   "sourceEventSha256": "37297391601d0c4cce3d788bcf4cbdadace22067dd0a2fd31d8c35809ca2154e",
+   "stage": "observation",
+   "utc": "2026-12-03T03:55:40.851004+00:00",
+   "visible": {
+    "remaining": "03:05",
+    "serial": 2,
+    "size": 92
+   }
+  },
+  {
+   "seq": 111,
+   "sourceEventSha256": "13b5e89e370414afef7d682ace4763bc6c571e48795b642cabb356bec067e4a8",
+   "stage": "observation",
+   "utc": "2026-12-03T03:55:45.863318+00:00",
+   "visible": {
+    "remaining": "03:00",
+    "serial": 2,
+    "size": 92
+   }
+  },
+  {
+   "seq": 112,
+   "sourceEventSha256": "47b4528ac4d300218c6e3e452451ff8108e6543b45d1684ca9a20710a02ee93e",
+   "stage": "observation",
+   "utc": "2026-12-03T03:55:50.881488+00:00",
+   "visible": {
+    "remaining": "02:55",
+    "serial": 2,
+    "size": 92
+   }
+  },
+  {
+   "seq": 113,
+   "sourceEventSha256": "0136c0c39003ea675f6102631fc80a5d7142503f8e3e951b1fea1a978619545e",
+   "stage": "observation",
+   "utc": "2026-12-03T03:55:55.885024+00:00",
+   "visible": {
+    "remaining": "02:50",
+    "serial": 2,
+    "size": 92
+   }
+  },
+  {
+   "seq": 114,
+   "sourceEventSha256": "97a2bbfaaf90e22d01be13b6735333685cee81d56c7e2ee30fda654956eedee2",
+   "stage": "observation",
+   "utc": "2026-12-03T03:56:00.885533+00:00",
+   "visible": {
+    "remaining": "02:45",
+    "serial": 2,
+    "size": 100
+   }
+  },
+  {
+   "seq": 115,
+   "sourceEventSha256": "4dec3d7ca798cab22b6884d00eae4bae41c710f2f542f63302d6df50235038a6",
+   "stage": "observation",
+   "utc": "2026-12-03T03:56:05.917828+00:00",
+   "visible": {
+    "remaining": "02:40",
+    "serial": 2,
+    "size": 113
+   }
+  },
+  {
+   "controllerStopped": false,
+   "errorRecorded": true,
+   "firstVisibleEnding": null,
+   "gameSeconds": null,
+   "lastVisible": null,
+   "nativeScore": {},
+   "outcome": "unknown",
+   "postStopGate": {},
+   "releaseErrorCount": 0,
+   "releaseVerified": false,
+   "scoreReceipt": null,
+   "seq": 116,
+   "sourceEventSha256": "8eb8ef7b1bd88be5654d3bd81ed88d05ad2932d71094b41b7fffe84d2842ccc8",
+   "stage": "result",
+   "touch": {
+    "dispatched": {},
+    "receiver": {
+     "activeCount": null,
+     "cancels": {},
+     "downs": {},
+     "moves": {},
+     "nub": null,
+     "ups": {}
+    },
+    "releasedContactCount": null,
+    "requiredPointers": {}
+   },
+   "utc": "2026-12-03T04:27:36.427235+00:00"
+  }
+ ],
+ "nativeStarted": true,
+ "slot": 4,
+ "terminal": true
+}
