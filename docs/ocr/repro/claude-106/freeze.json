@@ -1,0 +1,24 @@
+{
+  "candidate": "claude-106",
+  "strategyValue": "claude-106",
+  "sourceCommit": "3444ea0c8296d8a2a564d1157d6d374833ce5381",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "3cbcafd7a0412d5b3cc5f38d29612629bb607cf233206dc2fef95690294cd68f",
+  "sourceGitBlob": "87f81f126a0c2334481098d0a8090594326beb99",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "frozenAt": "2026-12-03 (Asia/Taipei)",
+  "tickMs": 100,
+  "base": "claude-103",
+  "workflow": "mobile-first: mobile cohort 384x467 v2.22 screen 12 (>=6/12), run with OBSERVE=1 PMETRIC=1 so perception metrics come from the same games",
+  "v2.13": "code path equals claude-55 (screen 9/12, confirmation 6/12); not rerun",
+  "geometry": {
+    "mobile": "window 402x753 portrait, native canvas 384x467, DPR 1, touch joystick + boost (OCR_GEOMETRY=mobile)"
+  },
+  "mobile": "primary",
+  "basis": "claude-103 on v2.13 (live iPhone, 16 games): NPC meals median 8.5 -> 16.5, but food gain 53 -> 36 and median time to 100 122 -> 141 s; no game reached 150.",
+  "change": "C38.near106 (v2.13 only): a new white-dot hunt target is taken only if the view edge can reach it within 3 s (claude-92's eta: (distance - half view - size) / max(60, player speed - 70)). On v2.22 claude-106 is claude-103 (= claude-100)."
+}
