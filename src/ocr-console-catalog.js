@@ -703,7 +703,7 @@
       sourceUrl: blob("3444ea0c8296d8a2a564d1157d6d374833ce5381", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-106"),
       evidenceUrl: blob("ocr", "docs/ocr/repro/claude-106/exploration.json"),
-      evidence: "測試中。",
+      evidence: "真實時間 iPhone v2.13 16 種子：食物成長 36→42、到 100 時間 141→126.5 秒，最終體型和 claude-103 相同，仍無局到 150。",
       strategyValue: "claude-106",
     },
     {
