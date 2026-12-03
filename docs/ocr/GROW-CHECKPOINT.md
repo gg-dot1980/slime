@@ -1,5 +1,12 @@
 # OCR Grow 接續檢查點
 
+## Grow79 桌機自然批次與 Grow80 手機後續
+
+Grow79 桌機沿用既有登記和原帳。兩版各須在 30 有效局取得 15 勝。接手時以 [test/ocr-test 最新逐局帳本及狀態](https://github.com/gg-dot1980/slime/tree/test/ocr-test/docs/ocr/repro/ocr4-grow79-qhd-20261204) 核對原工作區 `upstream/desktop79/natural-desktop.jsonl` 及執行鎖。原 writer 推進時直接讀回進度；原帳未核對前保留所有可能占用的名額。
+
+Grow80 手機自然探索雙版各 0/4，八局均已核實。根據 v2.22 三次死亡，接續檢查[手機畫面邊緣危險追蹤實驗](repro/grow80-mobile-edge-memory/)，六個合成條件通過。該實驗正式自然開局為零，私人配對等待桌機結案後才會使用同一瀏覽器。OCR4 正式發布仍待雙平台達標。
+
+
 ## Grow80 手機自然對局結案
 
 探索 v2.13 0/4 勝、v2.22 0/4 勝。確認階段零開局。[逐局證據與獨立核對](repro/grow80-mobile-natural-20261204/review/README.md)。[Grow79 桌機事前登記](https://github.com/gg-dot1980/slime/tree/5757280b7056c1bf7c9e3906b0ad9f73883b685f/docs/ocr/repro/ocr4-grow79-qhd-20261204)。
