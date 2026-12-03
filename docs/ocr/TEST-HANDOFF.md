@@ -583,3 +583,5 @@ r46有36筆觸發、6筆改向；牆距變化速度中位數0，估計朝牆速�
 
 2026-11-11，NUC 基準測試 1/4 成功。小樣本，尚未證明至少 50% 達標。
 
+
+* [Grow77 desktop QHD preregistration](repro/ocr4-grow77-qhd-20261203/README.md)
