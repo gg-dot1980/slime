@@ -14,19 +14,19 @@
       "incompleteNativeStarts": 0
     },
     "v2.22": {
-      "reserved": 0,
-      "valid": 0,
-      "win": 0,
+      "reserved": 1,
+      "valid": 1,
+      "win": 1,
       "death": 0,
       "timeout": 0,
       "invalid": 0,
       "incomplete": 0,
       "running": 0,
-      "nativeStarts": 0,
+      "nativeStarts": 1,
       "incompleteNativeStarts": 0
     }
   },
-  "ledgerSha256": "62b3dd489c81f12d178aec59432be817f25779800606133790083df6695136dc",
+  "ledgerSha256": "49ec369f46c0d22d16a1feee046f668693f5ac83d4a74e04099293ae504dcf9c",
   "protocolSha256": "9681fdced3956a952253ba8ddcf987e734b2102bfa5831419a1a2db8f16f29e0",
   "writerLockHeldAtSnapshot": false,
   "candidateSha256": "ee256e3f18077da84b7656ad3ace874daa943129e691b5309ceb96b8ccf27f6d",
@@ -36,5 +36,5 @@
     "src/game.html": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14",
     "docs/ocr/repro/grow-mobile-research/grow79/ocr-grow79.html": "ee256e3f18077da84b7656ad3ace874daa943129e691b5309ceb96b8ccf27f6d"
   },
-  "observedAt": "2026-12-03T18:07:09.123826+00:00"
+  "observedAt": "2026-12-03T18:10:02.896206+00:00"
 }
