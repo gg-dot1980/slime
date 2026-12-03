@@ -1,5 +1,9 @@
 # OCR Grow 接續檢查點
 
+## 2026-12-03 手機 Grow76 探索
+
+[凍結來源與配對實驗](repro/grow-mobile-research/grow76/)已備妥，正式批次從獨立新帳本開始。Grow74 手機已結案，Grow75 桌機兩版為 21/30、13/30，仍待兩平台達標。
+
 ## 2026-12-03 桌機 Grow75 研究候選
 
 Grow55 正式批次第 21 個名額中斷，v2.13 已有 3 次無效，依原規格整批作廢。所有已占名額均留於[舊桌機終局](https://github.com/gg-dot1980/slime/tree/4ae918aa4acc142527f86842618fdf93389bd783/docs/ocr/repro/ocr4-grow55-qhd-20261203)。新桌機候選 Grow75 在 v2.22 HUD 至少 186 且無可攔截 NPC 時，前往同屏可達的多粒食物路線。凍結時正式開局數為 0。手機另循 Grow74 凍結版與原帳本。桌機新協議由 test/ocr-test 獨立登記。[實作與重製](repro/grow-mobile-research/grow75/README.md) · [凍結](repro/grow-mobile-research/grow75/freeze.json)

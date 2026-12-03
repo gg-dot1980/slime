@@ -1,0 +1,40 @@
+--- a/planner.js
++++ b/planner.js
+@@ -627,8 +627,9 @@
+       const t=a*Math.PI/20; choices.push([Math.cos(t),Math.sin(t)]);
+     }
+     const sub=6,dt=.23,window=sub*dt;
++    const forecast=t=>1.25*(-Math.expm1(-t/1.25));
+     const gains=prey.map(o=>{
+-      const d=hyp(o.x,o.y),t0=Math.min(2,d/(speed+1)),x=o.x+t0*o.vx,y=o.y+t0*o.vy;
++      const d=hyp(o.x,o.y),t0=Math.min(2,d/(speed+1)),x=o.x+forecast(t0)*o.vx,y=o.y+forecast(t0)*o.vy;
+       const nd=hyp(x,y)||1,wait=Math.max(.12,(nd-.72*(o.r+r))/speed);
+       const gain=.75*(Math.sqrt(r*r+.55*o.r*o.r)-r)*(o.preyChance??1);
+       choices.push([x/nd,y/nd]);
+@@ -646,7 +647,7 @@
+         const mx=Math.max(r-px,Math.min(worldW-r-px,x)),my=Math.max(r-py,Math.min(worldH-r-py,y));
+         wall=Math.max(wall,hyp(mx-x,my-y)/speed);x=mx;y=my;
+         for(const o of dangers){
+-          const gap=hyp(o.x+o.vx*t-x,o.y+o.vy*t-y)-.72*(r+o.r);
++          const gap=hyp(o.x+o.vx*forecast(t)-x,o.y+o.vy*forecast(t)-y)-.72*(r+o.r);
+           const buffer=25+.05*r+t*11;
+           danger=Math.max(danger,Math.max(0,1-gap/buffer)*Math.exp(-.8*t)*Math.sqrt(o.dangerChance??1));
+         }
+@@ -654,7 +655,7 @@
+           if(!foodHit.has(f)&&hyp(f.x-x,f.y-y)<r+9){score+=.41*Math.exp(-.25*t);foodHit.add(f);}
+         }
+         for(const o of gains){
+-          if(!npcHit.has(o)&&hyp(o.x+o.vx*t-x,o.y+o.vy*t-y)<.72*(r+o.r)){
++          if(!npcHit.has(o)&&hyp(o.x+o.vx*forecast(t)-x,o.y+o.vy*forecast(t)-y)<.72*(r+o.r)){
+             score+=o.gain*Math.exp(-.35*t);npcHit.add(o);
+           }
+         }
+@@ -662,7 +663,7 @@
+       let continuation=0,follow=null;
+       for(const o of gains){
+         if(npcHit.has(o))continue;
+-        const dist=hyp(o.x+o.vx*window-x,o.y+o.vy*window-y),wait=Math.max(0,(dist-.72*(r+o.r))/speed);
++        const dist=hyp(o.x+o.vx*forecast(window)-x,o.y+o.vy*forecast(window)-y),wait=Math.max(0,(dist-.72*(r+o.r))/speed);
+         const value=o.gain/(1.5+wait)*2.3+Math.max(-1,dx*o.dx+dy*o.dy)*Math.min(1,o.gain*.1);
+         if(value>continuation){continuation=value;follow=o;}
+       }

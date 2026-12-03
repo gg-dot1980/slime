@@ -1,0 +1,11 @@
+--- a/planner.js
++++ b/planner.js
+@@ -666,7 +666,7 @@
+         const value=o.gain/(1.5+wait)*2.3+Math.max(-1,dx*o.dx+dy*o.dy)*Math.min(1,o.gain*.1);
+         if(value>continuation){continuation=value;follow=o;}
+       }
+-      score+=continuation+.41*(lx*dx+ly*dy) - 200*danger-15*wall;
++      score+=continuation+.05*(lx*dx+ly*dy) - 200*danger-15*wall;
+       if(score>best){
+         best=score;bx=dx;by=dy;chosenPursuits=[...npcHit];
+         if(follow&&dx*follow.dx+dy*follow.dy>.52)chosenPursuits.push(follow);

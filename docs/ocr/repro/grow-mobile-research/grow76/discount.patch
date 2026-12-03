@@ -1,0 +1,56 @@
+--- a/planner.js
++++ b/planner.js
+@@ -613,7 +613,7 @@
+   return {meals,bodies};
+ }
+ // Pure routing reference. Object and food observations are relative to player.
+-function makeRoute() {
++function makeRoute(requireReachableObservation = false, remoteWeight = 0) {
+   let lx=1,ly=0,lastAction="";
+   const worldW=10400,worldH=7200,hyp=Math.hypot;
+   return function choose({px,py,vx,vy,r,foods,bodies},mix){
+@@ -621,7 +621,16 @@
+     const luma=rgb?(rgb[1]*.2126+rgb[2]*.7152+rgb[3]*.0722)/255:.6;
+     const speed=Math.max(92,260-Math.max(0,r-25)*.65)*(.72+.58*luma)*1.38;
+     const dangers=bodies.filter(o=>o.r>=r*1.08&&hyp(o.x,o.y)<1100);
+-    const prey=bodies.filter(o=>o.r*1.08<=r);
++    function observationWeight(o){
++      if(!requireReachableObservation||!o.unresolved||o.local)return 1;
++      // A partial contour needs to enter the visible mobile canvas before
++      // the existing uncertainty deadline. Keep confirmed prey at all ranges.
++      const time=1.25;
++      const predictedX=o.x+o.vx*time, predictedY=o.y+o.vy*time;
++      const distance=hyp(Math.max(0,Math.abs(predictedX)-162),Math.max(0,Math.abs(predictedY)-203));
++      return distance<=speed*time ? 1 : remoteWeight;
++    }
++    const prey=bodies.filter(o=>o.r*1.08<=r && observationWeight(o)>0);
+     const choices=[];
+     for(let a=0;a<40;a++){
+       const t=a*Math.PI/20; choices.push([Math.cos(t),Math.sin(t)]);
+@@ -630,7 +639,7 @@
+     const gains=prey.map(o=>{
+       const d=hyp(o.x,o.y),t0=Math.min(2,d/(speed+1)),x=o.x+t0*o.vx,y=o.y+t0*o.vy;
+       const nd=hyp(x,y)||1,wait=Math.max(.12,(nd-.72*(o.r+r))/speed);
+-      const gain=.75*(Math.sqrt(r*r+.55*o.r*o.r)-r)*(o.preyChance??1);
++      const gain=.75*(Math.sqrt(r*r+.55*o.r*o.r)-r)*(o.preyChance??1)*observationWeight(o);
+       choices.push([x/nd,y/nd]);
+       return {...o,gain,wait,dx:x/nd,dy:y/nd};
+     });
+@@ -821,7 +830,7 @@
+ }
+ // BEGIN V213 DECISION
+ function createOlderEditionController(edition){
+-  const mapRead=createSlimeMapReader(edition), route=makeRoute();
++  const mapRead=createSlimeMapReader(edition), route=makeRoute(true);
+   const cv=document.createElement('canvas');cv.width=384;cv.height=467;
+   const ctx=cv.getContext('2d',{willReadFrequently:true});
+   const pursuit=createUncertainPursuit();const infer=createRadiusBelief(edition);let last=null,history=[],nextId=1;const decorateSize=createSlimeSizeHistory(edition), mono=createMonotoneReader(); const finish=createImmuneFinish(); const warning=createWarningTrack();
+@@ -901,7 +910,7 @@
+ }
+ // BEGIN V222 DECISION
+ function createCurrentEditionController(edition){
+-  const mapRead=createSlimeMapReader(edition), route=makeRoute();
++  const mapRead=createSlimeMapReader(edition), route=makeRoute(true,.5);
+   const cv=document.createElement('canvas');cv.width=384;cv.height=467;
+   const ctx=cv.getContext('2d',{willReadFrequently:true});
+   const pursuit=createUncertainPursuit();const infer=createRadiusBelief(edition);let last=null,history=[],nextId=1; const finish=createImmuneFinish(); const warning=createWarningTrack();
