@@ -116,7 +116,7 @@ if(process.env.OBSERVE||SEED!==null)await ctx.route(u=>u.href.startsWith(url),as
  // Per body [x, y, r, upper, class, bits]: class 1 meal, 2 hard hazard, 3 soft hazard, 0 neutral;
  // bits 1 clipped, 2 red (screen or minimap), 4 pair-growth upper, 8 blocked, 16 memory, 32 clip rule accepted.
  if(process.env.PMETRIC){const anchor="  for (const o of reds) if (!o.matched) hazards.push({...o, hard: true,";const parts=hooked.split(anchor);if(parts.length!==3)throw Error('class hook anchor');
-  hooked=parts.join("  if(window.__PM)window.__cls46=bodies.map(o=>{const red=o.isRed||o.mapRed,hz=hazards.find(h=>h.x===o.x&&h.y===o.y&&h.r===o.r);return [Math.round(o.x),Math.round(o.y),Math.round(o.r),Math.round(o.upper),o.edible?1:hz?(hz.hard?2:3):0,(o.clipped?1:0)|(red?2:0)|(finite(o.pairGrowthUpper)?4:0)|(o.blocked?8:0)|(o.memo70?16:0)|(o.clipWhite70?32:0)];});\n"+anchor);}
+  hooked=parts.join("  if(window.__PM)window.__cls46=bodies.map(o=>{const red=o.isRed||o.mapRed,hz=hazards.find(h=>h.x===o.x&&h.y===o.y&&h.r===o.r);return [Math.round(o.x),Math.round(o.y),Math.round(o.r),Math.round(o.upper),o.edible?1:hz?(hz.hard?2:3):0,(o.clipped?1:0)|(red?2:0)|(finite(o.pairGrowthUpper)?4:0)|(o.blocked?8:0)|(o.memo70?16:0)|(o.clipWhite70?32:0)|(o.mem104?64:0)];});\n"+anchor);}
  // BRANCH_AT (DET only): expose a setter for the controller's strategy variable in the served page (repo file unchanged).
  if(DET&&process.env.BRANCH_AT){const decl="let runCount=0,runStrategy='grow-6',runGameVersion=null,loadedVersion=null,loadGeneration=0;";if(hooked.split(decl).length!==2)throw Error('branch hook anchor');hooked=hooked.replace(decl,decl+'window.__setStrategy=s=>{runStrategy=s;};');}
  await route.fulfill({response:res,body:hooked});});
