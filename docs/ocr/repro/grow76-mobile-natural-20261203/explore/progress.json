@@ -12,7 +12,7 @@
    "nativeStarted": 1,
    "reserved": 1,
    "unknown": 0,
-   "win": 0
+   "win": 1
   },
   "v2.22": {
    "abort": 0,
@@ -20,8 +20,8 @@
    "death": 0,
    "game-timeout": 0,
    "late-win": 0,
-   "nativeStarted": 0,
-   "reserved": 0,
+   "nativeStarted": 1,
+   "reserved": 1,
    "unknown": 0,
    "win": 0
   }
@@ -39,6 +39,6 @@
   "touch-bridge.js": "225d25e616f6a011ae1e075f5104a3bc168345ea52ff6b0a5d774c71243c6599",
   "touch.py": "4bd7567168595c9976337210c3a1dfe6f2690dce816f11d11a1aff5bad963404"
  },
- "sourceEventPrefixSha256": "167e4a457767cf0157a4996409482664a866aa75eca8cd7e22dbacf1fa754183",
- "throughSequence": 2
+ "sourceEventPrefixSha256": "d48333f09396c670d41a7800586cd335c6eda2a33c44eb60ed7c845301ab5c57",
+ "throughSequence": 30
 }
