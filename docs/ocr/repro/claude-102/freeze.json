@@ -1,0 +1,24 @@
+{
+  "candidate": "claude-102",
+  "strategyValue": "claude-102",
+  "sourceCommit": "0c86b434d826b4673403b8e75a02eca14a85399d",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "a171cd98ed5fc385dc8c4f4b91c8699d78f35b9644cdb60f92c4cd6a855a36ff",
+  "sourceGitBlob": "b97dd7613d6ac0a60c6e611d4cf6148c5cd6ae12",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "frozenAt": "2026-12-03 (Asia/Taipei)",
+  "tickMs": 100,
+  "base": "claude-100",
+  "workflow": "mobile-first: mobile cohort 384x467 v2.22 screen 12 (>=6/12), run with OBSERVE=1 PMETRIC=1 so perception metrics come from the same games",
+  "v2.13": "code path equals claude-55 (screen 9/12, confirmation 6/12); not rerun",
+  "geometry": {
+    "mobile": "window 402x753 portrait, native canvas 384x467, DPR 1, touch joystick + boost (OCR_GEOMETRY=mobile)"
+  },
+  "mobile": "primary",
+  "basis": "DET claude-100 iPhone (40 games, 150 s): 3 of 4 deaths at R 120-185 to NPCs 1.08-1.5x the player that were clipped at the screen edge, read 55-136 (true 133-200), classed neutral or soft; in one the hunt target was handed to the lethal body. From R 100, smaller on-screen prey were never first classed meal (all clipped, neutral). User report (iPhone Safari, claude-101): at sizes 60-80, 100-130 and 160-180 clearly smaller NPCs were not eaten while a same-size one was.",
+  "change": "C38.guard102 (v2.22, view width <700 px, planHunt46): from player low size 100, a clipped non-red body that is not a meal gets upper >= 1.15x the player, so it is a hazard (weight .8, 22 px buffer; hard when read >= 0.9x) instead of neutral; a clipped body matched to the white-dot hunt target stays neutral only if its read size is <= 1.4x the dot estimate, and the tick's handoff does not take such a body. Otherwise claude-100."
+}
