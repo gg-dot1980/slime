@@ -1,0 +1,196 @@
+{
+  "date": "2026-12-03",
+  "purpose": "Grow72 input and setup diagnostics with edition selection and independent boost",
+  "frozenCandidateSha256": "555b67dc29bc227f6921cf1b532503fdc7d5781754b48949c7b7cf3a1c5514f3",
+  "naturalFormalStarts": 0,
+  "contract": {
+    "schema": 1,
+    "browser": "158.0.8127.91",
+    "browserSha256": "08d4d32ba8cadf24d815c13eabba519cfc8052df66b75836738e94d3f97e4ed7",
+    "playwright": "1.62.0",
+    "viewport": {
+      "width": 402,
+      "height": 753
+    },
+    "canvas": [
+      384,
+      467
+    ],
+    "dpr": 1,
+    "touchPoints": 2,
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "architecture": "x86_64",
+    "python": "3.12.16",
+    "control": "analog joystick and independent trusted boost",
+    "strategy": "grow-74",
+    "sizeTarget": 200,
+    "deadlineGameSeconds": 150,
+    "sourceBlobs": {
+      "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+      "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+    },
+    "sourceSha256": {
+      "v2.13": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97",
+      "v2.22": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14"
+    },
+    "runnerSha256": {
+      "run.py": "4ccae962543b8582905e98bc812bffde6aebd58c63b2a341ac4a66ce4fe18217",
+      "mobile_ledger.py": "ba28c06ab30116c36182b728a95ab97f1cc9dae9635abb5ab8d1cf1020309bda",
+      "touch.py": "626cc98c062b80f730e4cd577cbea185a17626556b87a95368086ee398b46fcb",
+      "touch-bridge.js": "14f68d0e05ca776cfcb2d76f06cab29e48a08b836937009f5e707bb5f9de307a"
+    }
+  },
+  "page": [
+    {
+      "edition": "v2.13",
+      "input": "page-pointer",
+      "result": "pass",
+      "released": true,
+      "controls": {
+        "downs": {
+          "joy": 1,
+          "boost": 1
+        },
+        "ups": {
+          "joy": 1,
+          "boost": 1
+        },
+        "trusted": 0,
+        "untrusted": 4,
+        "keyboard": 0,
+        "held": [],
+        "maxSimultaneous": 2,
+        "nub": "translate(0px, 0px)",
+        "tilt": "false"
+      }
+    },
+    {
+      "edition": "v2.13",
+      "input": "browser-touch",
+      "result": "pass",
+      "released": true,
+      "controls": {
+        "downs": {
+          "joy": 2,
+          "boost": 2
+        },
+        "ups": {
+          "joy": 2,
+          "boost": 2
+        },
+        "trusted": 8,
+        "untrusted": 0,
+        "keyboard": 0,
+        "held": [],
+        "maxSimultaneous": 2,
+        "nub": "translate(0px, 0px)",
+        "tilt": "false"
+      }
+    },
+    {
+      "edition": "v2.22",
+      "input": "page-pointer",
+      "result": "pass",
+      "released": true,
+      "controls": {
+        "downs": {
+          "joy": 1,
+          "boost": 1
+        },
+        "ups": {
+          "joy": 1,
+          "boost": 1
+        },
+        "trusted": 0,
+        "untrusted": 4,
+        "keyboard": 0,
+        "held": [],
+        "maxSimultaneous": 2,
+        "nub": "translate(0px, 0px)",
+        "tilt": "false"
+      }
+    },
+    {
+      "edition": "v2.22",
+      "input": "browser-touch",
+      "result": "pass",
+      "released": true,
+      "controls": {
+        "downs": {
+          "joy": 1,
+          "boost": 1
+        },
+        "ups": {
+          "joy": 1,
+          "boost": 1
+        },
+        "trusted": 4,
+        "untrusted": 0,
+        "keyboard": 0,
+        "held": [],
+        "maxSimultaneous": 2,
+        "nub": "translate(0px, 0px)",
+        "tilt": "false"
+      }
+    }
+  ],
+  "physicalInput": [
+    {
+      "version": "v2.13",
+      "speedRatio": 1.334,
+      "pass": true,
+      "analogNub": [
+        24.18,
+        -32.24
+      ],
+      "nubReleased": [
+        0,
+        0
+      ]
+    },
+    {
+      "version": "v2.22",
+      "speedRatio": 1.327,
+      "pass": true,
+      "analogNub": [
+        24.18,
+        -32.24
+      ],
+      "nubReleased": [
+        0,
+        0
+      ]
+    }
+  ],
+  "earlierDiagnostics": [
+    {
+      "test": "first motion probe",
+      "edition": "v2.13",
+      "starts": 1,
+      "result": "aborted after measuring boost when a diagnostic call still used its old argument format"
+    },
+    {
+      "test": "first page checks",
+      "starts": 2,
+      "completed": 1,
+      "result": "Native v2.13 passed. Trusted v2.13 stopped at direction receipt. Chromium can acknowledge dispatch before a coalesced pointermove reaches the nub. The runner now observes receipt over rendered frames and enforces the same 0.99 directional dot threshold."
+    }
+  ],
+  "scope": "Grow72 planner with dual-edition input wrapper. grow-74 is the historical staging UI identifier for this receipt.",
+  "sourceCommit": "7a9e8b458931d216695a0e96fe22b2ce0aad402f",
+  "upstreamSha256": "fb2dc27b5e65e660eb150575966969725ab296aba2c1624ddbd2ffaca077ec53",
+  "adaptedFactorySha256": "214bb965835d874e752c6340d6bff0f1fe59cae8d7ef816917be44122f62cb8f",
+  "deploymentEligible": false,
+  "toolsSha256": {
+    "build.py": "df0749396c19b33a16a16fdf551bd784fa41efad0a2d169a9c4770d3b8b1e755",
+    "check-page.py": "28a8da9c487538873a89e97204b452543d7b120ee1b1a590568b0160ebc6aade",
+    "mobile-client.js": "d7ea7324f1f7a4e3e3a03bcf12c9e9751a5658c0839d2f014c4c5a52e80b958d",
+    "mobile-page.html": "a6b6f628261d46c808e68f39fde4bcbae379abfd24161dd526a7b4c5dbac1ce7",
+    "mobile_ledger.py": "ba28c06ab30116c36182b728a95ab97f1cc9dae9635abb5ab8d1cf1020309bda",
+    "run.py": "4ccae962543b8582905e98bc812bffde6aebd58c63b2a341ac4a66ce4fe18217",
+    "smoke.py": "82c9c962ed589f489e25acee77f01b478e17ca854e46129346305a43dea3aa81",
+    "test_batch.py": "35fda749d9082928a5cdbadc23c7d85c6e10887e34d20cf387f3e8a8cd2fbf7c",
+    "touch-bridge.js": "14f68d0e05ca776cfcb2d76f06cab29e48a08b836937009f5e707bb5f9de307a",
+    "touch.py": "626cc98c062b80f730e4cd577cbea185a17626556b87a95368086ee398b46fcb"
+  }
+}
