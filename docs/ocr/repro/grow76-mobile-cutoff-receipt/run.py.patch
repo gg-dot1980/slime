@@ -1,0 +1,14 @@
+--- a/run.py
++++ b/run.py
+@@ -398,6 +398,11 @@
+         if score_sink.conflict:
+             error = "Conflicting or invalid original score"
+             outcome = "unknown"
++        elif outcome == "deadline" and score_sink.score is not None:
++            # A live cutoff and a terminal POST observed during stop describe
++            # different instants. Preserve both receipts for independent review.
++            error = "Native score present at release without a visible settlement"
++            outcome = "unknown"
+         if not release["releaseVerified"] or not touch_control:
+             if not error:
+                 error = "Touch control or release unverified"

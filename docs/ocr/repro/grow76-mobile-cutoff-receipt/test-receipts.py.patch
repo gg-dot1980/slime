@@ -1,0 +1,42 @@
+--- a/test-receipts.py
++++ b/test-receipts.py
+@@ -15,6 +15,39 @@
+ 
+ 
+ class Receipts(unittest.TestCase):
++    def test_cutoff_score_arriving_during_release(self):
++        edition = "v2.22"
++        gate = {"accepted": 1, "blocked": 0}
++        ready = dict(edition=edition, url="test", strategy="grow-test", serial=2)
++        view = dict(ready, startGate=gate, paused=False, ending=False, result=False,
++                    overlay=False, remaining="02:29", size=179, active=True)
++        for late_score in (False, True):
++            with self.subTest(late_score=late_score):
++                page = Mock()
++                page.locator.return_value.element_handle.return_value.content_frame.return_value.url = run.ORIGIN + "/" + edition
++                page.evaluate.side_effect = [dict(active=True, hidden=True, gate=gate, serial=2), view]
++                sink = run.NativeScoreSink(edition)
++                def release(*args, **kwargs):
++                    if late_score:
++                        sink.score = {"seconds": 150.0273, "size": 178.72}
++                        sink.receipt = dict(sink.score, edition=edition, frameUrl=run.ORIGIN + "/" + edition)
++                    return dict(releaseVerified=True,touch={})
++                with patch.object(run, "append") as journal, patch.object(run,"stop",side_effect=release), \
++                     patch.object(run,"check_view"), patch.object(run,"controls_verified",return_value=True):
++                    if late_score:
++                        with self.assertRaisesRegex(RuntimeError, "Attempt retained"):
++                            run.attempt(None, 8, page, Mock(), ready, sink)
++                    else:
++                        run.attempt(None, 8, page, Mock(), ready, sink)
++                    self.assertEqual([entry.args[2] for entry in journal.call_args_list],
++                                     ["start-intent","native-start","result"])
++                    result = journal.call_args.args[3]
++                    self.assertEqual(result["outcome"], "unknown" if late_score else "deadline")
++                    self.assertEqual(result["lastVisible"],view)
++                    self.assertEqual(result["gameSeconds"],150)
++                    self.assertEqual(result["scoreReceipt"],sink.receipt)
++                    self.assertEqual(result["nativeScore"],sink.score)
++
+     def test_native_score_only_for_bound_run_and_frame(self):
+         ids = set()
+         for edition in ("v2.13", "v2.22"):

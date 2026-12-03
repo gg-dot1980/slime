@@ -1,0 +1,16 @@
+{
+  "parentSha256": "1c9dea6bfea6f0e8efbe428a81d630f84c1a4889cd8ab52b4e7d44b278bb236d",
+  "draftSha256": "4dbc5fea8c134ef9709a85c63d7eb2ca75cd95164e70fbd85769e8d2095138ff",
+  "scores": "Paired diagnostics only. Each edition reports both directions of win transition, ending size, and all starts. Development and held-out contexts separate. No natural slots or promotion from these scores.",
+  "design": {
+    "v2.13": {
+      "developmentPairs": 4,
+      "holdoutPairs": 6
+    },
+    "v2.22": {
+      "developmentPairs": 6,
+      "holdoutPairs": 6
+    }
+  },
+  "budget": "After Grow77 desktop terminal, exclusive host browser, one private game at a time"
+}
