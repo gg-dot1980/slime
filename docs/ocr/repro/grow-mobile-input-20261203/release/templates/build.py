@@ -14,6 +14,6 @@ if not re.fullmatch(r'grow-[1-9][0-9]*', args.release):
 factory = args.factory.read_text()
 if not re.search(r'function\s+createController\s*\(', factory) or '</script' in factory.lower():
     parser.error('Invalid factory')
-client = (HERE / 'mobile-client.js').read_text().replace('@@RELEASE@@', args.release)
+client = (HERE / 'pursuit-expiry.js').read_text() + '\n' + (HERE / 'mobile-client.js').read_text().replace('@@RELEASE@@', args.release)
 page = (HERE / 'mobile-page.html').read_text().replace('@@TITLE@@', 'Grow' + args.release.split('-')[1] + ' · 手機搖桿')
 args.output.write_text(page.replace('@@RELEASE@@', args.release).replace('@@CLIENT@@', client).replace('@@PLANNER@@', factory))

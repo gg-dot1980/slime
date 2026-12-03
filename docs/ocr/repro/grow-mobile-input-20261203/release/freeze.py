@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 TOOLS = HERE.parent / 'runner'
 TEMPLATES = HERE / 'templates'
 RUNTIME = ('run.py', 'touch.py', 'touch-bridge.js', 'mobile_ledger.py')
-OTHER = ('check-freeze.py','check-hosted.py','check-page.py','smoke.py','test_batch.py','README.md','build.py','mobile-page.html','mobile-client.js')
+OTHER = ('check-freeze.py','check-hosted.py','check-page.py','smoke.py','test_batch.py','README.md','build.py','mobile-page.html','mobile-client.js','pursuit-expiry.js','test-expiry.cjs','test-expiry.py','test-receipts.py')
 GAMES = {'v2.13':('game-v2.13.html','16d41cdf2997baf0b3af33567b201d2dfb835427'),
          'v2.22':('game.html','30af12f7608da91514711ecdbc01b57654ab2eab')}
 
@@ -65,10 +65,14 @@ def markdown(info,number,release_pin,rel):
 export CANDIDATE_DIR="$PWD/{rel}"
 export MOBILE_TOOLS="$CANDIDATE_DIR/verify"
 python3 "$MOBILE_TOOLS/check-freeze.py" --game-src "$PWD/src"
+python3 "$MOBILE_TOOLS/build.py" "$CANDIDATE_DIR/planner.js" grow-{number} /tmp/ocr-grow{number}-rebuilt.html
+cmp "$CANDIDATE_DIR/ocr-grow{number}.html" /tmp/ocr-grow{number}-rebuilt.html
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 以 http://127.0.0.1:8000/{rel}/ocr-grow{number}.html 進入，在兩版分別選「開始」「停止」。Ctrl+C 結束靜態服務。正式 runner 使用外窗 402×753、畫布 384×467、DPR 1、每次一個自然瀏覽器、約 10 Hz 控制器；遊戲使用原生瀏覽器時鐘及雙觸點，每次量測接收的事件和搖桿回中。[雙版觸控、正式帳本及命令](verify/README.md)
+
+追蹤未確認獵物的最長時限為 1.5 秒。頁面與可信輸入接收器提前 150 ms 開始放開搖桿與加速。瀏覽器與作業系統排程會影響實際送達時間，runner 遇到觀測到的逾時持續觸點會標記操作失敗。合成控制測試使用兩個實際瀏覽器觸點，但不啟動原版遊戲。可執行 `node "$MOBILE_TOOLS/test-expiry.cjs"` 及 `python3 "$MOBILE_TOOLS/test-expiry.py" --chromium "$CHROMIUM_BIN"`。另執行 `python3 "$MOBILE_TOOLS/test-receipts.py"` 覆核每個帳本實際導覽指紋、原生小數秒紀錄綁定及結束後的單次起跑閘。`runIdSha256` 為本地一次性隨機代碼的單向摘要。附加研究檔與研究摘要的指紋列於 freeze。
 
 第一個不可變 Git 提交由外部索引補記。可在任何該分支 checkout 用 `git log --diff-filter=A --format=%H -- {rel}/ocr-grow{number}.html` 回讀實作提交。
 """
@@ -81,6 +85,7 @@ def main():
     p.add_argument('--parent-dir',type=Path,required=True,help='Directory receiving new growN')
     p.add_argument('--game-src',type=Path,required=True)
     p.add_argument('--research',type=Path,required=True,help='Reviewed public research summary JSON')
+    p.add_argument('--evidence',nargs='*',default=[],type=Path,help='Reviewed public research/verification files copied by their basename')
     p.add_argument('--chromium',type=Path,required=True)
     args=p.parse_args()
     if bool(args.factory)==bool(args.editions):p.error('Use --factory OR --editions')
@@ -106,6 +111,11 @@ def main():
         for f in RUNTIME+OTHER:
             source=TEMPLATES/f if (TEMPLATES/f).exists() else TOOLS/f
             shutil.copyfile(source,verify/f)
+        for original in [args.research, *args.evidence]:
+            evidence_name = 'research-summary.json' if original == args.research else original.name
+            if (tree/evidence_name).exists() or evidence_name in {'README.md','CHECKPOINT.md','freeze.json',f'ocr-{name}.html'}:
+                raise ValueError('Duplicate or reserved evidence name: '+evidence_name)
+            shutil.copyfile(original,tree/evidence_name)
         pins={k:version(k) for k in ('playwright','pyee','greenlet','typing_extensions')}
         (verify/'requirements.txt').write_text(''.join(k+'=='+v+'\n' for k,v in pins.items()))
         standalone=tree/f'ocr-{name}.html'
@@ -119,7 +129,7 @@ def main():
                 'factory':{'entry':'createController(edition)','input':'visible canvas, HUD size/mix/bite and monotonic clock','output':'normalized joystick x/y, active and boost','versionSelection':'visible game edition'},
                 'geometry':{'outer':[402,753],'cssCanvas':[384,467],'backingCanvas':[384,467],'dpr':1,'zoom':1,'iframe':'same-origin'},
                 'clock':{'game':'browser requestAnimationFrame, unmodified native game','decisionMs':100,'nativeSeconds':300,'deadlineGameSeconds':150,'goalSize':200,'initialSize':25},
-                'input':{'formal':'trusted 2-contact Chromium touch: joystick and independent boost; release+cancel audited','web':'synthetic pointer events on the same two native controls'},
+                'input':{'formal':'trusted 2-contact Chromium touch: joystick and independent boost; release+cancel audited','web':'synthetic pointer events on the same two native controls','uncertainPursuit':{'observationDeadlineMs':1500,'releaseLeadMs':150,'clock':'performance.now() in parent, timeOrigin mapped into child; independent host monotonic deadline','overdue':'An observed physical hold past a deadline invalidates the attempt.'}},
                 'runtime':{'os':platform.platform(),'architecture':platform.machine(),'python':platform.python_version(),'node':subprocess.check_output(['node','--version'],text=True).strip(),'playwright':version('playwright'),'pythonDependencies':pins,'chromium':browser_version,'chromiumSha256':browser_hash},
                 'formalMobile':{'phase':'not-started-at-freeze','explorePerEdition':4,'exploreRequiredWins':2,'confirmPerEdition':12,'confirmRequiredWins':6},
                 'researchMenuEligible':True,'deploymentEligible':False}

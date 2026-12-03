@@ -43,12 +43,12 @@
       else delete control.setPointerCapture;
     }
   }
-  function output(x, y, boost) {
+  function output(x, y, boost, deadline) {
     const n = Math.hypot(x, y);
     if (!Number.isFinite(n)) throw Error('搖桿方向無效');
     x = n ? x/n : 0; y = n ? y/n : 0;
     lastInput = {x, y, boost: !!boost};
-    if (bridge()?.analog) { bridge().analog(x, y, !!boost); return; }
+    if (bridge()?.analog) { bridge().analog(x, y, !!boost, deadline === null ? null : performance.timeOrigin + deadline); return; }
     for (const name of ['joy', 'boost']) {
       const down = name === 'joy' ? n > 0 : !!boost;
       if (!down && held.delete(name)) pointer(name, 'pointerup', 0, 0);
@@ -59,9 +59,10 @@
       } else if (name === 'joy') pointer(name, 'pointermove', x, y);
     }
   }
+  const pursuit = createPursuitGuard(() => performance.now(), setTimeout, clearTimeout, output);
   function halt(message, pause) {
     generation++; clearTimeout(timer);
-    if (doc) output(0, 0, false);
+    if (doc) pursuit.release();
     decide = null; action = null;
     if (pause && doc && !doc.querySelector('#pauseScreen.open') && !doc.getElementById('pauseButton').disabled)
       doc.getElementById('pauseButton').click();
@@ -75,6 +76,7 @@
         halt('本局已結束', false); return;
       }
       if (doc.querySelector('#pauseScreen.open')) { halt('已暫停', false); return; }
+      pursuit.beforeDecision();
       const begin = performance.now(), world = doc.getElementById('world');
       let source = world;
       if (world.width !== 384 || world.height !== 467) {
@@ -88,12 +90,12 @@
       lastBiteNode = node;
       const age = performance.now() - begin;
       if (age > 200) {
-        output(0, 0, false); stale++;
+        pursuit.release(); stale++;
         if (stale >= 3 || age > 1000) { halt('連續辨識逾時，已暫停', true); return; }
         decide = createController(edition()); lastBiteNode = null;
       } else {
         stale = 0;
-        output(d.active ? d.x : 0, d.active ? d.y : 0, d.boost ?? d.active);
+        pursuit.submit(d);
         action = d.action; status.textContent = edition() + ' · 體型 ' + size + ' · ' + doc.getElementById('time').textContent;
       }
       timer = setTimeout(() => tick(token), Math.max(0, 100 - (performance.now() - begin)));

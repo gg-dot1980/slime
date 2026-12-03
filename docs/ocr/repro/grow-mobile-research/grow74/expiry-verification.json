@@ -1,0 +1,13 @@
+{
+  "status":"local synthetic controls; no original game started",
+  "clockUnit":"milliseconds",
+  "plannerObservationLimit":1500,
+  "releaseLead":150,
+  "releaseBeforeHardDeadline":{"pageGuard":146.6,"bridgeWithoutPageTimer":141.7},
+  "simultaneousTrustedTouches":2,
+  "expiredNewContacts":0,
+  "overdueObservedHolds":0,
+  "gameStarts":0,
+  "limits":"Single local Chromium sample per route. Actual event arrival depends on browser scheduling and OS load. Measured contacts went up before the hard deadline. Consult each natural game's receiver audit.",
+  "reproduce":"node verify/test-expiry.cjs and python3 verify/test-expiry.py --chromium CHROMIUM_PATH"
+}

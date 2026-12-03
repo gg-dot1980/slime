@@ -1,5 +1,7 @@
 # OCR Grow 版本索引
 
+**2026-12-03（臺灣）Grow74 手機研究候選已凍結。** 兩版 HTML 共用 SHA-256 `d66904cf176ba9f3c9fe4e22b5fdd915b10a120d37219613765509fa5923fbba`。固定時步 v2.13 為 1/4、v2.22 為 1/6；正式自然探索於此提交仍為各 0 局，獨立確認各 0 局。下一步先核對同一 SHA 是否已有正式帳本，再從兩版各 4 局探索開始。研究選單與 OCR4 的實際發布需各自保留部署回讀。[來源與重建](repro/grow-mobile-research/grow74/README.md) · [凍結指紋](repro/grow-mobile-research/grow74/freeze.json) · [診斷分母](repro/grow-mobile-research/grow74/research-results.json)。
+
 [Grow1–47 逐版來源、提交標題及程式雜湊](repro/grow-version-history.md) · [桌機自然批次與固定種子彙總](repro/grow-desktop-summary/README.md) · [Grow／Claude 比較及 Grow44 結果](repro/grow-claude-comparison-20261126/README.md)
 
 更新：2026-11-26（臺灣時間）。下方歷史主表列出 grow-1～grow-26；Grow1～47 的完整來源入口見頁首逐版索引。測試交接權威目標為 `test/ocr-test`；Grow1～17 先前提交與回讀狀態見 [publication.json](repro/grow-evaluation-20261125/publication.json)。

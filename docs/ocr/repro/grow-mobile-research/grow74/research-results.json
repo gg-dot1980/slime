@@ -1,0 +1,124 @@
+{
+  "dateTaipei": "2026-12-03",
+  "mode": "private paired fixed-step diagnostics, public aggregate",
+  "combinedControllerSha256": "8ca3bd343030f4369fb59787936d450adeeb5020f262438df25404e3990a809c",
+  "scope": "all completed diagnostic starts using the two selected source modules at freeze; reference modules are listed separately on matched openings",
+  "settings": {
+    "nativePhysicsHz": 60,
+    "observedFrameEveryPhysicsSteps": 6,
+    "decisionHz": 10,
+    "renderedCanvas": [
+      384,
+      467
+    ],
+    "DPR": 1,
+    "startHudSize": 25,
+    "limitGameSeconds": 150,
+    "win": "native success display and size at least 200",
+    "input": "fixed-step joystick and boost bridge, separate from browser trusted touch"
+  },
+  "formalStartsAtProposal": {
+    "v2.13": {
+      "screen": 0,
+      "acceptance": 0
+    },
+    "v2.22": {
+      "screen": 0,
+      "acceptance": 0
+    }
+  },
+  "groups": {
+    "v2.13": {
+      "candidate": {
+        "controllerSha256": "1fbd1d19f9eaf587aacf2260e6fc4fc2a8608243179640f89e742cf90d5a00ed",
+        "started": 4,
+        "completed": 4,
+        "wins150": 1,
+        "wins110": 0,
+        "death": 1,
+        "researchCutoff150": 2,
+        "aborted": 0,
+        "unknown": 0,
+        "reachedSize150": 3,
+        "medianFinalSize": 171.162,
+        "successfulGameSeconds": [
+          137.933
+        ],
+        "medianWinning150To200Seconds": 12.733
+      },
+      "visibleBirthBoundsParent": {
+        "controllerSha256": "cf56663857c9f0d55c05e47e94e1de4e93dddb6f19af48c67e13e12bbc5a07c0",
+        "started": 4,
+        "completed": 4,
+        "wins150": 0,
+        "wins110": 0,
+        "death": 0,
+        "researchCutoff150": 4,
+        "aborted": 0,
+        "unknown": 0,
+        "reachedSize150": 1,
+        "medianFinalSize": 104.409,
+        "successfulGameSeconds": [],
+        "medianWinning150To200Seconds": null
+      }
+    },
+    "v2.22": {
+      "candidate": {
+        "controllerSha256": "6b9089e055dbf4c9496a4532fea3f9f6bb8dfbe66586210983447aafdea2f23a",
+        "started": 6,
+        "completed": 6,
+        "wins150": 1,
+        "wins110": 0,
+        "death": 1,
+        "researchCutoff150": 4,
+        "aborted": 0,
+        "unknown": 0,
+        "reachedSize150": 2,
+        "medianFinalSize": 117.773,
+        "successfulGameSeconds": [
+          139.483
+        ],
+        "medianWinning150To200Seconds": 19.583
+      },
+      "samePlannerWithoutUncertainDeadline": {
+        "controllerSha256": "a1636255dd90684353b94c31036098d3131f2060b9179b6ef651265468510796",
+        "started": 6,
+        "completed": 6,
+        "wins150": 2,
+        "wins110": 2,
+        "death": 3,
+        "researchCutoff150": 1,
+        "aborted": 0,
+        "unknown": 0,
+        "reachedSize150": 3,
+        "medianFinalSize": 146.109,
+        "successfulGameSeconds": [
+          101.317,
+          109.317
+        ],
+        "medianWinning150To200Seconds": 12.617
+      },
+      "grow72LaneDiagnosticBaseline": {
+        "controllerSha256": "fd306f46233436ed3a2a694ea6510956b5c1b3d716e3ebe37205b61f47f5badd",
+        "started": 6,
+        "completed": 6,
+        "wins150": 0,
+        "wins110": 0,
+        "death": 2,
+        "researchCutoff150": 4,
+        "aborted": 0,
+        "unknown": 0,
+        "reachedSize150": 0,
+        "medianFinalSize": 112.252,
+        "successfulGameSeconds": [],
+        "medianWinning150To200Seconds": null
+      }
+    }
+  },
+  "limitations": [
+    "The v2.22 deadline reduces the paired win count versus its uncapped direct parent.",
+    "The v2.13 newcomer sample was used for diagnosis before this freeze and is development evidence.",
+    "Natural exploration and acceptance must use separate reserved slots and trusted touch.",
+    "Exact randomized opening identifiers and player recordings are not public release inputs."
+  ]
+}
