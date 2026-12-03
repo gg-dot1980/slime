@@ -1,5 +1,9 @@
 # OCR Grow 版本索引
 
+## Grow81 桌機轉向位移
+
+Grow79 結案，v2.13 勝 20/30、v2.22 勝 12/30。Grow81 調整 v2.22 煞停距離估算，凍結時正式開局為零。[控制器與重建](repro/grow-mobile-research/grow81/)
+
 ## Grow80 手機研究候選
 
 v2.22 對預測路徑內尚未吞食的獵物收益設定上限，v2.13 使用 Grow76 原控制器。兩版共用一份凍結 HTML，凍結時自然開局為零。[實作、操作條件與重建](repro/grow-mobile-research/grow80/) · [Grow78 桌機結案](https://github.com/gg-dot1980/slime/blob/f1e6c18136399b0ac8b9a0d5d0cae076efc1633b/docs/ocr/repro/ocr4-grow78-qhd-20261203/FINAL.md)。

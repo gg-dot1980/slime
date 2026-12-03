@@ -1,5 +1,9 @@
 # OCR Grow 接續檢查點
 
+## Grow81 桌機轉向位移
+
+Grow79 結案，v2.13 勝 20/30、v2.22 勝 12/30。Grow81 調整 v2.22 煞停距離估算，凍結時正式開局為零。[控制器與重建](repro/grow-mobile-research/grow81/)
+
 ## Grow79 桌機自然批次與 Grow80 手機後續
 
 Grow79 桌機沿用既有登記和原帳。兩版各須在 30 有效局取得 15 勝。接手時以 [test/ocr-test 最新逐局帳本及狀態](https://github.com/gg-dot1980/slime/tree/test/ocr-test/docs/ocr/repro/ocr4-grow79-qhd-20261204) 核對原工作區 `upstream/desktop79/natural-desktop.jsonl` 及執行鎖。原 writer 推進時直接讀回進度；原帳未核對前保留所有可能占用的名額。
