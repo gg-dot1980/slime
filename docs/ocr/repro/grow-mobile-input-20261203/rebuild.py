@@ -40,7 +40,13 @@ def main():
     if args.output.exists() and any(args.output.iterdir()):
         parser.error("The build directory must be empty")
     receipt = json.loads((HERE / "input-receipt.json").read_text())
-    for name, pin in receipt["toolsSha256"].items():
+    # Only these three files build the measured staging HTML. The historical
+    # receipt pins its original runner at commit 5acd458. The current scorer
+    # is versioned independently so a bug fix cannot invalidate the old page.
+    for name in ("build.py", "mobile-page.html", "mobile-client.js"):
+        check((TOOLS / name).read_bytes(), receipt["toolsSha256"][name], name)
+    current = json.loads((HERE / "precision-verification.json").read_text())
+    for name, pin in current["runnerSha256"].items():
         check((TOOLS / name).read_bytes(), pin, name)
     html = check(args.original.read_bytes(), receipt["upstreamSha256"], SOURCE).decode()
     scripts = re.findall(r"<script>(.*?)</script>", html, re.DOTALL)

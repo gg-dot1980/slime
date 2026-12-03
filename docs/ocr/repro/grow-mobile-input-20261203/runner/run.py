@@ -5,6 +5,7 @@ from contextlib import contextmanager
 import hashlib
 from importlib.metadata import version as package_version
 import json
+import math
 from pathlib import Path
 import re
 import platform
@@ -57,7 +58,51 @@ def load_sources(args):
     return candidate, games, freeze["strategyOption"]
 
 
-def install_routes(context, candidate_path, candidate, games):
+def finite_number(value):
+    return (type(value) is int and abs(value) <= sys.float_info.max
+            or type(value) is float and math.isfinite(value))
+
+
+class NativeScoreSink:
+    """One original-game frame and one native run in one private browser context."""
+
+    def __init__(self, edition):
+        self.edition = edition
+        self.frame = None
+        self.run = None
+        self.score = None
+        self.conflict = False
+
+    def post(self, request, path):
+        if (self.frame is None or request.frame != self.frame
+                or self.frame.url != ORIGIN + "/" + self.edition):
+            return None
+        try:
+            body = json.loads(request.post_data or "")
+        except ValueError:
+            return None
+        if not isinstance(body, dict):
+            return None
+        if path == "/api/profile":
+            return {}
+        if path == "/api/runs" and body.get("version") == self.edition and self.run is None:
+            self.run = uuid4().hex
+            return {"run": self.run}
+        if path != "/api/scores" or self.run is None or body.get("run") != self.run:
+            return None
+        seconds, size = body.get("seconds"), body.get("size")
+        if not (finite_number(seconds) and 0 <= seconds <= 300 and finite_number(size) and size > 0):
+            self.conflict = True
+            return None
+        score = {"seconds": seconds, "size": size}
+        if self.score is not None and score != self.score:
+            self.conflict = True
+            return None
+        self.score = score
+        return {}
+
+
+def install_routes(context, candidate_path, candidate, games, score_sink=None):
     versions = {"versions": [{"version": v, "path": "/" + v, "current": v == VERSIONS[-1]} for v in VERSIONS],
                 "currentPath": "/" + VERSIONS[-1], "currentVersion": VERSIONS[-1]}
     sources = {candidate_path: ("text/html", candidate),
@@ -68,7 +113,14 @@ def install_routes(context, candidate_path, candidate, games):
         req = route.request
         url = urlsplit(req.url)
         path = url.path
-        if f"{url.scheme}://{url.netloc}" != ORIGIN or req.method != "GET" or path not in sources:
+        same_origin = f"{url.scheme}://{url.netloc}" == ORIGIN
+        if (same_origin and score_sink is not None and req.method == "POST" and not url.query
+                and path in ("/api/profile", "/api/runs", "/api/scores")):
+            reply = score_sink.post(req, path)
+            if reply is not None:
+                route.fulfill(status=200, json=reply, headers={"Cache-Control": "no-store"})
+                return
+        if not same_origin or req.method != "GET" or path not in sources:
             route.abort("blockedbyclient")
             return
         mime, data = sources[path]
@@ -130,7 +182,7 @@ def clock(value):
     return 60 * int(match[1]) + int(match[2]) if match else None
 
 
-def classify(snap):
+def classify(snap, native_score=None):
     if snap["result"]:
         if snap["ending"]:
             return None
@@ -139,18 +191,16 @@ def classify(snap):
         seconds = clock(match[1]) if match else None
         if seconds is None or seconds > 300:
             return "unknown", None
+        if (not native_score or not finite_number(native_score.get("seconds"))
+                or not 0 <= native_score["seconds"] <= 300 or math.floor(native_score["seconds"]) != seconds
+                or not finite_number(native_score.get("size")) or native_score["size"] <= 0):
+            return "unknown", None
+        seconds = native_score["seconds"]
         if title in {"成功過關！", "You win!"}:
             goal = re.search(r"體型已達\s*200|reached size\s+200\b", description, re.I)
-            if not goal and (snap["size"] is None or snap["size"] < 200):
+            if (not goal and (snap["size"] is None or snap["size"] < 200)) or native_score["size"] < 200:
                 return "unknown", seconds
-            # The result floors elapsed seconds. The visible remaining clock
-            # disambiguates a displayed 02:30 from 150.x actual game seconds.
-            if seconds == 150:
-                remaining = clock(snap["remaining"])
-                if remaining is None:
-                    return "unknown", seconds
-                return ("win" if remaining >= 150 else "late-win"), seconds
-            return ("win" if seconds < 150 else "late-win"), seconds
+            return ("win" if seconds <= 150 else "late-win"), seconds
         if title in {"被大史萊姆吞掉了", "You were eaten!"}:
             return "death", seconds
         if title in {"時間到！未達成目標", "Time's up!"}:
@@ -160,7 +210,7 @@ def classify(snap):
         return None
     remaining = clock(snap["remaining"])
     if remaining is not None and 0 <= remaining < 150:
-        return "deadline", 300 - remaining
+        return "deadline", 150
     return None
 
 
@@ -175,14 +225,14 @@ def check_view(snap, url, edition, strategy):
 
 
 @contextmanager
-def prepared(browser, candidate, games, pin, edition, strategy):
+def prepared(browser, candidate, games, pin, edition, strategy, score_sink=None):
     from touch import TouchAdapter
 
     context = browser.new_context(viewport=VIEWPORT, device_scale_factor=1, is_mobile=True,
                                   has_touch=True, locale="zh-TW", service_workers="block")
     try:
         path = "/lab/candidate/" + pin
-        install_routes(context, path, candidate, games)
+        install_routes(context, path, candidate, games, score_sink)
         page = context.new_page()
         page.set_default_timeout(5000)
         page.add_init_script(script=START_GATE)
@@ -262,7 +312,7 @@ def controls_verified(touch_summary):
     return not demand["simultaneous"] or receiver.get("maxSimultaneous") == 2
 
 
-def attempt(db, slot, page, touch, ready):
+def attempt(db, slot, page, touch, ready, score_sink):
     edition = ready["edition"]
     append(db, slot, "start-intent", {"version": edition, "visible": ready})
     native, interruption = False, None
@@ -270,6 +320,9 @@ def attempt(db, slot, page, touch, ready):
     last = ready
     first_ending = None
     try:
+        score_sink.frame = page.locator("#game").element_handle().content_frame()
+        if score_sink.frame is None or score_sink.frame.url != ORIGIN + "/" + edition:
+            raise ValueError("Native scoring frame unverified")
         # Avoid scrolling the controls away from the viewport while starting.
         native_transition = page.evaluate("""() => {
           const w = document.querySelector('#game').contentWindow;
@@ -300,9 +353,15 @@ def attempt(db, slot, page, touch, ready):
                 ending_since = now
                 append(db, slot, "observation", {"firstEnding": last})
                 touch.release()
-            result = classify(last) if first_ending is None or last["result"] else None
+            if last["result"] and not last["ending"] and score_sink.score is None:
+                until = time.monotonic() + 3
+                while score_sink.score is None and not score_sink.conflict and time.monotonic() < until:
+                    page.wait_for_timeout(25)
+            result = classify(last, score_sink.score) if first_ending is None or last["result"] else None
             if result:
                 outcome, seconds = result
+                if outcome == "unknown":
+                    error = "Visible settlement and original fractional score could not be verified"
                 break
             if last["ending"] or first_ending is not None:
                 if now - ending_since > 5:
@@ -328,11 +387,14 @@ def attempt(db, slot, page, touch, ready):
         release = stop(page, touch, cancel=outcome in ("abort", "unknown"), serial=ready["serial"])
         touch_control = controls_verified(release["touch"])
         visible_outcome = outcome if outcome not in ("unknown", "abort") else None
+        if score_sink.conflict:
+            error = "Conflicting or invalid original score"
+            outcome = "unknown"
         if not release["releaseVerified"] or not touch_control:
             if not error:
                 error = "Touch control or release unverified"
             outcome = "unknown"
-        append(db, slot, "result", dict(outcome=outcome, gameSeconds=seconds, lastVisible=last,
+        append(db, slot, "result", dict(outcome=outcome, gameSeconds=seconds, nativeScore=score_sink.score, lastVisible=last,
                                         visibleOutcome=visible_outcome, controlVerified=touch_control,
                                         firstVisibleEnding=first_ending, error=error, **release))
     if interruption is not None:
@@ -374,6 +436,7 @@ def main():
                         "viewport": VIEWPORT, "canvas": CANVAS, "dpr": 1, "touchPoints": 2,
                         "os": platform.platform(), "architecture": platform.machine(), "python": platform.python_version(),
                         "control": "analog joystick and independent trusted boost", "strategy": strategy, "sizeTarget": 200, "deadlineGameSeconds": 150,
+                        "scoring": "visible native settlement and matching original fractional score",
                         "sourceBlobs": GAME_BLOBS, "sourceSha256": {k: sha(v) for k, v in games.items()},
                         "runnerSha256": {p: sha((HERE / p).read_bytes()) for p in
                                          ("run.py", "mobile_ledger.py", "touch.py", "touch-bridge.js")}}
@@ -394,8 +457,9 @@ def main():
                                                    "error": "Previous process stopped before recording a result"})
                 for slot in range(len(states) + 1, len(plan) + 1):
                     edition = plan[slot - 1]
-                    with prepared(browser, candidate, games, args.sha256, edition, strategy) as (page, touch, ready):
-                        attempt(db, slot, page, touch, ready)
+                    score_sink = NativeScoreSink(edition)
+                    with prepared(browser, candidate, games, args.sha256, edition, strategy, score_sink) as (page, touch, ready):
+                        attempt(db, slot, page, touch, ready, score_sink)
                     print(json.dumps(summarize(db)), flush=True)
                 print(json.dumps(summarize(db), indent=2))
         finally:

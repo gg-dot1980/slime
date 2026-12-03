@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-03",
+  "previousInputDiagnosticsCommit": "5acd458f7b8ddfc752b85817647bef67b0d62c0c",
+  "naturalFormalStarts": 0,
+  "goals": {
+    "secondsInclusive": 150.0,
+    "nativeSizeAtLeast": 200,
+    "visibleSuccessRequired": true,
+    "timeSource": "original game local POST paired to visible result"
+  },
+  "runnerSha256": {
+    "README.md": "9de0c9bda4461ba25be9fa17387129d4161349d7ceada32ac44fd856cf3b134f",
+    "build.py": "df0749396c19b33a16a16fdf551bd784fa41efad0a2d169a9c4770d3b8b1e755",
+    "check-page.py": "28a8da9c487538873a89e97204b452543d7b120ee1b1a590568b0160ebc6aade",
+    "mobile-client.js": "d7ea7324f1f7a4e3e3a03bcf12c9e9751a5658c0839d2f014c4c5a52e80b958d",
+    "mobile-page.html": "a6b6f628261d46c808e68f39fde4bcbae379abfd24161dd526a7b4c5dbac1ce7",
+    "mobile_ledger.py": "ba28c06ab30116c36182b728a95ab97f1cc9dae9635abb5ab8d1cf1020309bda",
+    "run.py": "4790e4534d705efda7c312c630bb4cc7ab45c4bcd63893f7d36e84d51e5296ac",
+    "smoke.py": "82c9c962ed589f489e25acee77f01b478e17ca854e46129346305a43dea3aa81",
+    "test_batch.py": "5090428d4777523f2c64a6bce343d36de1eb99807292fb0b87447ba790449e46",
+    "touch-bridge.js": "14f68d0e05ca776cfcb2d76f06cab29e48a08b836937009f5e707bb5f9de307a",
+    "touch.py": "626cc98c062b80f730e4cd577cbea185a17626556b87a95368086ee398b46fcb"
+  },
+  "checks": {
+    "cleanRebuiltHistoricalStagingSha256": "555b67dc29bc227f6921cf1b532503fdc7d5781754b48949c7b7cf3a1c5514f3",
+    "offlineRegressionTestsPassed": 13,
+    "preflightGameVersions": [
+      "v2.13",
+      "v2.22"
+    ],
+    "preflightStarts": 0,
+    "publishedApplicationChange": false
+  },
+  "localSiteFixture": {
+    "scope": "previous isolated build and operation verification, synthetic edition-specific commands",
+    "htmlSha256": "c509192395950660a4c724416260041a437ad7c183fd5c5a29e458bac2364f73",
+    "openRoute": "/ocr-all?release=grow-74",
+    "controllerRoute": "/ocr-all/grow74",
+    "v2.13": "right, boost, stop/release",
+    "v2.22": "down, boost, stop/release",
+    "pageErrors": 0,
+    "rankingHttpResponses": 0,
+    "candidateFormalResults": false
+  }
+}

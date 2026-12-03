@@ -11,6 +11,12 @@
 
 速度比來自短程小地圖位移量測。機制檢查另含只放開加速、取消觸點，以及兩個未全部完成的初版診斷。[環境、完整收據與校驗值](input-receipt.json)
 
+## 150 秒邊界與凍結工具
+
+新版手機 runner 逐局將原版遊戲只送往本機的最終 `seconds`、`size` 與同局可見結算配對。149.999 或 150.000 秒、已達體型 200 且有成功畫面可算勝；150.016 秒即使畫面顯示 02:30，仍列逾時勝利。缺少原生數值、結算不一致或來源不符會占用原名額並列未知。網頁版用戶的練習遊戲仍由 practice 回應的 CSP 阻擋外送。原提交的輸入診斷及指紋可由 [5acd458 歷史來源](https://github.com/gg-dot1980/slime/tree/5acd458f7b8ddfc752b85817647bef67b0d62c0c/docs/ocr/repro/grow-mobile-input-20261203) 重建。
+
+本次在乾淨目錄重建原始輸入頁與 3 個固定時步規劃器，複核 13 項離線計分及帳本測試，再以獨立的分版測試函式驗證 release 凍結工具、相依檔雜湊與兩版 preflight，正式開局 0。較早的本機網站操作測試從兩個研究入口載入相同 HTML，兩版分別送出不同測試方向並在停止時回中，0 頁面例外及 0 排名 API 回應。 [校驗收據](precision-verification.json) · [凍結、建置及網站回讀](release/RECIPE.md) · [自然對局命令](runner/README.md)
+
 ## 從乾淨 checkout 重建
 
 從本篇所在的 Git 提交開啟儲存庫，在根目錄執行以下命令。第一段只使用 Git 與 Python 標準函式庫。原版 Grow72 的另一筆提交固定為完整 SHA，兩個遊戲檔直接取本 checkout 的 `src/`。
@@ -28,7 +34,7 @@ export CANDIDATE_HTML="$REPRO_TMP/build/staging.html"
 export FROZEN_SHA256=555b67dc29bc227f6921cf1b532503fdc7d5781754b48949c7b7cf3a1c5514f3
 ```
 
-重建程式驗 Grow72 原檔 SHA-256 `fb2dc27b5e65e660eb150575966969725ab296aba2c1624ddbd2ffaca077ec53`，擷取規劃器並將硬編的遊戲版號改為參數，再核對工具、輸入轉接頁與各研究規劃器的指紋。若位元組不一致會以非零結束。產生的 `baseline.js` SHA-256 為 `214bb965835d874e752c6340d6bff0f1fe59cae8d7ef816917be44122f62cb8f`。每次重建請使用空的輸出目錄。[原版 Grow72 提交](https://github.com/gg-dot1980/slime/tree/7a9e8b458931d216695a0e96fe22b2ce0aad402f/docs/ocr/repro/grow-mobile-research/grow72)
+重建程式驗 Grow72 原檔 SHA-256 `fb2dc27b5e65e660eb150575966969725ab296aba2c1624ddbd2ffaca077ec53`，擷取規劃器並將硬編的遊戲版號改為參數，再核對歷史頁面建置工具、輸入轉接頁、各研究規劃器和本次計分器的指紋。若位元組不一致會以非零結束。產生的 `baseline.js` SHA-256 為 `214bb965835d874e752c6340d6bff0f1fe59cae8d7ef816917be44122f62cb8f`。每次重建請使用空的輸出目錄。[原版 Grow72 提交](https://github.com/gg-dot1980/slime/tree/7a9e8b458931d216695a0e96fe22b2ce0aad402f/docs/ocr/repro/grow-mobile-research/grow72)
 
 ## 輸入驗證
 

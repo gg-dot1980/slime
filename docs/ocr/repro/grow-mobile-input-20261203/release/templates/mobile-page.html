@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="ocr-mobile-controller" content="analog-joystick">
+<title>@@TITLE@@</title>
+<style>
+:root{color-scheme:dark;font:16px/1.45 system-ui,sans-serif;background:#142126;color:#edf7f4}
+body{margin:0}main{max-width:384px;margin:auto;padding:8px}h1{font-size:1.2rem;margin:4px 0}
+#viewport{position:relative;width:100%;overflow:hidden;background:#101a20}
+iframe{display:block;width:384px;height:467px;border:0;transform-origin:top left}
+footer{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+button,select{font:inherit;border:0;border-radius:6px;padding:6px 10px}
+button{background:#a3e5c3;color:#142521;font-weight:600}button:disabled{opacity:.5}
+#status{margin:.4rem 0;min-height:1.5em}
+</style>
+</head>
+<body><main>
+<h1>@@TITLE@@</h1>
+<div id="viewport"><iframe id="game" title="史萊姆遊戲"></iframe></div>
+<div hidden><select id="strategy"><option value="@@RELEASE@@" selected>@@TITLE@@</option></select></div>
+<footer><label>遊戲 <select id="gameChoice"><option value="/v2.13">v2.13</option><option value="/v2.22" selected>v2.22</option></select></label>
+<button id="go" disabled>開始</button><button id="stop" disabled>停止</button></footer>
+<p id="status" role="status">正在載入遊戲</p>
+</main>
+<script>
+@@PLANNER@@
+</script>
+<script>
+@@CLIENT@@
+</script>
+</body></html>

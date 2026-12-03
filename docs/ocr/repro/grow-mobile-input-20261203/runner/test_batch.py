@@ -5,10 +5,12 @@ import sqlite3
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 import unittest
+from unittest.mock import Mock
 
 from mobile_ledger import PLAN, PLANS, append, browser_lock, database_path, read_summary, summarize, writer
-from run import CANVAS, GAME_BLOBS, VIEWPORT, classify, controls_verified
+from run import CANVAS, GAME_BLOBS, ORIGIN, VIEWPORT, NativeScoreSink, classify, controls_verified, install_routes
 
 
 def snapshot(**updates):
@@ -19,7 +21,7 @@ def snapshot(**updates):
 class EvidenceTest(unittest.TestCase):
     def test_deadline_and_ending(self):
         self.assertIsNone(classify(snapshot(remaining="02:30", size=200)))
-        self.assertEqual(classify(snapshot(remaining="02:29", size=200)), ("deadline", 151))
+        self.assertEqual(classify(snapshot(remaining="02:29", size=200)), ("deadline", 150))
         self.assertIsNone(classify(snapshot(remaining="02:29", ending=True)))
         self.assertIsNone(classify(snapshot(remaining="00:00", overlay=True)))
 
@@ -37,14 +39,60 @@ class EvidenceTest(unittest.TestCase):
         for title, description, outcome, seconds in cases:
             with self.subTest(title=title, description=description):
                 s = snapshot(result=True, overlay=True, title=title, description=description, size=198)
-                self.assertEqual(classify(s), (outcome, seconds))
+                score = {"seconds": seconds, "size": 200}
+                self.assertEqual(classify(s, score), (outcome, seconds))
 
-    def test_both_visible_clocks_disambiguate_150_seconds(self):
-        panel = dict(result=True, overlay=True, title="You win!",
-                     description="You reached size 200 and survived!\nPlay time 02:30")
-        self.assertEqual(classify(snapshot(remaining="02:30", **panel)), ("win",150))
-        self.assertEqual(classify(snapshot(remaining="02:29", **panel)), ("late-win",150))
-        self.assertEqual(classify(snapshot(remaining="", **panel)), ("unknown",150))
+    def test_fractional_clock_crosses_boundary_with_identical_visible_clocks(self):
+        for elapsed, displayed, expected in ((149.999, "02:29", "win"), (150.0, "02:30", "win"),
+                                            (150.016, "02:30", "late-win"), (150.999, "02:30", "late-win")):
+            panel = snapshot(result=True, overlay=True, title="You win!", remaining="02:30", size=198,
+                             description=f"You reached size 200 and survived!\nPlay time {displayed}")
+            with self.subTest(elapsed=elapsed):
+                self.assertEqual(classify(panel, {"seconds": elapsed, "size": 200}), (expected, elapsed))
+        self.assertEqual(classify(panel), ("unknown", None))
+        for seconds in (None, False, -1, 149.999, 301, float("nan"), float("inf"), 10**600):
+            self.assertEqual(classify(panel, {"seconds": seconds, "size": 200}), ("unknown", None))
+        for size in (None, False, float("nan")):
+            self.assertEqual(classify(panel, {"seconds": 150, "size": size}), ("unknown", None))
+        self.assertEqual(classify(panel, {"seconds": 150, "size": 199.999}), ("unknown", 150))
+        live = snapshot(size=201, remaining="02:30")
+        self.assertIsNone(classify(live, {"seconds": 150, "size": 201}))
+
+    def test_local_score_route_is_bound_to_one_original_frame_and_run(self):
+        for edition in GAME_BLOBS:
+            with self.subTest(edition=edition):
+                sink, context = NativeScoreSink(edition), Mock()
+                install_routes(context, "/candidate", b"candidate", {edition: b"game"}, sink)
+                serve = context.route.call_args.args[1]
+                frame = Mock(url=ORIGIN + "/" + edition)
+                def send(path, body, source=frame, method="POST", origin=ORIGIN):
+                    route = Mock(request=SimpleNamespace(url=origin + path, method=method, frame=source,
+                                                        post_data=json.dumps(body)))
+                    serve(route)
+                    if route.abort.called:
+                        self.assertFalse(route.fulfill.called)
+                        return None
+                    return route.fulfill.call_args.kwargs["json"]
+                self.assertIsNone(send("/api/runs", {"version": edition}))
+                sink.frame = frame
+                self.assertIsNone(send("/api/runs", {"version": edition}, source=Mock(url=frame.url)))
+                self.assertIsNone(send("/api/runs", {"version": edition}, origin="https://example.test"))
+                self.assertIsNone(send("/api/runs", {"version": "other"}))
+                self.assertIsNone(send("/api/scores", {"run": None, "size": 200, "seconds": 1}))
+                self.assertEqual(send("/api/profile", {"nickname": "sample"}), {})
+                token = send("/api/runs", {"version": edition})["run"]
+                self.assertIsNone(send("/api/runs", {"version": edition}))
+                payload = {"run": token, "size": 201.5, "seconds": 150.016, "eaten": 22}
+                self.assertIsNone(send("/api/scores", {**payload, "run": "previous"}))
+                self.assertIsNone(send("/api/scores", payload, method="GET"))
+                self.assertIsNone(send("/api/leaderboard", {}, method="GET"))
+                self.assertEqual(send("/api/scores", payload), {})
+                self.assertEqual(send("/api/scores", payload), {})
+                self.assertFalse(sink.conflict)
+                self.assertEqual(sink.score, {"size": 201.5, "seconds": 150.016})
+                self.assertIsNone(send("/api/scores", {**payload, "seconds": 150}))
+                self.assertTrue(sink.conflict)
+                self.assertEqual(sink.score["seconds"], 150.016)
 
     def test_only_actually_requested_controls_need_delivery(self):
         def proof(joy, boost, simultaneous, received_joy, received_boost, received_both):
