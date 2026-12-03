@@ -1,0 +1,40 @@
+{
+  "id": "ocr4-grow55-qhd-20261203",
+  "strategy": "grow55",
+  "selector": "grow-23",
+  "testedCommit": "f471ad478cea50a27119c97f68bf83b405dc53f5",
+  "specCommit": "c528d4420c3ddc00bf3af8de298b5e74f78cdebb",
+  "sourceHashes": {
+    "src/game-v2.13.html": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97",
+    "src/game.html": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14",
+    "docs/ocr/repro/grow-55-public/ocr-grow55.html": "089f8b8e1dad3b1a7696c5b941d3783154c1b680c2f53eeaf3c114024b4327a4"
+  },
+  "runnerSha256": "a1cb05a9c7665cd0921c58f56b562c09e77b162033fd609ec9311c86b8facd48",
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "playwright": "1.62.0",
+    "chromium": "158.0.8127.91",
+    "viewport": [
+      2560,
+      1440
+    ],
+    "canvas": [
+      2250,
+      1308
+    ],
+    "dpr": 1,
+    "locale": "zh-TW",
+    "input": "Grow55 desktop keyboard arrow keys and space",
+    "clock": "unmodified natural requestAnimationFrame and browser clock"
+  },
+  "plannedOrder": "alternate v2.13, v2.22, one foreground game at a time for 60 primary reservations, then if necessary each version in same order up to 3 replacement slots",
+  "random": "native Math.random, seed unknown",
+  "deadlineSeconds": 150,
+  "winRule": "Visible success settlement plus isolated original native score size >= 200 and seconds <= 150; on boundary original fractional seconds prevail over the formatted HUD.",
+  "failRule": "Death or failure to clear by 150 game seconds is a valid failure. Infrastructure errors and incomplete starts are invalid, retained and replaced at batch end only. If 30 valid games cannot be reached with 3 extra starts for either version, void batch.",
+  "passCriterion": "at least 15 wins of 30 valid games for each version; no result-dependent early stopping or candidate changes",
+  "independentVerification": "Independent reviewer checks source/runner hashes, every reserved slot and every valid outcome, deadlines, releases, numerators, denominators and optional sample replay.",
+  "output": "append-only local JSONL with reservations and results; no players, screenshots or pixel data",
+  "phaseSizes": "Approximate integer HUD samples grouped near elapsed 30, 60, 90, 120. Never used to qualify wins."
+}

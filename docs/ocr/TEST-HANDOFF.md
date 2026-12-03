@@ -1,5 +1,9 @@
 # Slime OCR 測試交接索引
 
+## Grow55 桌機 OCR4 雙版本自然驗收
+
+2026-12-03 凍結 [逐版入口](repro/ocr4-grow55-qhd-20261203/README.md) 與[批次規格](repro/ocr4-grow55-qhd-20261203/protocol.json)。沿用 Grow55 原控制器，在 v2.13、v2.22 模擬桌機各驗 30 局，兩版各須至少 15 勝。此為開局前協議，成績待補。
+
 ## ocr4-claude55-acceptance — OCR4 正式驗收批次：未通過（v2.13 15/30、v2.22 12/30）
 
 [逐版入口](repro/ocr4-claude55-acceptance/README.md) · [凍結流程](repro/ocr4-claude55-acceptance/protocol.json)。2026-11-30 依使用者決定（[SPEC v1.2](SPEC.md)）：claude-55（`ocr` @ 79c5197），v2.13、v2.22 各 30 局，150 秒內過關 ≥15 局；中止批末補跑，每版最多 3 局；Codex 獨立核對。結果：v2.13 15/30 達標、v2.22 12/30 未達標，整體未通過；無中止與補跑。[逐局結果](repro/ocr4-claude55-acceptance/evidence.json)。
