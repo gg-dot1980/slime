@@ -1,13 +1,13 @@
 {
   "stage": "explore",
-  "publicEvents": 148,
-  "sourceJournalSha256": "bf161711fd8bb69093e8b625647a48cc9f218089af227fec4dfbc45bce17243d",
+  "publicEvents": 224,
+  "sourceJournalSha256": "4b2abbf1896da0f8442485453bf86af71812268a54c64b09baa92dbee3ac2d18",
   "wins": {
     "v2.13": 0,
     "v2.22": 0
   },
   "plannedPerEdition": 4,
   "unknownOrAbort": 1,
-  "reservations": 5,
-  "allSlotsSettled": false
+  "reservations": 8,
+  "allSlotsSettled": true
 }

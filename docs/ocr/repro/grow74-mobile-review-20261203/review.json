@@ -220,73 +220,168 @@
         {
           "slot": 6,
           "edition": "v2.22",
-          "reserved": false,
-          "nativeStart": false,
-          "resultRecorded": false,
-          "reported": null,
-          "derived": null,
-          "independentlyVerified": false
+          "reserved": true,
+          "nativeStart": true,
+          "resultRecorded": true,
+          "reported": "deadline",
+          "derived": "deadline",
+          "independentlyVerified": true,
+          "terminalEvidence": {
+            "nativeSeconds": null,
+            "nativeSize": null,
+            "visibleResultTitle": null,
+            "lastVisibleRemaining": "02:29",
+            "lastVisibleSize": 114,
+            "controlVerifiedByRunner": true,
+            "releaseVerifiedByRunner": true,
+            "recordedCutoffSeconds": 150
+          },
+          "inputEvidence": {
+            "overdueHolds": 0,
+            "maxLateMs": 0,
+            "maxSimultaneous": 2,
+            "receiverActiveAfterStop": [],
+            "nativeDowns": {
+              "boost": 91,
+              "joy": 91
+            },
+            "nativeUps": {
+              "boost": 91,
+              "joy": 91
+            },
+            "nativeCancels": {
+              "boost": 0,
+              "joy": 0
+            },
+            "directionChecks": 1070,
+            "minimumDirectionDot": 0.9905364270640676,
+            "releaseErrorCount": 0
+          }
         },
         {
           "slot": 7,
           "edition": "v2.13",
-          "reserved": false,
-          "nativeStart": false,
-          "resultRecorded": false,
-          "reported": null,
-          "derived": null,
-          "independentlyVerified": false
+          "reserved": true,
+          "nativeStart": true,
+          "resultRecorded": true,
+          "reported": "death",
+          "derived": "death",
+          "independentlyVerified": true,
+          "terminalEvidence": {
+            "nativeSeconds": 108.64230000001142,
+            "nativeSize": 75.73156833352441,
+            "visibleResultTitle": "被大史萊姆吞掉了",
+            "lastVisibleRemaining": "03:11",
+            "lastVisibleSize": 76,
+            "controlVerifiedByRunner": true,
+            "releaseVerifiedByRunner": true,
+            "recordedCutoffSeconds": null
+          },
+          "inputEvidence": {
+            "overdueHolds": 0,
+            "maxLateMs": 0,
+            "maxSimultaneous": 2,
+            "receiverActiveAfterStop": [],
+            "nativeDowns": {
+              "boost": 90,
+              "joy": 90
+            },
+            "nativeUps": {
+              "boost": 90,
+              "joy": 90
+            },
+            "nativeCancels": {
+              "boost": 0,
+              "joy": 0
+            },
+            "directionChecks": 787,
+            "minimumDirectionDot": 0.9905500232997828,
+            "releaseErrorCount": 0
+          }
         },
         {
           "slot": 8,
           "edition": "v2.22",
-          "reserved": false,
-          "nativeStart": false,
-          "resultRecorded": false,
-          "reported": null,
-          "derived": null,
-          "independentlyVerified": false
+          "reserved": true,
+          "nativeStart": true,
+          "resultRecorded": true,
+          "reported": "death",
+          "derived": "death",
+          "independentlyVerified": true,
+          "terminalEvidence": {
+            "nativeSeconds": 70.4606000000027,
+            "nativeSize": 96.43178508444136,
+            "visibleResultTitle": "被大史萊姆吞掉了",
+            "lastVisibleRemaining": "03:49",
+            "lastVisibleSize": 96,
+            "controlVerifiedByRunner": true,
+            "releaseVerifiedByRunner": true,
+            "recordedCutoffSeconds": null
+          },
+          "inputEvidence": {
+            "overdueHolds": 0,
+            "maxLateMs": 0,
+            "maxSimultaneous": 2,
+            "receiverActiveAfterStop": [],
+            "nativeDowns": {
+              "boost": 66,
+              "joy": 66
+            },
+            "nativeUps": {
+              "boost": 66,
+              "joy": 66
+            },
+            "nativeCancels": {
+              "boost": 0,
+              "joy": 0
+            },
+            "directionChecks": 549,
+            "minimumDirectionDot": 0.9913515225555186,
+            "releaseErrorCount": 0
+          }
         }
       ],
       "editions": {
         "v2.13": {
           "planned": 4,
-          "reservations": 3,
-          "verifiedNativeStarts": 3,
-          "resultRows": 3,
-          "verifiedOutcomes": 2,
-          "unresolved": 2,
+          "reservations": 4,
+          "verifiedNativeStarts": 4,
+          "resultRows": 4,
+          "verifiedOutcomes": 3,
+          "unresolved": 1,
           "unverifiedReserved": 1,
           "verifiedWins": 0,
           "winsOverPlanned": null,
           "outcomes": {
-            "deadline": 2
+            "deadline": 2,
+            "death": 1
           },
           "verifiedWinPercent": null
         },
         "v2.22": {
           "planned": 4,
-          "reservations": 2,
-          "verifiedNativeStarts": 2,
-          "resultRows": 2,
-          "verifiedOutcomes": 2,
-          "unresolved": 2,
+          "reservations": 4,
+          "verifiedNativeStarts": 4,
+          "resultRows": 4,
+          "verifiedOutcomes": 4,
+          "unresolved": 0,
           "unverifiedReserved": 0,
           "verifiedWins": 0,
-          "winsOverPlanned": null,
+          "winsOverPlanned": "0/4",
           "outcomes": {
-            "deadline": 2
+            "deadline": 3,
+            "death": 1
           },
-          "verifiedWinPercent": null
+          "verifiedWinPercent": 0.0
         }
       },
-      "eventsSha256": "bf161711fd8bb69093e8b625647a48cc9f218089af227fec4dfbc45bce17243d",
-      "eventCount": 148,
+      "eventsSha256": "4b2abbf1896da0f8442485453bf86af71812268a54c64b09baa92dbee3ac2d18",
+      "eventCount": 224,
       "allVerified": false,
       "qualified": false,
-      "evidenceStatus": "PARTIAL",
+      "evidenceStatus": "SETTLED_WITH_UNVERIFIED_OUTCOMES",
       "firstEventUtc": "2026-12-03T00:50:46.190125+00:00",
-      "lastEventUtc": "2026-12-03T01:02:18.110325+00:00"
+      "lastEventUtc": "2026-12-03T01:16:28.240291+00:00"
     },
     "confirm": {
       "planned": 24,
