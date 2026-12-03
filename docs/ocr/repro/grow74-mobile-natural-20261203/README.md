@@ -9,3 +9,7 @@
 ## 第五名額後的續接
 
 第五名額已有原生開始及終局資料。實體搖桿超出不確定獵物限時，凍結 runner 記為 unknown，保留此名額並停止當次執行。當時第六至第八名額尚未啟動。從相同原始帳本重新執行時，`verify/run.py` 會在 `len(states)+1` 繼續，已結算的第五名額不能重測或補勝。兩個階段由凍結的 `verify/mobile_ledger.py` 分別管理，`qualifying_exploration` 要求每個探索結果都具備可驗證的觸控與完整成果，因此本版無法進入獨立確認。後續原名額仍依此目錄的原生開始及結果判讀。[凍結 runner](https://github.com/gg-dot1980/slime/tree/56086bb66c00312e7db2304b573c2db00f6e1040/docs/ocr/repro/grow-mobile-research/grow74/verify)
+
+## 探索終局
+
+唯一原帳本已完成八次原生啟動及八筆名額結算，共 224 個事件。v2.13 四個名額中確認 0 勝、2 次截止、1 次死亡、1 次未知；v2.22 四個名額中確認 0 勝、3 次截止、1 次死亡。第五名額保留原本的未知。兩版均未達各 2 勝，獨立 12 局確認開局數為 0。完整原始事件序列的 SHA-256 是 `4b2abbf1896da0f8442485453bf86af71812268a54c64b09baa92dbee3ac2d18`。[逐版結果](explore/progress.json)
