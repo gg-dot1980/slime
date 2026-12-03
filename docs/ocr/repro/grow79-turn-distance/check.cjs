@@ -40,3 +40,16 @@ for(let distance=190;distance<=340;distance+=1) {
 assert.deepEqual(cases.map(c=>c.distance),[239,240,241,242,243]);
 assert.equal(cases.filter(c=>c.revisedEscape).length,4);
 console.log(JSON.stringify(cases));
+// Check actual steering with an edible NPC to either side of the hazard.
+for (const preyY of [-180,180]) {
+  const body=(x,y,r,red)=>({x,y,r,npc:true,vx:0,vy:0,localReliable:true,
+    geometryAccepted:1,labelSeen:true,clipped:false,isRed:red});
+  const args=[[body(260,0,155,true),body(260,preyY,68,false)],120,map,speed,
+    {x:speed,y:0},{x:1,y:0},'v2.22',1000,false];
+  const before=plan(...args),after=revised(...args);
+  const gained=clearanceTrace(260,after,60,false)-clearanceTrace(260,before,60,false);
+  assert.notEqual(before.first,after.first);
+  assert.ok(gained>10,'The new first direction did not gain true reference clearance');
+  console.log(JSON.stringify({preyY,oldFirst:before.first,newFirst:after.first,
+    gainInNativeMinimumDistance:Number(gained.toFixed(2))}));
+}
