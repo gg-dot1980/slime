@@ -1,5 +1,9 @@
 # OCR Grow 接續檢查點
 
+## Grow80 手機邊緣觀測中斷研究
+
+只在局部大型紅色 NPC 全部消失時沿用近期邊緣位置。八個合成情境通過，尚待實戰驗證。[實作與檢查](repro/grow80-mobile-edge-dropout/)
+
 ## Grow81 桌機轉向位移
 
 Grow79 結案，v2.13 勝 20/30、v2.22 勝 12/30。Grow81 調整 v2.22 煞停距離估算，凍結時正式開局為零。[控制器與重建](repro/grow-mobile-research/grow81/)
