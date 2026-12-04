@@ -703,7 +703,7 @@
       sourceUrl: blob("d7c5ae7aa22b3a0c7b32e7a81c67bce5cd25dc66", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-107"),
       evidenceUrl: blob("ocr", "docs/ocr/repro/claude-107/exploration.json"),
-      evidence: "測試中。",
+      evidence: "決定性：大轉彎 28.5→21.6／分鐘；真實時間 iPhone v2.22 16 種子：吃 NPC 14→10.5、比 claude-100 −21.1 ± 23.9，變差。",
       strategyValue: "claude-107",
     },
     {

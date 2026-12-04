@@ -78,6 +78,7 @@ Claude 的迭代從食物與小地圖目標選擇，延伸到貼邊物件大小�
 
 | 版本或實驗 | 策略變更或研究問題 | 控制台狀態 | 來源與證據 |
 | --- | --- | --- | --- |
+| Claude107 | claude-106＋目標與方向遲滯；決定性：大轉彎 28.5→21.6／分；真實時間 iPhone v2.22 16 種子：吃 NPC 14→10.5，比 claude-100 −21.1 ± 23.9 | 可選 `claude-107` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/d7c5ae7aa22b3a0c7b32e7a81c67bce5cd25dc66/src/ocr-claude.html) · [紀錄](repro/claude-107/README.md) |
 | Claude106 | claude-103＋v2.13 只追 3 秒內追得到的白點；真實時間 iPhone v2.13 16 種子：食物 36→42、到 100 141→126.5 秒，最終體型同 claude-103（+0.4 ± 7.0），仍無局到 150 | 可選 `claude-106` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/3444ea0c8296d8a2a564d1157d6d374833ce5381/src/ocr-claude.html) · [紀錄](repro/claude-106/README.md) |
 | Claude105 | claude-104 校正（原始點大小、嚴格配對）；決定性 iPhone 10 局：和 claude-100 逐幀相同，無效 | 可選 `claude-105` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/c43378d2c3296019825e160a70386a5d83567977/src/ocr-claude.html) · [紀錄](repro/claude-105/README.md) |
 | Claude104 | claude-103＋截斷身體沿用小地圖點的大小；決定性 iPhone 10 局：結果和 claude-100 相同，記住的大小偏大 1.27 倍、5% 配錯 | 可選 `claude-104` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/c43378d2c3296019825e160a70386a5d83567977/src/ocr-claude.html) · [紀錄](repro/claude-104/README.md) |

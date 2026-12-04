@@ -1,0 +1,107 @@
+{
+  "candidate": "claude-107",
+  "freeze": "freeze.json",
+  "det": {
+    "stage": "DET iPhone v2.22, seeds 72001-72010, DECLOG, vs claude-106",
+    "flipsPerMin": {
+      "claude-106": 28.5,
+      "claude-107": 21.6
+    },
+    "nearTieFlips": {
+      "claude-106": 199,
+      "claude-107": 27
+    },
+    "flipBursts3in2s": {
+      "claude-106": 324,
+      "claude-107": 226
+    },
+    "targetSwitchesPerMin": {
+      "claude-106": 94.4,
+      "claude-107": 90.5
+    },
+    "nearMealPreyEatenWithin2s": {
+      "claude-106": 0.77,
+      "claude-107": 0.75
+    },
+    "pairedFinal": {
+      "mean": -9.3,
+      "se": 30.6
+    }
+  },
+  "live": {
+    "stage": "real-time iPhone 402x618, v2.22, full 150 s, seeds 60001-60016; claude-94/100 rows reused",
+    "byStrategy": {
+      "claude-94": {
+        "games": 16,
+        "clear": 1,
+        "deaths": 3,
+        "finalSizeMedian": 120.0,
+        "meanFinalDeathAsZero": 104.4,
+        "reached100": 12,
+        "medianTimeTo100": 121.5,
+        "reached150": 2,
+        "npcMealsMedian": 10.5
+      },
+      "claude-100": {
+        "games": 16,
+        "clear": 1,
+        "deaths": 3,
+        "finalSizeMedian": 130.0,
+        "meanFinalDeathAsZero": 114.4,
+        "reached100": 13,
+        "medianTimeTo100": 102,
+        "reached150": 6,
+        "npcMealsMedian": 14.0
+      },
+      "claude-107": {
+        "games": 16,
+        "clear": 0,
+        "deaths": 4,
+        "finalSizeMedian": 124.5,
+        "meanFinalDeathAsZero": 93.3,
+        "reached100": 13,
+        "medianTimeTo100": 122,
+        "reached150": 3,
+        "npcMealsMedian": 10.5
+      }
+    },
+    "paired": {
+      "claude-107 - claude-100": {
+        "mean": -21.1,
+        "se": 23.9,
+        "better": 5
+      },
+      "claude-107 - claude-94": {
+        "mean": -11.1,
+        "se": 18.3,
+        "better": 8
+      }
+    },
+    "deaths": [
+      {
+        "second": 131,
+        "size": 88,
+        "killerRatio": 2.28
+      },
+      {
+        "second": 139,
+        "size": 152,
+        "killerRatio": 1.22
+      },
+      {
+        "second": 149,
+        "size": 182,
+        "killerRatio": 1.1
+      },
+      {
+        "second": 129,
+        "size": 148,
+        "killerRatio": 1.11
+      }
+    ]
+  },
+  "conclusion": "Hysteresis cut near-tie flips but also cut opportunistic meals (NPC meals median 14 -> 10.5, time to 100 102 -> 122 s); live final size -21.1 +/- 23.9 vs claude-100.",
+  "notes": [
+    "Per-game data private."
+  ]
+}
