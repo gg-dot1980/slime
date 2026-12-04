@@ -703,7 +703,7 @@
       sourceUrl: blob("fe12559673fa69bcb10512a654d4c493e08135fa", "src/ocr-claude.html"),
       archiveUrl: tree("ocr", "docs/ocr/repro/claude-108"),
       evidenceUrl: blob("ocr", "docs/ocr/repro/claude-108/exploration.json"),
-      evidence: "測試中。",
+      evidence: "決定性：大轉彎 28.5→20.9／分鐘、吃 NPC 不變；真實時間 iPhone v2.22 16 種子：死亡 2、比 claude-100 −3.6 ± 20.8（需交錯重跑確認）。",
       strategyValue: "claude-108",
     },
     {

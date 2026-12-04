@@ -1,0 +1,77 @@
+{
+  "candidate": "claude-108",
+  "freeze": "freeze.json",
+  "det": {
+    "stage": "DET iPhone v2.22 seeds 72001-72010, DECLOG, vs claude-106",
+    "flipsPerMin": {
+      "claude-106": 28.5,
+      "claude-108": 20.9
+    },
+    "nearTieFlips": {
+      "claude-106": 199,
+      "claude-108": 17
+    },
+    "flipBursts3in2s": {
+      "claude-106": 324,
+      "claude-108": 173
+    },
+    "npcMealsMedian": {
+      "claude-106": 11.5,
+      "claude-108": 11.5
+    }
+  },
+  "live": {
+    "stage": "real-time iPhone 402x618, v2.22, full 150 s, seeds 60001-60016; claude-94/100 rows from earlier days",
+    "byStrategy": {
+      "claude-94": {
+        "games": 16,
+        "clear": 1,
+        "deaths": 3,
+        "finalSizeMedian": 120.0,
+        "meanFinalDeathAsZero": 104.4,
+        "reached100": 12,
+        "medianTimeTo100": 121.5,
+        "reached150": 2,
+        "npcMealsMedian": 10.5
+      },
+      "claude-100": {
+        "games": 16,
+        "clear": 1,
+        "deaths": 3,
+        "finalSizeMedian": 130.0,
+        "meanFinalDeathAsZero": 114.4,
+        "reached100": 13,
+        "medianTimeTo100": 102,
+        "reached150": 6,
+        "npcMealsMedian": 14.0
+      },
+      "claude-108": {
+        "games": 16,
+        "clear": 1,
+        "deaths": 2,
+        "finalSizeMedian": 119.0,
+        "meanFinalDeathAsZero": 110.8,
+        "reached100": 13,
+        "medianTimeTo100": 122,
+        "reached150": 2,
+        "npcMealsMedian": 10.5
+      }
+    },
+    "paired": {
+      "claude-108 - claude-100": {
+        "mean": -3.6,
+        "se": 20.8,
+        "better": 8
+      },
+      "claude-108 - claude-94": {
+        "mean": 6.4,
+        "se": 18.3,
+        "better": 7
+      }
+    }
+  },
+  "caveat": "claude-100's live rows were run on 2026-12-03; claude-107/108 on 2026-12-04. claude-94, 107 and 108 all show NPC meals median 10.5 vs 14 for claude-100, so part of the gap may be run-to-run conditions; an interleaved rerun is needed.",
+  "notes": [
+    "Per-game data private."
+  ]
+}
