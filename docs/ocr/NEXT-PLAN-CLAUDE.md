@@ -2,6 +2,10 @@
 
 建立：2026-12-01（台灣時間）。對象：接手 Claude 候選策略研究的新對話。
 
+## Claude 系列終點：Claude Fin（2026-12-04，使用者決定）
+
+Claude 系列到 [Claude Fin](repro/claude-fin/README.md) 結束，之後不再新增 claude-NN 候選。Fin 是單獨頁面 `/ocr-claude-fin`（設計沿用 `/ocr-grow-fin`）：claude-103 的規則集去掉所有版本與畫面分流，一條決策路徑處理所有版本和畫面大小，只保留遊戲物理的版本差異。iPhone 上與 claude-103 逐決策相同；桌機 v2.13 統一後較差（同種子 2/6 對 5/6）。
+
 ## 1. 現況
 
 - 最佳候選 **claude-55**（`ocr` @ 79c5197，`src/ocr-claude.html` Git blob `6fd7faf1…`）。v2.22 用 `planHunt46`，v2.13 用 `planGrow23`；旗標都在 `G46.C38`，以 `runStrategy==='claude-NN'&&runGameVersion==='…'` 開關。

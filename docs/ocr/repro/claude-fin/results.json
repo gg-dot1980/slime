@@ -1,0 +1,169 @@
+{
+ "format": "claude-fin-results-1",
+ "date": "2026-12-04",
+ "candidate": "claude-fin",
+ "freeze": "freeze.json",
+ "shadowCheck": {
+  "method": "DET virtual clock on the claude console page playing claude-103 (iPhone 402x618, 150 s per game); after each claude-103 decision Claude Fin's decision function runs on the same screen reading, speed and time with its own memory",
+  "byVersion": {
+   "v2.22": {
+    "games": 3,
+    "decisions": 4491,
+    "sameDirection": 4491,
+    "sameReason": 4491,
+    "errors": 0,
+    "seeds": [
+     70001,
+     70002,
+     70003
+    ]
+   },
+   "v2.13": {
+    "games": 3,
+    "decisions": 4491,
+    "sameDirection": 3632,
+    "sameReason": 4425,
+    "errors": 0,
+    "seeds": [
+     70001,
+     70002,
+     70003
+    ]
+   },
+   "v2.13 with claude-103 spawn size": {
+    "games": 3,
+    "decisions": 4491,
+    "sameDirection": 4491,
+    "sameReason": 4491,
+    "errors": 0,
+    "seeds": [
+     70001,
+     70002,
+     70003
+    ]
+   }
+  },
+  "reading": "v2.22 identical; v2.13 differs only through the wall-spawn size physics fix (identical when Fin uses claude-103's spawn size)"
+ },
+ "qhdPaired": {
+  "method": "real time, desktop QHD window 2560x1440, game view 2250x1308, keyboard, seeds 81001-81012 (one pair per seed, Fin and claude-103 back to back), to settlement or 150 s, OBSERVE=1",
+  "v2.22": {
+   "fin": {
+    "games": 6,
+    "clear": 3,
+    "deaths": 2,
+    "cutoffs": 1,
+    "finalSizeMedian": 188.0,
+    "reached150": 6,
+    "npcMealsMedian": 13.5,
+    "npcGainMedian": 90.2,
+    "foodGainMedian": 69.0,
+    "killerRatios": [
+     1.22,
+     1.18
+    ],
+    "discardsMax": 1
+   },
+   "claude-103": {
+    "games": 6,
+    "clear": 3,
+    "deaths": 1,
+    "cutoffs": 2,
+    "finalSizeMedian": 197.0,
+    "reached150": 6,
+    "npcMealsMedian": 12.5,
+    "npcGainMedian": 100.5,
+    "foodGainMedian": 66.3,
+    "killerRatios": [
+     1.18
+    ],
+    "discardsMax": 0
+   }
+  },
+  "v2.13": {
+   "fin": {
+    "games": 6,
+    "clear": 2,
+    "deaths": 0,
+    "cutoffs": 4,
+    "finalSizeMedian": 179.5,
+    "reached150": 5,
+    "npcMealsMedian": 20.0,
+    "npcGainMedian": 83.6,
+    "foodGainMedian": 68.5,
+    "killerRatios": [],
+    "discardsMax": 1
+   },
+   "claude-103": {
+    "games": 6,
+    "clear": 5,
+    "deaths": 0,
+    "cutoffs": 1,
+    "finalSizeMedian": 200.0,
+    "reached150": 6,
+    "npcMealsMedian": 17.5,
+    "npcGainMedian": 101.5,
+    "foodGainMedian": 71.8,
+    "killerRatios": [],
+    "discardsMax": 0
+   }
+  },
+  "pairsV213": {
+   "claude103WinFinNot": 3,
+   "finWinClaude103Not": 0,
+   "signTestTwoSidedP": 0.25
+  }
+ },
+ "iphoneLive": {
+  "method": "real time, iPhone game view 402x618, no touch bridge, full 150 s, seeds 60001-60006 per edition, OBSERVE=1",
+  "v2.22": {
+   "games": 6,
+   "clear": 0,
+   "deaths": 2,
+   "cutoffs": 4,
+   "finalSizeMedian": 117.0,
+   "reached150": 1,
+   "npcMealsMedian": 11.5,
+   "npcGainMedian": 55.4,
+   "foodGainMedian": 37.2,
+   "killerRatios": [
+    1.78,
+    1.66
+   ],
+   "discardsMax": 0
+  },
+  "v2.13": {
+   "games": 6,
+   "clear": 0,
+   "deaths": 0,
+   "cutoffs": 6,
+   "finalSizeMedian": 108.0,
+   "reached150": 0,
+   "npcMealsMedian": 14.5,
+   "npcGainMedian": 50.1,
+   "foodGainMedian": 33.3,
+   "killerRatios": [],
+   "discardsMax": 0
+  },
+  "reference": {
+   "claude-100 v2.22 (16 seeds 60001-60016, 2026-12-03)": {
+    "clear": 1,
+    "deaths": 3,
+    "finalSizeMedian": 130.0,
+    "reached150": 6,
+    "npcMealsMedian": 14.0
+   },
+   "claude-103 v2.13 (16 seeds 60001-60016, 2026-12-03)": {
+    "clear": 0,
+    "deaths": 0,
+    "finalSizeMedian": 114.5,
+    "reached150": 0,
+    "npcMealsMedian": 16.5
+   }
+  }
+ },
+ "notes": [
+  "finalSizeMedian counts a clear as 200; reached150 counts games whose final HUD size was >= 150 or that cleared.",
+  "Per-game records and replay logs are private."
+ ]
+}

@@ -59,6 +59,7 @@ const content = {
   __OCR_CONSOLE_ASSETS__: consoleAssets,
   __SITEMAP_XML__: await readText('src/sitemap.xml'),
   __ROBOTS_TXT__: await readText('src/robots.txt'),
+  __CLAUDE_FIN_HTML__: await readText('src/ocr-claude-fin/index.html'),
   __OCR_GROW_HTML__: embedGames(await readText('src/ocr-grow.html')),
   __GAME_HTML__: html,
   __GAMES__: games,

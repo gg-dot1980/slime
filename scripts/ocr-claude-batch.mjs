@@ -111,7 +111,10 @@ const SEED=process.env.SEED?Number(process.env.SEED)>>>0:null,REPLAY_DIR=process
 const {patchGameBody}=SEED!==null?await import('./replay/seed-hook.mjs'):{};
 if(SEED!==null&&!REPLAY_DIR)throw Error('SEED needs REPLAY_DIR (private folder for replay logs)');
 if(SEED!==null)await ctx.addInitScript(()=>{if(window===window.top)window.__rpMode='rec';});
-if(process.env.OBSERVE||SEED!==null)await ctx.route(u=>u.href.startsWith(url),async route=>{const res=await route.fetch(),body=await res.text();
+// FIN_URL=<.../ocr-claude-fin> (2026-12-04): strategy 'fin' plays on the standalone Claude Fin page, which loads each game
+// from its own path (/v2.13 ...); the same served-response hooks apply to those game documents.
+const FIN_URL=process.env.FIN_URL||null,finGame=u=>{if(!FIN_URL)return false;const a=new URL(u.href),b=new URL(FIN_URL);return a.origin===b.origin&&/^\/v\d+\.\d+\/?$/.test(a.pathname);};
+if(process.env.OBSERVE||SEED!==null)await ctx.route(u=>u.href.startsWith(url)||finGame(u),async route=>{const res=await route.fetch(),body=await res.text();
  const anchor="(()=>{'use strict';";let hooked=process.env.OBSERVE?body.split(anchor).join(anchor+"window.__dbg=()=>({player,slimes,foods,elapsed,cam,vw,vh,W,H});"):body;
  if(SEED!==null)hooked=patchGameBody(hooked);
  // PMETRIC=1: record how the planner classed each on-screen body (served page only; repo file unchanged).
@@ -131,17 +134,27 @@ for(const [version,strategyChoice] of order){
  index++;const page=await ctx.newPage();const started=Date.now();
  const row={label,index,version,startedAt:new Date().toISOString(),outcome:'unknown',gameSeconds:null,size:null,samples:[]};
  try{
+  const FIN=strategyChoice==='fin';
+  if(FIN){if(!FIN_URL)throw Error('strategy fin needs FIN_URL');await page.goto(FIN_URL);
+   await page.waitForFunction(v=>[...document.getElementById('edition').options].some(o=>o.value===v)&&!document.getElementById('start').disabled,version,{timeout:30000});
+   await page.selectOption('#edition',version);row.strategy='fin';row.geometry=process.env.OCR_GEOMETRY||'standard';
+   // Same game view sizes as the console page: QHD 2250×1308, iPhone 402×618, mobile 384×467, standard 1050×610.
+   await page.evaluate(([w,h])=>{const g=document.getElementById('game');Object.assign(g.style,{width:w+'px',height:h+'px',maxWidth:'none'});Object.assign(g.parentElement.style,{height:'auto',overflow:'visible'});},QHD?[2250,1308]:IPHONE?[402,618]:MOBILE?[384,467]:[1050,610]);}
+  else{
   await page.goto(url);
   await page.selectOption('#gameChoice','/'+version);
   await page.waitForFunction(v=>document.getElementById('gameVersion').textContent.includes(v)&&!document.getElementById('go').disabled,version,{timeout:DET?120000:30000});
   if(strategyChoice)await page.selectOption('#strategy',strategyChoice);
   row.strategy=await page.$eval('#strategy',s=>s.value);
-  row.geometry=process.env.OCR_GEOMETRY||'standard';row.canvas=await applyGeometry(page);
-  if(MOBILE){row.canvas=await (await gameFrame(page)).evaluate(()=>{const c=document.querySelector('canvas').getBoundingClientRect();return [Math.round(c.width),Math.round(c.height)];});if(!DET&&!NOBRIDGE)row.__touch=await touchAdapter(page);}
+  row.geometry=process.env.OCR_GEOMETRY||'standard';row.canvas=await applyGeometry(page);}
+  if(MOBILE&&!FIN){row.canvas=await (await gameFrame(page)).evaluate(()=>{const c=document.querySelector('canvas').getBoundingClientRect();return [Math.round(c.width),Math.round(c.height)];});if(!DET&&!NOBRIDGE)row.__touch=await touchAdapter(page);}
   if(SEED!==null){row.seed=(SEED+((DET||process.env.SEEDPAIR)&&strategies.length>1?Math.ceil(index/strategies.length):index))>>>0;await page.evaluate(sd=>{window.__rpSeed=sd;},row.seed);}
   // DET: freeze virtual time and start in the same synchronous step, so the game's first frame always lines up the same way.
-  if(DET)await page.evaluate(h=>{window.__vc.manual();window.__DETHASH=h;document.getElementById('go').onclick();},!!process.env.DETHASH);
-  else await page.click('#go');
+  if(DET)await page.evaluate(([h,id])=>{window.__vc.manual();window.__DETHASH=h;document.getElementById(id).onclick();},[!!process.env.DETHASH,FIN?'start':'go']);
+  else await page.click(FIN?'#start':'#go');
+  if(FIN){await page.waitForFunction(()=>{const d=document.getElementById('game').contentDocument;return d&&d.querySelector('canvas')&&document.getElementById('cover').hidden;},null,{timeout:30000});
+   const f=await gameFrame(page);row.canvas=await f.evaluate(()=>{const c=document.querySelector('canvas').getBoundingClientRect();return [Math.round(c.width),Math.round(c.height)];});
+   if(MOBILE&&!DET&&!NOBRIDGE)row.__touch=await touchAdapter(page);}
   if(MOBILE)await page.evaluate(()=>document.getElementById('game').scrollIntoView({block:'end'}));
   let observed=false;
   for(;;){
@@ -161,14 +174,14 @@ for(const [version,strategyChoice] of order){
    if(process.env.OBSERVE&&!observed){try{const f=await gameFrame(page);if(f&&await f.evaluate(()=>typeof window.__dbg==='function'&&window.__dbg().elapsed>0)){row.observer=await f.evaluate(observer);observed=true;if(process.env.TRACE)await f.evaluate(()=>{window.__trace=[];window.__traceT=setInterval(()=>{try{const g=window.__dbg(),p=g.player;if(!g.elapsed)return;const R=p.r,red=[],white=[];for(const q of g.slimes){if(Math.hypot(q.x-p.x,q.y-p.y)>3000)continue;(q.r>R*1.12?red:white).push([Math.round(q.x),Math.round(q.y),Math.round(q.r)])}window.__trace.push([Math.round(g.elapsed*100)/100,Math.round(p.x),Math.round(p.y),Math.round(R*10)/10,red,white])}catch(e){}},200)});}}catch(e){row.observerError=String(e).slice(0,200);}}
    const s=await page.evaluate(()=>{const d=document.getElementById('game').contentDocument,t=(d.getElementById('time')?.textContent||'').match(/(\d+):(\d+)/);
     const rgb=(/RGB\s*(\d+)\s*·\s*(\d+)\s*·\s*(\d+)/.exec(d.getElementById('mix')?.textContent||'')||[]).slice(1).map(Number),cs=rgb.length===3?.72+(.2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2])/255*.58:null;
-    return {cs,left:t?Number(t[1])*60+Number(t[2]):null,size:Number(d.getElementById('size')?.textContent)||null,runs:[...document.querySelectorAll('#runs li')].map(l=>l.textContent),status:document.getElementById('status').textContent,action:document.getElementById('action').textContent,title:d.getElementById('title')?.textContent||'',desc:d.getElementById('description')?.textContent||''};});
+    return {cs,left:t?Number(t[1])*60+Number(t[2]):null,size:Number(d.getElementById('size')?.textContent)||null,runs:document.getElementById('runs')?[...document.querySelectorAll('#runs li')].map(l=>l.textContent):(d.querySelector('#gameEnding.visible')||/再玩|again/i.test(d.querySelector('#overlay:not(.hidden) #start')?.textContent||'')?[d.getElementById('title')?.textContent||'end']:[]),status:document.getElementById('status').textContent,action:document.getElementById('action').textContent,title:d.getElementById('title')?.textContent||'',desc:d.getElementById('description')?.textContent||''};});
    const elapsed=s.left===null?null:300-s.left;
    if(elapsed!==null&&(!row.samples.length||elapsed-row.samples.at(-1)[0]>=10))row.samples.push([elapsed,s.size,s.cs===null?null:Math.round(s.cs*1000)/1000]);
    row.lastAction=s.action;if(DET&&process.env.BRANCH_AT&&!row.branch){const b=await page.evaluate(()=>window.__branched?[window.__branched,null]:null);if(b)row.branch={at:b[0],to:process.env.BRANCH_TO,now:b[1],sizeAt:s.size};}
    if(s.runs.length){const text=s.runs.at(-1);row.resultText=text;const m=s.desc.match(/(?:遊玩時間|Play time)\s*(\d+):(\d+)/);row.gameSeconds=m?Number(m[1])*60+Number(m[2]):null;
     row.outcome=/成功過關|You win/.test(s.title)?(row.gameSeconds!==null&&row.gameSeconds<=150?'win<=150':'win>150'):/吞掉|eaten/i.test(s.title)?'death':/時間到|Time/.test(s.title)?'timeout300':'unknown';
     const sz=s.desc.match(/最終體型\s*(\d+)/);row.size=sz?Number(sz[1]):s.size;row.lastDecisions=await page.evaluate(()=>window.ocrClaudeRing||[]);row.percep=await page.evaluate(()=>window.ocrClaudePercep||[]);if(process.env.PMETRIC)row.pm=await page.evaluate(()=>window.ocrPM||[]);if(process.env.DECLOG)row.dl=await page.evaluate(()=>window.ocrDL||[]);row.agree=await page.evaluate(()=>window.ocrClaudeAgree||null);if(observed){const f=await gameFrame(page);row.obs=await f.evaluate(()=>{clearInterval(window.__obsTimer);return window.__obs;});if(row.outcome==='death')row.obs.killer=await f.evaluate(killerOf);}break;}
-   if(elapsed!==null&&elapsed>(Number(process.env.CUTOFF)||150)){row.outcome='cutoff150';row.gameSeconds=elapsed;row.size=s.size;row.percep=await page.evaluate(()=>window.ocrClaudePercep||[]);if(process.env.PMETRIC)row.pm=await page.evaluate(()=>window.ocrPM||[]);if(process.env.DECLOG)row.dl=await page.evaluate(()=>window.ocrDL||[]);row.agree=await page.evaluate(()=>window.ocrClaudeAgree||null);if(observed){const f=await gameFrame(page);row.obs=await f.evaluate(()=>{clearInterval(window.__obsTimer);return window.__obs;});}if(SEED!==null){try{const f=await gameFrame(page);await f.evaluate(()=>{if(window.__rp)window.__rp.stopAt=window.__rp.i;});}catch(e){}}await page.click('#stop');break;}
+   if(elapsed!==null&&elapsed>(Number(process.env.CUTOFF)||150)){row.outcome='cutoff150';row.gameSeconds=elapsed;row.size=s.size;row.percep=await page.evaluate(()=>window.ocrClaudePercep||[]);if(process.env.PMETRIC)row.pm=await page.evaluate(()=>window.ocrPM||[]);if(process.env.DECLOG)row.dl=await page.evaluate(()=>window.ocrDL||[]);row.agree=await page.evaluate(()=>window.ocrClaudeAgree||null);if(observed){const f=await gameFrame(page);row.obs=await f.evaluate(()=>{clearInterval(window.__obsTimer);return window.__obs;});}if(SEED!==null){try{const f=await gameFrame(page);await f.evaluate(()=>{if(window.__rp)window.__rp.stopAt=window.__rp.i;});}catch(e){}}if(FIN)await page.evaluate(()=>dispatchEvent(new Event('pagehide')));else await page.click('#stop');break;}
    // Only real stops: 「本次決策逾時已丟棄，釋放按鍵後重讀新畫面」(claude-37+) is recoverable and the controller keeps playing.
    if(/暫停|已停止/.test(s.status)&&!/重讀新畫面/.test(s.status)&&!s.runs.length&&Date.now()-started>5000){row.outcome='controller-stop';row.status=s.status;row.gameSeconds=elapsed;row.size=s.size;break;}
    // controller exception: tick catch calls stop(false) and puts e.message in #status; the game then stops advancing.
@@ -184,7 +197,7 @@ for(const [version,strategyChoice] of order){
     const meta={format:'slime-replay-1',label,index,version,strategy:row.strategy,geometry:row.geometry,canvas:row.canvas,outcome:row.outcome,gameSeconds:row.gameSeconds,size:row.size};
     const file=REPLAY_DIR+'/'+label+'-'+String(index).padStart(3,'0')+'.json';await writeFile(file,JSON.stringify({...meta,...log}),{mode:0o600});
     row.replay={seed:log.seed,frames:log.frames.length,file:file.split('/').pop()};}else row.replay={error:'no hook'};}catch(e){row.replay={error:String(e).slice(0,160)};}}
- row.wallSeconds=Math.round((Date.now()-started)/1000);delete row.__lastLeft;delete row.__lastMove;
+ if(row.strategy==='fin')row.finStats=await page.evaluate(()=>globalThis.claudeFinStats||null).catch(()=>null);row.wallSeconds=Math.round((Date.now()-started)/1000);delete row.__lastLeft;delete row.__lastMove;
  await appendFile(out,JSON.stringify(row)+'\n');console.log(index,version,row.strategy,row.outcome,row.gameSeconds,row.size);
  await page.close();
 }
