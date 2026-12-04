@@ -1,9 +1,31 @@
 <!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grow Fin · 單局控制器</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101b22;color:#ecf7f2;font:16px/1.45 system-ui,sans-serif}main{max-width:1640px;margin:auto;padding:16px clamp(12px,3vw,50px)}header,.bar,.readout{display:flex;align-items:center;gap:18px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #334349;padding-bottom:12px}h1{font:650 clamp(24px,4vw,36px)/1.1 system-ui;margin:0;letter-spacing:-.05em}a{color:#b7d5c8;font-size:14px}label{display:flex;align-items:center;gap:8px}.bar{padding:14px 0}button,select{font:inherit;border:1px solid #48605d;border-radius:8px;padding:8px 12px;background:#192d30;color:inherit}button{background:#aaf2c1;color:#13291e;font-weight:700;cursor:pointer;margin-left:auto}button:disabled,select:disabled{opacity:.65}input{accent-color:#9de6b5}.stage{position:relative;background:#11242a;border:1px solid #3b5355;border-radius:14px;overflow:hidden;height:clamp(380px,calc(100dvh - 190px),1320px)}iframe{width:100%;height:100%;border:0;display:block}.cover{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:20px;background:radial-gradient(ellipse at center,#234044,#102228 72%)}.slime{width:84px;height:65px;border-radius:56% 60% 42% 38%;background:radial-gradient(ellipse at 34% 32%,#efffe5 0 7%,transparent 8%),linear-gradient(150deg,#b7f8b6,#62cbaa);box-shadow:inset -6px -6px 0 #549f9180;transform:rotate(-6deg)}.readout{min-height:38px;font-variant-numeric:tabular-nums;font-size:14px;color:#b5d1c7}.readout strong{color:white}[hidden]{display:none!important}@media(max-width:620px){main{padding:10px 8px}.bar{gap:8px;font-size:14px}.stage{height:clamp(320px,calc(100dvh - 165px),680px)}button,select{padding:8px}.readout{gap:8px}}
+.history{border-top:1px solid #334349;margin-top:16px;padding:16px 0 4px}.history h2{margin:0 0 10px;font-size:18px}.history-table{max-width:100%;overflow-x:auto}.history table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;text-align:left}.history th,.history td{white-space:nowrap;padding:8px 12px 8px 0;border-bottom:1px solid #304047}.history th{color:#b5d1c7;font-weight:600}.history p,#fin-storage-note{color:#b5d1c7;font-size:14px;margin:6px 0}.history button{margin:10px 0 0;background:#192d30;color:#ecf7f2;font-size:14px}
 </style>
 <main><header><h1>Grow Fin</h1><a href="https://github.com/gg-dot1980/slime/tree/feat/grow-evaluation-20261125/src/ocr-grow-fin" target="_blank" rel="noopener">Source code ↗</a></header>
 <div class="bar"><label>遊戲版本<select id="edition"></select></label><label><input id="analysis" type="checkbox" checked>決策分析</label><button id="start" disabled>開始單局</button></div>
 <section class="stage"><iframe id="game" title="原色史萊姆遊戲"></iframe><div class="cover" id="cover"><span class="slime" aria-hidden="true"></span><span id="status" role="status">載入遊戲版本…</span></div></section>
-<div class="readout" id="readout"><strong id="action">等待開局</strong><span id="metrics"></span></div></main>
-<script>/* FIN_CONTROLLER */</script><script>/* FIN_UI */</script></html>
+<div class="readout" id="readout"><strong id="action">等待開局</strong><span id="metrics"></span></div>
+<section class="history" aria-labelledby="fin-results-title">
+  <h2 id="fin-results-title">累加最終結算紀錄</h2>
+  <div class="history-table"><table aria-labelledby="fin-results-title">
+    <thead><tr><th>開局時間（台北）</th><th>版本</th><th>結算</th><th>遊玩時間</th><th>體型</th><th>吞食數</th></tr></thead>
+    <tbody id="fin-results"></tbody>
+  </table></div>
+  <p id="fin-results-empty">尚無結算紀錄</p>
+  <button type="button" id="fin-results-more" hidden>顯示較早結算</button>
+  <button type="button" id="fin-results-latest" hidden>回到最新結算</button>
+</section>
+<section class="history" aria-labelledby="fin-decisions-title">
+  <h2 id="fin-decisions-title">累加決策紀錄</h2>
+  <div class="history-table"><table aria-labelledby="fin-decisions-title">
+    <thead><tr><th>開局時間（台北）</th><th>版本</th><th>剩餘時間</th><th>決策</th><th>方向</th><th>體型</th><th>威脅數</th><th>連續次數</th></tr></thead>
+    <tbody id="fin-decisions"></tbody>
+  </table></div>
+  <p id="fin-decisions-empty">尚無決策紀錄</p>
+  <button type="button" id="fin-decisions-more" hidden>顯示較早決策</button>
+  <button type="button" id="fin-decisions-latest" hidden>回到最新決策</button>
+</section>
+<p id="fin-storage-note" role="status" hidden></p></main>
+<script>/* FIN_CONTROLLER */</script><script>/* FIN_HISTORY */</script><script>/* FIN_UI */</script></html>

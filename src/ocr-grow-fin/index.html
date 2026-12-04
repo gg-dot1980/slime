@@ -1,11 +1,33 @@
 <!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grow Fin · 單局控制器</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101b22;color:#ecf7f2;font:16px/1.45 system-ui,sans-serif}main{max-width:1640px;margin:auto;padding:16px clamp(12px,3vw,50px)}header,.bar,.readout{display:flex;align-items:center;gap:18px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #334349;padding-bottom:12px}h1{font:650 clamp(24px,4vw,36px)/1.1 system-ui;margin:0;letter-spacing:-.05em}a{color:#b7d5c8;font-size:14px}label{display:flex;align-items:center;gap:8px}.bar{padding:14px 0}button,select{font:inherit;border:1px solid #48605d;border-radius:8px;padding:8px 12px;background:#192d30;color:inherit}button{background:#aaf2c1;color:#13291e;font-weight:700;cursor:pointer;margin-left:auto}button:disabled,select:disabled{opacity:.65}input{accent-color:#9de6b5}.stage{position:relative;background:#11242a;border:1px solid #3b5355;border-radius:14px;overflow:hidden;height:clamp(380px,calc(100dvh - 190px),1320px)}iframe{width:100%;height:100%;border:0;display:block}.cover{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:20px;background:radial-gradient(ellipse at center,#234044,#102228 72%)}.slime{width:84px;height:65px;border-radius:56% 60% 42% 38%;background:radial-gradient(ellipse at 34% 32%,#efffe5 0 7%,transparent 8%),linear-gradient(150deg,#b7f8b6,#62cbaa);box-shadow:inset -6px -6px 0 #549f9180;transform:rotate(-6deg)}.readout{min-height:38px;font-variant-numeric:tabular-nums;font-size:14px;color:#b5d1c7}.readout strong{color:white}[hidden]{display:none!important}@media(max-width:620px){main{padding:10px 8px}.bar{gap:8px;font-size:14px}.stage{height:clamp(320px,calc(100dvh - 165px),680px)}button,select{padding:8px}.readout{gap:8px}}
+.history{border-top:1px solid #334349;margin-top:16px;padding:16px 0 4px}.history h2{margin:0 0 10px;font-size:18px}.history-table{max-width:100%;overflow-x:auto}.history table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;text-align:left}.history th,.history td{white-space:nowrap;padding:8px 12px 8px 0;border-bottom:1px solid #304047}.history th{color:#b5d1c7;font-weight:600}.history p,#fin-storage-note{color:#b5d1c7;font-size:14px;margin:6px 0}.history button{margin:10px 0 0;background:#192d30;color:#ecf7f2;font-size:14px}
 </style>
 <main><header><h1>Grow Fin</h1><a href="https://github.com/gg-dot1980/slime/tree/feat/grow-evaluation-20261125/src/ocr-grow-fin" target="_blank" rel="noopener">Source code ↗</a></header>
 <div class="bar"><label>遊戲版本<select id="edition"></select></label><label><input id="analysis" type="checkbox" checked>決策分析</label><button id="start" disabled>開始單局</button></div>
 <section class="stage"><iframe id="game" title="原色史萊姆遊戲"></iframe><div class="cover" id="cover"><span class="slime" aria-hidden="true"></span><span id="status" role="status">載入遊戲版本…</span></div></section>
-<div class="readout" id="readout"><strong id="action">等待開局</strong><span id="metrics"></span></div></main>
+<div class="readout" id="readout"><strong id="action">等待開局</strong><span id="metrics"></span></div>
+<section class="history" aria-labelledby="fin-results-title">
+  <h2 id="fin-results-title">累加最終結算紀錄</h2>
+  <div class="history-table"><table aria-labelledby="fin-results-title">
+    <thead><tr><th>開局時間（台北）</th><th>版本</th><th>結算</th><th>遊玩時間</th><th>體型</th><th>吞食數</th></tr></thead>
+    <tbody id="fin-results"></tbody>
+  </table></div>
+  <p id="fin-results-empty">尚無結算紀錄</p>
+  <button type="button" id="fin-results-more" hidden>顯示較早結算</button>
+  <button type="button" id="fin-results-latest" hidden>回到最新結算</button>
+</section>
+<section class="history" aria-labelledby="fin-decisions-title">
+  <h2 id="fin-decisions-title">累加決策紀錄</h2>
+  <div class="history-table"><table aria-labelledby="fin-decisions-title">
+    <thead><tr><th>開局時間（台北）</th><th>版本</th><th>剩餘時間</th><th>決策</th><th>方向</th><th>體型</th><th>威脅數</th><th>連續次數</th></tr></thead>
+    <tbody id="fin-decisions"></tbody>
+  </table></div>
+  <p id="fin-decisions-empty">尚無決策紀錄</p>
+  <button type="button" id="fin-decisions-more" hidden>顯示較早決策</button>
+  <button type="button" id="fin-decisions-latest" hidden>回到最新決策</button>
+</section>
+<p id="fin-storage-note" role="status" hidden></p></main>
 <script>// Capture visible pixels and evaluate the same movement routes for every game edition.
 // Grow75 perception and hunting planner, adapted to a single decision path.
 const GrowFin = (() => {
@@ -974,8 +996,272 @@ function chooseRoute(objects, r, map, speed, v, old, gameVersion, now, npcToast)
 return { readImage, chooseRoute, hudSpeed, reset(){ imageState=null; } };
 })();
 </script><script>(() => {
+  const prefix = 'grow-fin:history:v1:';
+  const blockSize = 64;
+  const pageSize = 30;
+  const dateFormat = new Intl.DateTimeFormat('zh-TW', {
+    year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
+    second: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Taipei'
+  });
+  const keyFor = (id, suffix) => `${prefix}${id}:${suffix}`;
+  const shown = value => value == null || value === '' ? '—' : String(value);
+  function range(first, last) {
+    return shown(first) === shown(last) ? shown(first) : `${shown(first)} → ${shown(last)}`;
+  }
+
+  function create(doc, storage) {
+    const runs = new Map();
+    // Holds only unpersisted blocks. Committed blocks can be read on demand when paging.
+    const pending = new Map();
+    const tables = {};
+    const note = doc.getElementById('fin-storage-note');
+    let active = null, block = null, writable = Boolean(storage), dirty = false;
+    let savedAt = -Infinity, renderedAt = -Infinity, transitionAt = -Infinity;
+    let lastStamp = 0;
+    function stamp() {
+      lastStamp = Math.max(Date.now(), lastStamp + 0.001);
+      return lastStamp;
+    }
+    function warn(message) {
+      note.hidden = false;
+      note.textContent = message;
+    }
+    function read(key) {
+      try {
+        const value = storage?.getItem(key);
+        return value ? JSON.parse(value) : null;
+      } catch {
+        warn('部分本機紀錄無法讀取。');
+        return null;
+      }
+    }
+    function accept(key, run) {
+      if (run && typeof run.id === 'string' && key === keyFor(run.id, 'run') &&
+          typeof run.version === 'string' && Number.isFinite(run.startedAt) &&
+          Number.isSafeInteger(run.count) && run.count >= 0) runs.set(run.id, run);
+    }
+    if (storage) {
+      try {
+        for (let i = 0; i < storage.length; i++) {
+          const key = storage.key(i);
+          if (key?.startsWith(prefix) && key.endsWith(':run')) accept(key, read(key));
+        }
+      } catch {
+        warn('部分本機紀錄無法讀取。');
+      }
+    } else {
+      warn('瀏覽器未提供本機儲存，本次新增的紀錄只保留在此頁。');
+    }
+
+    function save() {
+      if (!active || !dirty || !writable) return;
+      try {
+        for (const [key, rows] of pending) storage.setItem(key, JSON.stringify(rows));
+        // Publish the count after its blocks are available to readers in other tabs.
+        storage.setItem(keyFor(active.id, 'run'), JSON.stringify(active));
+        pending.clear();
+        dirty = false;
+      } catch {
+        writable = false;
+        warn('瀏覽器無法儲存新紀錄，本次未儲存的資料只保留在此頁。');
+      }
+    }
+    function blockAt(run, number) {
+      const key = keyFor(run.id, 'decisions:' + number);
+      const rows = pending.get(key) || (run === active && block?.number === number ? block.rows : read(key));
+      return Array.isArray(rows) ? rows : [];
+    }
+    function resultPage(skip) {
+      const settled = [...runs.values()].filter(run => run.result)
+        .sort((a, b) => b.settledAt - a.settledAt || b.id.localeCompare(a.id));
+      return settled.slice(skip, skip + pageSize + 1).map(run => {
+        const {title, elapsed, size, eaten} = run.result;
+        return [dateFormat.format(run.startedAt), run.version, title, elapsed, size, eaten];
+      });
+    }
+    function decisionPage(skip) {
+      // Merge newest groups across concurrent rounds, loading a block only when reached.
+      const cursors = [...runs.values()].filter(run => run.count > 0).map(run => ({
+        run, index: run.count - 1, at: run.lastGroupAt, number: -1, rows: []
+      }));
+      const compare = (a, b) => a.at - b.at || a.run.id.localeCompare(b.run.id);
+      cursors.sort(compare);
+      const output = [];
+      while (cursors.length && output.length <= pageSize) {
+        const cursor = cursors.pop();
+        const {run} = cursor;
+        const get = () => {
+          const number = Math.floor(cursor.index / blockSize);
+          if (number !== cursor.number) {
+            cursor.number = number;
+            cursor.rows = blockAt(run, number);
+          }
+          return cursor.rows[cursor.index % blockSize];
+        };
+        const group = get();
+        if (group) {
+          if (skip > 0) skip--;
+          else output.push([dateFormat.format(run.startedAt), run.version, range(group.clock, group.endClock),
+            group.action, group.direction, range(group.size, group.endSize),
+            range(group.threats, group.endThreats), group.count]);
+        }
+        cursor.index--;
+        // A missing or partially written block must not hide older, readable blocks.
+        let previous;
+        while (cursor.index >= 0 && !(previous = get())) cursor.index--;
+        if (previous) {
+          cursor.at = previous.at;
+          let i = cursors.length;
+          while (i && compare(cursors[i - 1], cursor) > 0) i--;
+          cursors.splice(i, 0, cursor);
+        }
+      }
+      return output;
+    }
+    function render(name) {
+      const table = tables[name];
+      if (!table.visible) {
+        table.stale = true;
+        return;
+      }
+      table.stale = false;
+      const values = (name === 'results' ? resultPage : decisionPage)(table.page * pageSize);
+      if (!values.length && table.page) {
+        table.page = 0;
+        render(name);
+        return;
+      }
+      const nextRows = new Map();
+      const rows = values.slice(0, pageSize).map(fields => {
+        const signature = JSON.stringify(fields);
+        let row = table.rowCache.get(signature)?.shift();
+        if (!row) {
+          row = doc.createElement('tr');
+          for (const value of fields) {
+            const cell = doc.createElement('td');
+            cell.textContent = shown(value);
+            row.append(cell);
+          }
+        }
+        if (!nextRows.has(signature)) nextRows.set(signature, []);
+        nextRows.get(signature).push(row);
+        return row;
+      });
+      table.rowCache = nextRows;
+      if (table.rows.length !== rows.length || rows.some((row, i) => row !== table.rows[i])) {
+        table.body.replaceChildren(...rows);
+        table.rows = rows;
+      }
+      table.empty.hidden = rows.length > 0;
+      table.hasMore = values.length > pageSize;
+      table.more.hidden = !table.hasMore;
+      table.latest.hidden = table.page === 0;
+    }
+    const observer = typeof globalThis.IntersectionObserver === 'function'
+      ? new globalThis.IntersectionObserver(entries => {
+        for (const entry of entries) {
+          const table = Object.values(tables).find(t => t.section === entry.target);
+          if (!table) continue;
+          table.visible = entry.isIntersecting;
+          if (table.visible && table.stale) render(table.name);
+        }
+      }) : null;
+    for (const name of ['results', 'decisions']) {
+      const id = `fin-${name}`;
+      const table = tables[name] = {name, page: 0, visible: true, rows: [], rowCache: new Map(),
+        body: doc.getElementById(id), empty: doc.getElementById(id + '-empty'),
+        more: doc.getElementById(id + '-more'), latest: doc.getElementById(id + '-latest')};
+      table.section = table.body.closest?.('section');
+      if (observer && table.section) observer.observe(table.section);
+      table.more.onclick = () => {
+        if (table.hasMore) table.page++;
+        render(name);
+      };
+      table.latest.onclick = () => {
+        table.page = 0;
+        render(name);
+      };
+      render(name);
+    }
+    globalThis.addEventListener?.('storage', event => {
+      if (event.storageArea && event.storageArea !== storage) return;
+      const key = event.key;
+      if (key === null) {
+        runs.clear(); pending.clear();
+        block = null; dirty = false; writable = Boolean(storage);
+        if (active?.result) active = null;
+        if (active) {
+          // Keep controlling the current game; start a fresh log at the next observation.
+          active.count = 0; active.lastGroupAt = null;
+          runs.set(active.id, active);
+        }
+        for (const table of Object.values(tables)) {
+          table.page = 0; table.rows = []; table.rowCache.clear();
+          table.body.replaceChildren(); render(table.name);
+        }
+        if (writable) { note.hidden = true; note.textContent = ''; }
+        return;
+      }
+      if (!key?.startsWith(prefix) || !key.endsWith(':run') || active && key === keyFor(active.id, 'run')) return;
+      if (event.newValue == null) runs.delete(key.slice(prefix.length, -4));
+      else accept(key, read(key));
+      render('results'); render('decisions');
+    });
+    function flush() {
+      save();
+      render('decisions');
+    }
+    function begin(version) {
+      save();
+      const startedAt = stamp();
+      const id = globalThis.crypto?.randomUUID?.() || `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`;
+      active = {id, startedAt, version, count: 0, lastGroupAt: null, result: null};
+      runs.set(id, active);
+      block = null; dirty = true;
+      transitionAt = renderedAt = savedAt = -Infinity;
+      tables.decisions.page = 0;
+      save();
+    }
+    function decision({clock, action, direction, size, threats}) {
+      if (!active || active.result) return;
+      const prior = block?.rows[block.rows.length - 1];
+      const changed = !prior || prior.action !== action || prior.direction !== direction;
+      if (changed) {
+        if (active.count % blockSize === 0) block = {number: active.count / blockSize, rows: []};
+        const at = stamp();
+        block.rows.push({at, clock, endClock: clock, action, direction, size, endSize: size,
+          threats, endThreats: threats, count: 1});
+        active.count++; active.lastGroupAt = at;
+      } else {
+        prior.endClock = clock; prior.endSize = size; prior.endThreats = threats; prior.count++;
+      }
+      pending.set(keyFor(active.id, 'decisions:' + block.number), block.rows);
+      dirty = true;
+      const now = performance.now();
+      if (now - savedAt >= 1000) { save(); savedAt = now; }
+      if ((changed && now - transitionAt >= 350) || now - renderedAt >= 1000) {
+        if (!tables.decisions.page) render('decisions');
+        renderedAt = now;
+        if (changed) transitionAt = now;
+      }
+    }
+    function settle({title, size, elapsed, eaten}) {
+      if (!active || active.result) return;
+      active.result = {title, size, elapsed, eaten}; active.settledAt = stamp();
+      dirty = true;
+      tables.results.page = 0;
+      flush(); render('results');
+    }
+    return {begin, decision, settle, flush};
+  }
+  globalThis.GrowFinHistory = {create};
+})();
+</script><script>(() => {
   const el = id => document.getElementById(id);
   const frame = el('game'), selector = el('edition'), start = el('start');
+  let storage;
+  try { storage = globalThis.localStorage; } catch { /* Storage can be disabled in the browser. */ }
+  const history = GrowFinHistory.create(document,storage);
   const pressed = new Set();
   let active = false, ticker, deadline, direction, estimated, last, session = 0;
   const reasons = {escape:'避開威脅','intercept-growth':'攔截可吞食的獵物','scout-visible-dot':'接近小地圖白點','forage75-food-route':'沿途收集食物','cap200-finish':'尋找終盤成長路線','food-and-exploration':'覓食與探索'};
@@ -999,19 +1285,33 @@ return { readImage, chooseRoute, hudSpeed, reset(){ imageState=null; } };
     el('cover').hidden=showNativeResult; el('status').textContent=message;
     el('action').textContent=message;
   }
+  function recordResult(doc, title, hudSize) {
+    const description=doc.getElementById('description');
+    const fields=description?.querySelectorAll('b');
+    const finalSize=description?.textContent?.match(/(?:最終體型|Final size:)\s*(\d+)\s*[／/]\s*200/i);
+    let size=hudSize>0 ? '最後畫面 '+hudSize : null;
+    if(finalSize) size=finalSize[1];
+    else if(/成功過關|You win/i.test(title)) size='≥200';
+    history.settle({title, size, elapsed:fields?.[0]?.textContent.trim()||null,
+      eaten:fields?.[1]?.textContent.trim()||null});
+  }
   function tick(token) {
     if (!active || token!==session) return;
     const now=performance.now();
+    let clock=null, size=null, action='重新辨識畫面', heading=null, threats=null;
     try {
       const doc=frame.contentDocument;
-      const size=Number(doc.getElementById('size')?.textContent);
+      size=Number(doc.getElementById('size')?.textContent)||null;
       if (doc.querySelector('#gameEnding.visible') || doc.querySelector('#overlay:not(.hidden)')?.querySelector('#start')?.textContent.match(/再玩|again/i)) {
         const title=doc.getElementById('title').textContent.trim();
         finish(size>0 ? title+' · 體型 '+size : title, true);
+        recordResult(doc,title,size);
         return;
       }
+      clock=doc.getElementById('time')?.textContent.trim()||null;
       if (doc.querySelector('#pauseScreen.open')) {
         steer(null); el('action').textContent='遊戲已暫停';
+        action=el('action').textContent;
       } else if (size>0) {
         const speed=GrowFin.hudSpeed(size,doc.getElementById('mix')?.textContent);
         const follow=1-Math.exp(-4.2*Math.min(.25,(now-last)/1000));
@@ -1020,7 +1320,12 @@ return { readImage, chooseRoute, hudSpeed, reset(){ imageState=null; } };
         const view=GrowFin.readImage(doc.querySelector('canvas'),size,now,estimated);
         const d=GrowFin.chooseRoute(view.objects,size,view.map,speed,view.velocity,direction,selector.value,now,/NPC/i.test(doc.querySelector('#toast.show')?.textContent||''));
         if (d.mapStatus==='lost'||performance.now()-now>600) {steer(null);el('action').textContent='重新辨識畫面';}
-        else {direction=d;steer(d);el('action').textContent=reasons[d.reason]||'選擇安全路線';}
+        else {
+          direction=d;steer(d);el('action').textContent=reasons[d.reason]||'選擇安全路線';
+          action=el('action').textContent;
+          heading=pressed.size ? d.name : null;
+          threats=d.threats ?? null;
+        }
         el('metrics').textContent=(d.name||'')+'　體型 '+size+'　威脅 '+(d.threats||0);
       } else {
         steer(null);
@@ -1029,6 +1334,7 @@ return { readImage, chooseRoute, hudSpeed, reset(){ imageState=null; } };
       steer(null);
       el('action').textContent='重新辨識畫面';
     }
+    history.decision({clock,action,direction:heading,size,threats});
     last=now;
     ticker=setTimeout(()=>tick(token),100);
   }
@@ -1043,6 +1349,7 @@ return { readImage, chooseRoute, hudSpeed, reset(){ imageState=null; } };
       const button=frame.contentDocument?.getElementById('start');
       if(!button){finish('找不到遊戲入口');return;}
       clearTimeout(deadline);frame.contentWindow.focus();button.click();
+      history.begin(selector.value);
       // Route a manual replay on the native results screen through the controller, too.
       button.addEventListener('click',event=>{
         if(active || !frame.contentDocument?.contains(button))return;
@@ -1058,7 +1365,7 @@ return { readImage, chooseRoute, hudSpeed, reset(){ imageState=null; } };
   // Keep the native game focused when a pointer toggles the analysis panel.
   el('analysis').addEventListener('mousedown',e=>e.preventDefault());
   el('analysis').onchange=()=>{el('readout').hidden=!el('analysis').checked;};
-  addEventListener('pagehide',()=>{active=false;session++;clearTimeout(ticker);clearTimeout(deadline);steer(null);});
+  addEventListener('pagehide',()=>{active=false;session++;clearTimeout(ticker);clearTimeout(deadline);steer(null);history.flush();});
   async function initialize() {
     try {
       const response=await fetch('/api/versions');
