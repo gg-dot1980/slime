@@ -1,0 +1,24 @@
+{
+  "candidate": "claude-108",
+  "strategyValue": "claude-108",
+  "sourceCommit": "fe12559673fa69bcb10512a654d4c493e08135fa",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "99193eb7ce27dd962b3c1090bc23f268789ac1fe11b206271f937968a059f4fc",
+  "sourceGitBlob": "e51926a4498d1a48431019716640d20db7e6119a",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "frozenAt": "2026-12-04 (Asia/Taipei)",
+  "tickMs": 100,
+  "base": "claude-106",
+  "workflow": "mobile-first: mobile cohort 384x467 v2.22 screen 12 (>=6/12), run with OBSERVE=1 PMETRIC=1 so perception metrics come from the same games",
+  "v2.13": "code path equals claude-55 (screen 9/12, confirmation 6/12); not rerun",
+  "geometry": {
+    "mobile": "window 402x753 portrait, native canvas 384x467, DPR 1, touch joystick + boost (OCR_GEOMETRY=mobile)"
+  },
+  "mobile": "primary",
+  "basis": "claude-107 (target + heading hysteresis) cut flips but also NPC meals live (14 -> 10.5, -21.1 +/- 23.9 vs claude-100). Half of claude-106's flips kept the same target. DET iPhone v2.22 10 games with claude-108: 20.9 flips/min (claude-106 28.5), near-tie flips 199 -> 17, bursts 324 -> 173, NPC meals median 11.5 (same).",
+  "change": "C38.leg108 (small view, v2.22 and v2.13 via the claude-103 port; planHunt46, outside an escape): when the chosen path's first leg turns more than 45 deg from the current heading, another safe path to the same target whose first leg stays within 45 deg is taken if it scores within max(0.6, 25%). A different target is never held. Otherwise claude-106."
+}
