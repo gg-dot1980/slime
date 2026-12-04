@@ -1,0 +1,32 @@
+{
+  "candidate": "claude-fin",
+  "role": "end of the Claude series: one unified rule set for every game edition and view size",
+  "page": "/ocr-claude-fin (standalone single-game page, design from /ocr-grow-fin)",
+  "sourceCommit": "4e8006ef0209415bb935180e8aa7c2931c28e161",
+  "derivedFrom": {
+    "path": "src/ocr-claude.html",
+    "sha256": "99193eb7ce27dd962b3c1090bc23f268789ac1fe11b206271f937968a059f4fc",
+    "ruleSet": "claude-103",
+    "method": "src/ocr-claude-fin/derive.mjs: strategy fixed to claude-103; v2.22-path and small-view (<700 px) switches always on; planGrow46 always planHunt46; flags constant-folded (terser, no mangling)"
+  },
+  "controller": {
+    "path": "src/ocr-claude-fin/controller.js",
+    "sha256": "c0ccb3667743bd299fa1aa85d07c523722d02b7f054e184740b95cf69e5c90b7",
+    "gitBlob": "b061750738f370d5ce70e2e08f5a5f04b54626bb"
+  },
+  "page_html": {
+    "path": "src/ocr-claude-fin/index.html",
+    "sha256": "f841856fc91c3501e30c3acdeb36bb53f02b42f423fab5214e0f98080fff0650",
+    "gitBlob": "4384ec7d4f89ba6e5fa51d4a7c39a220a3de65f8"
+  },
+  "rulesOn": ["bigSafe", "calm", "cap200", "clipArc", "commit", "crowd100", "cruise99", "finish", "hunt92", "hunt93", "huntFix", "huntGate", "inspect", "isoLate", "lateMeal", "midGap", "pursuit", "softClip", "spawnWall", "splitWhite", "standoff", "wallAware", "whiteHunt"],
+  "physicsByEdition": {
+    "v2.13": "NPC spawn size fixed (max 155); no cap; no immunity",
+    "v2.20/v2.21": "spawn size x R/25; no cap; no immunity",
+    "v2.22+": "spawn size x R/25, cap 200; immune from HUD 186 (no NPC can be 1.08x larger)"
+  },
+  "gameBlobs": {"v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427", "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"},
+  "tickMs": 100,
+  "overrunDiscardMs": 200,
+  "frozenAt": "2026-12-04 (Asia/Taipei)"
+}
