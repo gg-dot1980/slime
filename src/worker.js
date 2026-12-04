@@ -1,6 +1,7 @@
 const consoleAssets = new Map(__OCR_CONSOLE_ASSETS__);
 const SITEMAP_XML = __SITEMAP_XML__;
 const ROBOTS_TXT = __ROBOTS_TXT__;
+const GROW_FIN_HTML = __GROW_FIN_HTML__;
 const OCR_GROW_HTML = __OCR_GROW_HTML__;
 // The build embeds the existing game HTML here; no external runtime packages.
 const OCR_TEST_HTML = __OCR_TEST_HTML__;
@@ -35,6 +36,10 @@ function consoleResponse(request, pathname) {
   }});
 }
 export default {async fetch(request,env){const url=new URL(request.url);
+if (url.pathname === '/ocr-grow-fin' || url.pathname === '/ocr-grow-fin/') {
+  if (!['GET','HEAD'].includes(request.method)) return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});
+  return new Response(request.method === 'HEAD' ? null : GROW_FIN_HTML,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}});
+}
 if(url.pathname.startsWith('/ocr-console/'))return consoleResponse(request,url.pathname);
 if(url.pathname==='/sitemap.xml'||url.pathname==='/robots.txt'){const xml=url.pathname==='/sitemap.xml';return new Response(request.method==='HEAD'?null:xml?SITEMAP_XML:ROBOTS_TXT,{headers:{'Content-Type':xml?'application/xml; charset=utf-8':'text/plain; charset=utf-8','Cache-Control':'public, max-age=300'}});}if(['/ocr-grow','/ocr-grow/'].includes(url.pathname))return new Response(request.method==='HEAD'?null:OCR_GROW_HTML,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}});if(['/ocr-test','/ocr-test/','/ocr-test.html'].includes(url.pathname))return new Response(OCR_TEST_HTML,{headers:{'content-type':'text/html; charset=utf-8','Cache-Control':'no-store'}});if(['/ocr1','/ocr1/','/ocr1.html'].includes(url.pathname))return new Response(OCR1_HTML,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}});if(['/ocr3','/ocr3/','/ocr3.html'].includes(url.pathname))return new Response(OCR3_HTML,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}});if(['/ocr2','/ocr2/','/ocr2.html'].includes(url.pathname))return new Response(OCR2_HTML,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}});if(url.pathname==='/ocr'||url.pathname==='/ocr/'||url.pathname==='/ocr.html')return new Response(OCR_HTML,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}});if(url.pathname==='/controller.html')return new Response(CONTROLLER_HTML,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}});if(url.pathname==='/release'||url.pathname==='/release/')return new Response(RELEASE_HTML,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}});if(['/api/versions','/api/versions/','/api/versions.json'].includes(url.pathname))return json(VERSIONS);const version=url.pathname.replace(/^\//,'').replace(/\/$/,'');if(Object.hasOwn(GAMES,version))return new Response(GAMES[version],{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}});if(!url.pathname.startsWith('/api/'))return new Response(HTML,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}});
 try{if(request.method==='POST'&&request.headers.get('Origin')&&request.headers.get('Origin')!==url.origin)return json({error:'來源不符'},403);const db=database(env);let id=await identity(request);
