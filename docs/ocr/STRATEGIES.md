@@ -74,10 +74,13 @@ Grow 從小地圖紅白點追避，逐步加入接觸後退路、鏡頭定位及
 
 ## Claude
 
+**系列終點是 [Claude Fin](repro/claude-fin/README.md)（2026-12-04，頁面 `/ocr-claude-fin`）**：claude-103 的規則集去掉所有版本與畫面分流，一條決策路徑處理所有版本和畫面大小，只保留遊戲物理差異。之後不再新增 claude-NN 候選。
+
 Claude 的迭代從食物與小地圖目標選擇，延伸到貼邊物件大小、危險記憶、碎片合併與避牆。此家族可逐版切換 Claude1 至 Claude70，控制台預設 Claude26。原生選單另有 grow-6 和 test-026 兩個比較基準。Claude22 和 Claude26、Claude27 的成對比較在兩個遊戲版本皆無過關，依協議保留 Claude22；Claude27 兩版都顯著較差。
 
 | 版本或實驗 | 策略變更或研究問題 | 控制台狀態 | 來源與證據 |
 | --- | --- | --- | --- |
+| Claude Fin | 系列終點：claude-103 規則集統一成單一路徑（23 條規則），版本只影響物理（生成大小、200 上限）；iPhone 決定性逐決策比對與 claude-103 相同（v2.22 100%；v2.13 只差生成大小修正），桌機 QHD 同種子 6 對：v2.22 3/6 對 3/6、v2.13 2/6 對 5/6 | 單獨頁面 `/ocr-claude-fin` | [來源](../../src/ocr-claude-fin/README.md) · [紀錄](repro/claude-fin/README.md) |
 | Claude108 | claude-106＋同一目標的繞法選順方向的；決定性：大轉彎 28.5→20.9／分、吃 NPC 不變；真實時間 iPhone v2.22 16 種子：死亡 2，比 claude-100 −3.6 ± 20.8（claude-100 為前一天執行） | 可選 `claude-108` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/fe12559673fa69bcb10512a654d4c493e08135fa/src/ocr-claude.html) · [紀錄](repro/claude-108/README.md) |
 | Claude107 | claude-106＋目標與方向遲滯；決定性：大轉彎 28.5→21.6／分；真實時間 iPhone v2.22 16 種子：吃 NPC 14→10.5，比 claude-100 −21.1 ± 23.9 | 可選 `claude-107` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/d7c5ae7aa22b3a0c7b32e7a81c67bce5cd25dc66/src/ocr-claude.html) · [紀錄](repro/claude-107/README.md) |
 | Claude106 | claude-103＋v2.13 只追 3 秒內追得到的白點；真實時間 iPhone v2.13 16 種子：食物 36→42、到 100 141→126.5 秒，最終體型同 claude-103（+0.4 ± 7.0），仍無局到 150 | 可選 `claude-106` | [控制器原碼](https://github.com/gg-dot1980/slime/blob/3444ea0c8296d8a2a564d1157d6d374833ce5381/src/ocr-claude.html) · [紀錄](repro/claude-106/README.md) |

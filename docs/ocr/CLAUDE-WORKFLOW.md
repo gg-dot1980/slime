@@ -6,6 +6,10 @@
 
 兩份都是 d283cb8。Claude 的策略與紀錄都放在 `ocr` 分支。本文不修改正式 OCR4 規格與驗收。
 
+## Claude 系列終點：Claude Fin（2026-12-04，使用者決定）
+
+Claude 系列到 [Claude Fin](repro/claude-fin/README.md) 結束，之後不再新增 claude-NN 候選。Fin 是單獨頁面 `/ocr-claude-fin`（設計沿用 `/ocr-grow-fin`）：claude-103 的規則集去掉所有版本與畫面分流，一條決策路徑處理所有版本和畫面大小，只保留遊戲物理的版本差異。iPhone 上與 claude-103 逐決策相同；桌機 v2.13 統一後較差（同種子 2/6 對 5/6）。
+
 ## 手機組為主（2026-12-01，使用者決定）
 
 **claude-55 以後的 Claude 候選，以手機組為主要測試**，桌機 QHD 只作附帶參考。
