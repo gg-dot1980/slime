@@ -305,9 +305,7 @@
       const selected = session.release?.controllerRoute ? 'release:' + session.release.id : session.strategyValue;
       options($('variantChoice'), [...snapshots, ...baselines], selected);
     } else {
-      options($('variantChoice'), session.family.id === 'claude' ? [
-        {value: 'claude-fin', label: releases.get('claude-fin').label}, ...catalog.claudeOptions
-      ] : variants, session.strategyValue);
+      options($('variantChoice'), session.family.id === 'claude' ? catalog.claudeMenu : variants, session.strategyValue);
     }
     const variantField = $('variantChoice').closest('[data-variant-field]');
     if (variantField) variantField.hidden = !variants.length;

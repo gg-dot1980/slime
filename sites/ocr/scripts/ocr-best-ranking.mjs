@@ -1,8 +1,5 @@
-import {readFileSync} from 'node:fs';
+import {releaseTimes, chronology} from './ocr-release-times.mjs';
 
-const releaseTimes = JSON.parse(readFileSync(new URL('../src/ocr-best-engines/release-times.json', import.meta.url)));
-const chronology = (a, b) => (releaseTimes[b]?.time || '').localeCompare(releaseTimes[a]?.time || '') ||
-  (b === 'ocr2' ? 'ocr2-v5' : b).localeCompare(a === 'ocr2' ? 'ocr2-v5' : a, 'en', {numeric: true});
 function dateLabel(id) {
   const date = releaseTimes[id]?.time;
   return date ? '<time datetime="' + date + '">' + date.slice(0,10) + '</time>' : '日期待核實';
@@ -57,7 +54,11 @@ function timeline(rows) {
     'ocr2':['OCR2 v5','/ocr2'], 'ocr2-v3':['OCR2 v3','#legacy-ocr']
   };
   for (const n of [23,24,25,26]) extras['test-0' + n] = ['OCR Test test-0' + n,'#test-sources'];
-  for (const n of [1,2,3,4]) extras['claude-' + n] = ['Claude' + n, '/ocr-all?release=claude-' + n];
+  for (const id of Object.keys(releaseTimes)) {
+    if (/^claude-\d+$/.test(id) && !entries.has(id) && !extras[id]) {
+      entries.set(id, ['Claude' + id.slice(7), '<a href="/ocr-all?release=' + id + '">開啟策略</a>']);
+    }
+  }
   for (const [id,,,report] of acceptance) {
     const row = rows.find(row => row.id === id);
     entries.set(id,[row.entry.version,'<a href="/ocr-all?release=' + id + '">開啟策略</a>　<a href="' +
@@ -77,7 +78,7 @@ function timeline(rows) {
     return '<tr data-release="' + id + '" data-latest="' + latest + '"><th scope="row">' + name + '</th><td>' + date + '</td><td>' + links + '</td></tr>';
   }).join('');
   return '<details class="chronology" id="strategy-timeline" open><summary>全部策略（' + entries.size +
-    '） · 由新到舊</summary><p>收錄本頁列有成績或驗證狀態的策略。點選台灣日期可查看首次公開提交。</p>' +
+    '） · 由新到舊</summary><p>收錄可選的 Claude 版本，以及其他系列已列出成績或驗證狀態的策略。點選台灣日期可查看首次公開提交。</p>' +
     '<input type="checkbox" id="latest-only" checked aria-controls="release-table"> <label for="latest-only">只顯示各系列最新版</label>' +
     '<div class="sheet"><table id="release-table"><thead><tr><th scope="col">策略</th><th scope="col">公開日期</th><th scope="col">入口</th></tr></thead><tbody>' + list + '</tbody></table></div></details>';
 }

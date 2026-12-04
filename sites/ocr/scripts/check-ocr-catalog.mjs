@@ -54,6 +54,18 @@ for (const id of ['grow-fin','claude-fin']) {
   const html = await page(fin.controllerRoute);
   assert(html.includes('id="edition"') && html.includes('id="start"') && html.includes('<h1>' + fin.version + '</h1>'));
 }
+const publicTimes = JSON.parse(await readFile('src/ocr-best-engines/release-times.json', 'utf8'));
+const expectedClaude = Object.keys(publicTimes).filter(id => id.startsWith('claude-')).sort((a, b) =>
+  Date.parse(publicTimes[b].time) - Date.parse(publicTimes[a].time) || b.localeCompare(a, 'en', {numeric: true}));
+const upstreamMenu = (await readFile('src/ocr-claude.html', 'utf8')).match(/<select id="strategy">([\s\S]*?)<\/select>/)[1];
+const upstreamValues = [...upstreamMenu.matchAll(/<option value="([^"]+)"/g)].map(match => match[1]);
+assert.deepEqual([...options].sort(), upstreamValues.sort());
+const references = options.filter(id => !id.startsWith('claude-'));
+assert.deepEqual(options, [...expectedClaude.filter(id => id !== 'claude-fin'), ...references]);
+assert.deepEqual(Array.from(catalog.claudeMenu, o => o.value), [...expectedClaude, ...references]);
+assert.deepEqual(Array.from(catalog.history.filter(row => row.family === 'claude'), row => row.id), expectedClaude);
+const rankedClaude = [...best.matchAll(/<tr data-release="(claude-[^"]+)"/g)].map(match => match[1]);
+assert.deepEqual(rankedClaude, expectedClaude);
 assert.deepEqual(Array.from(catalog.claudeOptions, o => o.value), options);
 assert.equal(Math.max(...options.map(o => Number(/^claude-(\d+)$/.exec(o)?.[1] || 0))), maxClaude);
 assert.ok(grow.includes('Grow' + maxGrow + ' ·'));

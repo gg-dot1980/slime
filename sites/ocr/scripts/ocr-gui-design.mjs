@@ -3,6 +3,8 @@ import {readFile} from 'node:fs/promises';
 import {makeGrowBundle} from './claude-games.mjs';
 import {hostClaude} from './host-claude.mjs';
 
+import {releaseTimes, claudeOrder} from './ocr-release-times.mjs';
+
 const directory = 'src/ocr-gui-design';
 const read = path => readFile(path, 'utf8');
 const games = ['v2.13', 'v2.22'];
@@ -70,7 +72,12 @@ export async function loadResearch(growHtml, claudeHtml) {
   for (const [family, number] of [['grow', currentGrow], ['claude', currentClaude]]) {
     if (!seen.has(family + '-' + number)) throw new Error('Add the current ' + family + ' release and its published evidence to research.json');
   }
-  return {releases, currentGrow, currentClaude, growOptions, claudeOptions};
+  const claudeIds = claudeOptions.filter(option => option.value.startsWith('claude-')).map(option => option.value);
+  claudeIds.push('claude-fin');
+  for (const id of claudeIds) {
+    if (!releaseTimes[id]?.time) throw new Error('Missing first public Claude release time for ' + id);
+  }
+  return {releases, currentGrow, currentClaude, growOptions, claudeOptions, claudeIds: claudeIds.sort(claudeOrder)};
 }
 
 export async function buildGuiAssets(research, gameFiles, current) {
@@ -105,7 +112,7 @@ export async function buildGuiAssets(research, gameFiles, current) {
         .replace(/Grow\d+ 手機研究候選／/, entry.version + ' 手機研究候選／');
       if (!label.startsWith(displayed)) page = page.replace(/(<h1>[^<]+<\/h1>)<p>[^<]*<\/p>/, '$1');
     }
-    const html = isGrow ? page : hostClaude(raw).replace('__GROW_GAMES__', () =>
+    const html = isGrow ? page : hostClaude(raw, {sortMenu: false}).replace('__GROW_GAMES__', () =>
       JSON.stringify(makeGrowBundle(gameFiles,current)).replaceAll('<', '\\u003c'));
     assets.push([slug, ['text/html', html]]);
   }

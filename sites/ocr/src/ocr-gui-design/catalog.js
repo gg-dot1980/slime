@@ -2212,11 +2212,14 @@
     const old = byId.get(entry.id);
     byId.set(entry.id, {...old, ...entry, evidence: entry.title ? entry.evidence : old?.evidence || entry.evidence});
   }
+  const claudeRank = new Map(research.claudeIds.map((id, index) => [id, index]));
   const latestByFamily = {};
   const releaseOrder = entry => entry.standalone ? entry.afterNumber + 0.5 : Number(entry.id.split('-')[1]);
   const records = families.flatMap(family => {
     const list = [...byId.values()].filter(item => item.family === family.id);
-    if (['grow', 'claude'].includes(family.id)) {
+    if (family.id === 'claude') {
+      list.sort((a, b) => claudeRank.get(a.id) - claudeRank.get(b.id));
+    } else if (family.id === 'grow') {
       list.sort((a, b) => releaseOrder(b) - releaseOrder(a));
     }
     // Numbered candidates can share a native strategy value but use different controller pages.
@@ -2224,6 +2227,10 @@
     if (latest) latestByFamily[family.id] = latest.id;
     return list;
   });
-  window.OCR_CONSOLE_CATALOG = { families, latestByFamily, history: records, growOptions: research.growOptions, claudeOptions: research.claudeOptions,
+  const nativeClaude = new Map(research.claudeOptions.map(option => [option.value, option]));
+  const claudeMenu = research.claudeIds.map(id => nativeClaude.get(id) || {value: id, label: byId.get(id).label});
+  claudeMenu.push(...research.claudeOptions.filter(option => !claudeRank.has(option.value)));
+
+  window.OCR_CONSOLE_CATALOG = { families, claudeMenu, latestByFamily, history: records, growOptions: research.growOptions, claudeOptions: research.claudeOptions,
     currentGrow: 'grow-' + research.currentGrow };
 })();
