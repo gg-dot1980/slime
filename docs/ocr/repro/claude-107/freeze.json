@@ -1,0 +1,24 @@
+{
+  "candidate": "claude-107",
+  "strategyValue": "claude-107",
+  "sourceCommit": "d7c5ae7aa22b3a0c7b32e7a81c67bce5cd25dc66",
+  "sourcePath": "src/ocr-claude.html",
+  "sourceSha256": "f4c665ff710e94e71cf8732e87a8061ea21fde8c37a738f51a719f5cdac42516",
+  "sourceGitBlob": "b9017407226cabd4852f3bfbf3b17203238d6880",
+  "servedAs": "npm run build + npm run dev, /ocr-gui-design/claude/",
+  "gameBlobs": {
+    "v2.13": "16d41cdf2997baf0b3af33567b201d2dfb835427",
+    "v2.22": "30af12f7608da91514711ecdbc01b57654ab2eab"
+  },
+  "frozenAt": "2026-12-04 (Asia/Taipei)",
+  "tickMs": 100,
+  "base": "claude-106",
+  "workflow": "mobile-first: mobile cohort 384x467 v2.22 screen 12 (>=6/12), run with OBSERVE=1 PMETRIC=1 so perception metrics come from the same games",
+  "v2.13": "code path equals claude-55 (screen 9/12, confirmation 6/12); not rerun",
+  "geometry": {
+    "mobile": "window 402x753 portrait, native canvas 384x467, DPR 1, touch joystick + boost (OCR_GEOMETRY=mobile)"
+  },
+  "mobile": "primary",
+  "basis": "User report (iPhone): prey passed and ignored, turning on the spot when two sides look alike. DECLOG on claude-106 (DET iPhone v2.22, 10 games): 28.5 direction flips/min (>~100 deg), 324 bursts of 3 flips in 2 s, 30% of flips with the opposite path within 10% of the best score, half of flips keeping the same target; meal-classed prey within 120 px eaten within 2 s 77%. With claude-107 on the same seeds: 21.6 flips/min, near-tie flips 199 -> 27, bursts 226.",
+  "change": "C38.hold107 (small view, v2.22 and v2.13 via the claude-103 port; planHunt46, outside an escape): (1) target hysteresis - the previous NPC-meal or food target, carried by the player's and its own velocity, is kept while a safe path to it scores within max(0.6, 25%) of the best; (2) heading hysteresis relative to the score - if the chosen first leg turns more than 45 deg from the current heading, the best safe path within 45 deg wins unless the top path is 20% better (claude-69's fixed 0.6 margin is about 4% of the median best score at a flip). Otherwise claude-106."
+}
