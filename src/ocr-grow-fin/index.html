@@ -977,7 +977,7 @@ return { readImage, chooseRoute, hudSpeed, reset(){ imageState=null; } };
   const el = id => document.getElementById(id);
   const frame = el('game'), selector = el('edition'), start = el('start');
   const pressed = new Set();
-  let active = false, ticker, deadline, direction, estimated, last, initialSeconds, session = 0;
+  let active = false, ticker, deadline, direction, estimated, last, session = 0;
   const reasons = {escape:'避開威脅','intercept-growth':'攔截可吞食的獵物','scout-visible-dot':'接近小地圖白點','forage75-food-route':'沿途收集食物','cap200-finish':'尋找終盤成長路線','food-and-exploration':'覓食與探索'};
   function input(type, key) {
     const w = frame.contentWindow;
@@ -993,28 +993,22 @@ return { readImage, chooseRoute, hudSpeed, reset(){ imageState=null; } };
     for (const k of pressed) if (!next.has(k)) {input('keyup',k);pressed.delete(k);}
     for (const k of next) if (!pressed.has(k)) {input('keydown',k);pressed.add(k);}
   }
-  function finish(message) {
+  function finish(message, showNativeResult = false) {
     clearTimeout(ticker); clearTimeout(deadline); active=false; session++; steer(null);
     selector.disabled=false; start.disabled=false; start.textContent='再開單局';
-    el('cover').hidden=false; el('status').textContent=message;
+    el('cover').hidden=showNativeResult; el('status').textContent=message;
     el('action').textContent=message;
   }
   function tick(token) {
     if (!active || token!==session) return;
+    const now=performance.now();
     try {
-      const doc=frame.contentDocument, now=performance.now();
-      const size=Number(doc.getElementById('size').textContent);
+      const doc=frame.contentDocument;
+      const size=Number(doc.getElementById('size')?.textContent);
       if (doc.querySelector('#gameEnding.visible') || doc.querySelector('#overlay:not(.hidden)')?.querySelector('#start')?.textContent.match(/再玩|again/i)) {
-        finish(doc.getElementById('title').textContent.trim()+' · 體型 '+size); return;
-      }
-      const clock=/^(\d+):(\d{2})$/.exec(doc.getElementById('time')?.textContent.trim()||'');
-      if(clock) {
-        const remaining=Number(clock[1])*60+Number(clock[2]);
-        if(initialSeconds===null && remaining>0) initialSeconds=remaining;
-        if(initialSeconds!==null && initialSeconds-remaining>=150) {
-          doc.getElementById('pauseButton')?.click();
-          finish('已到 150 遊戲秒 · 體型 '+size);return;
-        }
+        const title=doc.getElementById('title').textContent.trim();
+        finish(size>0 ? title+' · 體型 '+size : title, true);
+        return;
       }
       if (doc.querySelector('#pauseScreen.open')) {
         steer(null); el('action').textContent='遊戲已暫停';
@@ -1028,14 +1022,20 @@ return { readImage, chooseRoute, hudSpeed, reset(){ imageState=null; } };
         if (d.mapStatus==='lost'||performance.now()-now>600) {steer(null);el('action').textContent='重新辨識畫面';}
         else {direction=d;steer(d);el('action').textContent=reasons[d.reason]||'選擇安全路線';}
         el('metrics').textContent=(d.name||'')+'　體型 '+size+'　威脅 '+(d.threats||0);
+      } else {
+        steer(null);
       }
-      last=now;ticker=setTimeout(()=>tick(token),100);
-    } catch {finish('無法讀取遊戲畫面，請重新開局');}
+    } catch {
+      steer(null);
+      el('action').textContent='重新辨識畫面';
+    }
+    last=now;
+    ticker=setTimeout(()=>tick(token),100);
   }
   start.onclick=()=>{
     if (active) return;
     const token=++session;
-    active=true; initialSeconds=null; start.disabled=true; selector.disabled=true; el('cover').hidden=false;
+    active=true; start.disabled=true; selector.disabled=true; el('cover').hidden=false;
     el('status').textContent='載入原版遊戲…';el('metrics').textContent='';
     GrowFin.reset();direction={x:1,y:0};estimated={x:0,y:0};
     frame.onload=()=>{
@@ -1043,6 +1043,13 @@ return { readImage, chooseRoute, hudSpeed, reset(){ imageState=null; } };
       const button=frame.contentDocument?.getElementById('start');
       if(!button){finish('找不到遊戲入口');return;}
       clearTimeout(deadline);frame.contentWindow.focus();button.click();
+      // Route a manual replay on the native results screen through the controller, too.
+      button.addEventListener('click',event=>{
+        if(active || !frame.contentDocument?.contains(button))return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        start.click();
+      },true);
       el('cover').hidden=true;last=performance.now();tick(token);
     };
     deadline=setTimeout(()=>{if(token===session)finish('載入逾時，請重新開局');},20000);
