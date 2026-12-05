@@ -77,3 +77,15 @@ async function storeRecordingVideo(request, bucket, id) {
   if (!winner) throw Error('Video storage unavailable');
   return recordingVideoJson({saved: true, duplicate: !stored, video: recordingVideoInfo(winner)});
 }
+
+async function readRecordingVideo(bucket, id, cors) {
+  const object = await bucket.get(recordingVideoKey(id));
+  if (!object) return recordingVideoJson({error: 'video not found'}, 404, cors);
+  return new Response(object.body, {headers: {
+    ...cors,
+    'Content-Type': object.httpMetadata.contentType,
+    'Content-Length': String(object.size),
+    'X-Content-Type-Options': 'nosniff',
+    'Cache-Control': 'no-store'
+  }});
+}

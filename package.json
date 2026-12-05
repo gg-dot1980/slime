@@ -1,14 +1,21 @@
 {
-  "name": "slime-arena",
+  "name": "chromatic-field-lab",
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.mjs",
+    "build": "node scripts/build.mjs && node deploy/package.mjs",
     "db:generate": "drizzle-kit generate",
-    "dev": "node scripts/preview.mjs"
+    "dev": "npm run build && wrangler d1 migrations apply DB --local && wrangler dev --local",
+    "deploy": "wrangler d1 migrations apply DB --remote && wrangler deploy",
+    "verify": "node scripts/check-ocr-catalog.mjs && node scripts/check-ocr-best-chronology.mjs && node scripts/check-recording-read-auth.mjs && node scripts/check-recording-video-store.mjs",
+    "predeploy": "npm run build"
   },
   "devDependencies": {
     "drizzle-kit": "0.31.4",
-    "drizzle-orm": "0.44.5"
+    "drizzle-orm": "0.44.5",
+    "wrangler": "4.50.0"
+  },
+  "engines": {
+    "node": ">=22.13.0"
   }
 }

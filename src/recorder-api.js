@@ -1,4 +1,5 @@
-// Same-origin recorder uploads. The public Worker does not serve stored runs or video.
+// Player-input recorder API (inlined into the Worker by scripts/build.mjs).
+// Event data stays in D1. Optional gameplay videos are stored separately in R2.
 const REC_RESULTS = new Set(['clear', 'timeout', 'eaten', 'aborted']);
 const REC_MAX_CHUNK = 262144;      // bytes per chunk upload
 const REC_MAX_EVENTS = 20000;      // events per chunk
@@ -6,9 +7,13 @@ const REC_MAX_CHUNKS = 400;        // chunks per recording
 const REC_DAILY_LIMIT = 300;       // recordings per recorder id per day
 let recTablesReady = false;
 
-const recJson = (value, status = 200) => Response.json(value, {
-  status, headers: {'Cache-Control': 'no-store'}
-});
+const recCors = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'GET, OPTIONS',
+  'Access-Control-Allow-Headers': 'X-Slime-Key, X-Slime-Time, X-Slime-Nonce, X-Slime-Signature',
+  'Access-Control-Max-Age': '86400'
+};
+const recJson = (value, status = 200, cors = false) => Response.json(value, {status, headers: {'Cache-Control': 'no-store', ...(cors ? recCors : {})}});
 
 async function recEnsureTables(db) {
   if (recTablesReady) return;
@@ -73,20 +78,105 @@ function recClient(raw, request, consent) {
   return JSON.stringify(out);
 }
 
+function recMeta(row) {
+  let client = {};
+  try { client = JSON.parse(row.client || '{}'); } catch {}
+  return {
+    id: row.id, recorder: String(row.recorder).slice(0, 8), day: row.day, version: row.version,
+    label: row.label, client, started: row.started, updated: row.updated, chunks: row.chunks,
+    events: row.events, result: row.result ?? null, size: row.size ?? null, eaten: row.eaten ?? null,
+    seconds: row.seconds ?? null, ended: row.ended ?? null
+  };
+}
+
 async function recordingApi(request, env, url, games) {
-  if (request.method !== 'POST') return new Response(null, {
-    status: 405, headers: {Allow: 'POST', 'Cache-Control': 'no-store'}
-  });
-  if (request.headers.get('Origin') !== url.origin) return recJson({error: '來源不符'}, 403);
-  const parts = url.pathname.replace(/\/$/, '').split('/').slice(3);
-  const [id, action] = parts;
-  if (parts.length && !(parts.length === 2 && ['chunks', 'video'].includes(action) &&
-      /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(id))) {
-    return recJson({error: 'not found'}, 404);
-  }
+  if (request.method === 'OPTIONS') return new Response(null, {status: 204, headers: recCors});
   try {
+    if (request.method === 'GET') {
+      if (!await authorizeRecordingRead(request, env)) return recJson({error: 'recording signature required'}, 401, true);
+    } else if (request.method === 'POST') {
+      if (request.headers.get('Origin') !== url.origin) return recJson({error: '來源不符'}, 403);
+    } else {
+      return recJson({error: 'method not allowed'}, 405);
+    }
+    const parts = url.pathname.replace(/\/$/, '').split('/').slice(3);
+    const id = parts[0] || '';
+    const collection = parts.length === 0;
+    const validId = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(id);
+    const video = parts.length === 2 && parts[1] === 'video';
+    const knownRoute = video || (request.method === 'GET' ? parts.length === 1 : parts.length === 2 && parts[1] === 'chunks');
+    if (!collection && !(validId && knownRoute)) {
+      return recJson({error: 'not found'}, 404, request.method === 'GET');
+    }
     const db = database(env);
     await recEnsureTables(db);
+
+    if (request.method === 'GET') {
+      if (!id) {
+        const where = [], args = [];
+        const version = url.searchParams.get('version');
+        if (version) { where.push('version=?'); args.push(version); }
+        const label = url.searchParams.get('label');
+        if (label) { where.push('label=?'); args.push(label); }
+        const result = url.searchParams.get('result');
+        if (result === 'open') where.push('result IS NULL');
+        else if (result) { where.push('result=?'); args.push(result); }
+        const from = Number(url.searchParams.get('from'));
+        if (Number.isFinite(from) && from > 0) { where.push('started>=?'); args.push(from); }
+        const to = Number(url.searchParams.get('to'));
+        if (Number.isFinite(to) && to > 0) { where.push('started<?'); args.push(to); }
+        const before = url.searchParams.get('before');
+        if (before) {
+          const cursor = /^(\d{1,15})(?::([a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}))?$/.exec(before);
+          if (!cursor) return recJson({error: 'invalid cursor'}, 400, true);
+          const started = Number(cursor[1]);
+          if (cursor[2]) {
+            where.push('(started, id) < (?, ?)');
+            args.push(started, cursor[2]);
+          } else {
+            where.push('started<?');
+            args.push(started);
+          }
+        }
+        const limit = Math.min(500, Math.max(1, Math.trunc(Number(url.searchParams.get('limit'))) || 200));
+        const sql = 'SELECT * FROM recordings' + (where.length ? ' WHERE ' + where.join(' AND ') : '') + ' ORDER BY started DESC, id DESC LIMIT ?';
+        const rows = (await db.prepare(sql).bind(...args, limit).all()).results || [];
+        const items = rows.map(recMeta);
+        const last = items[items.length - 1];
+        return recJson({items, next: items.length === limit ? last.started + ':' + last.id : null}, 200, true);
+      }
+      const row = await db.prepare('SELECT * FROM recordings WHERE id=?').bind(id).first();
+      if (!row) return recJson({error: 'not found'}, 404, true);
+      if (video) return await readRecordingVideo(env.BUCKET, id, recCors);
+      const storedVideo = env.BUCKET ? await env.BUCKET.head(recordingVideoKey(id)) : null;
+      // Page the stored arrays to bound memory for long sessions, while preserving
+      // the original single-object response format used by offline analysis.
+      const meta = {...recMeta(row), format: 'slime-rec-1', video: recordingVideoInfo(storedVideo)};
+      const encoder = new TextEncoder();
+      let lastSeq = -1, hasEvents = false;
+      const stream = new ReadableStream({
+        start(controller) {
+          controller.enqueue(encoder.encode(JSON.stringify(meta).slice(0, -1) + ',"events":['));
+        },
+        async pull(controller) {
+          const {results} = await db.prepare('SELECT seq,data FROM recording_chunks WHERE recording=? AND seq>? ORDER BY seq LIMIT 16')
+            .bind(id, lastSeq).all();
+          for (const chunk of results) {
+            lastSeq = chunk.seq;
+            const items = chunk.data.slice(1, -1); // stored as JSON.stringify(events)
+            if (!items) continue;
+            controller.enqueue(encoder.encode((hasEvents ? ',' : '') + items));
+            hasEvents = true;
+          }
+          if (results.length < 16) {
+            controller.enqueue(encoder.encode(']}'));
+            controller.close();
+          }
+        }
+      });
+      return new Response(stream, {headers: {'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...recCors}});
+    }
+
     if (!id) {
       const body = await recBody(request, 4096);
       const version = recText(body.version, 16);
@@ -106,7 +196,7 @@ async function recordingApi(request, env, url, games) {
       return recJson({id: rid, token, day});
     }
 
-    if (action === 'video') {
+    if (video) {
       const token = request.headers.get('X-Recording-Token') || '';
       const row = await db.prepare('SELECT token,client FROM recordings WHERE id=?').bind(id).first();
       if (!row || !/^[a-f0-9]{48}$/.test(token) || row.token !== await hash(token)) return recJson({error: '找不到此記錄'}, 404);
@@ -143,6 +233,6 @@ async function recordingApi(request, env, url, games) {
   } catch (error) {
     const message = String(error?.message || error);
     if (error instanceof SyntaxError || /payload too large|JSON/.test(message)) return recJson({error: 'bad input'}, 400);
-    return recJson({error: 'recording storage unavailable'}, 503);
+    return recJson({error: 'recording storage unavailable'}, 503, request.method === 'GET');
   }
 }

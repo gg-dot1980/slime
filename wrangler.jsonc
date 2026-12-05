@@ -1,0 +1,23 @@
+{
+  "name": "chromatic-field-lab",
+  "main": "deploy/worker.mjs",
+  "compatibility_date": "2025-11-18",
+  "workers_dev": true,
+  "vars": {
+    "OPERATOR_EMAIL": "",
+    "OPERATOR_REGION": "",
+    "PUBLICATION_REPO": "",
+    "PLAYER_POLICY_URL": ""
+  },
+  "assets": {
+    "directory": "dist/assets",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {"binding": "DB", "database_name": "chromatic-field-db", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "drizzle"}
+  ],
+  "r2_buckets": [
+    {"binding": "BUCKET", "bucket_name": "chromatic-field-videos"}
+  ]
+}
