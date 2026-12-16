@@ -1,0 +1,259 @@
+{
+  "candidate": "7786f8cdbe221fe93ff2611a91e1f67d6df2ea09",
+  "site": 286,
+  "browser": "Chromium 158.0.8127.0",
+  "parallelPages": 4,
+  "setupAborts": {
+    "v2.13": 2,
+    "v2.22": 2,
+    "cause": "preflight waited for the hidden overlay to become visible, no results"
+  },
+  "batches": {
+    "a1": [
+      {
+        "game": "v2.13",
+        "trial": 1,
+        "outcome": "win",
+        "settlementSeconds": 111,
+        "lastHud": 200,
+        "discarded": 11
+      },
+      {
+        "game": "v2.13",
+        "trial": 2,
+        "outcome": "win",
+        "settlementSeconds": 141,
+        "lastHud": 197,
+        "discarded": 13
+      },
+      {
+        "game": "v2.13",
+        "trial": 3,
+        "outcome": "timeout",
+        "settlementSeconds": null,
+        "lastHud": 162,
+        "discarded": 30
+      },
+      {
+        "game": "v2.13",
+        "trial": 4,
+        "outcome": "timeout",
+        "settlementSeconds": null,
+        "lastHud": 157,
+        "discarded": 60
+      },
+      {
+        "game": "v2.22",
+        "trial": 1,
+        "outcome": "win",
+        "settlementSeconds": 113,
+        "lastHud": 191,
+        "discarded": 13
+      },
+      {
+        "game": "v2.22",
+        "trial": 2,
+        "outcome": "timeout",
+        "settlementSeconds": null,
+        "lastHud": 178,
+        "discarded": 13
+      },
+      {
+        "game": "v2.22",
+        "trial": 3,
+        "outcome": "timeout",
+        "settlementSeconds": null,
+        "lastHud": 158,
+        "discarded": 52
+      },
+      {
+        "game": "v2.22",
+        "trial": 4,
+        "outcome": "win",
+        "settlementSeconds": 127,
+        "lastHud": 193,
+        "discarded": 47
+      }
+    ],
+    "m1": [
+      {
+        "game": "v2.13",
+        "trial": 1,
+        "outcome": "loss",
+        "settlementSeconds": 26,
+        "lastHud": 29,
+        "discarded": 0
+      },
+      {
+        "game": "v2.13",
+        "trial": 2,
+        "outcome": "loss",
+        "settlementSeconds": 15,
+        "lastHud": 27,
+        "discarded": 0
+      },
+      {
+        "game": "v2.13",
+        "trial": 3,
+        "outcome": "loss",
+        "settlementSeconds": 90,
+        "lastHud": 45,
+        "discarded": 1
+      },
+      {
+        "game": "v2.13",
+        "trial": 4,
+        "outcome": "loss",
+        "settlementSeconds": 26,
+        "lastHud": 27,
+        "discarded": 0
+      },
+      {
+        "game": "v2.22",
+        "trial": 1,
+        "outcome": "timeout",
+        "settlementSeconds": null,
+        "lastHud": 67,
+        "discarded": 0
+      },
+      {
+        "game": "v2.22",
+        "trial": 2,
+        "outcome": "loss",
+        "settlementSeconds": 7,
+        "lastHud": 28,
+        "discarded": 0
+      },
+      {
+        "game": "v2.22",
+        "trial": 3,
+        "outcome": "loss",
+        "settlementSeconds": 8,
+        "lastHud": 28,
+        "discarded": 0
+      },
+      {
+        "game": "v2.22",
+        "trial": 4,
+        "outcome": "loss",
+        "settlementSeconds": 8,
+        "lastHud": 26,
+        "discarded": 1
+      }
+    ],
+    "m2": [
+      {
+        "game": "v2.13",
+        "trial": 1,
+        "outcome": "timeout",
+        "settlementSeconds": null,
+        "lastHud": 80,
+        "discarded": 0,
+        "touch": {
+          "count": 399,
+          "latest": 31,
+          "max": 207,
+          "miss": 366
+        }
+      },
+      {
+        "game": "v2.13",
+        "trial": 2,
+        "outcome": "timeout",
+        "settlementSeconds": null,
+        "lastHud": 99,
+        "discarded": 0,
+        "touch": {
+          "count": 386,
+          "latest": 38,
+          "max": 255,
+          "miss": 349
+        }
+      },
+      {
+        "game": "v2.13",
+        "trial": 3,
+        "outcome": "timeout",
+        "settlementSeconds": null,
+        "lastHud": 110,
+        "discarded": 0,
+        "touch": {
+          "count": 330,
+          "latest": 133,
+          "max": 192,
+          "miss": 305
+        }
+      },
+      {
+        "game": "v2.13",
+        "trial": 4,
+        "outcome": "timeout",
+        "settlementSeconds": null,
+        "lastHud": 90,
+        "discarded": 0,
+        "touch": {
+          "count": 396,
+          "latest": 33,
+          "max": 121,
+          "miss": 364
+        }
+      },
+      {
+        "game": "v2.22",
+        "trial": 1,
+        "outcome": "timeout",
+        "settlementSeconds": null,
+        "lastHud": 152,
+        "discarded": 0,
+        "touch": {
+          "count": 299,
+          "latest": 35,
+          "max": 233,
+          "miss": 276
+        }
+      },
+      {
+        "game": "v2.22",
+        "trial": 2,
+        "outcome": "timeout",
+        "settlementSeconds": null,
+        "lastHud": 69,
+        "discarded": 1,
+        "touch": {
+          "count": 441,
+          "latest": 38,
+          "max": 128,
+          "miss": 405
+        }
+      },
+      {
+        "game": "v2.22",
+        "trial": 3,
+        "outcome": "loss",
+        "settlementSeconds": 147,
+        "lastHud": 161,
+        "discarded": 0,
+        "touch": {
+          "count": 356,
+          "latest": 33,
+          "max": 106,
+          "miss": 331
+        }
+      },
+      {
+        "game": "v2.22",
+        "trial": 4,
+        "outcome": "loss",
+        "settlementSeconds": 133,
+        "lastHud": 106,
+        "discarded": 0,
+        "touch": {
+          "count": 326,
+          "latest": 40,
+          "max": 114,
+          "miss": 305
+        }
+      }
+    ]
+  }
+}
