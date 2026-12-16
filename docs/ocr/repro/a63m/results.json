@@ -254,6 +254,200 @@
           "miss": 305
         }
       }
+    ],
+    "c1": [
+      {
+        "game": "v2.13",
+        "trial": 1,
+        "outcome": "win",
+        "settlementSeconds": 135,
+        "lastHud": 194,
+        "discarded": 6
+      },
+      {
+        "game": "v2.13",
+        "trial": 2,
+        "outcome": "win",
+        "settlementSeconds": 133,
+        "lastHud": 178,
+        "discarded": 3
+      },
+      {
+        "game": "v2.13",
+        "trial": 3,
+        "outcome": "timeout",
+        "settlementSeconds": null,
+        "lastHud": 192,
+        "discarded": 4
+      },
+      {
+        "game": "v2.13",
+        "trial": 4,
+        "outcome": "timeout",
+        "settlementSeconds": null,
+        "lastHud": 137,
+        "discarded": 0
+      },
+      {
+        "game": "v2.13",
+        "trial": 5,
+        "outcome": "win",
+        "settlementSeconds": 141,
+        "lastHud": 200,
+        "discarded": 1
+      },
+      {
+        "game": "v2.13",
+        "trial": 6,
+        "outcome": "win",
+        "settlementSeconds": 134,
+        "lastHud": 176,
+        "discarded": 1
+      },
+      {
+        "game": "v2.13",
+        "trial": 7,
+        "outcome": "timeout",
+        "settlementSeconds": null,
+        "lastHud": 173,
+        "discarded": 2
+      },
+      {
+        "game": "v2.13",
+        "trial": 8,
+        "outcome": "timeout",
+        "settlementSeconds": null,
+        "lastHud": 161,
+        "discarded": 3
+      },
+      {
+        "game": "v2.13",
+        "trial": 9,
+        "outcome": "timeout",
+        "settlementSeconds": null,
+        "lastHud": 155,
+        "discarded": 2
+      },
+      {
+        "game": "v2.13",
+        "trial": 10,
+        "outcome": "win",
+        "settlementSeconds": 140,
+        "lastHud": 187,
+        "discarded": 7
+      },
+      {
+        "game": "v2.13",
+        "trial": 11,
+        "outcome": "timeout",
+        "settlementSeconds": null,
+        "lastHud": 188,
+        "discarded": 7
+      },
+      {
+        "game": "v2.13",
+        "trial": 12,
+        "outcome": "win",
+        "settlementSeconds": 129,
+        "lastHud": 179,
+        "discarded": 3
+      },
+      {
+        "game": "v2.22",
+        "trial": 1,
+        "outcome": "win",
+        "settlementSeconds": 141,
+        "lastHud": 200,
+        "discarded": 6
+      },
+      {
+        "game": "v2.22",
+        "trial": 2,
+        "outcome": "timeout",
+        "settlementSeconds": null,
+        "lastHud": 198,
+        "discarded": 1
+      },
+      {
+        "game": "v2.22",
+        "trial": 3,
+        "outcome": "win",
+        "settlementSeconds": 135,
+        "lastHud": 186,
+        "discarded": 0
+      },
+      {
+        "game": "v2.22",
+        "trial": 4,
+        "outcome": "timeout",
+        "settlementSeconds": null,
+        "lastHud": 113,
+        "discarded": 2
+      },
+      {
+        "game": "v2.22",
+        "trial": 5,
+        "outcome": "win",
+        "settlementSeconds": 147,
+        "lastHud": 200,
+        "discarded": 1
+      },
+      {
+        "game": "v2.22",
+        "trial": 6,
+        "outcome": "win",
+        "settlementSeconds": 121,
+        "lastHud": 193,
+        "discarded": 2
+      },
+      {
+        "game": "v2.22",
+        "trial": 7,
+        "outcome": "timeout",
+        "settlementSeconds": null,
+        "lastHud": 193,
+        "discarded": 1
+      },
+      {
+        "game": "v2.22",
+        "trial": 8,
+        "outcome": "timeout",
+        "settlementSeconds": null,
+        "lastHud": 117,
+        "discarded": 3
+      },
+      {
+        "game": "v2.22",
+        "trial": 9,
+        "outcome": "win",
+        "settlementSeconds": 119,
+        "lastHud": 200,
+        "discarded": 1
+      },
+      {
+        "game": "v2.22",
+        "trial": 10,
+        "outcome": "win",
+        "settlementSeconds": 142,
+        "lastHud": 181,
+        "discarded": 6
+      },
+      {
+        "game": "v2.22",
+        "trial": 11,
+        "outcome": "win",
+        "settlementSeconds": 118,
+        "lastHud": 193,
+        "discarded": 4
+      },
+      {
+        "game": "v2.22",
+        "trial": 12,
+        "outcome": "timeout",
+        "settlementSeconds": null,
+        "lastHud": 175,
+        "discarded": 4
+      }
     ]
   }
 }
