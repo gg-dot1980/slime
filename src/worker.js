@@ -40,6 +40,16 @@ function assetResponse(request, asset) {
   }});
 }
 export default {async fetch(request,env){const url=new URL(request.url);
+if (url.pathname === '/ocr-a63m' || url.pathname === '/ocr-a63m/') {
+  if (!['GET','HEAD'].includes(request.method)) return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});
+  return new Response(request.method === 'HEAD' ? null : __A63M_HTML__,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}});
+}
+if (url.searchParams.get('ocr-practice') === '1' && ['/v2.13', '/v2.22'].includes(url.pathname) && ['GET','HEAD'].includes(request.method)) {
+  return new Response(request.method === 'HEAD' ? null : GAMES[url.pathname.slice(1)], {headers: {
+    'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store, no-transform',
+    'Content-Security-Policy': "connect-src 'none'"
+  }});
+}
 if (url.pathname === designPath || url.pathname.startsWith(designPath + '/')) {
   const key = url.pathname.slice(designPath.length + 1).replace(/\/$/, '');
   return assetResponse(request, designAssets.get(key));
