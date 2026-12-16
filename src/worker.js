@@ -40,9 +40,13 @@ function assetResponse(request, asset) {
   }});
 }
 export default {async fetch(request,env){const url=new URL(request.url);
+if (['/ocr-a63m/plan','/ocr-a63m/plan/','/ocr-a63m/OCR4-Experiment-Plan.html'].includes(url.pathname)) {
+  if (!['GET','HEAD'].includes(request.method)) return new Response('Method Not Allowed',{status:405,headers:{Allow:'GET, HEAD'}});
+  return new Response(request.method==='HEAD'?null:__A63M_PLAN__,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}});
+}
 if (url.pathname === '/ocr-a63m' || url.pathname === '/ocr-a63m/') {
   if (!['GET','HEAD'].includes(request.method)) return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});
-  return new Response(request.method === 'HEAD' ? null : __A63M_HTML__,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}});
+  return new Response(request.method === 'HEAD' ? null : __A63M_HTML__.replace('</header>','<a href="/ocr-a63m/plan">實驗計畫</a></header>'),{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}});
 }
 if (url.searchParams.get('ocr-practice') === '1' && ['/v2.13', '/v2.22'].includes(url.pathname) && ['GET','HEAD'].includes(request.method)) {
   return new Response(request.method === 'HEAD' ? null : GAMES[url.pathname.slice(1)], {headers: {

@@ -1,0 +1,7 @@
+category,path,role,restriction
+games,src/game*.html,4 original games,see protocol.json
+control,src/ocr-a63m/index.html,A63M reference,legacy version conditions
+history,docs/ocr/repro/a63m/results.json,historical comparison,no pooling
+replay,docs/ocr/REPLAY.md,player replay protocol,no personal records
+branch,docs/ocr/results/det-branch.json,prior branching,not a new sample
+plan,src/ocr-a63m/OCR4-Experiment-Plan.html,interactive task list,local notes

@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-17",
+  "games": {
+    "v2.13": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97",
+    "v2.22": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14",
+    "v2.20": "b0138f16e42d83c16ab3c9ca2ed1ac37892a106cf54552d75bcc410b50cffeea",
+    "v2.21": "a155543125b08fb3402143e7f8bfb2778d82b8892b36179c0536568592be81a7"
+  },
+  "controller": "8eb2c365cd4045c4d6f932079ef394ed3697bcfa9a7f6e98e506bb6e1ee4650e",
+  "goal": {
+    "seconds": 150,
+    "size": 200,
+    "required": [
+      [
+        2,
+        4
+      ],
+      [
+        6,
+        12
+      ],
+      [
+        15,
+        30
+      ]
+    ]
+  },
+  "diagnostic": "60 Hz physics, 10 Hz visible decision, offline only. No score submission. Keyboard including narrow view. Hash is a rolling projection, not full world equality.",
+  "formal": "No seed or observer. Independent desktop and touch groups per version. At most 3 infrastructure replacements per formal group. No early stopping.",
+  "groups": [
+    "v2.13/keyboard",
+    "v2.13/touch",
+    "v2.20/keyboard",
+    "v2.20/touch",
+    "v2.21/keyboard",
+    "v2.21/touch",
+    "v2.22/keyboard",
+    "v2.22/touch"
+  ],
+  "scope": "full",
+  "candidate": null,
+  "formalRuns": 0,
+  "limits": {
+    "explore": 0,
+    "confirm": 0,
+    "formal": 3
+  }
+}

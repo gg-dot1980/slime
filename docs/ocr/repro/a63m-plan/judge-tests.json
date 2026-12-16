@@ -1,0 +1,91 @@
+[
+ [
+  {},
+  "win"
+ ],
+ [
+  {
+   "seconds": 149.999
+  },
+  "win"
+ ],
+ [
+  {
+   "seconds": 150.001
+  },
+  "timeout"
+ ],
+ [
+  {
+   "size": 199
+  },
+  "reject"
+ ],
+ [
+  {
+   "event": "death"
+  },
+  "death"
+ ],
+ [
+  {
+   "event": "cutoff"
+  },
+  "timeout"
+ ],
+ [
+  {
+   "event": "cutoff",
+   "seconds": 148
+  },
+  "reject"
+ ],
+ [
+  {
+   "run": "other"
+  },
+  "reject"
+ ],
+ [
+  {
+   "event": "blur"
+  },
+  "invalid"
+ ],
+ [
+  {
+   "event": "crash"
+  },
+  "invalid"
+ ],
+ [
+  {
+   "seconds": -1
+  },
+  "reject"
+ ],
+ [
+  {
+   "released": false
+  },
+  "reject"
+ ],
+ [
+  {
+   "size": null
+  },
+  "reject"
+ ],
+ [
+  {
+   "event": "hud"
+  },
+  "reject"
+ ],
+ [
+  {
+   "id": ""
+  },
+  "reject"
+ ]
+]

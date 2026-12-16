@@ -1,0 +1,33 @@
+{
+  "contact": 0.72,
+  "eatRatio": 1.08,
+  "goal": 200,
+  "gameLimit": 300,
+  "experimentLimit": 150,
+  "games": {
+    "v2.13": {
+      "spawn": "const roll=Math.random();return roll<.38?rand(12,22):roll<.78?rand(29,72):rand(86,155)",
+      "speed": "Math.max(92,260-Math.max(0,player.r-25)*.65)*colorSpeed(player.color)",
+      "split": "none",
+      "cap": null
+    },
+    "v2.22": {
+      "spawn": "const scale=player.r/25,roll=Math.random();return roll<.38?rand(12,22)*scale:roll<.78?rand(29,72)*scale:rand(86,155)*scale",
+      "speed": "Math.max(92,260-Math.max(0,player.r-25)*.65)*colorSpeed(player.color)",
+      "split": "radius",
+      "cap": 200
+    },
+    "v2.20": {
+      "spawn": "const scale=player.r/25,roll=Math.random();return roll<.38?rand(12,22)*scale:roll<.78?rand(29,72)*scale:rand(86,155)*scale",
+      "speed": "Math.max(92,260-Math.max(0,player.r-25)*.65)*colorSpeed(player.color)",
+      "split": "none",
+      "cap": null
+    },
+    "v2.21": {
+      "spawn": "const scale=player.r/25,roll=Math.random();return roll<.38?rand(12,22)*scale:roll<.78?rand(29,72)*scale:rand(86,155)*scale",
+      "speed": "Math.max(92,260-Math.max(0,player.r-25)*.65)*colorSpeed(player.color)",
+      "split": "area",
+      "cap": null
+    }
+  }
+}

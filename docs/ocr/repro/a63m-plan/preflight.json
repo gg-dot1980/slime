@@ -1,0 +1,114 @@
+[
+  {
+    "v": "v2.13",
+    "touch": true,
+    "dims": [
+      384,
+      467,
+      1
+    ],
+    "received": 100,
+    "released": true,
+    "blur": true,
+    "p50": 35.13,
+    "p95": 49.86
+  },
+  {
+    "v": "v2.13",
+    "touch": false,
+    "dims": [
+      2250,
+      1308,
+      1
+    ],
+    "received": 100,
+    "released": true,
+    "blur": true,
+    "p50": 7.32,
+    "p95": 17.87
+  },
+  {
+    "v": "v2.22",
+    "touch": true,
+    "dims": [
+      384,
+      467,
+      1
+    ],
+    "received": 100,
+    "released": true,
+    "blur": true,
+    "p50": 35.55,
+    "p95": 48.96
+  },
+  {
+    "v": "v2.22",
+    "touch": false,
+    "dims": [
+      2250,
+      1308,
+      1
+    ],
+    "received": 100,
+    "released": true,
+    "blur": true,
+    "p50": 4.38,
+    "p95": 15.22
+  },
+  {
+    "v": "v2.20",
+    "touch": true,
+    "dims": [
+      384,
+      467,
+      1
+    ],
+    "received": 100,
+    "released": true,
+    "blur": true,
+    "p50": 34.65,
+    "p95": 49.29
+  },
+  {
+    "v": "v2.20",
+    "touch": false,
+    "dims": [
+      2250,
+      1308,
+      1
+    ],
+    "received": 100,
+    "released": true,
+    "blur": true,
+    "p50": 4.38,
+    "p95": 18.42
+  },
+  {
+    "v": "v2.21",
+    "touch": true,
+    "dims": [
+      384,
+      467,
+      1
+    ],
+    "received": 100,
+    "released": true,
+    "blur": true,
+    "p50": 33.33,
+    "p95": 46.65
+  },
+  {
+    "v": "v2.21",
+    "touch": false,
+    "dims": [
+      2250,
+      1308,
+      1
+    ],
+    "received": 100,
+    "released": true,
+    "blur": true,
+    "p50": 2.88,
+    "p95": 14.23
+  }
+]

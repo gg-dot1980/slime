@@ -1,0 +1,1 @@
+{"unit":"block","private":"Keep all actual seeds outside the repository. Reserve disjoint integer ranges.","blocks":{"check":2,"pilot":1,"pairs":4,"baseline":6,"factorial":4,"branch":8,"holdout":6,"transfer":2},"natural":"New page and random game each attempt. No seeded samples.","calibration":"leave one block out, including both versions and time points"}
