@@ -162,5 +162,10 @@
     0.16994
   ],
   "formal": 0,
-  "eligible": false
+  "eligible": false,
+  "physicsAdopted": 800,
+  "pairedRuns": 32,
+  "decisions": 19133,
+  "touch": "batch",
+  "inputLock": true
 }

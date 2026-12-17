@@ -46,9 +46,9 @@ if (['/ocr-a63m/plan','/ocr-a63m/plan/','/ocr-a63m/OCR4-Experiment-Plan.html'].i
 }
 if (url.pathname === '/ocr-a63m' || url.pathname === '/ocr-a63m/') {
   if (!['GET','HEAD'].includes(request.method)) return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});
-  return new Response(request.method === 'HEAD' ? null : __A63M_HTML__.replace('</header>','<a href="/ocr-a63m/plan">實驗計畫</a></header>'),{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}});
+  return new Response(request.method === 'HEAD' ? null : __A63M_HTML__.replace("['v2.13','v2.22'].includes(version)", "['v2.13','v2.20','v2.21','v2.22'].includes(version)").replace('</header>','<a href="/ocr-a63m/plan">實驗計畫</a></header>'),{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}});
 }
-if (url.searchParams.get('ocr-practice') === '1' && ['/v2.13', '/v2.22'].includes(url.pathname) && ['GET','HEAD'].includes(request.method)) {
+if (url.searchParams.get('ocr-practice') === '1' && ['/v2.13', '/v2.20', '/v2.21', '/v2.22'].includes(url.pathname) && ['GET','HEAD'].includes(request.method)) {
   return new Response(request.method === 'HEAD' ? null : GAMES[url.pathname.slice(1)], {headers: {
     'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store, no-transform',
     'Content-Security-Policy': "connect-src 'none'"

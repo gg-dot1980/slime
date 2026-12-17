@@ -1,0 +1,16 @@
+commit,path,access,status,dependency,alternative
+65e4b37306f22ed729e2a15081ab0478b7b12113,docs/ocr/repro/a63m/results.json,已讀取,只有報告,舊 c1 與 m1 m2 摘要,另取新局
+65e4b37306f22ed729e2a15081ab0478b7b12113,src/ocr-a63m/build.mjs,已讀取,可重跑,Node 與來源模板,固定 HTML 驗證
+65e4b37306f22ed729e2a15081ab0478b7b12113,src/ocr-a63m/guard.js,已讀取,可重跑,A63M 產生器,抽出 guard 固定測例
+65e4b37306f22ed729e2a15081ab0478b7b12113,docs/ocr/REPLAY.md,已讀取,可修復,需要私有錄影,合成輸入帶
+65e4b37306f22ed729e2a15081ab0478b7b12113,docs/ocr/results/det-branch.json,已讀取,只有報告,DET 舊結果,本案分支
+65e4b37306f22ed729e2a15081ab0478b7b12113,scripts/replay/perception-metrics.mjs,已讀取,可修復,Claude 專用觀測,配對已見框
+65e4b37306f22ed729e2a15081ab0478b7b12113,docs/ocr/repro/claude-91/README.md,已讀取,只有報告,獵物轉換方法,另建唯一物件追蹤
+92ce067b6ff5ac41b5ff56186cc8135cb39acf12,docs/ocr/repro/grow-mobile-research/grow70/README.md,已讀取,只有報告,玩家與吞食事件摘要,不得代替完整影片
+92ce067b6ff5ac41b5ff56186cc8135cb39acf12,docs/ocr/repro/grow-mobile-joystick/README.md,已讀取,只有報告,觸控測試規格,CDP 雙指測試
+92ce067b6ff5ac41b5ff56186cc8135cb39acf12,docs/ocr/GROW-WORKFLOW.md,已讀取,只有報告,研究流程,沿用原驗收定義
+db7b64e61a42aef408f9a0c0ea26586c5a27b29f,docs/ocr/repro/ocr4-grow81-qhd-20261204/protocol.json,已讀取,只有報告,先前正式規格,新局獨立登記
+db7b64e61a42aef408f9a0c0ea26586c5a27b29f,docs/ocr/TEST-HANDOFF.md,已讀取,只有報告,歷史快照索引,核對去影像數值
+65e4b37306f22ed729e2a15081ab0478b7b12113,scripts/ocr-claude-batch.mjs,已讀取,可修復,Claude 專用批次,使用獨立接頭
+65e4b37306f22ed729e2a15081ab0478b7b12113,docs/ocr/repro/claude-fin/README.md,已讀取,只有報告,同場決策摘要,重建成對樣本
+db7b64e61a42aef408f9a0c0ea26586c5a27b29f,docs/ocr/repro/contour-path-1/result-noimages.json,已讀取,只有報告,去影像數值,缺原圖不作像素測試

@@ -1,0 +1,43 @@
+{
+  "status": "diagnostic only",
+  "browser": "158.0.8127.0",
+  "controller": "8eb2c365cd4045c4d6f932079ef394ed3697bcfa9a7f6e98e506bb6e1ee4650e",
+  "games": {
+    "v2.13": "94944ef137412e93817754791c64cf7803a94f25222a8922fe8aa6936ea46d97",
+    "v2.22": "d0349b70c0be4666142f0ed880adb1b1636bcd6d7bf32a13d0d90246899c6d14",
+    "v2.20": "b0138f16e42d83c16ab3c9ca2ed1ac37892a106cf54552d75bcc410b50cffeea",
+    "v2.21": "a155543125b08fb3402143e7f8bfb2778d82b8892b36179c0536568592be81a7"
+  },
+  "viewport": {
+    "desktop": [
+      2560,
+      1440,
+      2250,
+      1308,
+      1
+    ],
+    "mobile": [
+      402,
+      753,
+      384,
+      467,
+      1
+    ]
+  },
+  "selectedTouch": "batch",
+  "real": "CDP, one foreground context, one worker; 100 ms target; do not reuse for formal acceptance without independent audit",
+  "virtual": "60 Hz physics, 10 Hz control. The virtual joystick models final combined state, not gesture delivery.",
+  "digests": {
+    "adoption.py": "af281256a87c30f73bd001263c4b0074ed5d44ec21166d47093257498b9e558c",
+    "pairs.py": "6d36e09088d527c9351bc731a0a5d1aad74110b85007a1c932c365ae55bdcb14",
+    "relay.js": "79208e8eeb1a2f2f297cf20ee882986fc188ef4bd211d17551df9540765abb50",
+    "pairs-public.json": "08a4f66d8d8ba4fb51376ddfba1cbc09115ac12af09825ccefcd277813ae2475",
+    "pairs-summary.json": "3c9ca03ec1f25e5a9d6f7535da544b283409aac0b9643278ef1d59ef00ab68fd",
+    "diagnostic.js": "c38cc4d3914ebfefcccd39b057f62e1824a6c0ea5efbcb5871790c744f081fd1",
+    "run.py": "3ec74befd48032e74dab79a1419ba4d5db6cfd8b0f8156f8b221d321c092fbc5",
+    "engine.js": "c47294999aa0bef297dc9071f64e1eac1a9dacf5d63016fe143f86b56395d92f",
+    "virtual-touch.js": "1fb3345e0aae55b826b0fc3e456938518fa0d5b44a6e7846a03220242ca125e2",
+    "collect.py": "eb7d3e9e4b099e839611b7bdd0808bee4cfa48a73a2941d8d7c62dc200db3292",
+    "encounters.js": "b77222f552685b775e348c64d5bf18efe8ccb56b4d6e173e675a5c6547c9b731"
+  }
+}

@@ -48,6 +48,14 @@ async def main():
     src=game(v).replace('requestAnimationFrame(loop)', 'void 0')
     src=src.replace('function loop(t)',(D/'engine.js').read_text()+'\nfunction loop(t)')
     a=load(stage=="factorial"); assert 'window.lab=' in src
+    execute=runner
+    if stage in ('baseline','factorial'):
+     from collect import observe
+     src,execute=observe(src,runner)
+    virtualTouch=m and stage in ('baseline','factorial','holdout')
+    if virtualTouch:
+     from collect import touch
+     src,execute=touch(src,execute)
     lags=[]
     if stage=='factorial':
      records=[json.loads(line) for line in Path(os.environ['PAIRS']).read_text().splitlines()]
@@ -56,8 +64,9 @@ async def main():
      lags=[e[3] for e in matching[0]['events']]
      assert lags
     async def once(arm,tape=None):
-     p=await b.new_page(viewport={'width':w,'height':h},locale='zh-TW')
-     p.on('pageerror',lambda err: print(str(err)[:80],flush=True))
+     p=await b.new_page(viewport={'width':402 if virtualTouch else w,'height':753 if virtualTouch else h},has_touch=virtualTouch,locale='zh-TW')
+     errors=[]
+     p.on('pageerror',lambda err: errors.append(str(err)[:120]))
      async def route(r):
       path=r.request.url
       if path=='http://localhost/':await r.fulfill(content_type='text/html',body=f'<body style="margin:0"><iframe style="border:none" width="{w}" height="{h}" src="/game"></iframe><script>'+a+'</script>')
@@ -65,8 +74,9 @@ async def main():
       else:await r.abort()
      await p.route('**/*',route)
      await p.goto('http://localhost/')
-     x=await p.evaluate(runner,dict(version=v,seed=seed,seconds=30 if stage=='check' else at+30 if at else 150,at=at,arm=arm,tape=tape,lags=lags))
+     x=await p.evaluate(execute,dict(version=v,seed=seed,seconds=30 if stage=='check' else at+30 if at else 150,at=at,arm=arm,tape=tape,lags=lags))
      await p.close()
+     assert not errors,errors[:2]
      assert x['dims']==[w,h],x['dims']
      return x
     results=[];prefix=None
@@ -77,7 +87,7 @@ async def main():
      span=len(prefix) if stage=='check' else at*10
      same=trace[:span]==prefix[:span] and actions[:span]==moves[:span]
      results.append(dict(arm=arm,**x,steps=len(trace),prefix=same,hash=sha(json.dumps([trace,actions]))))
-    record=dict(id=name,v=v,m=m,block=k,at=at,results=results,browser=b.version)
+    record=dict(id=name,v=v,m=m,block=k,at=at,input="virtual-stick" if virtualTouch else "keyboard",results=results,browser=b.version)
     with fn.open('x') as f:json.dump(record,f,ensure_ascii=False)
     print(name,[(x['size'],x['prefix']) for x in results],flush=True)
   if stage=='factorial':jobs=[group(v,m,k) for k in range(4) for m in [True,False] for v in V[:2]]
