@@ -1,0 +1,81 @@
+{
+  "target": "first matched selection of primary NPC within 400 to swallow in 5s",
+  "scope": "descriptive only; both arms within seed blocks, not independent games",
+  "events": 1193,
+  "censored": 2,
+  "coverage": 0.9983235540653814,
+  "n": 1191,
+  "positive": 1105,
+  "rate": 0.92779,
+  "predicted": 0.91998,
+  "blocks": 6,
+  "brier": [
+    0.068256,
+    0.067265
+  ],
+  "bins": [
+    {
+      "lower": 0.8,
+      "n": 1191,
+      "positive": 1105,
+      "rate": 0.92779,
+      "predicted": 0.91998,
+      "blocks": 6
+    }
+  ],
+  "strata": [
+    {
+      "version": "v2.13",
+      "view": "M",
+      "n": 166,
+      "eaten": 160
+    },
+    {
+      "version": "v2.13",
+      "view": "Q",
+      "n": 202,
+      "eaten": 188
+    },
+    {
+      "version": "v2.20",
+      "view": "M",
+      "n": 96,
+      "eaten": 85
+    },
+    {
+      "version": "v2.20",
+      "view": "Q",
+      "n": 141,
+      "eaten": 131
+    },
+    {
+      "version": "v2.21",
+      "view": "M",
+      "n": 115,
+      "eaten": 108
+    },
+    {
+      "version": "v2.21",
+      "view": "Q",
+      "n": 145,
+      "eaten": 130
+    },
+    {
+      "version": "v2.22",
+      "view": "M",
+      "n": 137,
+      "eaten": 130
+    },
+    {
+      "version": "v2.22",
+      "view": "Q",
+      "n": 189,
+      "eaten": 173
+    }
+  ],
+  "locators": {
+    "death": 8,
+    "miss": 8,
+    "eat": 8
+  }
+}

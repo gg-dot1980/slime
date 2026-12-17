@@ -1,0 +1,498 @@
+[
+  {
+    "version": "v2.13",
+    "view": "M",
+    "arm": "A",
+    "wins": 0,
+    "deaths": 0,
+    "avg": 100.728,
+    "primary": 66,
+    "visible": 55,
+    "hit": 54,
+    "safe": 54,
+    "selected": 44,
+    "selectedEaten": 42,
+    "within300": 58,
+    "censored": 1,
+    "eaten5": 44,
+    "bites": 60,
+    "guard": 8,
+    "turns": 1690,
+    "effects": {
+      "perception": {
+        "mean": 16.3089,
+        "positive": 4,
+        "values": [
+          57.89,
+          0.3335,
+          1.6915,
+          5.3205
+        ],
+        "ci": [
+          1.0125,
+          43.8404
+        ]
+      },
+      "input": {
+        "mean": -14.9116,
+        "positive": 1,
+        "values": [
+          -61.355,
+          -25.3285,
+          43.3335,
+          -16.2965
+        ],
+        "ci": [
+          -50.0904,
+          26.168
+        ]
+      },
+      "interaction": {
+        "mean": -6.3492,
+        "positive": 2,
+        "values": [
+          130.834,
+          21.345,
+          -148.581,
+          -28.995
+        ],
+        "ci": [
+          -106.0995,
+          90.8768
+        ]
+      }
+    }
+  },
+  {
+    "version": "v2.13",
+    "view": "M",
+    "arm": "B",
+    "wins": 0,
+    "deaths": 0,
+    "avg": 120.212,
+    "primary": 77,
+    "visible": 68,
+    "hit": 67,
+    "safe": 67,
+    "selected": 43,
+    "selectedEaten": 41,
+    "within300": 69,
+    "censored": 0,
+    "eaten5": 56,
+    "bites": 76,
+    "guard": 5,
+    "turns": 1568
+  },
+  {
+    "version": "v2.13",
+    "view": "M",
+    "arm": "C",
+    "wins": 1,
+    "deaths": 1,
+    "avg": 88.992,
+    "primary": 68,
+    "visible": 62,
+    "hit": 59,
+    "safe": 58,
+    "selected": 45,
+    "selectedEaten": 41,
+    "within300": 63,
+    "censored": 0,
+    "eaten5": 53,
+    "bites": 71,
+    "guard": 1,
+    "turns": 1546
+  },
+  {
+    "version": "v2.13",
+    "view": "M",
+    "arm": "D",
+    "wins": 0,
+    "deaths": 0,
+    "avg": 102.126,
+    "primary": 69,
+    "visible": 61,
+    "hit": 58,
+    "safe": 57,
+    "selected": 45,
+    "selectedEaten": 43,
+    "within300": 61,
+    "censored": 0,
+    "eaten5": 53,
+    "bites": 71,
+    "guard": 1,
+    "turns": 1621
+  },
+  {
+    "version": "v2.13",
+    "view": "Q",
+    "arm": "A",
+    "wins": 3,
+    "deaths": 0,
+    "avg": 197.573,
+    "primary": 74,
+    "visible": 74,
+    "hit": 74,
+    "safe": 74,
+    "selected": 62,
+    "selectedEaten": 60,
+    "within300": 68,
+    "censored": 0,
+    "eaten5": 63,
+    "bites": 85,
+    "guard": 23,
+    "turns": 1005,
+    "effects": {
+      "perception": {
+        "mean": -1.3301,
+        "positive": 1,
+        "values": [
+          -11.357,
+          25.5035,
+          -6.6745,
+          -12.7925
+        ],
+        "ci": [
+          -12.0748,
+          16.2884
+        ]
+      },
+      "input": {
+        "mean": -34.1991,
+        "positive": 0,
+        "values": [
+          -50.847,
+          -25.5035,
+          -47.6535,
+          -12.7925
+        ],
+        "ci": [
+          -49.2503,
+          -19.148
+        ]
+      },
+      "interaction": {
+        "mean": 2.0467,
+        "positive": 1,
+        "values": [
+          -3.886,
+          51.007,
+          -13.349,
+          -25.585
+        ],
+        "ci": [
+          -20.1603,
+          34.918
+        ]
+      }
+    }
+  },
+  {
+    "version": "v2.13",
+    "view": "Q",
+    "arm": "B",
+    "wins": 3,
+    "deaths": 0,
+    "avg": 195.219,
+    "primary": 94,
+    "visible": 94,
+    "hit": 94,
+    "safe": 94,
+    "selected": 85,
+    "selectedEaten": 80,
+    "within300": 86,
+    "censored": 0,
+    "eaten5": 81,
+    "bites": 107,
+    "guard": 44,
+    "turns": 990
+  },
+  {
+    "version": "v2.13",
+    "view": "Q",
+    "arm": "C",
+    "wins": 1,
+    "deaths": 0,
+    "avg": 162.35,
+    "primary": 77,
+    "visible": 77,
+    "hit": 77,
+    "safe": 76,
+    "selected": 66,
+    "selectedEaten": 62,
+    "within300": 71,
+    "censored": 2,
+    "eaten5": 65,
+    "bites": 73,
+    "guard": 90,
+    "turns": 1326
+  },
+  {
+    "version": "v2.13",
+    "view": "Q",
+    "arm": "D",
+    "wins": 1,
+    "deaths": 0,
+    "avg": 162.043,
+    "primary": 75,
+    "visible": 75,
+    "hit": 75,
+    "safe": 75,
+    "selected": 60,
+    "selectedEaten": 59,
+    "within300": 69,
+    "censored": 0,
+    "eaten5": 60,
+    "bites": 78,
+    "guard": 42,
+    "turns": 1174
+  },
+  {
+    "version": "v2.22",
+    "view": "M",
+    "arm": "A",
+    "wins": 0,
+    "deaths": 3,
+    "avg": 20.78,
+    "primary": 57,
+    "visible": 52,
+    "hit": 49,
+    "safe": 48,
+    "selected": 37,
+    "selectedEaten": 34,
+    "within300": 50,
+    "censored": 0,
+    "eaten5": 41,
+    "bites": 42,
+    "guard": 2,
+    "turns": 1457,
+    "effects": {
+      "perception": {
+        "mean": 6.5865,
+        "positive": 2,
+        "values": [
+          -41.561,
+          49.718,
+          18.189,
+          0.0
+        ],
+        "ci": [
+          -26.6235,
+          37.2885
+        ]
+      },
+      "input": {
+        "mean": 29.716,
+        "positive": 2,
+        "values": [
+          -41.561,
+          49.718,
+          110.707,
+          0.0
+        ],
+        "ci": [
+          -20.7805,
+          83.0302
+        ]
+      },
+      "interaction": {
+        "mean": 54.734,
+        "positive": 3,
+        "values": [
+          83.122,
+          99.436,
+          36.378,
+          0
+        ],
+        "ci": [
+          18.189,
+          91.279
+        ]
+      }
+    }
+  },
+  {
+    "version": "v2.22",
+    "view": "M",
+    "arm": "B",
+    "wins": 0,
+    "deaths": 4,
+    "avg": 0,
+    "primary": 40,
+    "visible": 35,
+    "hit": 35,
+    "safe": 34,
+    "selected": 30,
+    "selectedEaten": 29,
+    "within300": 35,
+    "censored": 0,
+    "eaten5": 32,
+    "bites": 32,
+    "guard": 8,
+    "turns": 840
+  },
+  {
+    "version": "v2.22",
+    "view": "M",
+    "arm": "C",
+    "wins": 0,
+    "deaths": 3,
+    "avg": 23.13,
+    "primary": 71,
+    "visible": 66,
+    "hit": 60,
+    "safe": 57,
+    "selected": 43,
+    "selectedEaten": 41,
+    "within300": 62,
+    "censored": 1,
+    "eaten5": 49,
+    "bites": 50,
+    "guard": 3,
+    "turns": 1420
+  },
+  {
+    "version": "v2.22",
+    "view": "M",
+    "arm": "D",
+    "wins": 0,
+    "deaths": 2,
+    "avg": 57.083,
+    "primary": 60,
+    "visible": 53,
+    "hit": 52,
+    "safe": 51,
+    "selected": 45,
+    "selectedEaten": 43,
+    "within300": 53,
+    "censored": 0,
+    "eaten5": 45,
+    "bites": 47,
+    "guard": 11,
+    "turns": 1475
+  },
+  {
+    "version": "v2.22",
+    "view": "Q",
+    "arm": "A",
+    "wins": 2,
+    "deaths": 0,
+    "avg": 173.196,
+    "primary": 76,
+    "visible": 76,
+    "hit": 76,
+    "safe": 76,
+    "selected": 65,
+    "selectedEaten": 56,
+    "within300": 65,
+    "censored": 1,
+    "eaten5": 57,
+    "bites": 58,
+    "guard": 126,
+    "turns": 1156,
+    "effects": {
+      "perception": {
+        "mean": 12.5346,
+        "positive": 3,
+        "values": [
+          -16.3525,
+          15.436,
+          16.175,
+          34.88
+        ],
+        "ci": [
+          -8.2206,
+          30.019
+        ]
+      },
+      "input": {
+        "mean": -11.7599,
+        "positive": 1,
+        "values": [
+          -17.4455,
+          -48.299,
+          -16.175,
+          34.88
+        ],
+        "ci": [
+          -40.268,
+          21.7986
+        ]
+      },
+      "interaction": {
+        "mean": 89.6182,
+        "positive": 3,
+        "values": [
+          -0.203,
+          30.872,
+          32.35,
+          295.454
+        ],
+        "ci": [
+          7.9352,
+          229.3085
+        ]
+      }
+    }
+  },
+  {
+    "version": "v2.22",
+    "view": "Q",
+    "arm": "B",
+    "wins": 2,
+    "deaths": 1,
+    "avg": 140.922,
+    "primary": 67,
+    "visible": 67,
+    "hit": 67,
+    "safe": 67,
+    "selected": 62,
+    "selectedEaten": 55,
+    "within300": 61,
+    "censored": 1,
+    "eaten5": 56,
+    "bites": 56,
+    "guard": 123,
+    "turns": 990
+  },
+  {
+    "version": "v2.22",
+    "view": "Q",
+    "arm": "C",
+    "wins": 0,
+    "deaths": 1,
+    "avg": 116.627,
+    "primary": 71,
+    "visible": 71,
+    "hit": 69,
+    "safe": 69,
+    "selected": 63,
+    "selectedEaten": 59,
+    "within300": 64,
+    "censored": 0,
+    "eaten5": 60,
+    "bites": 60,
+    "guard": 83,
+    "turns": 1284
+  },
+  {
+    "version": "v2.22",
+    "view": "Q",
+    "arm": "D",
+    "wins": 1,
+    "deaths": 0,
+    "avg": 173.971,
+    "primary": 69,
+    "visible": 69,
+    "hit": 69,
+    "safe": 69,
+    "selected": 63,
+    "selectedEaten": 56,
+    "within300": 63,
+    "censored": 1,
+    "eaten5": 56,
+    "bites": 59,
+    "guard": 116,
+    "turns": 1281
+  }
+]
